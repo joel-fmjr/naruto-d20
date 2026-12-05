@@ -111,28 +111,23 @@ export function buildLearnCheckBreakdown(
   return { parts, sources };
 }
 
-export function buildTapReservesRollBreakdown(actor) {
-  const breakdown = buildLearnCheckBreakdown(actor, "ckc");
-  if (!breakdown) return null;
-
-  const parts = [...breakdown.parts];
-  const sources = [...breakdown.sources];
+/**
+ * Extra labeled d20Roll parts for a Tap Reserves check: only the Tap Reserves
+ * buff bonus. The base roll is the actor's Chakra Control skill check (ranks,
+ * class skill, ability, skill changes), not the learn-check breakdown.
+ *
+ * @param {Actor} actor
+ * @returns {string[]}
+ */
+export function buildTapReservesBonusParts(actor) {
   const buffSources = getChangeSources(actor, chakraTapReservesBuffPath);
+  if (buffSources.length > 0) return buffSources.map((src) => `${src.value}[${src.name}]`);
+
   const tapReservesBonus =
     Number(actor.flags?.[MODULE_ID]?.chakra?.tapReserves?.buffBonus ?? 0) || 0;
-
-  if (buffSources.length > 0) {
-    for (const src of buffSources) {
-      parts.push(`${src.value}[${src.name}]`);
-      sources.push({ name: src.name, value: src.value, builtIn: false });
-    }
-  } else if (tapReservesBonus) {
-    const label = game.i18n.localize("NarutoD20.BuffTargets.TapReserves");
-    parts.push(`${tapReservesBonus}[${label}]`);
-    sources.push({ name: label, value: tapReservesBonus, builtIn: false });
-  }
-
-  return { parts, sources };
+  if (!tapReservesBonus) return [];
+  const label = game.i18n.localize("NarutoD20.BuffTargets.TapReserves");
+  return [`${tapReservesBonus}[${label}]`];
 }
 
 function getChangeSources(actor, path) {
