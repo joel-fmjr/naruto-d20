@@ -129,6 +129,7 @@
       ],
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
+      "suppressDamageBonuses": true,
       "damageParts": [],
       "nonCritDamageParts": []
     },

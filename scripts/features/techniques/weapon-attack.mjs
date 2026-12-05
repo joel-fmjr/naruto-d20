@@ -5,6 +5,7 @@ import {
   getTechniqueDamageTransformConfig,
   markTechniqueDamageTransform,
 } from "../automation/combat/damage-transform.mjs";
+import { applyStrengthRankCombatToDamage } from "../automation/combat/strength-rank-combat.mjs";
 import { normalizeDamagePartRows, typeCsvToArray } from "./weapon-attack-damage-parts.mjs";
 
 function deepClone(value) {
@@ -80,6 +81,7 @@ export function getTechniqueWeaponAttackConfig(item) {
   const suppressions = [];
   if (wa.suppressNaturalAttack) suppressions.push("naturalAttack");
   if (wa.suppressAbilityDamage) suppressions.push("abilityDamage");
+  if (wa.suppressDamageBonuses) suppressions.push("damageBonuses");
 
   return {
     filter: wa.filter,
@@ -226,6 +228,33 @@ export function applyTechniqueBonusSuppressions(actionUse, suppressions = [], cl
   if (suppressions.includes("naturalAttack")) {
     for (const action of uniqueActions) suppressNaturalAttackBonuses(action, cleanup);
   }
+  if (suppressions.includes("damageBonuses")) {
+    for (const action of uniqueActions) markSuppressDamageBonuses(action, cleanup);
+  }
+}
+
+const SUPPRESS_DAMAGE_BONUSES = "__narutoD20SuppressDamageBonuses";
+
+function markSuppressDamageBonuses(action, cleanup) {
+  const previous = action[SUPPRESS_DAMAGE_BONUSES];
+  action[SUPPRESS_DAMAGE_BONUSES] = true;
+  cleanup.push(() => {
+    if (previous === undefined) delete action[SUPPRESS_DAMAGE_BONUSES];
+    else action[SUPPRESS_DAMAGE_BONUSES] = previous;
+  });
+}
+
+/**
+ * Empty the actor/item/enhancement damage Changes for a marked action so only the
+ * technique's own damage parts (plus Strength and its Strength Rank bonus) roll. Runs on `pf1PreDamageRoll`, before PF1e folds the
+ * changes into the roll.
+ */
+export function suppressMarkedDamageBonuses(action, changes, rollData = null) {
+  if (!action?.[SUPPRESS_DAMAGE_BONUSES] || !Array.isArray(changes)) return;
+  changes.length = 0;
+  // Strength Rank acts as a raised Strength score, so it stays with the Strength
+  // modifier: re-inject it only when the technique's damage uses Strength.
+  applyStrengthRankCombatToDamage(action, changes, action?.item?.actor?.changes, rollData);
 }
 
 function suppressAbilityDamage(action, cleanup) {

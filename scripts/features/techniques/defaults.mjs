@@ -143,6 +143,7 @@ export function applyTechniqueSystemDefaults(system, { collectionType = "array" 
   wa.extraAttacks ??= [];
   wa.suppressNaturalAttack ??= false;
   wa.suppressAbilityDamage ??= false;
+  wa.suppressDamageBonuses ??= false;
 
   return system;
 }

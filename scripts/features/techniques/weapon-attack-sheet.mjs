@@ -45,6 +45,7 @@ const DEFAULT_FORM_DATA = Object.freeze({
   iteratives: true,
   suppressNaturalAttack: false,
   suppressAbilityDamage: false,
+  suppressDamageBonuses: false,
 });
 
 export function buildDamageTypeVisualData(types, damageTypeRegistry = null) {
@@ -131,6 +132,7 @@ export function buildWeaponAttackFormData(item, options = {}) {
     iteratives: wa.iteratives !== false,
     suppressNaturalAttack: wa.suppressNaturalAttack === true,
     suppressAbilityDamage: wa.suppressAbilityDamage === true,
+    suppressDamageBonuses: wa.suppressDamageBonuses === true,
   };
 }
 

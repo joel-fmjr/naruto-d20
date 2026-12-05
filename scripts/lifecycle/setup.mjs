@@ -16,6 +16,7 @@ import {
   registerSummaryStats,
   registerActorSettings,
 } from "../features/actor-stats/summary-stats.mjs";
+import { suppressMarkedDamageBonuses } from "../features/techniques/weapon-attack.mjs";
 import { registerFeatListListeners } from "../ui/feat-list.mjs";
 import { registerFeatGrantDeletion } from "../automation/feat-grants.mjs";
 import {
@@ -53,6 +54,9 @@ export function registerSetupHook() {
     registerOccupationAutoRevert(); // occupation delete → reverse wealth/reputation
     registerChargeDefensePenalty(); // PF1e charge attack AC penalty until next turn
     registerTechniqueDamageTransforms(); // generic technique damage multiplication/type conversion
+    Hooks.on("pf1PreDamageRoll", (action, rollData, _parts, changes) =>
+      suppressMarkedDamageBonuses(action, changes, rollData),
+    ); // technique "Suppress damage bonuses": technique damage only
     registerTurnMaintenance(); // start-of-turn maintenance + spent-buff cleanup
     registerElementDamage(); // type configured maintenance-element attack damage at roll time
     registerRankRollData(); // KOUSOKU/JOURYOKU effective rank (paid/temp/bonus + armor/condition penalties)

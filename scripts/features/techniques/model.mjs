@@ -405,6 +405,7 @@ export function createTechniqueDataModel() {
             ),
             suppressNaturalAttack: new fields.BooleanField({ ...opt, initial: false }),
             suppressAbilityDamage: new fields.BooleanField({ ...opt, initial: false }),
+            suppressDamageBonuses: new fields.BooleanField({ ...opt, initial: false }),
           },
           opt,
         ),

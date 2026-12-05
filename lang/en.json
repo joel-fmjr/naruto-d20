@@ -472,6 +472,9 @@
       "SuppressAbilityDamage": {
         "Label": "Suppress selected attack ability damage"
       },
+      "SuppressDamageBonuses": {
+        "Label": "Suppress all actor damage bonuses (buffs, enhancement) — technique damage only; Strength Rank still counts as Strength"
+      },
       "Summary": {
         "SelectedUnarmed": "Selected Unarmed",
         "SelectedRanged": "Selected Ranged",
