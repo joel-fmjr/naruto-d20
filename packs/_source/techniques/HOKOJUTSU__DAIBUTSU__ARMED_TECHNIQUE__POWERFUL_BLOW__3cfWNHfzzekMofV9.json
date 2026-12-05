@@ -70,7 +70,7 @@
         "damage": {
           "parts": [
             {
-              "formula": "1d6",
+              "formula": "(min(floor(@cl / 3), 3))d6",
               "types": []
             }
           ]
@@ -109,6 +109,25 @@
     ],
     "automation": {
       "enabled": false
+    },
+    "weaponAttack": {
+      "enabled": true,
+      "filter": "meleeWeapon",
+      "damageMode": "add",
+      "held": "",
+      "charge": false,
+      "iteratives": true,
+      "attackBonus": "",
+      "extraAttacks": [],
+      "suppressNaturalAttack": false,
+      "suppressAbilityDamage": false,
+      "damageParts": [
+        {
+          "formula": "(min(floor(@cl / 3), 3))d6[Daibutsu]",
+          "types": []
+        }
+      ],
+      "nonCritDamageParts": []
     }
   },
   "effects": [],
