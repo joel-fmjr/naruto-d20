@@ -5,6 +5,7 @@ import {
   getTechniqueDamageTransformConfig,
   markTechniqueDamageTransform,
 } from "../automation/combat/damage-transform.mjs";
+import { applyStrengthRankCombatToDamage } from "../automation/combat/strength-rank-combat.mjs";
 import { normalizeDamagePartRows, typeCsvToArray } from "./weapon-attack-damage-parts.mjs";
 
 function deepClone(value) {
@@ -245,11 +246,15 @@ function markSuppressDamageBonuses(action, cleanup) {
 
 /**
  * Empty the actor/item/enhancement damage Changes for a marked action so only the
- * technique's own damage parts roll. Runs on `pf1PreDamageRoll`, before PF1e folds the
+ * technique's own damage parts (plus Strength and its Strength Rank bonus) roll. Runs on `pf1PreDamageRoll`, before PF1e folds the
  * changes into the roll.
  */
-export function suppressMarkedDamageBonuses(action, changes) {
-  if (action?.[SUPPRESS_DAMAGE_BONUSES] && Array.isArray(changes)) changes.length = 0;
+export function suppressMarkedDamageBonuses(action, changes, rollData = null) {
+  if (!action?.[SUPPRESS_DAMAGE_BONUSES] || !Array.isArray(changes)) return;
+  changes.length = 0;
+  // Strength Rank acts as a raised Strength score, so it stays with the Strength
+  // modifier: re-inject it only when the technique's damage uses Strength.
+  applyStrengthRankCombatToDamage(action, changes, action?.item?.actor?.changes, rollData);
 }
 
 function suppressAbilityDamage(action, cleanup) {

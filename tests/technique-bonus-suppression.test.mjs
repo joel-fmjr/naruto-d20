@@ -13,7 +13,12 @@ import { migrateLegacyWeaponAttack } from "../scripts/features/techniques/weapon
 describe("weaponAttack suppressed bonuses migration", () => {
   it("splits the legacy csv into the two boolean fields", () => {
     const source = {
-      flags: { dictionary: { "weaponAttack.mode": "selected", "weaponAttack.suppressedBonuses": "naturalAttack, abilityDamage" } },
+      flags: {
+        dictionary: {
+          "weaponAttack.mode": "selected",
+          "weaponAttack.suppressedBonuses": "naturalAttack, abilityDamage",
+        },
+      },
     };
     migrateLegacyWeaponAttack(source);
     assert.equal(source.weaponAttack.suppressNaturalAttack, true);
@@ -21,7 +26,12 @@ describe("weaponAttack suppressed bonuses migration", () => {
   });
   it("ignores unknown suppression tokens", () => {
     const source = {
-      flags: { dictionary: { "weaponAttack.mode": "selected", "weaponAttack.suppressedBonuses": "naturalAttack, bogus" } },
+      flags: {
+        dictionary: {
+          "weaponAttack.mode": "selected",
+          "weaponAttack.suppressedBonuses": "naturalAttack, bogus",
+        },
+      },
     };
     migrateLegacyWeaponAttack(source);
     assert.equal(source.weaponAttack.suppressNaturalAttack, true);
@@ -255,7 +265,11 @@ describe("suppress damage bonuses", () => {
   it("empties damage changes only for a marked action and restores on cleanup", () => {
     const action = { ability: {} };
     const cleanup = [];
-    applyTechniqueBonusSuppressions({ shared: { action, rollData: { action } } }, ["damageBonuses"], cleanup);
+    applyTechniqueBonusSuppressions(
+      { shared: { action, rollData: { action } } },
+      ["damageBonuses"],
+      cleanup,
+    );
 
     const marked = [{ id: 1 }, { id: 2 }];
     suppressMarkedDamageBonuses(action, marked);
@@ -265,5 +279,40 @@ describe("suppress damage bonuses", () => {
     const unmarked = [{ id: 1 }];
     suppressMarkedDamageBonuses(action, unmarked);
     assert.equal(unmarked.length, 1);
+  });
+});
+
+describe("suppress damage bonuses keeps Strength Rank with Strength", () => {
+  const rankChange = { target: "strRankCombat", formula: "3", parent: null };
+  const makeAction = (damageAbility) => ({
+    actionType: "mwak",
+    ability: { damage: damageAbility },
+    item: { actor: { changes: [rankChange, { target: "damage", formula: "9" }] } },
+  });
+
+  it("re-injects Strength Rank when damage uses Strength", () => {
+    const action = makeAction("str");
+    applyTechniqueBonusSuppressions(
+      { shared: { action, rollData: { action } } },
+      ["damageBonuses"],
+      [],
+    );
+    const changes = [{ target: "damage", formula: "9" }];
+    suppressMarkedDamageBonuses(action, changes, { action, ablMult: 1 });
+    assert.equal(changes.length, 1);
+    assert.equal(changes[0].target, "damage");
+    assert.equal(changes[0].value, 3);
+  });
+
+  it("injects nothing when the technique damage has no Strength", () => {
+    const action = makeAction("");
+    applyTechniqueBonusSuppressions(
+      { shared: { action, rollData: { action } } },
+      ["damageBonuses"],
+      [],
+    );
+    const changes = [{ target: "damage", formula: "9" }];
+    suppressMarkedDamageBonuses(action, changes, { action, ablMult: 1 });
+    assert.equal(changes.length, 0);
   });
 });
