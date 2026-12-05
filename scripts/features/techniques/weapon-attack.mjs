@@ -6,6 +6,7 @@ import {
   markTechniqueDamageTransform,
 } from "../automation/combat/damage-transform.mjs";
 import { applyStrengthRankCombatToDamage } from "../automation/combat/strength-rank-combat.mjs";
+import { getActorStrengthRankLevel } from "../automation/ranks/effective-level.mjs";
 import { normalizeDamagePartRows, typeCsvToArray } from "./weapon-attack-damage-parts.mjs";
 
 function deepClone(value) {
@@ -117,6 +118,7 @@ export async function rollSelectedWeaponAttackWithTechnique({
     decorateActionUseChatData(actionUse, technique, techniqueAction);
 
     actionUse.shared.rollData.cl = getTechniqueCasterLevel(technique, actor);
+    actionUse.shared.rollData.strRankLevel = getActorStrengthRankLevel(actor);
     applyTechniqueSave(actionUse, technique, techniqueAction, cleanup);
     markTechniqueDamageTransform(actionUse, getTechniqueDamageTransformConfig(technique), cleanup);
     if (config.damageMode === "replace") {

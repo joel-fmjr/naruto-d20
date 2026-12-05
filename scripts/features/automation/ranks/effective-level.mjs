@@ -96,6 +96,14 @@ export function computeEffectiveRank(actor, key, { rollData } = {}) {
 }
 
 /**
+ * The actor's current effective Strength Rank (0 when none is active), for use as
+ * `@strRankLevel` in technique formulas ("per Strength Rank you are benefiting from").
+ */
+export function getActorStrengthRankLevel(actor) {
+  return computeEffectiveRank(actor, "JOURYOKU").effective;
+}
+
+/**
  * Armor/condition penalties apply only to Speed Ranks.
  * Returns Infinity when an immobilizing condition zeroes the rank outright.
  */

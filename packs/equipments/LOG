@@ -1,15 +1,3 @@
-2026/06/26-01:53:09.372907 173e3f000 Recovering log #65
-2026/06/26-01:53:09.373515 173e3f000 Delete type=0 #65
-2026/06/26-01:53:09.373589 173e3f000 Delete type=3 #63
-2026/06/26-01:53:09.375015 1746d7000 Level-0 table #71: started
-2026/06/26-01:53:09.375355 1746d7000 Level-0 table #71: 30600 bytes OK
-2026/06/26-01:53:09.375475 1746d7000 Delete type=0 #69
-2026/06/26-01:53:09.375568 1746d7000 Manual compaction at level-0 from '!folders!ArcWpnFolderD004' @ 72057594037927935 : 1 .. '!items!TrnWtWrstT8A8' @ 0 : 0; will stop at (end)
-2026/06/26-01:53:09.375652 1746d7000 Manual compaction at level-1 from '!folders!ArcWpnFolderD004' @ 72057594037927935 : 1 .. '!items!TrnWtWrstT8A8' @ 0 : 0; will stop at '!items!TrnWtWrstT8A8' @ 610 : 1
-2026/06/26-01:53:09.375701 1746d7000 Compacting 1@1 + 1@2 files
-2026/06/26-01:53:09.376030 1746d7000 Generated table #72@1: 81 keys, 30600 bytes
-2026/06/26-01:53:09.376077 1746d7000 Compacted 1@1 + 1@2 files => 30600 bytes
-2026/06/26-01:53:09.376150 1746d7000 compacted to: files[ 0 0 1 0 0 0 0 ]
-2026/06/26-01:53:09.376218 1746d7000 Delete type=2 #71
-2026/06/26-01:53:09.376290 1746d7000 Delete type=2 #67
-2026/06/26-01:53:09.376509 1746d7000 Manual compaction at level-1 from '!items!TrnWtWrstT8A8' @ 610 : 1 .. '!items!TrnWtWrstT8A8' @ 0 : 0; will stop at (end)
+2026/12/05-12:16:41.633901 1741cf000 Recovering log #70
+2026/12/05-12:16:41.634159 1741cf000 Delete type=0 #70
+2026/12/05-12:16:41.634177 1741cf000 Delete type=3 #68

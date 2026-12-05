@@ -106,11 +106,20 @@
       "extraAttacks": [],
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
-      "damageParts": [],
+      "damageParts": [
+        {
+          "formula": "(min(2 * @strRankLevel, 6))[Strength Rank]",
+          "types": []
+        }
+      ],
       "nonCritDamageParts": []
     },
     "automation": {
       "enabled": false
+    },
+    "attackAdjustments": {
+      "sizeBonus": 1,
+      "critConfirmBonus": ""
     }
   },
   "effects": [],

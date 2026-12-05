@@ -1,4 +1,5 @@
 import { TECHNIQUE_ITEM_TYPE } from "../../core/constants.mjs";
+import { getActorStrengthRankLevel } from "../automation/ranks/effective-level.mjs";
 
 const PATCH_KEY = Symbol.for("naruto-d20.techniqueRollDataPatched");
 
@@ -25,6 +26,7 @@ export function installTechniqueRollDataPatch() {
     const rd = _original.apply(this, args);
     if (this.item?.type === TECHNIQUE_ITEM_TYPE) {
       rd.cl = getTechniqueCasterLevel(this.item);
+      rd.strRankLevel = getActorStrengthRankLevel(this.item.actor);
     }
     return rd;
   };
