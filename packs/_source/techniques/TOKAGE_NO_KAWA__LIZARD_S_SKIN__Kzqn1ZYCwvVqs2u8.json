@@ -86,7 +86,7 @@
       }
     ],
     "automation": {
-      "enabled": false
+      "enabled": true
     }
   },
   "effects": [],
