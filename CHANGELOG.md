@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.3.2 - 2026-12-05
+
+- Added **Suppress damage bonuses option for weapon-attack techniques** (#203): a new "Suppress all actor damage bonuses" checkbox makes the technique roll only its own damage (buffs and enhancement are dropped). The Strength Rank combat bonus still counts as Strength when the technique damage uses Strength. Enabled on Raite no Jutsu (2d6 + level, max +5) and Sixteen Hit Combo (2d6 + Str).
+- Added **Lariat damage scaling** (#204): Juuryu: Risai Butsu now deals damage as one size category larger and +2 per Strength Rank (max +6). Technique formulas can use `@strRankLevel` (effective Strength Rank).
+- Added **Tokage no Kawa buff** (#205): +2 natural armor, with a Fortitude context note for the -2 penalty against cold. Buff automation is now enabled on the technique.
+- Added **Batafurai Ashige automation** (#207): Champuru Butterfly Kick now makes a charge unarmed attack with +4 total attack bonus and damage as one size category larger.
+- Fixed **Denki Shokku buff duration** (#202): the technique action used the invalid unit `min`, so the buff showed no duration and was removed at end of turn. It now uses `minute`.
+- Fixed **melee-only damage bonuses on area techniques** (#206): save, spell save and "other" technique actions (e.g. Denpo no Jutsu, Denshindou no Jutsu) no longer receive "Adjust All Melee Damage" changes such as Rapid Precision or a stance's melee damage.
+
 ## v2.3.1.2 - 2026-12-05
 
 - Added **Rank Penalty grant mode** (#200): Speed and Strength Rank buffs can now be set to "Rank Penalty", which stacks and subtracts its Level from the effective rank (clamped 0–10). Penalty buffs never carry the rank changes themselves.
