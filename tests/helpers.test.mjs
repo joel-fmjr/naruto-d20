@@ -429,7 +429,7 @@ describe("technique defaults", () => {
     }
     assert.deepEqual(keys, [
       "attackBonus", "charge", "damageMode", "damageParts", "enabled", "extraAttacks",
-      "filter", "held", "iteratives", "nonCritDamageParts", "suppressAbilityDamage", "suppressNaturalAttack",
+      "filter", "held", "iteratives", "nonCritDamageParts", "suppressAbilityDamage", "suppressDamageBonuses", "suppressNaturalAttack",
     ]);
   });
 

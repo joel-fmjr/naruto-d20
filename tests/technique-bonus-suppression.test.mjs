@@ -6,6 +6,7 @@ import {
   applyTechniqueElementDamageToActionUse,
   applyTechniqueBonusSuppressions,
   applyTechniqueWeaponAttackDamageParts,
+  suppressMarkedDamageBonuses,
 } from "../scripts/features/techniques/weapon-attack.mjs";
 import { migrateLegacyWeaponAttack } from "../scripts/features/techniques/weapon-attack-migrate.mjs";
 
@@ -247,5 +248,22 @@ describe("Amatsu no Karada source data", () => {
     assert.equal(wa.suppressAbilityDamage, true);
     assert.equal(action.ability.attack, "dex");
     assert.equal(action.ability.damage, "");
+  });
+});
+
+describe("suppress damage bonuses", () => {
+  it("empties damage changes only for a marked action and restores on cleanup", () => {
+    const action = { ability: {} };
+    const cleanup = [];
+    applyTechniqueBonusSuppressions({ shared: { action, rollData: { action } } }, ["damageBonuses"], cleanup);
+
+    const marked = [{ id: 1 }, { id: 2 }];
+    suppressMarkedDamageBonuses(action, marked);
+    assert.equal(marked.length, 0);
+
+    for (const fn of cleanup) fn();
+    const unmarked = [{ id: 1 }];
+    suppressMarkedDamageBonuses(action, unmarked);
+    assert.equal(unmarked.length, 1);
   });
 });

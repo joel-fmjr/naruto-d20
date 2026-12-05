@@ -117,7 +117,8 @@
       "attackBonus": "",
       "extraAttacks": [],
       "suppressNaturalAttack": false,
-      "suppressAbilityDamage": false,
+      "suppressAbilityDamage": true,
+      "suppressDamageBonuses": true,
       "damageParts": [],
       "nonCritDamageParts": []
     },

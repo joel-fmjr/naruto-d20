@@ -476,6 +476,9 @@
       "SuppressAbilityDamage": {
         "Label": "Suprimir dano por habilidade do ataque selecionado"
       },
+      "SuppressDamageBonuses": {
+        "Label": "Suprimir todos os bônus de dano do ator (buffs, enhancement, ranks) — apenas o dano da técnica"
+      },
       "Summary": {
         "SelectedUnarmed": "Desarmado Selecionado",
         "SelectedRanged": "Ranged Selecionado",

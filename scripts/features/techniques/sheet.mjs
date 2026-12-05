@@ -528,6 +528,7 @@ export function createTechniqueItemSheet() {
         "system.weaponAttack.attackBonus",
         "system.weaponAttack.suppressNaturalAttack",
         "system.weaponAttack.suppressAbilityDamage",
+        "system.weaponAttack.suppressDamageBonuses",
         "weaponAttack-extraAttacksText",
       ];
       if (fields.some((name) => !get(name))) return;
@@ -544,6 +545,7 @@ export function createTechniqueItemSheet() {
         iteratives: get("system.weaponAttack.iteratives").checked === true,
         suppressNaturalAttack: get("system.weaponAttack.suppressNaturalAttack").checked === true,
         suppressAbilityDamage: get("system.weaponAttack.suppressAbilityDamage").checked === true,
+        suppressDamageBonuses: get("system.weaponAttack.suppressDamageBonuses").checked === true,
       };
 
       const next = applyWeaponAttackPreset(preset, current);
@@ -559,6 +561,8 @@ export function createTechniqueItemSheet() {
         next.suppressNaturalAttack === true;
       get("system.weaponAttack.suppressAbilityDamage").checked =
         next.suppressAbilityDamage === true;
+      get("system.weaponAttack.suppressDamageBonuses").checked =
+        next.suppressDamageBonuses === true;
     }
 
     _onWeaponAttackDamageAdd(event) {
