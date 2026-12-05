@@ -25,6 +25,7 @@ const STR_RANK_TABLE = {
  *   - "paid" buffs (technique-created) provide the base active rank (max)
  *   - "temp" grants do not stack with other ranks — max with paid
  *   - "bonus" grants stack — summed on top
+ *   - "penalty" grants stack — summed into the penalty, never carry changes
  *   - effective = clamp(max(paid, temp) + bonus − penalty, 0, 10)
  *
  * The carrier is the one buff whose changes should carry the effective
@@ -39,6 +40,7 @@ export function computeEffectiveRank(actor, key, { rollData } = {}) {
   let paid = 0;
   let temp = 0;
   let bonus = 0;
+  let buffPenalty = 0;
   let carrier = null;
   let paidCarrier = null;
 
@@ -58,6 +60,10 @@ export function computeEffectiveRank(actor, key, { rollData } = {}) {
       case "bonus":
         bonus += level;
         break;
+      case "penalty":
+        // Penalty buffs reduce the rank but must never become the carrier
+        buffPenalty += level;
+        continue;
     }
 
     if (!carrier || item.id.localeCompare(carrier.id) < 0) carrier = item;
@@ -75,7 +81,7 @@ export function computeEffectiveRank(actor, key, { rollData } = {}) {
         : 0;
   const basePenalty = key === "KOUSOKU" ? speedRankPenalty(actor, rollData) : 0;
   const unpenalized = Math.clamp(Math.max(paid, temp) + bonus, 0, 10);
-  const penalty = basePenalty === Infinity ? Infinity : basePenalty + extraPenalty;
+  const penalty = basePenalty === Infinity ? Infinity : basePenalty + extraPenalty + buffPenalty;
   const effective = penalty === Infinity ? 0 : Math.clamp(unpenalized - penalty, 0, 10);
 
   return {

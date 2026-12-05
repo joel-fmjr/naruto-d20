@@ -1,4 +1,4 @@
-import { rankGrantLevel } from "./buffs.mjs";
+import { getRankGrantType, rankGrantLevel } from "./buffs.mjs";
 import { getRankMaintenanceFlag } from "../maintenance/buffs.mjs";
 import {
   computeEffectiveRank,
@@ -41,6 +41,7 @@ function _onGetRollData(item, data) {
 }
 
 function _standaloneEffective(item, data, key) {
+  if (getRankGrantType(item) === "penalty") return 0;
   const level = rankGrantLevel(item);
   const penalty = key === "KOUSOKU" ? speedRankPenalty(item.actor, data) : 0;
   return penalty === Infinity ? 0 : Math.clamp(level - penalty, 0, 10);

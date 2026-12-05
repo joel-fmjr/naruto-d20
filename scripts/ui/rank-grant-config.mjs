@@ -41,6 +41,7 @@ async function onRenderItemSheet(app, html) {
     modeOptions: {
       temp: "NarutoD20.RankGrant.Mode.Temp",
       bonus: "NarutoD20.RankGrant.Mode.Bonus",
+      penalty: "NarutoD20.RankGrant.Mode.Penalty",
     },
   });
 

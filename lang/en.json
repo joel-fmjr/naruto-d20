@@ -605,7 +605,8 @@
       "Mode": {
         "Label": "Grant Mode",
         "Temp": "Temporary Ranks (no cost, does not stack)",
-        "Bonus": "Rank Bonus (no cost, stacks)"
+        "Bonus": "Rank Bonus (no cost, stacks)",
+        "Penalty": "Rank Penalty (reduces the rank, stacks)"
       },
       "LevelHint": "The granted rank is read from this buff's Level field in the header.",
       "PaidNotice": "Paid — managed by technique automation."
