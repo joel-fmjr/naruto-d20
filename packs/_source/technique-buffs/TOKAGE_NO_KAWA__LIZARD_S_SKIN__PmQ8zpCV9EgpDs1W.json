@@ -1,0 +1,93 @@
+{
+  "type": "buff",
+  "system": {
+    "description": {
+      "value": "",
+      "instructions": ""
+    },
+    "tags": [],
+    "changes": [
+      {
+        "type": "untyped",
+        "_id": "E3UwcLXI",
+        "operator": "add",
+        "priority": 0,
+        "formula": "2",
+        "target": "nac",
+        "flavor": "TOKAGE NO KAWA"
+      }
+    ],
+    "changeFlags": {
+      "immuneToMorale": false,
+      "loseDexToAC": false,
+      "noMediumEncumbrance": false,
+      "noHeavyEncumbrance": false,
+      "mediumArmorFullSpeed": false,
+      "heavyArmorFullSpeed": false,
+      "lowLightVision": false,
+      "seeInvisibility": false,
+      "seeInDarkness": false
+    },
+    "contextNotes": [
+      {
+        "text": "-2 penalty to Fortitude saves against cold weather and cold attacks or techniques.",
+        "target": "fort"
+      }
+    ],
+    "actions": [],
+    "attackNotes": [],
+    "effectNotes": [],
+    "uses": {
+      "value": null,
+      "per": "",
+      "autoDeductChargesCost": "",
+      "maxFormula": "",
+      "rechargeFormula": ""
+    },
+    "links": {
+      "children": []
+    },
+    "tag": "",
+    "flags": {
+      "boolean": {},
+      "dictionary": {}
+    },
+    "scriptCalls": [],
+    "subType": "temp",
+    "active": false,
+    "level": 0,
+    "duration": {
+      "value": "",
+      "units": "minute",
+      "end": "turnEnd",
+      "start": 2469240
+    },
+    "conditions": [],
+    "hideFromToken": false,
+    "showInQuickbar": false
+  },
+  "name": "TOKAGE NO KAWA (LIZARD'S SKIN)",
+  "img": "systems/pf1/icons/spells/wind-red-3.jpg",
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0,
+    "gvxnSdRZKSX8B66p": 3,
+    "mIZLV3aRVXSMGsYi": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "pf1",
+    "systemVersion": "11.11",
+    "createdTime": 1779167284107,
+    "modifiedTime": 1780187594892,
+    "lastModifiedBy": "mIZLV3aRVXSMGsYi"
+  },
+  "_id": "PmQ8zpCV9EgpDs1W",
+  "sort": 0,
+  "_key": "!items!PmQ8zpCV9EgpDs1W"
+}
