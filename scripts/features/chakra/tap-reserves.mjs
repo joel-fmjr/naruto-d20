@@ -1,12 +1,11 @@
 import { MODULE_ID } from "../../core/constants.mjs";
 import { chakraPoolTempPath, chakraReserveValuePath } from "../../core/flag-paths.mjs";
-import { buildTapReservesRollBreakdown } from "./bonus-sources.mjs";
+import { buildTapReservesBonusParts } from "./bonus-sources.mjs";
 import { checkAndUpdateConditions } from "./conditions.mjs";
 import { buildNarutoRerollMessageData } from "../chat/rerolls.mjs";
+import { computeTapReservesDC } from "./tap-reserves-dc.mjs";
 
-const SEAL_BONUS = { none: 0, half: 2, hand: 5 };
 const SEAL_LABEL = { none: "no seal", half: "half-seal", hand: "hand seal" };
-
 /**
  * Custom roll dialog for Tap Reserves.
  *
@@ -16,6 +15,7 @@ const SEAL_LABEL = { none: "no seal", half: "half-seal", hand: "hand seal" };
  *   Half-seal: DC −2.  Hand seal: DC −5.
  *   On success: reserves drop by the tapped amount; temp chakra rises by the same.
  *   Temp chakra dissipates after 1 minute per level.
+ *   Move action by default; +5 DC makes it a swift action.
  *
  * The roll uses the actor's Chakra Control (ckc) learn check modifier.
  * The chat card is produced by pf1.dice.d20Roll (skipDialog:true) so it matches
@@ -58,7 +58,9 @@ export class TapReservesDialog extends Application {
     super.activateListeners(html);
 
     // Live DC update when amount or seal type changes
-    html.find(".tap-amount, [name='seal-type']").on("input change", () => this._updateDC(html));
+    html
+      .find(".tap-amount, [name='seal-type'], .tap-swift")
+      .on("input change", () => this._updateDC(html));
 
     // Initialise DC display to match default values
     this._updateDC(html);
@@ -80,23 +82,24 @@ export class TapReservesDialog extends Application {
   _readValues(html) {
     const amount = parseInt(html.find(".tap-amount").val()) || 0;
     const seal = html.find("[name='seal-type']:checked").val() || "none";
+    const swift = html.find(".tap-swift").is(":checked");
     const sitBonus = html.find(".situational-bonus").val()?.trim() ?? "";
     const rollMode = html.find(".roll-mode").val() || game.settings.get("core", "rollMode");
-    return { amount, seal, sitBonus, rollMode };
+    return { amount, seal, swift, sitBonus, rollMode };
   }
 
-  _computeDC(amount, seal) {
-    return 10 + amount - (SEAL_BONUS[seal] ?? 0);
+  _computeDC(amount, seal, swift = false) {
+    return computeTapReservesDC(amount, seal, swift);
   }
 
   _updateDC(html) {
-    const { amount, seal } = this._readValues(html);
-    const dc = this._computeDC(Math.max(0, amount), seal);
+    const { amount, seal, swift } = this._readValues(html);
+    const dc = this._computeDC(Math.max(0, amount), seal, swift);
     html.find(".tap-dc-value").text(dc);
   }
 
   async _onRoll(html) {
-    const { amount, seal, sitBonus, rollMode } = this._readValues(html);
+    const { amount, seal, swift, sitBonus, rollMode } = this._readValues(html);
 
     // ── Validation ─────────────────────────────────────────────────
     const reserveAvailable = this.actor.flags?.[MODULE_ID]?.chakra?.reserve?.value ?? 0;
@@ -114,40 +117,41 @@ export class TapReservesDialog extends Application {
       return;
     }
 
-    const dc = this._computeDC(amount, seal);
-
-    // ── Build roll parts from Tap Reserves breakdown ───────────────
-    // pf1.dice.d20Roll will prepend the d20 die automatically.
-    const breakdown = buildTapReservesRollBreakdown(this.actor);
-    const parts = breakdown ? [...breakdown.parts] : [];
-
-    // Add situational bonus to parts if provided.
-    // Prefer explicit label; if it already contains "[" leave as-is.
-    if (sitBonus) {
-      parts.push(sitBonus.includes("[") ? sitBonus : `${sitBonus}[Situational]`);
-    }
+    const dc = this._computeDC(amount, seal, swift);
 
     // ── Flavor (card title) ────────────────────────────────────────
-    const sealText = seal !== "none" ? `, ${SEAL_LABEL[seal]}` : "";
+    const sealText =
+      (seal !== "none" ? `, ${SEAL_LABEL[seal]}` : "") + (swift ? ", swift action" : "");
     const flavor = game.i18n.format("NarutoD20.Cards.TapReservesFlavor", {
       amount,
       seal: sealText,
     });
 
-    // ── Roll via pf1's d20Roll (skipDialog so our dialog is the only one)
-    // pf1.dice.d20Roll returns a ChatMessage when chatMessage:true (default).
-    // Passing dc causes the card to display a success/failure indicator
-    // using PF1's native isSuccess/isFailure styling.
-    const chatMsg = await pf1.dice.d20Roll({
-      skipDialog: true,
-      flavor,
-      parts,
-      rollData: this.actor.getRollData?.() ?? {},
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }),
-      rollMode,
-      dc,
-      messageData: buildNarutoRerollMessageData(this.actor, "tap-reserves"),
+    // ── Roll the actor's Chakra Control skill check ─────────────────
+    // This is a Chakra Control *check* (ranks, class skill, ability, skill
+    // changes and context notes), not a learn check. actor.rollSkill builds the
+    // parts and overwrites flavor/messageData, so we patch the roll options in
+    // pf1PreActorRollSkill: Tap Reserves flavor, buff bonus and reroll flag.
+    const hookId = Hooks.on("pf1PreActorRollSkill", (actor, rollOptions, skillId) => {
+      if (actor !== this.actor || skillId !== "ckc") return;
+      rollOptions.flavor = flavor;
+      rollOptions.parts.push(...buildTapReservesBonusParts(this.actor));
+      rollOptions.messageData = foundry.utils.mergeObject(
+        rollOptions.messageData ?? {},
+        buildNarutoRerollMessageData(this.actor, "tap-reserves"),
+      );
     });
+    let chatMsg;
+    try {
+      chatMsg = await this.actor.rollSkill("ckc", {
+        skipDialog: true,
+        bonus: sitBonus,
+        rollMode,
+        dc,
+      });
+    } finally {
+      Hooks.off("pf1PreActorRollSkill", hookId);
+    }
 
     if (!chatMsg) return; // cancelled or hook blocked
 
