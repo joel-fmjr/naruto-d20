@@ -25,6 +25,7 @@ import {
 } from "../features/automation/occupations/grants.mjs";
 import { registerChargeDefensePenalty } from "../features/automation/combat/charge-defense.mjs";
 import { registerTechniqueDamageTransforms } from "../features/automation/combat/damage-transform.mjs";
+import { registerMeleeDamageScope } from "../features/automation/combat/melee-damage-scope.mjs";
 import { registerTurnMaintenance } from "../features/automation/maintenance/turn-maintenance.mjs";
 import { registerElementDamage } from "../features/automation/maintenance/element-damage.mjs";
 import { registerRankRollData } from "../features/automation/ranks/rolldata.mjs";
@@ -57,6 +58,7 @@ export function registerSetupHook() {
     Hooks.on("pf1PreDamageRoll", (action, rollData, _parts, changes) =>
       suppressMarkedDamageBonuses(action, changes, rollData),
     ); // technique "Suppress damage bonuses": technique damage only
+    registerMeleeDamageScope(); // melee-only damage bonuses must not buff save/area technique actions
     registerTurnMaintenance(); // start-of-turn maintenance + spent-buff cleanup
     registerElementDamage(); // type configured maintenance-element attack damage at roll time
     registerRankRollData(); // KOUSOKU/JOURYOKU effective rank (paid/temp/bonus + armor/condition penalties)
