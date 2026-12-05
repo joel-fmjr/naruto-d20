@@ -609,7 +609,8 @@
       "Mode": {
         "Label": "Modo de Concessão",
         "Temp": "Ranks Temporários (sem custo, não acumula)",
-        "Bonus": "Bônus de Rank (sem custo, acumula)"
+        "Bonus": "Bônus de Rank (sem custo, acumula)",
+        "Penalty": "Penalidade de Rank (reduz o rank, acumula)"
       },
       "LevelHint": "O rank concedido é lido do campo Level deste buff no cabeçalho.",
       "PaidNotice": "Pago — gerenciado pela automação de técnicas."
