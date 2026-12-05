@@ -318,6 +318,9 @@
       "Enabled": {
         "Label": "Ativar aplicação automática de buff"
       },
+      "DispelCheck": {
+        "Label": "Rolar teste de dispel ao usar (d20 + graduações de Chakra Control, máx. +10)"
+      },
       "Maintenance": {
         "Enabled": { "Label": "Ativar manutenção no início do turno" },
         "Resource": {
@@ -656,6 +659,10 @@
       "MaintenanceMessage": "A maestria degrau 5 pode renovar este rank por {rounds} rounds sem pagar chakra uma vez por dia.",
       "UseFree": "Gratuidade",
       "PayChakra": "Pagar Chakra"
+    },
+    "DispelCheck": {
+      "Flavor": "Teste de dispel: {name}",
+      "Bonus": "Graduações de Chakra Control"
     },
     "Cards": {
       "Block": "bloco",

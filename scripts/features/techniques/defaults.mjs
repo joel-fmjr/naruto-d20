@@ -88,6 +88,7 @@ export function applyTechniqueSystemDefaults(system, { collectionType = "array" 
   // fields to BOTH places.
   system.automation ??= {};
   system.automation.enabled ??= true;
+  system.automation.dispelCheck ??= false;
   system.automation.targetMode ??= "auto";
   system.automation.damageTransform ??= {};
   const dt = system.automation.damageTransform;

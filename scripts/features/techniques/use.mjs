@@ -38,6 +38,7 @@ import {
   shouldPromptEmpowerBeforePerform,
 } from "../../automation/technique-empower.mjs";
 import { getTechniqueCasterLevel } from "./rolldata.mjs";
+import { isDispelCheckTechnique, rollDispelCheck } from "./dispel-check.mjs";
 import {
   getTechniqueDamageTransformConfig,
   markTechniqueDamageTransform,
@@ -252,6 +253,8 @@ export async function performTechnique(item, actionId, event = null, context = {
       freeUseChoice?.useFree ? "after daily use update" : "after chakra update",
     );
     if (!updated) return;
+
+    if (isDispelCheckTechnique(updated.item)) await rollDispelCheck(actor, updated.item);
 
     await applyPostUseAutomation(updated.item, actor, updated.action);
   } finally {

@@ -432,6 +432,7 @@ export function createTechniqueDataModel() {
         automation: new fields.SchemaField(
           {
             enabled: new fields.BooleanField({ ...opt, initial: true }),
+            dispelCheck: new fields.BooleanField({ ...opt, initial: false }),
             targetMode: new fields.StringField({
               ...opt,
               blank: false,
