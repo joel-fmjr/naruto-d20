@@ -69,7 +69,7 @@
         "area": "Melee Reach",
         "save": {
           "type": "fort",
-          "description": "Fortitude Partial"
+          "description": "Fortitude negates (stunned 1 round and prone)"
         },
         "touch": true,
         "ability": {
@@ -102,6 +102,24 @@
     ],
     "automation": {
       "enabled": false
+    },
+    "weaponAttack": {
+      "enabled": true,
+      "filter": "unarmedOnly",
+      "damageMode": "add",
+      "held": "",
+      "charge": true,
+      "iteratives": true,
+      "attackBonus": "2[Batafurai Ashige]",
+      "extraAttacks": [],
+      "suppressNaturalAttack": false,
+      "suppressAbilityDamage": false,
+      "damageParts": [],
+      "nonCritDamageParts": []
+    },
+    "attackAdjustments": {
+      "sizeBonus": 1,
+      "critConfirmBonus": ""
     }
   },
   "effects": [],
