@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.3.1.2 - 2026-12-05
+
+- Added **Rank Penalty grant mode** (#200): Speed and Strength Rank buffs can now be set to "Rank Penalty", which stacks and subtracts its Level from the effective rank (clamped 0–10). Penalty buffs never carry the rank changes themselves.
+
 ## v2.3.1.1 - 2026-10-28
 
 - Fixed **Jump, Climb and Swim bonuses after the Athletics change** (#198): Hanten Chouyaku, Sorapo no Jutsu, Chouyaku no Jutsu and Daichouyaku no Jutsu now apply their Jump bonus to Athletics. Kyo-Mon, Shou-Mon and To-Mon Kai keep their bonus on Acrobatics (Balance/Tumble) and apply a single Athletics bonus in place of the separate Climb and Swim bonuses. Actors that already carry copies of these buffs keep the old changes until the buffs are re-applied.
