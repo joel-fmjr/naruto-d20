@@ -65,6 +65,10 @@
           "units": "close"
         },
         "area": "One 10ft square (S)",
+        "measureTemplate": {
+          "type": "rect",
+          "size": "10"
+        },
         "save": {
           "type": "ref",
           "description": "Reflex negates"

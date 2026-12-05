@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You fling a patch of mud at the target's eyes, blinding it for 1d6 rounds. The target can remove the mud as a move action that requires one hand free and provokes attacks of opportunities. The target suffers a -1 penalty to Spot checks and attack rolls for 1 round after the blindness ends.</p>\n\n\n\n",
+      "value": "<p>You fling a patch of mud at the target's eyes, blinding it (@Condition[blind;duration=1d6]{blinded}) for 1d6 rounds. The target can remove the mud as a move action that requires one hand free and provokes attacks of opportunities. The target suffers a -1 penalty to Spot checks and attack rolls for 1 round after the blindness ends.</p>\n\n\n\n",
       "summary": "",
       "instructions": ""
     },

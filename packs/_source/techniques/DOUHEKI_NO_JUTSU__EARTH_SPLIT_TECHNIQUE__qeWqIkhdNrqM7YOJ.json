@@ -65,6 +65,10 @@
           "units": "medium"
         },
         "area": "10 ft. square (S)",
+        "measureTemplate": {
+          "type": "rect",
+          "size": "10"
+        },
         "damage": {
           "parts": [
             {
