@@ -663,7 +663,7 @@
     "DispelCheck": {
       "Flavor": "Dispel check: {name}",
       "Bonus": "Chakra Control ranks",
-      "Trained": "Trained (1+ rank)"
+      "Trained": "Trained (ranks vs. level)"
     },
     "Cards": {
       "Block": "block",

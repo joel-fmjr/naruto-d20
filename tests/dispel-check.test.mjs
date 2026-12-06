@@ -4,10 +4,13 @@ import { describe, it } from "node:test";
 import {
   dispelCheckBonus,
   dispelCheckModifiers,
+  dispelTrainedBonus,
   isDispelCheckTechnique,
 } from "../scripts/features/techniques/dispel-check.mjs";
 
-const actorWith = (rank) => ({ system: { skills: { ckc: { rank } } } });
+const actorWith = (rank, level = 20) => ({
+  system: { details: { level: { value: level } }, skills: { ckc: { rank } } },
+});
 
 describe("dispel check", () => {
   it("adds 1 per Chakra Control rank", () => assert.equal(dispelCheckBonus(actorWith(4)), 4));
@@ -16,14 +19,29 @@ describe("dispel check", () => {
     assert.equal(dispelCheckBonus(actorWith(0)), 0);
     assert.equal(dispelCheckBonus({ system: { skills: {} } }), 0);
   });
-  it("adds +3 with at least 1 rank", () => {
-    assert.deepEqual(dispelCheckModifiers(actorWith(1)), [
-      { value: 1, labelKey: "NarutoD20.DispelCheck.Bonus" },
+  it("adds +3 with the maximum ranks for the level", () => {
+    assert.deepEqual(dispelCheckModifiers(actorWith(7, 7)), [
+      { value: 7, labelKey: "NarutoD20.DispelCheck.Bonus" },
       { value: 3, labelKey: "NarutoD20.DispelCheck.Trained" },
     ]);
   });
-  it("caps ranks plus the +3 at +10 total", () => {
-    const values = (rank) => dispelCheckModifiers(actorWith(rank)).map((m) => m.value);
+  it("lowers the trained bonus by 1 per rank below the level", () => {
+    assert.equal(dispelTrainedBonus(actorWith(7, 7)), 3);
+    assert.equal(dispelTrainedBonus(actorWith(6, 7)), 2);
+    assert.equal(dispelTrainedBonus(actorWith(5, 7)), 1);
+    assert.equal(dispelTrainedBonus(actorWith(4, 7)), 0);
+    assert.equal(dispelTrainedBonus(actorWith(1, 7)), 0);
+  });
+  it("omits the trained modifier when ranks are 3 or more below the level", () => {
+    assert.deepEqual(dispelCheckModifiers(actorWith(4, 7)), [
+      { value: 4, labelKey: "NarutoD20.DispelCheck.Bonus" },
+    ]);
+  });
+  it("gives no trained bonus when the level is unknown", () => {
+    assert.equal(dispelTrainedBonus({ system: { skills: { ckc: { rank: 5 } } } }), 0);
+  });
+  it("caps ranks plus the trained bonus at +10 total", () => {
+    const values = (rank) => dispelCheckModifiers(actorWith(rank, rank)).map((m) => m.value);
     assert.deepEqual(values(7), [7, 3]);
     assert.deepEqual(values(8), [8, 2]);
     assert.deepEqual(values(14), [10]);

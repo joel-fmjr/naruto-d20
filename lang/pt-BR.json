@@ -663,7 +663,7 @@
     "DispelCheck": {
       "Flavor": "Teste de dispel: {name}",
       "Bonus": "Graduações de Chakra Control",
-      "Trained": "Treinado (1+ graduação)"
+      "Trained": "Treinado (graduações vs. nível)"
     },
     "Cards": {
       "Block": "bloco",
