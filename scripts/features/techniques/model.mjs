@@ -377,7 +377,13 @@ export function createTechniqueDataModel() {
               ...opt,
               blank: false,
               initial: "meleeWeapon",
-              choices: ["meleeWeapon", "rangedWeapon", "unarmedOnly", "meleeOrUnarmed"],
+              choices: [
+                "meleeWeapon",
+                "rangedWeapon",
+                "thrownWeapon",
+                "unarmedOnly",
+                "meleeOrUnarmed",
+              ],
             }),
             damageMode: new fields.StringField({
               ...opt,

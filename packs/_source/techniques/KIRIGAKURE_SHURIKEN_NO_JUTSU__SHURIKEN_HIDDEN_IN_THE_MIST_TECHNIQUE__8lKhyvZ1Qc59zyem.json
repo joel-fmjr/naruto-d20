@@ -50,7 +50,7 @@
       {
         "_id": "xjIQLt2IAFcJBGxF",
         "name": "Use",
-        "actionType": "other",
+        "actionType": "mwak",
         "activation": {
           "type": "attack",
           "unchained": {
@@ -66,6 +66,12 @@
         },
         "target": {
           "value": "One creature"
+        },
+        "ability": {
+          "attack": "dex",
+          "damage": "str",
+          "critRange": 20,
+          "critMult": 2
         }
       }
     ],
@@ -92,6 +98,20 @@
     ],
     "automation": {
       "enabled": false
+    },
+    "weaponAttack": {
+      "enabled": true,
+      "filter": "thrownWeapon",
+      "damageMode": "add",
+      "held": "",
+      "charge": false,
+      "iteratives": true,
+      "attackBonus": "",
+      "extraAttacks": [],
+      "suppressNaturalAttack": false,
+      "suppressAbilityDamage": false,
+      "damageParts": [],
+      "nonCritDamageParts": []
     }
   },
   "effects": [],

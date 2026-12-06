@@ -14,7 +14,13 @@ import {
   normalizeDamagePartRows,
 } from "./weapon-attack-damage-parts.mjs";
 
-const FILTERS = new Set(["meleeWeapon", "rangedWeapon", "unarmedOnly", "meleeOrUnarmed"]);
+const FILTERS = new Set([
+  "meleeWeapon",
+  "rangedWeapon",
+  "thrownWeapon",
+  "unarmedOnly",
+  "meleeOrUnarmed",
+]);
 const DAMAGE_MODES = new Set(["add", "replace"]);
 const HELD = new Set(["", "onehanded", "twohanded"]);
 

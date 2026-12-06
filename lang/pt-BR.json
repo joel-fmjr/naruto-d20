@@ -426,6 +426,7 @@
         "Label": "Filtro de ataque",
         "MeleeWeapon": "Arma melee",
         "RangedWeapon": "Arma ranged",
+        "ThrownWeapon": "Arma de arremesso",
         "UnarmedOnly": "Apenas desarmado",
         "MeleeOrUnarmed": "Melee ou desarmado"
       },
@@ -485,6 +486,7 @@
       "Summary": {
         "SelectedUnarmed": "Desarmado Selecionado",
         "SelectedRanged": "Ranged Selecionado",
+        "SelectedThrown": "Arremesso Selecionado",
         "SelectedMeleeOrUnarmed": "Melee/Desarmado Selecionado",
         "SelectedMelee": "Melee Selecionado",
         "ReplaceDamage": "Substitui dano",

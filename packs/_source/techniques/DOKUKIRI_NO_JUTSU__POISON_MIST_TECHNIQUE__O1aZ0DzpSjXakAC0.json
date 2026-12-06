@@ -76,6 +76,10 @@
         "save": {
           "type": "fort",
           "description": "Fortitude negates"
+        },
+        "measureTemplate": {
+          "type": "circle",
+          "size": "15"
         }
       }
     ],

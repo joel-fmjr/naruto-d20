@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import {
   chooseExtraAttacksType,
+  weaponRangeMode,
 } from "../scripts/features/techniques/weapon-attack.mjs";
 import { migrateLegacyWeaponAttack } from "../scripts/features/techniques/weapon-attack-migrate.mjs";
 
@@ -51,5 +52,14 @@ describe("chooseExtraAttacksType", () => {
       chooseExtraAttacksType({ originalType: "advanced", originalSupportsManual: true, iteratives: true }),
       "advanced",
     );
+  });
+});
+
+describe("weapon attack range mode", () => {
+  it("maps each filter to a range mode", () => {
+    assert.equal(weaponRangeMode("meleeWeapon"), "melee");
+    assert.equal(weaponRangeMode("meleeOrUnarmed"), "melee");
+    assert.equal(weaponRangeMode("rangedWeapon"), "ranged");
+    assert.equal(weaponRangeMode("thrownWeapon"), "thrown");
   });
 });
