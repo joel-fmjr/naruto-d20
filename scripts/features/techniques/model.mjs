@@ -439,6 +439,7 @@ export function createTechniqueDataModel() {
           {
             enabled: new fields.BooleanField({ ...opt, initial: true }),
             dispelCheck: new fields.BooleanField({ ...opt, initial: false }),
+            skillCheck: new fields.StringField({ ...opt, blank: true, initial: "" }),
             dispelBonusCap: new fields.NumberField({ ...opt, integer: true, min: 0, initial: 10 }),
             dispelCapPerMastery: new fields.NumberField({
               ...opt,

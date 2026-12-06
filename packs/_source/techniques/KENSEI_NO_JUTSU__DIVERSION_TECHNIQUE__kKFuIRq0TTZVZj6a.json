@@ -90,7 +90,8 @@
       }
     ],
     "automation": {
-      "enabled": false
+      "enabled": false,
+      "skillCheck": "blf"
     }
   },
   "effects": [],

@@ -318,6 +318,10 @@
       "Enabled": {
         "Label": "Ativar aplicação automática de buff"
       },
+      "SkillCheck": {
+        "Label": "Rolar teste de perícia ao usar",
+        "Hint": "ID da perícia do PF1e rolada após a técnica ter sucesso (ex.: blf para Bluff). Deixe vazio para nenhuma."
+      },
       "DispelCheck": {
         "Label": "Rolar teste de dispel ao usar (d20 + graduações de Chakra Control, bônus de treinado até +3, limite da técnica no total)"
       },

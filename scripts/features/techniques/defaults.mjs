@@ -89,6 +89,7 @@ export function applyTechniqueSystemDefaults(system, { collectionType = "array" 
   system.automation ??= {};
   system.automation.enabled ??= true;
   system.automation.dispelCheck ??= false;
+  system.automation.skillCheck ??= "";
   system.automation.dispelBonusCap ??= 10;
   system.automation.dispelCapPerMastery ??= 0;
   system.automation.targetMode ??= "auto";
