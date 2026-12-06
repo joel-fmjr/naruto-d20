@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.3.5.2 - 2026-12-06
+
+- Fixed **Meimu no Kamae icon** (#222): the technique and its stance buff now use the wind-grasp-air-2 icon.
+
 ## v2.3.5.1 - 2026-12-06
 
 - Added **technique skill check option** (#220): a technique can roll a PF1e skill after it succeeds (rerollable with an Action Point), set from the technique sheet's automation tab. Kensei no Jutsu now rolls a Bluff check.
