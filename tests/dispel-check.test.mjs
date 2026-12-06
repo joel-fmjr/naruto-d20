@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import {
   dispelCheckBonus,
+  dispelCheckCap,
   dispelCheckModifiers,
   dispelTrainedBonus,
   isDispelCheckTechnique,
@@ -48,6 +49,22 @@ describe("dispel check", () => {
   });
   it("has no modifiers without ranks", () => {
     assert.deepEqual(dispelCheckModifiers(actorWith(0)), []);
+  });
+  it("raises the cap for Genjutsu Joukai: +15, +2 per mastery step", () => {
+    const joukai = (mastery) => ({
+      system: { mastery, automation: { dispelBonusCap: 15, dispelCapPerMastery: 2 } },
+    });
+    assert.equal(dispelCheckCap(joukai(0)), 15);
+    assert.equal(dispelCheckCap(joukai(3)), 21);
+    assert.equal(dispelCheckCap(joukai(5)), 25);
+    assert.equal(dispelCheckCap({ system: { automation: {} } }), 10);
+  });
+  it("applies the higher cap to ranks and the trained bonus", () => {
+    const values = (rank, cap) =>
+      dispelCheckModifiers(actorWith(rank, rank), cap).map((m) => m.value);
+    assert.deepEqual(values(12, 15), [12, 3]);
+    assert.deepEqual(values(14, 15), [14, 1]);
+    assert.deepEqual(values(20, 15), [15]);
   });
   it("detects the technique flag", () => {
     assert.equal(isDispelCheckTechnique({ system: { automation: { dispelCheck: true } } }), true);

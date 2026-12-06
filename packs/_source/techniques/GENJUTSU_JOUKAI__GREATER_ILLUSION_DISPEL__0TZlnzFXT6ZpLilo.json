@@ -24,8 +24,8 @@
     "complexity": "B-Class",
     "chakraCost": 4,
     "activation": "standard",
-    "range": "",
-    "target": "",
+    "range": "Melee touch",
+    "target": "One willing creature",
     "area": "",
     "duration": "",
     "save": "",
@@ -58,6 +58,12 @@
         },
         "duration": {
           "units": "inst"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "One willing creature"
         }
       }
     ],
@@ -82,7 +88,10 @@
       }
     ],
     "automation": {
-      "enabled": false
+      "enabled": false,
+      "dispelCheck": true,
+      "dispelBonusCap": 15,
+      "dispelCapPerMastery": 2
     }
   },
   "effects": [],
