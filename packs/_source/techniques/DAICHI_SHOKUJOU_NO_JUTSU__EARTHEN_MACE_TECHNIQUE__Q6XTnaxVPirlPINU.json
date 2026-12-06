@@ -61,17 +61,8 @@
           }
         },
         "duration": {
-          "units": "seeText"
-        },
-        "damage": {
-          "parts": [
-            {
-              "formula": "1d10",
-              "types": [
-                "bludgeoning"
-              ]
-            }
-          ]
+          "units": "round",
+          "value": "floor(@cl/2)"
         }
       }
     ],
@@ -96,7 +87,8 @@
       }
     ],
     "automation": {
-      "enabled": false
+      "enabled": true,
+      "targetMode": "self"
     }
   },
   "effects": [],

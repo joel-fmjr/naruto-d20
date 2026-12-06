@@ -30,7 +30,7 @@
     "target": "One or more rocks *",
     "area": "",
     "duration": "Instant",
-    "save": "*",
+    "save": "Reflex halves",
     "compHandSeals": true,
     "compHalfSeals": false,
     "compConcentration": false,
@@ -50,7 +50,7 @@
       {
         "_id": "gAzobHOnyTjUigW9",
         "name": "Use",
-        "actionType": "rwak",
+        "actionType": "save",
         "activation": {
           "type": "attack",
           "unchained": {
@@ -95,11 +95,9 @@
             }
           ]
         },
-        "ability": {
-          "attack": "dex",
-          "damage": "str",
-          "critRange": 20,
-          "critMult": 2
+        "save": {
+          "type": "ref",
+          "description": "Reflex half"
         }
       }
     ],
