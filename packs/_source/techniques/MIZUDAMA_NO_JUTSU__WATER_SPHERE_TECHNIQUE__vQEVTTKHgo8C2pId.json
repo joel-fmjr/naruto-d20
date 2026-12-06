@@ -80,7 +80,8 @@
         "ability": {
           "attack": "dex",
           "critRange": 20,
-          "critMult": 2
+          "critMult": 2,
+          "damage": ""
         }
       }
     ],
