@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.3.4 - 2026-12-06
+
+- Added **Kabuto-Kakushi Dachi stance buff** (#213): the technique is now a stance (no attack roll) with self-targeted buff automation. While active, single-target melee weapon and technique attacks deal damage as though the weapon were one size larger (the dice step up, e.g. 1d8 to 2d6), without changing the actor's real size.
+- Added **Daichi Shokujou no Jutsu buff** (#213): a visual buff on the token lasting 1 round per 2 levels; the technique no longer rolls damage.
+- Fixed **Iwa Bakuha no Jutsu** (#213): it is now a Reflex save action, so it no longer rolls an attack or adds Strength and Strength Rank to its damage.
+- Fixed **Genjutsu Kai dispel check** (#214): the trained bonus is +3 only at the maximum ranks for the character level and drops by 1 for each rank below it (nothing at 3 or more below); the total stays capped at +10.
+- Added **Genjutsu Joukai automation** (#215): it rolls the dispel check with a +15 cap that grows by +2 per mastery step, and inherits Genjutsu Kai's touch range and willing-creature target.
+- Added **Hari Jizou and Insutanto Ke Hari Koukennin buffs** (#216): +4 natural armor and +6 armor, with self-targeted automation.
+- Added **measured templates** (#216) to Mizuame Nabara (10 ft square), Dokukiri no Jutsu (15 ft circle) and Shouheki Kushin (30 ft line, 1d6+2 rounds).
+- Added **thrown weapon filter** (#216): weapon-attack techniques can list only thrown attacks. Kirigakure Shuriken no Jutsu now uses the weapon-selection flow with it.
+- Fixed **Suikantsuu no Jutsu** (#216): it rolls 5d6 water damage with a Reflex save (not Fortitude) and an empower up to 11d6.
+- Fixed **Mizudama no Jutsu** (#216): its damage no longer includes Strength.
+
 ## v2.3.3 - 2026-12-05
 
 - Added **Tap Reserves swift action option** (#211): the dialog can now tap reserves as a swift action at +5 DC. The roll is now a Chakra Control skill check, with the Tap Reserves buff bonus added on top.
