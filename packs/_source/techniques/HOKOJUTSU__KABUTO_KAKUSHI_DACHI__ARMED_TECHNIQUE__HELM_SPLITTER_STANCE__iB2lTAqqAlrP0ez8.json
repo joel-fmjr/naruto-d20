@@ -50,7 +50,7 @@
       {
         "_id": "4137666ab6764551",
         "name": "Use",
-        "actionType": "mwak",
+        "actionType": "other",
         "activation": {
           "type": "swift",
           "unchained": {
@@ -60,12 +60,6 @@
         },
         "duration": {
           "units": "inst"
-        },
-        "ability": {
-          "attack": "dex",
-          "damage": "str",
-          "critRange": 20,
-          "critMult": 2
         }
       }
     ],
@@ -90,7 +84,8 @@
       }
     ],
     "automation": {
-      "enabled": false
+      "enabled": true,
+      "targetMode": "self"
     }
   },
   "effects": [],

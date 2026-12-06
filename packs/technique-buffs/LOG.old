@@ -1,14 +1,14 @@
-2026/12/05-16:06:09.127580 16f167000 Recovering log #184
-2026/12/05-16:06:09.128155 16f167000 Delete type=0 #184
-2026/12/05-16:06:09.128182 16f167000 Delete type=3 #182
-2026/12/05-16:06:09.130082 16f9ff000 Level-0 table #190: started
-2026/12/05-16:06:09.130381 16f9ff000 Level-0 table #190: 38387 bytes OK
-2026/12/05-16:06:09.130436 16f9ff000 Delete type=0 #188
-2026/12/05-16:06:09.130486 16f9ff000 Manual compaction at level-0 from '!items!0eQcWgDyiO3FNQfy' @ 72057594037927935 : 1 .. '!items!y8EKFyT0gjQsJzlq' @ 0 : 0; will stop at '!items!y8EKFyT0gjQsJzlq' @ 1746 : 1
-2026/12/05-16:06:09.130494 16f9ff000 Compacting 1@0 + 1@1 files
-2026/12/05-16:06:09.130834 16f9ff000 Generated table #191@0: 60 keys, 38387 bytes
-2026/12/05-16:06:09.130838 16f9ff000 Compacted 1@0 + 1@1 files => 38387 bytes
-2026/12/05-16:06:09.130869 16f9ff000 compacted to: files[ 0 1 0 0 0 0 0 ]
-2026/12/05-16:06:09.130889 16f9ff000 Delete type=2 #190
-2026/12/05-16:06:09.130922 16f9ff000 Delete type=2 #186
-2026/12/05-16:06:09.130966 16f9ff000 Manual compaction at level-0 from '!items!y8EKFyT0gjQsJzlq' @ 1746 : 1 .. '!items!y8EKFyT0gjQsJzlq' @ 0 : 0; will stop at (end)
+2026/12/06-09:23:22.693133 170663000 Recovering log #194
+2026/12/06-09:23:22.693719 170663000 Delete type=3 #192
+2026/12/06-09:23:22.693752 170663000 Delete type=0 #194
+2026/12/06-09:23:22.695137 171707000 Level-0 table #200: started
+2026/12/06-09:23:22.695481 171707000 Level-0 table #200: 38691 bytes OK
+2026/12/06-09:23:22.695548 171707000 Delete type=0 #198
+2026/12/06-09:23:22.695621 171707000 Manual compaction at level-0 from '!items!0eQcWgDyiO3FNQfy' @ 72057594037927935 : 1 .. '!items!y8EKFyT0gjQsJzlq' @ 0 : 0; will stop at '!items!y8EKFyT0gjQsJzlq' @ 1867 : 1
+2026/12/06-09:23:22.695629 171707000 Compacting 1@0 + 1@1 files
+2026/12/06-09:23:22.695996 171707000 Generated table #201@0: 61 keys, 38691 bytes
+2026/12/06-09:23:22.696001 171707000 Compacted 1@0 + 1@1 files => 38691 bytes
+2026/12/06-09:23:22.696038 171707000 compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/12/06-09:23:22.696065 171707000 Delete type=2 #200
+2026/12/06-09:23:22.696102 171707000 Delete type=2 #196
+2026/12/06-09:23:22.696266 171707000 Manual compaction at level-0 from '!items!y8EKFyT0gjQsJzlq' @ 1867 : 1 .. '!items!y8EKFyT0gjQsJzlq' @ 0 : 0; will stop at (end)
