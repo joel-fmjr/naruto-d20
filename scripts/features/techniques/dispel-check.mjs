@@ -2,6 +2,7 @@ import { buildNarutoRerollMessageData } from "../chat/rerolls.mjs";
 
 const DISPEL_SKILL = "ckc";
 const DISPEL_BONUS_CAP = 10;
+const MAX_MASTERY_STEP = 5;
 const DISPEL_TRAINED_BONUS = 3;
 
 export function isDispelCheckTechnique(item) {
@@ -9,12 +10,24 @@ export function isDispelCheckTechnique(item) {
 }
 
 /**
- * Dispel bonus: 1 per rank in the Chakra Control skill, capped at +10.
- * Pure helper so the cap is unit-testable.
+ * Maximum bonus of the dispel check for a technique: its base cap (+10 by default) plus the
+ * per-mastery-step increase some techniques grant (Genjutsu Joukai: +15, +2 per step).
  */
-export function dispelCheckBonus(actor) {
+export function dispelCheckCap(item) {
+  const automation = item?.system?.automation ?? {};
+  const base = Number(automation.dispelBonusCap) || DISPEL_BONUS_CAP;
+  const perStep = Number(automation.dispelCapPerMastery) || 0;
+  const mastery = Math.max(0, Math.min(MAX_MASTERY_STEP, Number(item?.system?.mastery) || 0));
+  return base + perStep * mastery;
+}
+
+/**
+ * Dispel bonus: 1 per rank in the Chakra Control skill, capped at the technique's maximum
+ * (+10 by default). Pure helper so the cap is unit-testable.
+ */
+export function dispelCheckBonus(actor, cap = DISPEL_BONUS_CAP) {
   const rank = Number(actor?.system?.skills?.[DISPEL_SKILL]?.rank ?? 0) || 0;
-  return Math.max(0, Math.min(rank, DISPEL_BONUS_CAP));
+  return Math.max(0, Math.min(rank, cap));
 }
 
 function actorLevel(actor) {
@@ -36,12 +49,12 @@ export function dispelTrainedBonus(actor) {
 
 /**
  * Labeled modifiers of the dispel check: the ranks, plus the trained bonus (+3 at maximum
- * ranks, less for each rank below the character level). Their total never exceeds +10.
+ * ranks, less for each rank below the character level). Their total never exceeds the technique cap.
  */
-export function dispelCheckModifiers(actor) {
-  const ranks = dispelCheckBonus(actor);
+export function dispelCheckModifiers(actor, cap = DISPEL_BONUS_CAP) {
+  const ranks = dispelCheckBonus(actor, cap);
   if (!ranks) return [];
-  const trained = Math.min(dispelTrainedBonus(actor), DISPEL_BONUS_CAP - ranks);
+  const trained = Math.min(dispelTrainedBonus(actor), cap - ranks);
   return [
     { value: ranks, labelKey: "NarutoD20.DispelCheck.Bonus" },
     { value: trained, labelKey: "NarutoD20.DispelCheck.Trained" },
@@ -54,7 +67,7 @@ export function dispelCheckModifiers(actor) {
  * used. The caller types the target DC (the dispelled effect's save DC + 2) in the dialog.
  */
 export async function rollDispelCheck(actor, item) {
-  const parts = dispelCheckModifiers(actor).map(
+  const parts = dispelCheckModifiers(actor, dispelCheckCap(item)).map(
     ({ value, labelKey }) => `${value}[${game.i18n.localize(labelKey)}]`,
   );
 

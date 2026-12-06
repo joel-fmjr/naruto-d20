@@ -319,7 +319,7 @@
         "Label": "Ativar aplicação automática de buff"
       },
       "DispelCheck": {
-        "Label": "Rolar teste de dispel ao usar (d20 + graduações de Chakra Control, +3 se treinado, máx. +10)"
+        "Label": "Rolar teste de dispel ao usar (d20 + graduações de Chakra Control, bônus de treinado até +3, limite da técnica no total)"
       },
       "Maintenance": {
         "Enabled": { "Label": "Ativar manutenção no início do turno" },

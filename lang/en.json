@@ -319,7 +319,7 @@
         "Label": "Enable automatic buff application"
       },
       "DispelCheck": {
-        "Label": "Roll a dispel check on use (d20 + Chakra Control ranks, +3 if trained, max +10)"
+        "Label": "Roll a dispel check on use (d20 + Chakra Control ranks, trained bonus up to +3, technique cap on the total)"
       },
       "Maintenance": {
         "Enabled": { "Label": "Enable start-of-turn maintenance" },

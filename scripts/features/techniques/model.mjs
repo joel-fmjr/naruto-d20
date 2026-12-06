@@ -433,6 +433,13 @@ export function createTechniqueDataModel() {
           {
             enabled: new fields.BooleanField({ ...opt, initial: true }),
             dispelCheck: new fields.BooleanField({ ...opt, initial: false }),
+            dispelBonusCap: new fields.NumberField({ ...opt, integer: true, min: 0, initial: 10 }),
+            dispelCapPerMastery: new fields.NumberField({
+              ...opt,
+              integer: true,
+              min: 0,
+              initial: 0,
+            }),
             targetMode: new fields.StringField({
               ...opt,
               blank: false,
