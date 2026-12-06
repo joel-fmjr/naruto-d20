@@ -8,6 +8,7 @@ import {
   dispelTrainedBonus,
   isDispelCheckTechnique,
 } from "../scripts/features/techniques/dispel-check.mjs";
+import { techniqueSkillCheckKey } from "../scripts/features/techniques/skill-check.mjs";
 
 const actorWith = (rank, level = 20) => ({
   system: { details: { level: { value: level } }, skills: { ckc: { rank } } },
@@ -69,5 +70,15 @@ describe("dispel check", () => {
   it("detects the technique flag", () => {
     assert.equal(isDispelCheckTechnique({ system: { automation: { dispelCheck: true } } }), true);
     assert.equal(isDispelCheckTechnique({ system: { automation: {} } }), false);
+  });
+});
+
+describe("technique skill check", () => {
+  it("reads the configured skill key", () => {
+    assert.equal(techniqueSkillCheckKey({ system: { automation: { skillCheck: " blf " } } }), "blf");
+  });
+  it("is empty when unset", () => {
+    assert.equal(techniqueSkillCheckKey({ system: { automation: {} } }), "");
+    assert.equal(techniqueSkillCheckKey({}), "");
   });
 });

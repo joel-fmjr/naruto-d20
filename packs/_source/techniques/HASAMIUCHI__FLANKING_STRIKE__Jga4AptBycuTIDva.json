@@ -50,7 +50,7 @@
       {
         "_id": "eHTTY9NqIvkjbDBH",
         "name": "Use",
-        "actionType": "save",
+        "actionType": "mwak",
         "activation": {
           "type": "attack",
           "unchained": {
@@ -70,6 +70,12 @@
         "save": {
           "type": "will",
           "description": "Will negates"
+        },
+        "ability": {
+          "attack": "dex",
+          "damage": "str",
+          "critRange": 20,
+          "critMult": 2
         }
       }
     ],
@@ -96,6 +102,20 @@
     ],
     "automation": {
       "enabled": false
+    },
+    "weaponAttack": {
+      "enabled": true,
+      "filter": "meleeOrUnarmed",
+      "damageMode": "add",
+      "held": "",
+      "charge": false,
+      "iteratives": false,
+      "attackBonus": "4[Hasamiuchi]",
+      "extraAttacks": [],
+      "suppressNaturalAttack": false,
+      "suppressAbilityDamage": false,
+      "damageParts": [],
+      "nonCritDamageParts": []
     }
   },
   "effects": [],
