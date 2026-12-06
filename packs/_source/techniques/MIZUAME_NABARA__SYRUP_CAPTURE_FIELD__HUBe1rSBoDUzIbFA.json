@@ -69,6 +69,10 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
+        },
+        "measureTemplate": {
+          "type": "rect",
+          "size": "10"
         }
       }
     ],

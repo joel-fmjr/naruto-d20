@@ -8,6 +8,7 @@ import {
 export const WEAPON_ATTACK_FILTER_CHOICES = {
   meleeWeapon: "NarutoD20.WeaponAttack.Filter.MeleeWeapon",
   rangedWeapon: "NarutoD20.WeaponAttack.Filter.RangedWeapon",
+  thrownWeapon: "NarutoD20.WeaponAttack.Filter.ThrownWeapon",
   unarmedOnly: "NarutoD20.WeaponAttack.Filter.UnarmedOnly",
   meleeOrUnarmed: "NarutoD20.WeaponAttack.Filter.MeleeOrUnarmed",
 };
@@ -244,6 +245,7 @@ function countExtraAttacks(extraAttacksText) {
 function filterSummary(filter, localize) {
   if (filter === "unarmedOnly") return localize("NarutoD20.WeaponAttack.Summary.SelectedUnarmed");
   if (filter === "rangedWeapon") return localize("NarutoD20.WeaponAttack.Summary.SelectedRanged");
+  if (filter === "thrownWeapon") return localize("NarutoD20.WeaponAttack.Summary.SelectedThrown");
   if (filter === "meleeOrUnarmed")
     return localize("NarutoD20.WeaponAttack.Summary.SelectedMeleeOrUnarmed");
   return localize("NarutoD20.WeaponAttack.Summary.SelectedMelee");

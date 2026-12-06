@@ -574,7 +574,7 @@ export function deriveAttackCategories(descriptors) {
 function categoriesFromFilter(filter) {
   if (filter === "unarmedOnly") return { allowUnarmed: true, allowArmed: false };
   if (filter === "meleeOrUnarmed") return { allowUnarmed: true, allowArmed: true };
-  // meleeWeapon / rangedWeapon (and anything else) → armed weapons only
+  // meleeWeapon / rangedWeapon / thrownWeapon (and anything else) → armed weapons only
   return { allowUnarmed: false, allowArmed: true };
 }
 
@@ -647,7 +647,7 @@ function collectTechniqueWeaponAttackChoices(actor, { allowUnarmed, allowArmed, 
   // Armed: equipped weapons + weapon-derived attack items (subType "weapon").
   // Descriptors can't express melee vs ranged, so the weaponAttack.filter does.
   if (allowArmed) {
-    const rangeMode = weaponFilter === "rangedWeapon" ? "ranged" : "melee";
+    const rangeMode = weaponRangeMode(weaponFilter);
     const weaponItems = actor.itemTypes?.weapon ?? actor.items.filter((i) => i.type === "weapon");
     for (const item of weaponItems) {
       if (item.system?.equipped !== true) continue;
@@ -662,12 +662,22 @@ function collectTechniqueWeaponAttackChoices(actor, { allowUnarmed, allowArmed, 
   return choices;
 }
 
-/** rangeMode: "melee" (exclude ranged) | "ranged" (only ranged) | "any". */
+/** Map a weaponAttack.filter value to the range mode used to pick armed attacks. */
+export function weaponRangeMode(filter) {
+  if (filter === "thrownWeapon") return "thrown";
+  return filter === "rangedWeapon" ? "ranged" : "melee";
+}
+
+/**
+ * rangeMode: "melee" (exclude ranged) | "ranged" (only ranged, incl. bows) |
+ * "thrown" (only PF1e thrown attacks, actionType "twak") | "any".
+ */
 function addItemAttackChoices(choices, item, kind, rangeMode) {
   for (const action of item.actions ?? []) {
     if (!action.hasAttack) continue;
     if (rangeMode === "melee" && action.isRanged) continue;
     if (rangeMode === "ranged" && !action.isRanged) continue;
+    if (rangeMode === "thrown" && action.actionType !== "twak") continue;
     choices.push({ item, action, kind });
   }
 }

@@ -30,7 +30,7 @@
     "target": "",
     "area": "",
     "duration": "Instant",
-    "save": "Fortitude or Reflex partial (see text)",
+    "save": "Reflex partial",
     "chakraResistance": true,
     "compHandSeals": true,
     "compHalfSeals": false,
@@ -67,8 +67,18 @@
           "units": "long"
         },
         "save": {
-          "type": "fort",
-          "description": "Fortitude or Reflex partial"
+          "type": "ref",
+          "description": "Reflex partial"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "5d6",
+              "types": [
+                "water"
+              ]
+            }
+          ]
         }
       }
     ],
@@ -93,7 +103,19 @@
       }
     ],
     "automation": {
-      "enabled": false
+      "enabled": false,
+      "empower": {
+        "enabled": true,
+        "mode": "damageBonus",
+        "costPerStep": 1,
+        "formulaPerStep": "1d6",
+        "damageTypes": [
+          "water"
+        ],
+        "maxStepsFormula": "min(@cl, 11) - 5",
+        "performIncreaseEvery": 0,
+        "performIncreaseAmount": 0
+      }
     }
   },
   "effects": [],

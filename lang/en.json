@@ -422,6 +422,7 @@
         "Label": "Attack filter",
         "MeleeWeapon": "Melee weapon",
         "RangedWeapon": "Ranged weapon",
+        "ThrownWeapon": "Thrown weapon",
         "UnarmedOnly": "Unarmed only",
         "MeleeOrUnarmed": "Melee or unarmed"
       },
@@ -481,6 +482,7 @@
       "Summary": {
         "SelectedUnarmed": "Selected Unarmed",
         "SelectedRanged": "Selected Ranged",
+        "SelectedThrown": "Selected Thrown",
         "SelectedMeleeOrUnarmed": "Selected Melee/Unarmed",
         "SelectedMelee": "Selected Melee",
         "ReplaceDamage": "Replace damage",
