@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.3.5.1 - 2026-12-06
+
+- Added **technique skill check option** (#220): a technique can roll a PF1e skill after it succeeds (rerollable with an Action Point), set from the technique sheet's automation tab. Kensei no Jutsu now rolls a Bluff check.
+- Added **Meimu no Kamae stance buff** (#220): an empty permanent buff so the stance icon shows on the token; the technique no longer makes an attack roll.
+- Added **Hasamiuchi automation** (#220): a melee attack through the weapon-selection flow with a +4 attack bonus and a single attack, keeping the Will save.
+
 ## v2.3.5 - 2026-12-06
 
 - Added **Kabuto-Kakushi Dachi stance buff** (#213): the technique is now a stance (no attack roll) with self-targeted buff automation. While active, single-target melee weapon and technique attacks deal damage as though the weapon were one size larger (the dice step up, e.g. 1d8 to 2d6), without changing the actor's real size.
