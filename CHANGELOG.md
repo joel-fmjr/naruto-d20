@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.3.3 - 2026-12-05
+
+- Added **Tap Reserves swift action option** (#211): the dialog can now tap reserves as a swift action at +5 DC. The roll is now a Chakra Control skill check, with the Tap Reserves buff bonus added on top.
+- Added **technique buffs** (#210): Sarutobi no Jutsu (+10 competence to Athletics/Jump), Ichiban Odori: Sakuran (+1 dodge to Defense until next turn), Kuchijouzu no Jutsu (+4 Bluff and Diplomacy for 3 rounds), Toujun no Jutsu (+1 natural armor) and Kakutou Waza (grapple and touch notes; the technique no longer makes an attack roll).
+- Added **Hokojutsu: Daibutsu weapon damage** (#210): pick a melee weapon and add 1d6 per 3 levels (max 3d6) on top of its damage.
+- Added **10 ft. square measured templates** (#210) to Douheki no Jutsu and Shindo no Jutsu.
+- Fixed **Hiken Dachi: Yasei Kuma and Genwakudoro no Jutsu** (#210): Yasei Kuma now has its buff automation enabled with a damage bonus and grapple note, and Genwakudoro's description links the blind condition with its 1d6 duration.
+- Fixed **Genjutsu Kai** (#209): it now rolls a dispel check (d20 + Chakra Control ranks, max +10) instead of asking for a Will save. A new "dispel check" automation option is available on the technique sheet.
+
 ## v2.3.2 - 2026-12-05
 
 - Added **Suppress damage bonuses option for weapon-attack techniques** (#203): a new "Suppress all actor damage bonuses" checkbox makes the technique roll only its own damage (buffs and enhancement are dropped). The Strength Rank combat bonus still counts as Strength when the technique damage uses Strength. Enabled on Raite no Jutsu (2d6 + level, max +5) and Sixteen Hit Combo (2d6 + Str).
