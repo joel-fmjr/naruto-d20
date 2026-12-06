@@ -1,6 +1,6 @@
 # Changelog
 
-## v2.3.4 - 2026-12-06
+## v2.3.5 - 2026-12-06
 
 - Added **Kabuto-Kakushi Dachi stance buff** (#213): the technique is now a stance (no attack roll) with self-targeted buff automation. While active, single-target melee weapon and technique attacks deal damage as though the weapon were one size larger (the dice step up, e.g. 1d8 to 2d6), without changing the actor's real size.
 - Added **Daichi Shokujou no Jutsu buff** (#213): a visual buff on the token lasting 1 round per 2 levels; the technique no longer rolls damage.
