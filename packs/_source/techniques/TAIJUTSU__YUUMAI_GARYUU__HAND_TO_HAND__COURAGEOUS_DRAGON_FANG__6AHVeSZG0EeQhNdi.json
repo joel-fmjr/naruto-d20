@@ -66,14 +66,6 @@
         "target": {
           "value": "One adjacent 10 ft square"
         },
-        "damage": {
-          "parts": [
-            {
-              "formula": "2d6",
-              "types": []
-            }
-          ]
-        },
         "save": {
           "type": "fort",
           "description": "Fortitude Partial"
@@ -83,7 +75,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "touch": true
       }
     ],
     "scriptCalls": [],
@@ -107,6 +103,39 @@
         "pages": "231"
       }
     ],
+    "weaponAttack": {
+      "enabled": true,
+      "filter": "unarmedOnly",
+      "damageMode": "add",
+      "held": "",
+      "charge": false,
+      "iteratives": true,
+      "attackBonus": "",
+      "extraAttacks": [],
+      "suppressNaturalAttack": false,
+      "suppressAbilityDamage": false,
+      "damageParts": [],
+      "nonCritDamageParts": [
+        {
+          "formula": "2d6[Yuumai Garyuu]",
+          "types": [
+            "piercing"
+          ]
+        },
+        {
+          "formula": "2d6[Yuumai Garyuu]",
+          "types": [
+            "sonic"
+          ]
+        },
+        {
+          "formula": "2d6[Yuumai Garyuu]",
+          "types": [
+            "fire"
+          ]
+        }
+      ]
+    },
     "automation": {
       "enabled": false
     }

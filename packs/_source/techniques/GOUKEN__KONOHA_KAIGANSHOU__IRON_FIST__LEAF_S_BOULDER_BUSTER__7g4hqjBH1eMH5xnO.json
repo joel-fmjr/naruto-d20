@@ -67,14 +67,6 @@
         "target": {
           "value": "One creature or object *"
         },
-        "damage": {
-          "parts": [
-            {
-              "formula": "2d6",
-              "types": []
-            }
-          ]
-        },
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
@@ -107,6 +99,25 @@
         "pages": "212"
       }
     ],
+    "weaponAttack": {
+      "enabled": true,
+      "filter": "unarmedOnly",
+      "damageMode": "add",
+      "held": "",
+      "charge": false,
+      "iteratives": true,
+      "attackBonus": "",
+      "extraAttacks": [],
+      "suppressNaturalAttack": false,
+      "suppressAbilityDamage": false,
+      "damageParts": [
+        {
+          "formula": "(min(4 + floor(@cl / 4), 9))d6[Kaiganshou]",
+          "types": []
+        }
+      ],
+      "nonCritDamageParts": []
+    },
     "automation": {
       "enabled": false
     }
