@@ -78,6 +78,7 @@ const WEAPON_ATTACK_DAMAGE_MODES = new Set(["add", "replace"]);
 const WEAPON_ATTACK_FILTERS = new Set([
   "meleeWeapon",
   "rangedWeapon",
+  "thrownWeapon",
   "unarmedOnly",
   "meleeOrUnarmed",
 ]);
@@ -286,7 +287,12 @@ function validateTechniqueAction(
       if (hasActionDamage(action) && damage) {
         error(packName, filename, `${prefix} melee touch with damage should use ability.damage=""`);
       }
-    } else if (hasActionDamage(action) && damage !== "str" && !suppressedAbilityDamage) {
+    } else if (
+      hasActionDamage(action) &&
+      damage !== "str" &&
+      damage !== "" && // an explicit empty ability.damage means "technique damage only, no Strength"
+      !suppressedAbilityDamage
+    ) {
       error(packName, filename, `${prefix} ${type} with damage should use ability.damage="str"`);
     }
   }
