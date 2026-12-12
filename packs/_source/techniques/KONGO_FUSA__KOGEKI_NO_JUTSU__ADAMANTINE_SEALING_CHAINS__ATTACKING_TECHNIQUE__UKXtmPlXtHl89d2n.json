@@ -20,7 +20,8 @@
     "discipline": "Fuinjutsu",
     "subtype": "",
     "descriptors": [
-      "Uzumaki Clan Hijutsu"
+      "Uzumaki Clan Hijutsu",
+      "Hijutsu"
     ],
     "rank": 10,
     "complexity": "A-Class",
@@ -42,7 +43,7 @@
     "compExpendable": false,
     "compPhysical": false,
     "compXpCost": false,
-    "isHijutsu": false,
+    "isHijutsu": true,
     "isKinjutsu": false,
     "isCombination": false,
     "performMiscBonus": 0,

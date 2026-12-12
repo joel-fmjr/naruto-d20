@@ -20,7 +20,8 @@
     "discipline": "Ninjutsu",
     "subtype": "",
     "descriptors": [
-      "Kuiarasu Clan Hijutsu"
+      "Kuiarasu Clan Hijutsu",
+      "Hijutsu"
     ],
     "rank": 8,
     "complexity": "A-Class",
@@ -42,7 +43,7 @@
     "compExpendable": true,
     "compPhysical": false,
     "compXpCost": true,
-    "isHijutsu": false,
+    "isHijutsu": true,
     "isKinjutsu": false,
     "isCombination": false,
     "performMiscBonus": 0,

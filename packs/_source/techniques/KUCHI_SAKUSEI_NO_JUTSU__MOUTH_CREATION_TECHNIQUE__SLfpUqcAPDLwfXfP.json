@@ -20,7 +20,8 @@
     "discipline": "Ninjutsu",
     "subtype": "",
     "descriptors": [
-      "Iwagakure Kinjutsu"
+      "Iwagakure Kinjutsu",
+      "Kinjutsu"
     ],
     "rank": 6,
     "complexity": "Epic",
@@ -43,7 +44,7 @@
     "compPhysical": false,
     "compXpCost": false,
     "isHijutsu": false,
-    "isKinjutsu": false,
+    "isKinjutsu": true,
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
