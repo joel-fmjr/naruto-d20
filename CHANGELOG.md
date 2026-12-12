@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.3.6 - 2026-12-12
+
+- Added **Yuumai Garyuu automation** (#224): it rolls through the actor's unarmed attack, adding 2d6 each of piercing, sonic and fire damage (not multiplied on crits), with its Fortitude save.
+- Added **Konoha Kaiganshou automation** (#224): it rolls through the actor's unarmed attack with 4d6 + 1d6 per 4 levels (max 9d6) bonus damage and its Fortitude save. Power Attack is not automated.
+- Fixed **Shin Iaiken damage** (#224): added the missing bonus damage (1d6 per 2 levels, max 10d6, not multiplied on crits).
+- Fixed **Hijutsu and Kinjutsu marking** (#225): 36 Hijutsu and 3 Kinjutsu clan or lost techniques, such as Mushi Dama no Jutsu, required fewer successes than they should. Copies already on actors need a synckit update.
+
 ## v2.3.5.2 - 2026-12-06
 
 - Fixed **Meimu no Kamae icon** (#222): the technique and its stance buff now use the wind-grasp-air-2 icon.
