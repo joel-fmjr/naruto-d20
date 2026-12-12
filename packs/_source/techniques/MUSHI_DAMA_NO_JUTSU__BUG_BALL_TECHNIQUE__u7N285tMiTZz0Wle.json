@@ -20,7 +20,8 @@
     "discipline": "Ninjutsu",
     "subtype": "",
     "descriptors": [
-      "Aburame Hijutsu"
+      "Aburame Hijutsu",
+      "Hijutsu"
     ],
     "rank": 8,
     "complexity": "A-Class",
@@ -42,7 +43,7 @@
     "compExpendable": false,
     "compPhysical": false,
     "compXpCost": false,
-    "isHijutsu": false,
+    "isHijutsu": true,
     "isKinjutsu": false,
     "isCombination": false,
     "performMiscBonus": 0,

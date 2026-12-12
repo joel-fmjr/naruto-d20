@@ -21,7 +21,8 @@
     "subtype": "Doton, Doujutsu",
     "descriptors": [
       "Earth",
-      "Euryale Cybele Hijutsu"
+      "Euryale Cybele Hijutsu",
+      "Hijutsu"
     ],
     "rank": 7,
     "complexity": "A-Class",
@@ -43,7 +44,7 @@
     "compExpendable": false,
     "compPhysical": false,
     "compXpCost": false,
-    "isHijutsu": false,
+    "isHijutsu": true,
     "isKinjutsu": false,
     "isCombination": false,
     "performMiscBonus": 0,

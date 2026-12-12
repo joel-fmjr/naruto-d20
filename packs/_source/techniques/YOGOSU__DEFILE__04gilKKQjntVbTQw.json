@@ -21,7 +21,8 @@
     "subtype": "",
     "descriptors": [
       "Evil",
-      "Lost Kinjutsu"
+      "Lost Kinjutsu",
+      "Kinjutsu"
     ],
     "rank": 9,
     "complexity": "S-Class",
@@ -44,7 +45,7 @@
     "compPhysical": false,
     "compXpCost": false,
     "isHijutsu": false,
-    "isKinjutsu": false,
+    "isKinjutsu": true,
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
