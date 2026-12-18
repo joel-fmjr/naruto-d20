@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.4.0 - 2026-12-18
+
+- Added **Symbiotic Swarms compendium** (#229): import the seven symbiotic swarm types and Hive Mother, with artwork, swarm attacks, Dokumushi poison actions and a Reflex save reminder.
+- Added **swarm racial classes** (#229): joined swarm Hit Dice drive Constitution and flight speed changes. Host-dependent abilities, occupied space and Hive Mother fractional Hit Dice require manual adjustments as described on the sheets.
+
 ## v2.3.7 - 2026-12-18
 
 - Added **discipline-specific learning rank bonuses** (#227): configure a +1 Maximum Learn Rank Change on Genius Ninja for its chosen discipline to learn techniques one rank above the character's level.
