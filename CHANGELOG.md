@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.3.7 - 2026-12-18
+
+- Added **discipline-specific learning rank bonuses** (#227): configure a +1 Maximum Learn Rank Change on Genius Ninja for its chosen discipline to learn techniques one rank above the character's level.
+
 ## v2.3.6 - 2026-12-12
 
 - Added **Yuumai Garyuu automation** (#224): it rolls through the actor's unarmed attack, adding 2d6 each of piercing, sonic and fire damage (not multiplied on crits), with its Fortitude save.
