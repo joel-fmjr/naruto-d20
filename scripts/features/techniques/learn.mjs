@@ -489,13 +489,18 @@ function validateLearningState(item, actor, learning) {
 
   const rank = Number(item.system.rank ?? 1) || 1;
   const level = characterLevel(actor);
-  if (rank > level) {
+  const skillKey = DISCIPLINE_SKILL_MAP[item.system.discipline];
+  const rankBonus = Math.max(
+    0,
+    Number(actor.flags?.[MODULE_ID]?.learn?.[skillKey]?.rankBonus) || 0,
+  );
+  if (rank > level + rankBonus) {
     ui.notifications.warn(
       game.i18n.format("NarutoD20.Notifications.RankTooHigh", {
         name: item.name,
         rank,
         actor: actor.name,
-        level,
+        level: level + rankBonus,
       }),
     );
     return false;

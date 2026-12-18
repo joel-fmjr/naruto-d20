@@ -95,6 +95,13 @@
         "nin": "Aprender: Ninjutsu",
         "tai": "Aprender: Taijutsu"
       },
+      "LearnRank": {
+        "ckc": "Rank máximo de aprendizado: Chakra Control",
+        "fui": "Rank máximo de aprendizado: Fuinjutsu",
+        "gnj": "Rank máximo de aprendizado: Genjutsu",
+        "nin": "Rank máximo de aprendizado: Ninjutsu",
+        "tai": "Rank máximo de aprendizado: Taijutsu"
+      },
       "TechDc": {
         "All": "CD de Técnica (Global)",
         "ckc": "CD de Técnica: Controle de Chakra",
@@ -575,7 +582,7 @@
       "EquipToLearn": "Equipe esta técnica em um personagem para aprendê-la.",
       "NoPermissionUpdate": "{actor}: você não tem permissão para atualizar este personagem.",
       "AlreadyLearned": "{name}: já aprendida.",
-      "RankTooHigh": "{name}: rank {rank} é maior que o nível {level} de {actor}.",
+      "RankTooHigh": "{name}: rank {rank} é maior que o rank máximo de aprendizado {level} de {actor}.",
       "SkillRankRequired": "{actor}: pelo menos 1 rank em {skill} é necessário para aprender {name}.",
       "LearnDataNotReady": "{actor}: os dados de teste de aprendizado de {skill} não estão prontos.",
       "CouldNotReadRoll": "{name}: não foi possível ler o total da rolagem de aprendizado.",
