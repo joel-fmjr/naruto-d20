@@ -40,7 +40,10 @@
   "documentTypes": {
     "Item": {
       "technique": {
-        "htmlFields": ["description.value", "description.instructions"]
+        "htmlFields": [
+          "description.value",
+          "description.instructions"
+        ]
       }
     }
   },
@@ -75,31 +78,31 @@
   ],
   "packs": [
     {
-      "name":   "techniques",
-      "label":  "Techniques",
-      "path":   "packs/techniques",
-      "type":   "Item",
+      "name": "techniques",
+      "label": "Techniques",
+      "path": "packs/techniques",
+      "type": "Item",
       "system": "pf1"
     },
     {
-      "name":   "technique-buffs",
-      "label":  "Technique Buffs",
-      "path":   "packs/technique-buffs",
-      "type":   "Item",
+      "name": "technique-buffs",
+      "label": "Technique Buffs",
+      "path": "packs/technique-buffs",
+      "type": "Item",
       "system": "pf1"
     },
     {
-      "name":   "feats",
-      "label":  "Feats",
-      "path":   "packs/feats",
-      "type":   "Item",
+      "name": "feats",
+      "label": "Feats",
+      "path": "packs/feats",
+      "type": "Item",
       "system": "pf1"
     },
     {
-      "name":   "classes",
-      "label":  "Classes",
-      "path":   "packs/classes",
-      "type":   "Item",
+      "name": "classes",
+      "label": "Classes",
+      "path": "packs/classes",
+      "type": "Item",
       "system": "pf1"
     },
     {
@@ -110,17 +113,24 @@
       "system": "pf1"
     },
     {
-      "name":   "occupations",
-      "label":  "Starting Occupations",
-      "path":   "packs/occupations",
-      "type":   "Item",
+      "name": "occupations",
+      "label": "Starting Occupations",
+      "path": "packs/occupations",
+      "type": "Item",
       "system": "pf1"
     },
     {
-      "name":   "occupations-community",
-      "label":  "Occupations (Community Compendium)",
-      "path":   "packs/occupations-community",
-      "type":   "Item",
+      "name": "occupations-community",
+      "label": "Occupations (Community Compendium)",
+      "path": "packs/occupations-community",
+      "type": "Item",
+      "system": "pf1"
+    },
+    {
+      "name": "symbiote-swarms",
+      "label": "Symbiote Swarms",
+      "path": "packs/symbiote-swarms",
+      "type": "Actor",
       "system": "pf1"
     }
   ],
@@ -136,7 +146,8 @@
         "classes",
         "occupations",
         "occupations-community",
-        "equipments"
+        "equipments",
+        "symbiote-swarms"
       ]
     }
   ]
