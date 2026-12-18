@@ -72,6 +72,7 @@ Uma aba dedicada é adicionada à ficha, com:
 - Status de Chakra Pool / Reserve (valor e máximo editáveis, com tooltip de origem dos bônus)
 - Natureza primária e secundária (afinidade elemental)
 - As 5 learn checks com tooltip de detalhamento ao passar o mouse
+- O talento Genius Ninja pode receber uma Change de valor `1` no alvo **Maximum Learn Rank** da disciplina escolhida; o bônus de +2 usa o alvo **Learn** correspondente
 - Lista de técnicas agrupadas por disciplina e rank, com filtros
 - Área para arrastar técnicas do sidebar ou de compêndios
 - Botões de abrir / usar / aprender / duplicar / excluir por linha

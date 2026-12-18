@@ -95,6 +95,13 @@
         "nin": "Learn: Ninjutsu",
         "tai": "Learn: Taijutsu"
       },
+      "LearnRank": {
+        "ckc": "Maximum Learn Rank: Chakra Control",
+        "fui": "Maximum Learn Rank: Fuinjutsu",
+        "gnj": "Maximum Learn Rank: Genjutsu",
+        "nin": "Maximum Learn Rank: Ninjutsu",
+        "tai": "Maximum Learn Rank: Taijutsu"
+      },
       "TechDc": {
         "All": "Technique DC (All)",
         "ckc": "Technique DC: Chakra Control",
@@ -571,7 +578,7 @@
       "EquipToLearn": "Equip this technique on an actor to learn it.",
       "NoPermissionUpdate": "{actor}: you do not have permission to update this actor.",
       "AlreadyLearned": "{name}: already learned.",
-      "RankTooHigh": "{name}: rank {rank} is higher than {actor}'s level {level}.",
+      "RankTooHigh": "{name}: rank {rank} is higher than {actor}'s maximum learning rank of {level}.",
       "SkillRankRequired": "{actor}: at least 1 rank in {skill} is required to learn {name}.",
       "LearnDataNotReady": "{actor}: learn check data for {skill} is not ready.",
       "CouldNotReadRoll": "{name}: could not read learn roll total.",

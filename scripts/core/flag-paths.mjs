@@ -18,6 +18,7 @@ export const HERO_STAT_DEFAULTS = [
 // ── Learn check flag paths ───────────────────────────────────────────────
 export const learnBuffPath = (k) => `${moduleFlagsPath}.learn.${k}.buffBonus`;
 export const learnMiscPath = (k) => `${moduleFlagsPath}.learn.${k}.miscBonus`;
+export const learnRankBonusPath = (k) => `${moduleFlagsPath}.learn.${k}.rankBonus`;
 export const learningCurrentTechniqueIdPath = `${moduleFlagsPath}.learning.currentTechniqueId`;
 export const masteryCurrentTechniqueIdPath = `${moduleFlagsPath}.mastery.currentTechniqueId`;
 
@@ -103,6 +104,32 @@ export const BUFF_TARGETS = {
     label: "NarutoD20.BuffTargets.Learn.fui",
     path: learnBuffPath("fui"),
     sort: 90014,
+    category: "technique",
+  },
+
+  learnRankCkc: {
+    label: "NarutoD20.BuffTargets.LearnRank.ckc",
+    path: learnRankBonusPath("ckc"),
+    category: "technique",
+  },
+  learnRankFui: {
+    label: "NarutoD20.BuffTargets.LearnRank.fui",
+    path: learnRankBonusPath("fui"),
+    category: "technique",
+  },
+  learnRankGnj: {
+    label: "NarutoD20.BuffTargets.LearnRank.gnj",
+    path: learnRankBonusPath("gnj"),
+    category: "technique",
+  },
+  learnRankNin: {
+    label: "NarutoD20.BuffTargets.LearnRank.nin",
+    path: learnRankBonusPath("nin"),
+    category: "technique",
+  },
+  learnRankTai: {
+    label: "NarutoD20.BuffTargets.LearnRank.tai",
+    path: learnRankBonusPath("tai"),
     category: "technique",
   },
 
