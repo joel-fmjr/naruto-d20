@@ -1,0 +1,131 @@
+{
+  "_stats": {},
+  "img": "systems/pf1/icons/skills/green_05.jpg",
+  "name": "Hive Mother Vermin",
+  "system": {
+    "description": {
+      "value": "<p>Hive Mother racial placeholder. PF1 uses one full racial HD as a placeholder for the original half d8; the Hive Mother actor adjusts hit points separately. Base block: 1 HP, Fortitude +4, Reflex +8, Will +2, land 15 ft and fly 60 ft (perfect). Hive Mother is not a swarm.</p><p>Sense Chakra, telepathy and evasion are represented by the Hive Mother actor’s separate features. Its host’s feats and fusion benefits apply only when the host qualifies.</p><p>Source: NarutoD20 Redux v1.3, p. 370.</p>",
+      "instructions": ""
+    },
+    "tags": [],
+    "changes": [],
+    "changeFlags": {
+      "immuneToMorale": false,
+      "loseDexToAC": false,
+      "noMediumEncumbrance": false,
+      "noHeavyEncumbrance": false,
+      "mediumArmorFullSpeed": false,
+      "heavyArmorFullSpeed": false,
+      "lowLightVision": false,
+      "seeInvisibility": false,
+      "seeInDarkness": false
+    },
+    "contextNotes": [],
+    "links": {
+      "children": [],
+      "classAssociations": [],
+      "supplements": []
+    },
+    "tag": "hiveMother",
+    "armorProf": [],
+    "weaponProf": [],
+    "languages": [],
+    "flags": {
+      "boolean": {},
+      "dictionary": {}
+    },
+    "scriptCalls": [],
+    "subType": "racial",
+    "level": 1,
+    "hd": 8,
+    "hp": 1,
+    "bab": "med",
+    "skillsPerLevel": 0,
+    "savingThrows": {
+      "fort": {
+        "value": "high"
+      },
+      "ref": {
+        "value": "custom",
+        "custom": "4"
+      },
+      "will": {
+        "value": "custom",
+        "custom": "2"
+      }
+    },
+    "fc": {
+      "hp": {
+        "value": 0
+      },
+      "skill": {
+        "value": 0
+      },
+      "alt": {
+        "value": 0,
+        "notes": ""
+      }
+    },
+    "wealth": "",
+    "alignment": "",
+    "classSkills": {
+      "acr": false,
+      "apr": false,
+      "art": false,
+      "blf": false,
+      "ckc": false,
+      "clm": false,
+      "crf": false,
+      "dip": false,
+      "dev": false,
+      "dis": false,
+      "esc": false,
+      "fly": false,
+      "fui": false,
+      "gnj": false,
+      "han": false,
+      "hea": false,
+      "int": false,
+      "kar": false,
+      "kdu": false,
+      "ken": false,
+      "kge": false,
+      "khi": false,
+      "klo": false,
+      "kna": false,
+      "kno": false,
+      "kpl": false,
+      "kre": false,
+      "lin": false,
+      "lor": false,
+      "nin": false,
+      "per": false,
+      "prf": false,
+      "pro": false,
+      "rid": false,
+      "sen": false,
+      "slt": false,
+      "spl": false,
+      "ste": false,
+      "sur": false,
+      "swm": false,
+      "tai": false,
+      "umd": false
+    },
+    "customHD": "",
+    "casting": {
+      "type": ""
+    }
+  },
+  "type": "class",
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0,
+    "mIZLV3aRVXSMGsYi": 3
+  },
+  "_id": "HiveMotherRacial",
+  "folder": null,
+  "sort": 0,
+  "_key": "!items!HiveMotherRacial"
+}
