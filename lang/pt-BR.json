@@ -287,6 +287,10 @@
         "Name": "Compêndios de Buff Customizados",
         "Hint": "IDs de compêndio separados por vírgula para pesquisar além de naruto-d20.technique-buffs (ex: meu-modulo.buffs-extras)."
       },
+      "IncludeWorldBuffs": {
+        "Name": "Buscar Buffs nos Itens do Mundo",
+        "Hint": "Também busca itens de buff do mundo ao aplicar buffs de técnicas. Resultados de compêndios têm prioridade."
+      },
       "EnforceLearning": {
         "Name": "Exigir Aprendizado de Técnicas",
         "Hint": "Quando ativado, técnicas não aprendidas não podem ser executadas até serem aprendidas."

@@ -172,9 +172,11 @@ Feats` abrem.
    Resultado esperado: o buff existente e refrescado, nao duplicado.
 
 6. Teste um buff exato no pack `naruto-d20.technique-buffs`, um fallback
-   `Nome (...)`, um buff em `customBuffCompendia` e um world item.
-   Resultado esperado: a prioridade e pack do modulo, packs customizados e world
-   items; match exato vence variantes.
+   `Nome (...)` e um buff em `customBuffCompendia`. Teste também um buff que
+   existe apenas nos itens do mundo, primeiro com a opção de busca no mundo
+   desmarcada e depois marcada.
+   Resultado esperado: o buff do mundo só é encontrado com a opção marcada;
+   resultados dos compêndios têm prioridade sobre itens do mundo.
 
 7. Avance turnos ate expirar um buff criado pela automacao.
    Resultado esperado: o buff expirado e removido da ficha quando a expiracao

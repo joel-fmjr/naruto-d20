@@ -76,6 +76,15 @@ export function registerInitHook() {
       hint: "NarutoD20.Settings.CustomBuffCompendia.Hint",
     });
 
+    game.settings.register(MODULE_ID, "includeWorldBuffs", {
+      scope: "world",
+      config: true,
+      type: Boolean,
+      default: false,
+      name: "NarutoD20.Settings.IncludeWorldBuffs.Name",
+      hint: "NarutoD20.Settings.IncludeWorldBuffs.Hint",
+    });
+
     game.settings.register(MODULE_ID, "enforceLearning", {
       scope: "world",
       config: true,
