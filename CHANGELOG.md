@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.5.0 - 2026-12-19
+
+- Added **defensive Perform checks** (#236): techniques describing defensive maneuvers or avoiding attacks roll their discipline skill with the mastery bonus, including when the usual Perform check is automatic.
+- Restored **technique prerequisites** (#237): 455 descriptions now include missing requirements and 350 unambiguous technique and feat links were added, including mastery requirements. Sync existing actor techniques to receive updated links. Alternative requirements, skill ranks and abilities still need manual verification.
+- Added **optional world buff search** (#233): automatic technique buffs can include world items when enabled in settings; the option is disabled by default.
+- Fixed **training costs and duration** (#234): learning and mastery chakra costs round down, and training days are shown alongside blocks.
+- Updated **Denjiba Totsugeki** (#235): it is now rank 7, requires Ryuutsuki and uses the base technique's charge attack; its third-step movement text and icon were also updated.
+
 ## v2.4.1 - 2026-12-19
 
 - Added **technique learning prerequisites** (#231): learning is blocked when linked techniques or feats are missing or required mastery has not been reached. A GM can override prerequisites for an individual character's technique.
