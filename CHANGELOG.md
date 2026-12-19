@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.5.1 - 2026-12-19
+
+- Fixed **Speed and Strength Rank prerequisites** (#239): 28 techniques, including Kensoku: Iaiken and successive rank training techniques, now link to the required rank technique. A learned rank satisfies the link without an active buff. Sync existing actor techniques to receive the links; a GM can override the prerequisite when the rank comes from another source.
+
 ## v2.5.0 - 2026-12-19
 
 - Added **defensive Perform checks** (#236): techniques describing defensive maneuvers or avoiding attacks roll their discipline skill with the mastery bonus, including when the usual Perform check is automatic.
