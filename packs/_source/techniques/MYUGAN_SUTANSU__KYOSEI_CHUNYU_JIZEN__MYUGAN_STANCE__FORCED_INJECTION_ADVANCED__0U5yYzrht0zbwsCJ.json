@@ -84,7 +84,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "e246fb1f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.9lvaCyD4ONQRRI4M",
+          "name": "MYUGAN SUTANSU: KYOSEI CHUNYU (MYUGAN STANCE: FORCED INJECTION)",
+          "img": "systems/pf1/icons/skills/weapon_16.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

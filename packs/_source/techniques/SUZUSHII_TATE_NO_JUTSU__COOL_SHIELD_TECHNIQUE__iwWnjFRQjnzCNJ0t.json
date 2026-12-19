@@ -72,7 +72,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "7e4d3e06",
+          "uuid": "Compendium.naruto-d20.techniques.Item.WtvuvDBf4POJv2YR",
+          "name": "RYOKUJUN NO JUTSU (ENERGY SHIELD TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/enchant-royal-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

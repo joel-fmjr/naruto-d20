@@ -92,7 +92,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0efd616e",
+          "uuid": "Compendium.naruto-d20.techniques.Item.xGam9HBEbb0zYsu7",
+          "name": "WATOJUTSU: CHOUTEN TOU SEI (WATOJUTSU: MORNING SKY SWORD RUSH)",
+          "img": "systems/pf1/icons/skills/weapon_08.jpg",
+          "minimumMastery": 3
+        },
+        {
+          "_id": "b5bf603d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.aUbfWYnKDyIzC8lp",
+          "name": "SARUTOBI NO JUTSU (FLYING MONKEY TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

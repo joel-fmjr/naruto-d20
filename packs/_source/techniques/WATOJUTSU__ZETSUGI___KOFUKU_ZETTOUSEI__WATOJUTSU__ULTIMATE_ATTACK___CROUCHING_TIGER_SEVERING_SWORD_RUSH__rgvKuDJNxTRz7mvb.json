@@ -80,7 +80,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0999dd0f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.9mJ0CmTR9gp3Cn1b",
+          "name": "WATOJUTSU: SENRAN TOU SEI (WATOJUTSU -THUNDERING HAMMER SWORD STRIKE)",
+          "img": "systems/pf1/icons/skills/weapon_07.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

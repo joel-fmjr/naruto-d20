@@ -76,7 +76,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "d23895f1",
+          "uuid": "Compendium.naruto-d20.techniques.Item.qMeEssafnHzsx1ux",
+          "name": "SHOTON: KESSHO GOKAKURO (CRYSTAL RELEASE: CRYSTAL PENTAGONAL PRISON)",
+          "img": "systems/pf1/icons/spells/vines-jade-2.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

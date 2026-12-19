@@ -73,7 +73,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0bb7b29a",
+          "uuid": "Compendium.naruto-d20.feats.Item.gySKEWgscCqamIIK",
+          "name": "MELEE MASTERY",
+          "img": "icons/skills/melee/blade-tips-triple-bent-white.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

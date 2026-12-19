@@ -73,7 +73,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "f494a8e6",
+          "uuid": "Compendium.naruto-d20.feats.Item.YGqw6giYm6a6qi2w",
+          "name": "BLOOD PACT (Shark)",
+          "img": "icons/creatures/fish/fish-shark-swimming.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "f36c9083",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GftGhlpU0eHBzEde",
+          "name": "KUCHIYOSE NO JUTSU (SUMMONING TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

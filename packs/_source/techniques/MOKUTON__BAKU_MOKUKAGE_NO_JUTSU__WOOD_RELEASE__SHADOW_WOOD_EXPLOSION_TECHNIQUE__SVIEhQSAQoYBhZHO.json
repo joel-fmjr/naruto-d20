@@ -90,7 +90,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "39a28a84",
+          "uuid": "Compendium.naruto-d20.techniques.Item.2PFJEpKtcovlS1Nz",
+          "name": "MOKUTON: JUKAI KOUTAN (WOOD RELEASE: BIRTH OF DENSE WOODLAND)",
+          "img": "systems/pf1/icons/spells/needles-fire-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

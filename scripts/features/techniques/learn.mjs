@@ -302,7 +302,14 @@ export async function findMissingPrerequisites(
         owned.flags?.core?.sourceId,
       ].filter(Boolean);
       if (origins.some((id) => identity.has(id))) return true;
-      // Older imported items may lack provenance. Never equate two distinct known sources.
+      // PF1e feats can be imported from different compendia under the same name.
+      if (
+        source?.type === "feat" &&
+        owned.name?.trim().toLowerCase() === source.name?.trim().toLowerCase()
+      ) {
+        return true;
+      }
+      // Older imported items may lack provenance; keep technique sources distinct.
       return (
         source &&
         !owned._stats?.compendiumSource &&

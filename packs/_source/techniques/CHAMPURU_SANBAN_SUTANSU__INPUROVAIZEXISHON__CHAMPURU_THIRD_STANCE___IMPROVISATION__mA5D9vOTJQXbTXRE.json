@@ -71,7 +71,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "186bdd00",
+          "uuid": "Compendium.naruto-d20.feats.Item.MukwYgM6Km8mGkCA",
+          "name": "Champuru",
+          "img": "icons/skills/melee/blade-tips-double-blue.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "04297f33",
+          "uuid": "Compendium.naruto-d20.feats.Item.I8uQQAeI62I8Kocu",
+          "name": "TAIJUTSU ADEPT",
+          "img": "icons/weapons/fist/claw-gauntlet-gray.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

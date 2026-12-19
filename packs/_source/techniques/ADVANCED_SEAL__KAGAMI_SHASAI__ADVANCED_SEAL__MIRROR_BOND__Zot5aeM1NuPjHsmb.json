@@ -79,7 +79,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "974aaf1a",
+          "uuid": "Compendium.naruto-d20.feats.Item.WUgkCCUuKyogIqgk",
+          "name": "Mirror Arts",
+          "img": "icons/magic/perception/eye-ringed-green.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

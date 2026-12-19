@@ -88,7 +88,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "298d5c3a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.i6cfTAiUuC5UWvVn",
+          "name": "KONGO FUSA (ADAMANTINE SEALING CHAINS)",
+          "img": "systems/pf1/icons/spells/runes-blue-1.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

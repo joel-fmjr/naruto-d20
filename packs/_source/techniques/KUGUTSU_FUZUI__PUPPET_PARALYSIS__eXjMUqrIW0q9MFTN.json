@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "5df2f9b0",
+          "uuid": "Compendium.naruto-d20.feats.Item.UO6yQyYIyc2uQmgk",
+          "name": "PUPPETEER INSIGHT",
+          "img": "icons/magic/control/buff-flight-wings-runes-blue-white.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

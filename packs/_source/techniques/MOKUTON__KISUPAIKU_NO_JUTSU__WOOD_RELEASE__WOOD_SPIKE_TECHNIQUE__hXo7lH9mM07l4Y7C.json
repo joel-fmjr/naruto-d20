@@ -84,7 +84,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "17cb53c9",
+          "uuid": "Compendium.naruto-d20.techniques.Item.5oJLUBUbFEYVb27J",
+          "name": "MOKUTON: KANTOKU NO JUTSU (WOOD RELEASE: CONTROL TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-fire-3.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -65,7 +65,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "05c89429",
+          "uuid": "Compendium.naruto-d20.feats.Item.AkeCCqycM8ywq8MK",
+          "name": "Track",
+          "img": "icons/creatures/abilities/paw-print-orange.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -79,7 +79,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "1a7c3db3",
+          "uuid": "Compendium.naruto-d20.techniques.Item.fdc7um020OYeJcuJ",
+          "name": "MEISAIGAKURE NO JUTSU (CONCEALING CAMOUFLAGE TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/rip-sky-3.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

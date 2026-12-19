@@ -87,7 +87,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a6334178",
+          "uuid": "Compendium.naruto-d20.techniques.Item.a6fWcAPXX1anD70t",
+          "name": "CHIDORI (THOUSAND BIRDS)",
+          "img": "systems/pf1/icons/spells/rock-royal-3.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

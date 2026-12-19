@@ -89,7 +89,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "ed54b0ae",
+          "uuid": "Compendium.naruto-d20.techniques.Item.ydKdAV3eQVZG03Gy",
+          "name": "SHOTON: ROKKAKU SHURIKEN (CRYSTAL: HEXAGONAL SHURIKEN)",
+          "img": "systems/pf1/icons/spells/fireball-sky-1.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

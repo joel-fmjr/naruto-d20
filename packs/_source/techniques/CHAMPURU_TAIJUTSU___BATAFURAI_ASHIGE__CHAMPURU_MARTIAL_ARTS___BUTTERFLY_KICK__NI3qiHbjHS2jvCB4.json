@@ -82,7 +82,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "371327ec",
+          "uuid": "Compendium.naruto-d20.feats.Item.MukwYgM6Km8mGkCA",
+          "name": "Champuru",
+          "img": "icons/skills/melee/blade-tips-double-blue.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

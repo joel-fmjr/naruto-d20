@@ -60,4 +60,22 @@ describe("technique prerequisites", () => {
     delete item.actor;
     assert.equal((await findMissingPrerequisites(item, { items: [] }, { resolve })).length, 1);
   });
+  it("recognizes an equivalent feat from a different compendium", async () => {
+    const feat = { uuid: "Compendium.naruto-d20.feats.Item.x", name: "Dodge", type: "feat" };
+    const actor = {
+      items: [
+        {
+          type: "feat",
+          name: "DODGE",
+          _stats: { compendiumSource: "Compendium.pf1.feats.Item.y" },
+        },
+      ],
+    };
+    assert.deepEqual(
+      await findMissingPrerequisites(target([{ uuid: feat.uuid }]), actor, {
+        resolve: async () => feat,
+      }),
+      [],
+    );
+  });
 });

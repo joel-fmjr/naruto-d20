@@ -96,7 +96,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "2565a122",
+          "uuid": "Compendium.naruto-d20.techniques.Item.WhCNl5LsETml2RUe",
+          "name": "RAIKIRI (LIGHTNING EDGE)",
+          "img": "systems/pf1/icons/spells/rock-royal-2.jpg",
+          "minimumMastery": 5
+        },
+        {
+          "_id": "0eb06132",
+          "uuid": "Compendium.naruto-d20.techniques.Item.skctJowLf9ifdtHl",
+          "name": "KAGE BUNSHIN NO JUTSU (SHADOW REPLICATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-eerie-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

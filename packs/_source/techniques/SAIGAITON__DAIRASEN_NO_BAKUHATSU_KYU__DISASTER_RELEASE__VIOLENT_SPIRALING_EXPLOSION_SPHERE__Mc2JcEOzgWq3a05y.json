@@ -104,7 +104,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "e8cd81ad",
+          "uuid": "Compendium.naruto-d20.techniques.Item.3L0NuE8cSAcGwpue",
+          "name": "RASENGAN (SPIRAL BLAST)",
+          "img": "systems/pf1/icons/spells/beam-eerie-3.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

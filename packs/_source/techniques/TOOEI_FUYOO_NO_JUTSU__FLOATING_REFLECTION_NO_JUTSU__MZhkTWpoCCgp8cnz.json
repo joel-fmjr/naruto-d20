@@ -69,7 +69,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "f16b4363",
+          "uuid": "Compendium.naruto-d20.feats.Item.WUgkCCUuKyogIqgk",
+          "name": "Mirror Arts",
+          "img": "icons/magic/perception/eye-ringed-green.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "c68e3145",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Zot5aeM1NuPjHsmb",
+          "name": "ADVANCED SEAL: KAGAMI SHASAI (ADVANCED SEAL: MIRROR BOND)",
+          "img": "systems/pf1/icons/spells/shielding-acid-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

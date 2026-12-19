@@ -71,7 +71,29 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "9cdecd6c",
+          "uuid": "Compendium.naruto-d20.feats.Item.eEiMSIuqsGm0qEsC",
+          "name": "SHADOW ARTS",
+          "img": "icons/creatures/unholy/demon-fanged-horned-yellow.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "11071bdc",
+          "uuid": "Compendium.naruto-d20.techniques.Item.tGhHWSmqArmGxfcK",
+          "name": "KAGE MANE NO JUTSU (SHADOW IMITATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-sky-3.jpg",
+          "minimumMastery": 5
+        },
+        {
+          "_id": "29567624",
+          "uuid": "Compendium.naruto-d20.techniques.Item.DviCxtMr5Nj1BVwW",
+          "name": "KAGE MANE YUSOU NO JUTSU (SHADOW IMITATION TRANSPORTATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/beam-orange-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

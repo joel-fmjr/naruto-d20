@@ -92,7 +92,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "f0855611",
+          "uuid": "Compendium.naruto-d20.feats.Item.4eiMu0UwYU0geEo0",
+          "name": "Combat Throw",
+          "img": "icons/weapons/fist/claw-hooked-grey.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

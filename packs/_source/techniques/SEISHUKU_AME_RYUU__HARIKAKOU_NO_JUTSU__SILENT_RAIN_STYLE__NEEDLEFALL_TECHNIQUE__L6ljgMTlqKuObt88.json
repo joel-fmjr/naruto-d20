@@ -102,7 +102,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "e7fd66b4",
+          "uuid": "Compendium.naruto-d20.techniques.Item.XfS2HQZgCVnpExLV",
+          "name": "SEISHUKU AME RYUU: MABOROSHI SENBON AME (SILENT RAIN STYLE: ILLUSIVE NEEDLE RAIN)",
+          "img": "systems/pf1/icons/spells/fire-arrows-sky-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

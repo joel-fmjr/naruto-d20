@@ -87,7 +87,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "bbc82602",
+          "uuid": "Compendium.naruto-d20.feats.Item.EoScsaEM8sGEeCYK",
+          "name": "RANGED MASTERY",
+          "img": "icons/skills/ranged/archery-bow-attack-yellow.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "e14cb14b",
+          "uuid": "Compendium.naruto-d20.feats.Item.eMOKwUG8eqK2gQwc",
+          "name": "Improved Trip",
+          "img": "systems/pf1/icons/feats/improved-trip.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

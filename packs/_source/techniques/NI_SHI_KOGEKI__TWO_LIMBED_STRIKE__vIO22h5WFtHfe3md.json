@@ -78,7 +78,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "f9eff26c",
+          "uuid": "Compendium.naruto-d20.techniques.Item.66vygzp8lmYUa242",
+          "name": "KENSUI TEASHI DACHI (DANGLING LIMBS STANCE)",
+          "img": "systems/pf1/icons/feats/blind-fight.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

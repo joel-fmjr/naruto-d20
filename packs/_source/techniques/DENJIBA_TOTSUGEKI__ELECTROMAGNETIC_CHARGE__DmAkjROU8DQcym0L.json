@@ -83,7 +83,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "5c56ddc3",
+          "uuid": "Compendium.naruto-d20.techniques.Item.NK0dR6CiP0N3sJRJ",
+          "name": "DENJIBA REIKI NO JUTSU (ELECTROMAGNETIC AURA TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/beam-blue-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },
