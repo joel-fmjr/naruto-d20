@@ -91,6 +91,13 @@
           "name": "KENJUTSU: IAIDO (SWORD ART: IAIDO)",
           "img": "systems/pf1/icons/feats/improved-disarm.png",
           "minimumMastery": 3
+        },
+        {
+          "_id": "4bd7b394",
+          "uuid": "Compendium.naruto-d20.techniques.Item.T8XcfdviCklzMsnb",
+          "name": "NIDAN KOUSOKU (RANK TWO SPEED)",
+          "img": "systems/pf1/icons/feats/persuasive.jpg",
+          "minimumMastery": 0
         }
       ],
       "supplements": [],

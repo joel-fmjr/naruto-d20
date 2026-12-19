@@ -82,6 +82,13 @@
           "name": "VILE TECHNIQUE",
           "img": "icons/magic/unholy/beam-impact-purple.webp",
           "minimumMastery": 0
+        },
+        {
+          "_id": "7bb63fc8",
+          "uuid": "Compendium.naruto-d20.techniques.Item.7fzducOMNE63HYKB",
+          "name": "SHODAN JOURYOKU (RANK ONE STRENGTH)",
+          "img": "systems/pf1/icons/feats/endurance.png",
+          "minimumMastery": 0
         }
       ],
       "supplements": [],

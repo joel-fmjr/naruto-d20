@@ -78,6 +78,13 @@
           "name": "RYU SOU SEN (DOUBLE DRAGON FLASH)",
           "img": "systems/pf1/icons/skills/weapon_14.jpg",
           "minimumMastery": 2
+        },
+        {
+          "_id": "f5663592",
+          "uuid": "Compendium.naruto-d20.techniques.Item.TRCgxJOvq2Kk8cDI",
+          "name": "SHODAN KOUSOKU (RANK ONE SPEED)",
+          "img": "systems/pf1/icons/feats/improved-initiative.jpg",
+          "minimumMastery": 0
         }
       ],
       "supplements": [],

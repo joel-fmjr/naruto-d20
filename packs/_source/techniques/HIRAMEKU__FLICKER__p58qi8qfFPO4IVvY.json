@@ -83,6 +83,13 @@
           "name": "SHUNPO (FLASH STEP)",
           "img": "systems/pf1/icons/spells/slice-sky-1.jpg",
           "minimumMastery": 0
+        },
+        {
+          "_id": "7b1ddb08",
+          "uuid": "Compendium.naruto-d20.techniques.Item.rO5N1fZdtz9vM1M7",
+          "name": "YONDAN KOUSOKU (RANK FOUR SPEED)",
+          "img": "systems/pf1/icons/feats/skill-focus.jpg",
+          "minimumMastery": 0
         }
       ],
       "supplements": [],

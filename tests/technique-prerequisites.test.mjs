@@ -1,5 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { findMissingPrerequisites } from "../scripts/features/techniques/learn.mjs";
 
 const source = { uuid: "Compendium.test.Item.base", name: "Base", type: "naruto-d20.technique" };
@@ -75,6 +76,33 @@ describe("technique prerequisites", () => {
       await findMissingPrerequisites(target([{ uuid: feat.uuid }]), actor, {
         resolve: async () => feat,
       }),
+      [],
+    );
+  });
+
+  it("requires the learned rank technique for Iaiken without requiring an active buff", async () => {
+    const readTechnique = (filename) =>
+      JSON.parse(readFileSync(new URL(`../packs/_source/techniques/${filename}`, import.meta.url)));
+    const iaiken = readTechnique(
+      "KENSOKU__IAIKEN__SWIFT_FISTS__UNDODGEABLE_FIST__v0wUbdZtIDsUBXdA.json",
+    );
+    const rank = readTechnique("SHODAN_KOUSOKU__RANK_ONE_SPEED__TRCgxJOvq2Kk8cDI.json");
+    const uuid = `Compendium.naruto-d20.techniques.Item.${rank._id}`;
+    assert.equal(iaiken.system.links.prerequisites[0]?.uuid, uuid);
+    const resolveRank = async (value) => (value === uuid ? { ...rank, uuid } : null);
+    const actorRank = {
+      ...rank,
+      _stats: { compendiumSource: uuid },
+      system: { ...rank.system, learning: { learned: false } },
+    };
+    assert.equal(
+      (await findMissingPrerequisites(iaiken, { items: [actorRank] }, { resolve: resolveRank }))
+        .length,
+      1,
+    );
+    actorRank.system.learning.learned = true;
+    assert.deepEqual(
+      await findMissingPrerequisites(iaiken, { items: [actorRank] }, { resolve: resolveRank }),
       [],
     );
   });

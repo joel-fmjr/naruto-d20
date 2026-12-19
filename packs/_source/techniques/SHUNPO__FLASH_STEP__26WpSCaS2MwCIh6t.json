@@ -76,6 +76,13 @@
           "name": "SHUNDOU (INSTANT DISPLACEMENT)",
           "img": "systems/pf1/icons/spells/rip-acid-2.jpg",
           "minimumMastery": 2
+        },
+        {
+          "_id": "a427dffb",
+          "uuid": "Compendium.naruto-d20.techniques.Item.T8XcfdviCklzMsnb",
+          "name": "NIDAN KOUSOKU (RANK TWO SPEED)",
+          "img": "systems/pf1/icons/feats/persuasive.jpg",
+          "minimumMastery": 0
         }
       ],
       "supplements": [],

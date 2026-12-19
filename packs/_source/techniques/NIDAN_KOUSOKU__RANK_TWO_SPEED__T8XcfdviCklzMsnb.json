@@ -63,7 +63,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "79a70786",
+          "uuid": "Compendium.naruto-d20.techniques.Item.TRCgxJOvq2Kk8cDI",
+          "name": "SHODAN KOUSOKU (RANK ONE SPEED)",
+          "img": "systems/pf1/icons/feats/improved-initiative.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

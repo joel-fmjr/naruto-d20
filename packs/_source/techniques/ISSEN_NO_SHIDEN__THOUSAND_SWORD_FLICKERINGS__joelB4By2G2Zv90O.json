@@ -81,6 +81,13 @@
           "name": "SHIDEN (SWORD FLICKER)",
           "img": "systems/pf1/icons/skills/weapon_14.jpg",
           "minimumMastery": 0
+        },
+        {
+          "_id": "102009f1",
+          "uuid": "Compendium.naruto-d20.techniques.Item.rO5N1fZdtz9vM1M7",
+          "name": "YONDAN KOUSOKU (RANK FOUR SPEED)",
+          "img": "systems/pf1/icons/feats/skill-focus.jpg",
+          "minimumMastery": 0
         }
       ],
       "supplements": [],
