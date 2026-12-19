@@ -372,6 +372,7 @@ export function buildLearningView(item, actor, mode = getTrainingMode()) {
     attemptsUsed,
     failureInsight,
     trainingBlocks,
+    trainingDays: trainingBlocks / 2,
     chakraSpent,
     lastTrainingAt,
     actionPointBonus: Number(learning.actionPointBonus ?? 0) || 0,

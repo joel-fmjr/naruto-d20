@@ -150,7 +150,7 @@
           {{/if}}
         {{/if}}
         {{#if learning.failureInsight}} &middot; +{{learning.failureInsight}} insight{{/if}}
-        {{#if learning.trainingBlocks}} &middot; {{learning.trainingBlocks}} training blocks{{/if}}
+        {{#if learning.trainingBlocks}} &middot; {{learning.trainingBlocks}} training blocks ({{learning.trainingDays}} {{localize "NarutoD20.ChakraTab.TrainingDays"}}){{/if}}
         {{#if learning.chakraSpent}} &middot; {{learning.chakraSpent}} training chakra{{/if}}
         {{#if learning.actionPointBonus}} &middot; ⚡ +{{learning.actionPointBonus}} AP{{/if}}
       </div>
@@ -197,7 +197,7 @@
         &middot; {{mastery.attemptsUsed}}/{{mastery.maxAttempts}} attempts
         {{/if}}
         {{#if mastery.failureInsight}} &middot; +{{mastery.failureInsight}} insight{{/if}}
-        {{#if mastery.trainingBlocks}} &middot; {{mastery.trainingBlocks}} training blocks{{/if}}
+        {{#if mastery.trainingBlocks}} &middot; {{mastery.trainingBlocks}} training blocks ({{mastery.trainingDays}} {{localize "NarutoD20.ChakraTab.TrainingDays"}}){{/if}}
         {{#if mastery.chakraSpent}} &middot; {{mastery.chakraSpent}} training chakra{{/if}}
         {{#if mastery.actionPointBonus}} &middot; ⚡ +{{mastery.actionPointBonus}} AP{{/if}}
       </div>

@@ -76,6 +76,7 @@
       "Attempts": "attempts",
       "Insight": "insight",
       "TrainBlocks": "train blocks",
+      "TrainingDays": "days",
       "ChakraUnit": "chakra",
       "EmptyTechniques": "Drag & drop Technique items here to add them."
     },
