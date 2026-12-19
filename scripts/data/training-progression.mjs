@@ -102,7 +102,7 @@ export function minimumTrainingBlocksForRoll(rank, mode) {
 
 export function trainingChakraCost(actor, blocks) {
   const poolMax = Number(actor.flags?.[MODULE_ID]?.chakra?.pool?.max ?? 0) || 0;
-  return Math.max(0, Math.ceil(poolMax * 0.4 * blocks));
+  return Math.max(0, Math.floor(poolMax * 0.4 * blocks));
 }
 
 export function availableTrainingChakra(actor) {

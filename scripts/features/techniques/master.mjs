@@ -135,6 +135,7 @@ export function buildMasteryView(item, actor, mode = getTrainingMode()) {
     maxAttempts: getMaxAttempts(actor, skillKey),
     failureInsight: Number(ml.failureInsight ?? 0) || 0,
     trainingBlocks: Number(ml.trainingBlocks ?? 0) || 0,
+    trainingDays: (Number(ml.trainingBlocks ?? 0) || 0) / 2,
     chakraSpent: Number(ml.chakraSpent ?? 0) || 0,
     actionPointBonus: Number(ml.actionPointBonus ?? 0) || 0,
     learnDC: getMasteryLearnDC(item),
