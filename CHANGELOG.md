@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.4.1 - 2026-12-19
+
+- Added **technique learning prerequisites** (#231): learning is blocked when linked techniques or feats are missing or required mastery has not been reached. A GM can override prerequisites for an individual character's technique.
+- Added prerequisite links to 121 compendium techniques (#231). Sync existing actor techniques to receive the updated links. Skill ranks, abilities, and group requirements still need manual verification.
+
 ## v2.4.0 - 2026-12-18
 
 - Added **Symbiotic Swarms compendium** (#229): import the seven symbiotic swarm types and Hive Mother, with artwork, swarm attacks, Dokumushi poison actions and a Reflex save reminder.
