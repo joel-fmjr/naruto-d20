@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You gain the Strength Rank 1 extraordinary ability. While learning this technique, you take 1 damage per level each day, which heals after 8 hours of rest.</p>\n\n\n\n",
+      "value": "<p>You gain the Strength Rank 1 extraordinary ability. While learning this technique, you take 1 damage per level each day, which heals after 8 hours of rest.</p>\n<hr><p><b>Requires:</b> Demonic subtype and Vile Technique (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -67,7 +67,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "cc228d5d",
+          "uuid": "Compendium.naruto-d20.feats.Item.mA00yOYWUcSCIkYo",
+          "name": "VILE TECHNIQUE",
+          "img": "icons/magic/unholy/beam-impact-purple.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You gain the benefits from the Tourouken stance. Your unarmed attacks deal lethal slashing damage, and their attack rolls are modified by Dexterity.</p>\n\n\n\n",
+      "value": "<p>You gain the benefits from the Tourouken stance. Your unarmed attacks deal lethal slashing damage, and their attack rolls are modified by Dexterity.</p>\n<hr><p><b>Requires:</b> Tourouken (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "c869c3cb",
+          "uuid": "Compendium.naruto-d20.techniques.Item.WWRDaVG0S5ENodHM",
+          "name": "TOUROUKEN (PRAYING MANTIS STYLE)",
+          "img": "systems/pf1/icons/feats/cleave.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

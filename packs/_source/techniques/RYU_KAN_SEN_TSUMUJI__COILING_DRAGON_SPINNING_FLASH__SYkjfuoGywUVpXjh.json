@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>While based on Ryu Kan Sen, this technique is not a counter-attack, but simply a powerful offensive attack. If you are moving at a Speed Rank lower than 2, you take a -5 penalty to meet the Perform Requirements per Speed Rank you are below 2. You initiate a basic charge attack, but when you reach the target you spin rapidly and make a Kenjutsu: Iaido attack (with any charge bonuses), which deals 1d6 additional damage per 3 levels (maximum 4d6). In addition, if the target is hit it will be thrown upward 1d4 x 5 ft.<br><br>You cannot deal non-lethal damage with this technique.</p>\n\n\n<p><b>Mastery:</b> The second, fourth and fifth steps grant a +1, +2 and +3 bonus (respectively) to the attack roll made for this technique.</p>\n",
+      "value": "<p>While based on Ryu Kan Sen, this technique is not a counter-attack, but simply a powerful offensive attack. If you are moving at a Speed Rank lower than 2, you take a -5 penalty to meet the Perform Requirements per Speed Rank you are below 2. You initiate a basic charge attack, but when you reach the target you spin rapidly and make a Kenjutsu: Iaido attack (with any charge bonuses), which deals 1d6 additional damage per 3 levels (maximum 4d6). In addition, if the target is hit it will be thrown upward 1d4 x 5 ft.<br><br>You cannot deal non-lethal damage with this technique.</p>\n\n\n<p><b>Mastery:</b> The second, fourth and fifth steps grant a +1, +2 and +3 bonus (respectively) to the attack roll made for this technique.</p>\n<hr><p><b>Requires:</b> Speed Rank 2 (a), Ryu Kan Sen (3) and Kenjutsu: Iaido (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -77,7 +77,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "8bd9c397",
+          "uuid": "Compendium.naruto-d20.techniques.Item.QD2NDZ2G24WJBYE8",
+          "name": "RYU KAN SEN (COILING DRAGON FLASH)",
+          "img": "systems/pf1/icons/skills/weapon_17.jpg",
+          "minimumMastery": 3
+        },
+        {
+          "_id": "281a1dcf",
+          "uuid": "Compendium.naruto-d20.techniques.Item.vKWzQMFfyl2kIBWR",
+          "name": "KENJUTSU: IAIDO (SWORD ART: IAIDO)",
+          "img": "systems/pf1/icons/feats/improved-disarm.png",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

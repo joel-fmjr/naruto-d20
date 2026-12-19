@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You disappear in a flash of yellow Chakra and instantly appear in a square adjacent to a creature of your choice that is carrying your Shikei no In. When you arrive, you can make a hide check as a free action to attempt to remain undetected.</p>\n\n\n\n",
+      "value": "<p>You disappear in a flash of yellow Chakra and instantly appear in a square adjacent to a creature of your choice that is carrying your Shikei no In. When you arrive, you can make a hide check as a free action to attempt to remain undetected.</p>\n<hr><p><b>Requires:</b> Chakra Control 24 ranks, Ninjutsu 24 ranks, Shikei no In (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "f01bd58f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.KfYMzdZIZPwdcbnE",
+          "name": "SHIKEI NO IN (CAPITAL PUNISHMENT SEAL)",
+          "img": "systems/pf1/icons/spells/link-eerie-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

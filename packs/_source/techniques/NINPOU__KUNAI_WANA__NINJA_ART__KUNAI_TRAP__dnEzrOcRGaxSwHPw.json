@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You set a Kunai Shower trap (see p400) in the target square, as long as there is something nearby to anchor the trap to. The perform time is reduced by 1 minute for every 3 points by which you beat the Perform Requirements (minimum 1 minute).<br><br>If you fail to meet the Perform Requirements, you will install the trap, but the trap will not function (you won't notice that the trap is faulty).</p>\n\n\n\n",
+      "value": "<p>You set a Kunai Shower trap (see p400) in the target square, as long as there is something nearby to anchor the trap to. The perform time is reduced by 1 minute for every 3 points by which you beat the Perform Requirements (minimum 1 minute).<br><br>If you fail to meet the Perform Requirements, you will install the trap, but the trap will not function (you won't notice that the trap is faulty).</p>\n<hr><p><b>Requires:</b> Knowledge (Ninja Lore) or Craft (Mechanical) 6 Ranks and Ninpou: Kunai Shouwana (t)</p>\n",
       "summary": "",
       "instructions": ""
     },

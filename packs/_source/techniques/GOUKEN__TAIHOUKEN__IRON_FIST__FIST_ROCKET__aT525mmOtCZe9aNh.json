@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Make a single unarmed attack against the target, which deals 1d6 bonus damage per 3 levels (maximum 3d6). If the attack hits, the target is knocked back 10 ft (Fortitude negates). You suffer a -4 penalty to Learn checks when learning this technique if you do not have the Gouken feat.</p>\n\n\n\n",
+      "value": "<p>Make a single unarmed attack against the target, which deals 1d6 bonus damage per 3 levels (maximum 3d6). If the attack hits, the target is knocked back 10 ft (Fortitude negates). You suffer a -4 penalty to Learn checks when learning this technique if you do not have the Gouken feat.</p>\n<hr><p><b>Requires:</b> Iwakuzu Taigeki (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -81,7 +81,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "325f1a36",
+          "uuid": "Compendium.naruto-d20.techniques.Item.mdvuFz6beo3PHYUG",
+          "name": "IWAKUZU TAIGEKI (ROCK-SHATTERING STRIKE)",
+          "img": "systems/pf1/icons/skills/weapon_18.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

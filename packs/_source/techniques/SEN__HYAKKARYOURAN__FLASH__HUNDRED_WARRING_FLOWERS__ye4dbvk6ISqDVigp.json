@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You swing your Chakra-infused blade in a downward motion, creating a blast of wind carrying your Chakra, which takes the shape of numerous cherry blossom petals. Once it arrives at its destination, it turns into a whirlwind that slashes everything within.<br><br>Make a melee attack against each creature in the area, which deals 3d6+3 slashing damage on hit. Any creature in the area (even if missed) is also blown upward 5 ft per two levels (Fortitude negates), and will begin to fall until their initiative count (even if they do not get a turn).</p>\n\n\n\n",
+      "value": "<p>You swing your Chakra-infused blade in a downward motion, creating a blast of wind carrying your Chakra, which takes the shape of numerous cherry blossom petals. Once it arrives at its destination, it turns into a whirlwind that slashes everything within.<br><br>Make a melee attack against each creature in the area, which deals 3d6+3 slashing damage on hit. Any creature in the area (even if missed) is also blown upward 5 ft per two levels (Fortitude negates), and will begin to fall until their initiative count (even if they do not get a turn).</p>\n<hr><p><b>Requires:</b> Taijutsu 12 ranks and any 4 Shinmei Ryu techniques</p>\n",
       "summary": "",
       "instructions": ""
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>As Ishimaru Ryu: Nidan Dachi. You gain a +4 bonus to attack rolls made to confirm critical hits with unarmed attacks.</p>\n\n\n\n",
+      "value": "<p>As Ishimaru Ryu: Nidan Dachi. You gain a +4 bonus to attack rolls made to confirm critical hits with unarmed attacks.</p>\n<hr><p><b>Requires:</b> Ishimaru Ryu: Shodan Dachi (3) and Ishimary Ryu: Nidan Dachi (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "abd50efe",
+          "uuid": "Compendium.naruto-d20.techniques.Item.JrnkXzhTc9Lon2Lt",
+          "name": "ISHIMARU RYU: SHODAN DACHI (ISHIMARY STYLE: FIRST STANCE)",
+          "img": "systems/pf1/icons/feats/shatter-defenses.jpg",
+          "minimumMastery": 3
+        },
+        {
+          "_id": "0da52c8d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.xvtN1Xnve6rI8Hic",
+          "name": "ISHIMARU RYU: NIDAN DACHI (ISHIMARU STYLE: SECOND STANCE)",
+          "img": "systems/pf1/icons/feats/greater-trip.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

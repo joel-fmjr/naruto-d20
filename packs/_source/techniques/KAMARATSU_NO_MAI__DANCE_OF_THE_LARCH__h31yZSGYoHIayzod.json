@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You draw out the bones in your body, forming a protective but deadly armor. You gain a +3 natural armor bonus to Defense, and any creature attacking you with a natural weapon, or a held weapon of Small size or smaller, takes 1d4 piercing damage even if it misses. Your unarmed attacks deal damage as though they were claw attacks of a creature one size larger than you.Once every three rounds, you can spend a full-round action to spin wildly, making an attack at your highest attack bonus against all adjacent opponents.</p>\n\n\n\n",
+      "value": "<p>You draw out the bones in your body, forming a protective but deadly armor. You gain a +3 natural armor bonus to Defense, and any creature attacking you with a natural weapon, or a held weapon of Small size or smaller, takes 1d4 piercing damage even if it misses. Your unarmed attacks deal damage as though they were claw attacks of a creature one size larger than you.Once every three rounds, you can spend a full-round action to spin wildly, making an attack at your highest attack bonus against all adjacent opponents.</p>\n<hr><p><b>Requires:</b> Bone Weapon (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

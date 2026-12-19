@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Gathering Chakra in your feet, you gain a +20 bonus to Jump checks.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to perform this technique as a Swift action instead.</p>\n",
+      "value": "<p>Gathering Chakra in your feet, you gain a +20 bonus to Jump checks.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to perform this technique as a Swift action instead.</p>\n<hr><p><b>Requires:</b> Chouyaku no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -67,7 +67,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "47e49146",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GMxiaCf1FS1iVglM",
+          "name": "CHOUYAKU NO JUTSU (JUMP TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/heal-jade-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

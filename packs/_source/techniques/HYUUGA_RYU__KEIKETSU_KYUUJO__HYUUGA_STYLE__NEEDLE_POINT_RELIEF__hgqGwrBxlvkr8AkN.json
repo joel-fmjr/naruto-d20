@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You release a specific pressure point on the target, granting them a +2 bonus to Chakra Control checks and increasing their natural Chakra recovery rate by 50% if it chooses to rest. This technique cannot be used on yourself.</p>\n\n\n\n",
+      "value": "<p>You release a specific pressure point on the target, granting them a +2 bonus to Chakra Control checks and increasing their natural Chakra recovery rate by 50% if it chooses to rest. This technique cannot be used on yourself.</p>\n<hr><p><b>Requires:</b> Byakugan (a) and Hyuuga Ryu: Jyuuken - Shodan Dachi (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -78,7 +78,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "019bc52d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.oPYVEpunzFDHck1d",
+          "name": "HYUUGA RYU: JYUUKEN - SHODAN DACHI (HYUUGA STYLE: GENTLE FIST - FIRST STANCE)",
+          "img": "systems/pf1/icons/skills/weapon_17.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You increase your effective size category by 1 for the purposes of determining your bull rush, grapple, overrun and trip check bonuses.<br><br>Instant Action: The technique requires you to spend 2 Kairiki charges, and you also gain a +4 bonus to Strength checks made to break bonds or barriers such as doors or walls per charge spent.<br><br>Attack Action: You make an unarmed melee attack against a creature or object. You can spend 2 Kairiki charges to deal 1d6 additional damage against the creature and force it to make a save to avoid being pushed back 1d4x5 ft. Against an inanimate object, the additional damage is 1d10, and the attack ignores all hardness, but does not push back the target.<br><br>You gain 1 Kairiki charge per round, and the effective size category increase also applies to your carrying capacity and your ability to wield weapons. The bonuses granted by this technique do not stack with those granted by active Strength Ranks.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Kairiki charge to improve your carrying capacity by 50%, and/or spend 2 charges to increase your effective size category by another 1, which increases the damage and pushback by 1 die when using the technique as an attack action.</p>\n<p><b>Mastery:</b> The fifth step reduces the cost for the Attack action version to 1 strength charge per additional die of damage (and pushback).</p>\n",
+      "value": "<p>You increase your effective size category by 1 for the purposes of determining your bull rush, grapple, overrun and trip check bonuses.<br><br>Instant Action: The technique requires you to spend 2 Kairiki charges, and you also gain a +4 bonus to Strength checks made to break bonds or barriers such as doors or walls per charge spent.<br><br>Attack Action: You make an unarmed melee attack against a creature or object. You can spend 2 Kairiki charges to deal 1d6 additional damage against the creature and force it to make a save to avoid being pushed back 1d4x5 ft. Against an inanimate object, the additional damage is 1d10, and the attack ignores all hardness, but does not push back the target.<br><br>You gain 1 Kairiki charge per round, and the effective size category increase also applies to your carrying capacity and your ability to wield weapons. The bonuses granted by this technique do not stack with those granted by active Strength Ranks.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Kairiki charge to improve your carrying capacity by 50%, and/or spend 2 charges to increase your effective size category by another 1, which increases the damage and pushback by 1 die when using the technique as an attack action.</p>\n<p><b>Mastery:</b> The fifth step reduces the cost for the Attack action version to 1 strength charge per additional die of damage (and pushback).</p>\n<hr><p><b>Requires:</b> Chakra Control 18 ranks, Power Attack (f) and Kairiki (5)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -78,7 +78,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "d7d31abc",
+          "uuid": "Compendium.naruto-d20.feats.Item.KEGcsQcMQYOK08Ic",
+          "name": "Power Attack",
+          "img": "systems/pf1/icons/feats/power-attack.jpg",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "02f9435d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.XJiiqR8hiMz7OaBu",
+          "name": "KAIRIKI (SUPERHUMAN STRENGTH)",
+          "img": "systems/pf1/icons/spells/protect-blue-3.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

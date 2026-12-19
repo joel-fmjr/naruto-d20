@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You dig your hands into an earthen surface beneath your feet, regardless of how hard it is, and channel immense Chakra into it to raise a massive stalagmite in the target area, dealing 5d10 earth damage and 5d10 piercing damage. Non-flying creatures caught in the area must make a secondary Reflex save to avoid being knocked upwards 1d10x5 ft.<br><br>The stalagmite is a stone pillar that remains for 10 minutes per level, and can be dismissed as a move action.</p>\n\n\n\n",
+      "value": "<p>You dig your hands into an earthen surface beneath your feet, regardless of how hard it is, and channel immense Chakra into it to raise a massive stalagmite in the target area, dealing 5d10 earth damage and 5d10 piercing damage. Non-flying creatures caught in the area must make a secondary Reflex save to avoid being knocked upwards 1d10x5 ft.<br><br>The stalagmite is a stone pillar that remains for 10 minutes per level, and can be dismissed as a move action.</p>\n<hr><p><b>Requires:</b> Chakra Pool 70 and Chakra Control 17 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

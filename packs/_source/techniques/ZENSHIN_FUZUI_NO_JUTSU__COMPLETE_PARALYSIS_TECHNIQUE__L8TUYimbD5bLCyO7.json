@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The target is completely @Condition[paralyzed]{paralyzed}. This technique immediately ends once the target has taken 1 damage per level or more.</p>\n\n\n\n",
+      "value": "<p>The target is completely @Condition[paralyzed]{paralyzed}. This technique immediately ends once the target has taken 1 damage per level or more.</p>\n<hr><p><b>Requires:</b> Chakra Control 12 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

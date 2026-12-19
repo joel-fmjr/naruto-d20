@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The subject is overcome with uncontrollable, violent thoughts and attacks the nearest creature to the best of its ability. If the subject is damaged or attacked by a creature, that creature becomes the focus of its rage, and the subject attacks it to the best of its ability. The subject does not make attacks of opportunity against any creature it is not currently attacking.</p>\n\n\n<p><b>Mastery:</b> The first and third steps increase the duration by 1 round.<br><br>The fifth step allows you to select a secondary target within 15 ft of the first, which is also affected by this technique, though only for a single round.</p>\n",
+      "value": "<p>The subject is overcome with uncontrollable, violent thoughts and attacks the nearest creature to the best of its ability. If the subject is damaged or attacked by a creature, that creature becomes the focus of its rage, and the subject attacks it to the best of its ability. The subject does not make attacks of opportunity against any creature it is not currently attacking.</p>\n\n\n<p><b>Mastery:</b> The first and third steps increase the duration by 1 round.<br><br>The fifth step allows you to select a secondary target within 15 ft of the first, which is also affected by this technique, though only for a single round.</p>\n<hr><p><b>Requires:</b> Genjutsu 10 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

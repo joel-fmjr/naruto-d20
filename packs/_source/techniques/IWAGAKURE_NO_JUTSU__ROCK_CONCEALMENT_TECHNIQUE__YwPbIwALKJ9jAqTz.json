@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You camouflage yourself near an amount of dirt, rock or stone that can cover your size, gaining a +10 bonus to Hide checks and becoming able to Hide while being observed for as long as you remain immobile. Creatures who can See (Through) Chakra gain a +5 bonus to Spot checks against you while you hide like this.<br><br>You can partially merge with any rock or stone formation that can physically contain your body to gain DR 5/-. You must maintain direct contact to the surface you use to hide in and/or merge with. If you lose direct contact, the technique ends.</p>\n\n\n\n",
+      "value": "<p>You camouflage yourself near an amount of dirt, rock or stone that can cover your size, gaining a +10 bonus to Hide checks and becoming able to Hide while being observed for as long as you remain immobile. Creatures who can See (Through) Chakra gain a +5 bonus to Spot checks against you while you hide like this.<br><br>You can partially merge with any rock or stone formation that can physically contain your body to gain DR 5/-. You must maintain direct contact to the surface you use to hide in and/or merge with. If you lose direct contact, the technique ends.</p>\n<hr><p><b>Requires:</b> Kakureimino no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "7f455154",
+          "uuid": "Compendium.naruto-d20.techniques.Item.HPDod81Vs2T7RBPD",
+          "name": "KAKUREIMINO NO JUTSU (MYTHICAL INVISIBILITY CLOAKING TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/beam-orange-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

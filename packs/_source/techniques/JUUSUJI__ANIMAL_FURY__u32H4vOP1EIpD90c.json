@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You make the subject focus on a single target it would normally attack and is within sight range of the subject. The subject attacks the creature its focused on to the best of its ability until knocked out or killed (or until the duration expires), gaining a +1 bonus to attack and damage rolls while doing so.</p>\n\n\n\n",
+      "value": "<p>You make the subject focus on a single target it would normally attack and is within sight range of the subject. The subject attacks the creature its focused on to the best of its ability until knocked out or killed (or until the duration expires), gaining a +1 bonus to attack and damage rolls while doing so.</p>\n<hr><p><b>Requires:</b> Mikan Seiha no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -78,7 +78,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "b159d02f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.WpIxp7B7O4oLEqfK",
+          "name": "MIKAN SEIHA NO JUTSU (LESSER DOMINATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/beam-sky-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You apply a seal to a puppet. Anyone with the same Chakra signature as you can spend 1 Chakra to animate the puppet with 1 HD, but it cannot attack or perform any combat actions. While animated by this seal, you can use the Puppetry ability to animate the puppet as a swift action.<br><br>This seal is created with any amount of Chakra (your choice, up to 1 per 2 levels), and extends the duration of the Puppetry ability by 30 minutes per point of Chakra spent, which can be spread among multiple uses of the Puppetry ability, but once this extra time is used up, the seal disappears. Only one such seal can be applied per puppet.</p>\n\n\n\n",
+      "value": "<p>You apply a seal to a puppet. Anyone with the same Chakra signature as you can spend 1 Chakra to animate the puppet with 1 HD, but it cannot attack or perform any combat actions. While animated by this seal, you can use the Puppetry ability to animate the puppet as a swift action.<br><br>This seal is created with any amount of Chakra (your choice, up to 1 per 2 levels), and extends the duration of the Puppetry ability by 30 minutes per point of Chakra spent, which can be spread among multiple uses of the Puppetry ability, but once this extra time is used up, the seal disappears. Only one such seal can be applied per puppet.</p>\n<hr><p><b>Requires:</b> Ninpou: Chakra no Ito (3) and Puppetry (a)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -77,7 +77,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "c6f29e7b",
+          "uuid": "Compendium.naruto-d20.techniques.Item.ijlhp67CjUqOzX04",
+          "name": "NINPOU: CHAKRA NO ITO (NINJA ART: CHAKRA THREADS)",
+          "img": "systems/pf1/icons/spells/wind-red-2.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

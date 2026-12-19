@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You change into a more beast-like form, becoming half predator, half man. You gain a claw and bite attack, dealing damage as though an animal of your size category, and gain a +4 competence bonus to Intimidate checks. In addition, you can move up to three times your speed when charging. If you fall unconscious, the technique ends.</p>\n\n\n\n",
+      "value": "<p>You change into a more beast-like form, becoming half predator, half man. You gain a claw and bite attack, dealing damage as though an animal of your size category, and gain a +4 competence bonus to Intimidate checks. In addition, you can move up to three times your speed when charging. If you fall unconscious, the technique ends.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "8cfc4437",
+          "uuid": "Compendium.naruto-d20.feats.Item.sqWYo0oiqqWowE8i",
+          "name": "MOUJUU AISHOU",
+          "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

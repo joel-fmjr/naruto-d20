@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You infuse a held Rasengan with fire Chakra, turning it into a fierce, blazing orb. The Rasengan's damage is increased by 1d6 and now deals fire damage. Targets hit catch on fire and deal 2d6 fire damage to any object or creature that comes within 5 ft of it while it is being knocked back by the Rasengan. A Reflex save (DC 15) can halve this proximity damage.</p>\n\n\n\n",
+      "value": "<p>You infuse a held Rasengan with fire Chakra, turning it into a fierce, blazing orb. The Rasengan's damage is increased by 1d6 and now deals fire damage. Targets hit catch on fire and deal 2d6 fire damage to any object or creature that comes within 5 ft of it while it is being knocked back by the Rasengan. A Reflex save (DC 15) can halve this proximity damage.</p>\n<hr><p><b>Requires:</b> Rasengan (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -79,7 +79,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "7632deb2",
+          "uuid": "Compendium.naruto-d20.techniques.Item.3L0NuE8cSAcGwpue",
+          "name": "RASENGAN (SPIRAL BLAST)",
+          "img": "systems/pf1/icons/spells/beam-eerie-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

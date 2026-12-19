@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>On activation, you gain a +8 bonus to a single opposed roll when being attacked by a bull rush, overrun or grapple attempt. This technique takes up one seal slot, and you deal yourself 1 damage when performing it. The seal's effects do not stack with itself.</p>\n\n\n\n",
+      "value": "<p>On activation, you gain a +8 bonus to a single opposed roll when being attacked by a bull rush, overrun or grapple attempt. This technique takes up one seal slot, and you deal yourself 1 damage when performing it. The seal's effects do not stack with itself.</p>\n<hr><p><b>Requires:</b> Blood Mage (f), Path of the Fiendfire (f) and Ignis Vitae subtype</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -70,7 +70,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "50d49ff6",
+          "uuid": "Compendium.naruto-d20.feats.Item.emcS0uSEcUqy8Skm",
+          "name": "BLOOD MAGE",
+          "img": "icons/skills/wounds/blood-drip-droplet-red.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "31dba05d",
+          "uuid": "Compendium.naruto-d20.feats.Item.UaCmWUGy8Wc0io2O",
+          "name": "PATH OF THE FIENDFIRE",
+          "img": "icons/magic/fire/beam-jet-stream-yellow.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

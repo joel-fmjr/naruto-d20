@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Soujutsu: Juugeki, except as above, and the knockback distance increases to 1d10 x 5 ft. If the target collides with a solid object, it takes 2d6 fall damage, as though it had fallen 20 ft.</p>\n\n\n<p><b>Mastery:</b> The third step increases the knockback to 2d6 x 5 ft.</p>\n",
+      "value": "<p>This technique functions as Soujutsu: Juugeki, except as above, and the knockback distance increases to 1d10 x 5 ft. If the target collides with a solid object, it takes 2d6 fall damage, as though it had fallen 20 ft.</p>\n\n\n<p><b>Mastery:</b> The third step increases the knockback to 2d6 x 5 ft.</p>\n<hr><p><b>Requires:</b> Soujutsu: Juugeki (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -89,7 +89,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "eff2fb58",
+          "uuid": "Compendium.naruto-d20.techniques.Item.YoLzrjq0N8ZaJgLn",
+          "name": "SOUJUTSU: JUUGEKI (SPEAR ART: HEAVY STRIKE)",
+          "img": "systems/pf1/icons/feats/improved-disarm.png",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

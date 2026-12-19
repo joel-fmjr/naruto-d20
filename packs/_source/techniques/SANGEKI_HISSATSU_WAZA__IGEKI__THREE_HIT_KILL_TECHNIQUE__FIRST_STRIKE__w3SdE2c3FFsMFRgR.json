@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The first of a three-move combination attack, you make an attack against the target that deals an additional 1d4 damage (not multiplied on critical hits), and if hit the target is @Condition[stunned;duration=1]{stunned} for 1 round (Fortitude negates).</p>\n\n\n\n",
+      "value": "<p>The first of a three-move combination attack, you make an attack against the target that deals an additional 1d4 damage (not multiplied on critical hits), and if hit the target is @Condition[stunned;duration=1]{stunned} for 1 round (Fortitude negates).</p>\n<hr><p><b>Requires:</b> BaB +2</p>\n",
       "summary": "",
       "instructions": ""
     },

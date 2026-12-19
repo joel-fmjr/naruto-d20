@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Using this technique, you create a length of spider silk to serve as a rope, which is attached to an anchor point, which must be an object, structure or surface of Medium-size or larger that can support your weight. The silk rope will support the weight of two Mediumsize creatures, has DR 5/fire and 6 HP.</p>\n\n\n\n",
+      "value": "<p>Using this technique, you create a length of spider silk to serve as a rope, which is attached to an anchor point, which must be an object, structure or surface of Medium-size or larger that can support your weight. The silk rope will support the weight of two Mediumsize creatures, has DR 5/fire and 6 HP.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

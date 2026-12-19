@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is identical to Ketsuyoujutsu: Getekki. The bonus granted is +4 and you deal yourself 3 damage when attempting this technique.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the bonus to +5</p>\n\n",
+      "value": "<p>This technique is identical to Ketsuyoujutsu: Getekki. The bonus granted is +4 and you deal yourself 3 damage when attempting this technique.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the bonus to +5</p>\n<hr><p><b>Requires:</b> Blood Mage (f) and Ketsuyoujutsu: Getekki (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -66,7 +66,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "40ea1b4b",
+          "uuid": "Compendium.naruto-d20.feats.Item.emcS0uSEcUqy8Skm",
+          "name": "BLOOD MAGE",
+          "img": "icons/skills/wounds/blood-drip-droplet-red.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "9d794110",
+          "uuid": "Compendium.naruto-d20.techniques.Item.qtAr95VZqDe5uf4m",
+          "name": "KETSUYOUJUTSU: GETEKKI (BLOOD SORCERY: LESSER MASTERY)",
+          "img": "systems/pf1/icons/spells/link-royal-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

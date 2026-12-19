@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique summons the target, which must be bonded to you by the Fuinjutsu: Ninjou Kan technique. If the target is @Condition[grappled]{grappled}, pinned or otherwise physically restrained in a way that makes them unable to move normally (thus, being paralyzed does not prevent them from being summoned, as it is not physically restraining them).<br><br>The target appears in a square adjacent to you, and must then make a Fortitude save (DC 13) to avoid becoming @Condition[dazed;duration=1]{dazed} for 1 round.</p>\n\n\n\n",
+      "value": "<p>This technique summons the target, which must be bonded to you by the Fuinjutsu: Ninjou Kan technique. If the target is @Condition[grappled]{grappled}, pinned or otherwise physically restrained in a way that makes them unable to move normally (thus, being paralyzed does not prevent them from being summoned, as it is not physically restraining them).<br><br>The target appears in a square adjacent to you, and must then make a Fortitude save (DC 13) to avoid becoming @Condition[dazed;duration=1]{dazed} for 1 round.</p>\n<hr><p><b>Requires:</b> Chakra Control and Ninjutsu 12 ranks and Kuchiyose no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -77,7 +77,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "8d587c66",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GftGhlpU0eHBzEde",
+          "name": "KUCHIYOSE NO JUTSU (SUMMONING TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

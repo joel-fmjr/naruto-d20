@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The subject's sense of balance is completely disrupted, and they must make a Concentration check (DC 11) each round. If they fail, they suffer a -4 penalty to attack rolls, ability checks and skill checks while the technique lasts. This is a sound-based illusion.</p>\n\n\n\n",
+      "value": "<p>The subject's sense of balance is completely disrupted, and they must make a Concentration check (DC 11) each round. If they fail, they suffer a -4 penalty to attack rolls, ability checks and skill checks while the technique lasts. This is a sound-based illusion.</p>\n<hr><p><b>Requires:</b> Genjutsu 13 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

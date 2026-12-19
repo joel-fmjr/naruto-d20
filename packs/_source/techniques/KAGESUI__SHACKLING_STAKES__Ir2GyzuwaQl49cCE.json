@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The subject feels and sees itself becoming bound by massive shackling stakes, and is frozen in place as though @Condition[paralyzed]{paralyzed}, though it does not drop what it may be holding. When the subject suffers total damage equal to your level or greater, the technique ends. This illusion can be dispelled.</p>\n\n\n\n",
+      "value": "<p>The subject feels and sees itself becoming bound by massive shackling stakes, and is frozen in place as though @Condition[paralyzed]{paralyzed}, though it does not drop what it may be holding. When the subject suffers total damage equal to your level or greater, the technique ends. This illusion can be dispelled.</p>\n<hr><p><b>Requires:</b> Sharingan (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

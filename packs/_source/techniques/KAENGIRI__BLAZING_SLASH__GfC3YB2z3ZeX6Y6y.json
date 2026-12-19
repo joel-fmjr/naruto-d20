@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You fire a ray of flames at your target, dealing 1d6 fire damage. If you hold a weapon with a Homura Dama effect active on it, you can instead discharge the effect to deal damage equal to the Homura Dama's. The effect is discharged even if the attack misses.</p>\n\n\n<p><b>Mastery:</b> The third step increases the range to Long.</p>\n",
+      "value": "<p>You fire a ray of flames at your target, dealing 1d6 fire damage. If you hold a weapon with a Homura Dama effect active on it, you can instead discharge the effect to deal damage equal to the Homura Dama's. The effect is discharged even if the attack misses.</p>\n\n\n<p><b>Mastery:</b> The third step increases the range to Long.</p>\n<hr><p><b>Requires:</b> Homura Dama (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -84,7 +84,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "e426b2a6",
+          "uuid": "Compendium.naruto-d20.techniques.Item.eTsL1iQc9YNrrWmd",
+          "name": "HOMURA DAMA (BLAZING SPHERE)",
+          "img": "systems/pf1/icons/spells/fire-arrows-sky-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

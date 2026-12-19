@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You fire a long thread of hardened, golden silk, dealing 7d6 piercing damage to all creatures in its way.</p>\n\n<hr><p><b>Empower:</b> Spend 5 Chakra and one additional kumonosu to extend the range by 25 ft (up to 100 ft total).</p>\n\n",
+      "value": "<p>You fire a long thread of hardened, golden silk, dealing 7d6 piercing damage to all creatures in its way.</p>\n\n<hr><p><b>Empower:</b> Spend 5 Chakra and one additional kumonosu to extend the range by 25 ft (up to 100 ft total).</p>\n<hr><p><b>Requires:</b> Gumokeitou (a) and Kumonenkin no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -89,7 +89,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "19de2621",
+          "uuid": "Compendium.naruto-d20.techniques.Item.zV6H74tkIDzqmJaL",
+          "name": "KUMONENKIN NO JUTSU (GOLD SPIDER SCYTHE TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/needles-fire-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

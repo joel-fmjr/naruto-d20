@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You pour a powerful surge of killing intent into a melee attack you make against the target. If the attack hits, the subject suffers such a powerful surge of fear that it is immediately reduced to -1 HP and starts @Condition[dying]{dying}. If the target succeeds at their save, they are instead @Condition[cowering;duration=1]{cowering} for 1 round.</p>\n\n\n\n",
+      "value": "<p>You pour a powerful surge of killing intent into a melee attack you make against the target. If the attack hits, the subject suffers such a powerful surge of fear that it is immediately reduced to -1 HP and starts @Condition[dying]{dying}. If the target succeeds at their save, they are instead @Condition[cowering;duration=1]{cowering} for 1 round.</p>\n<hr><p><b>Requires:</b> Genjutsu 16 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>As Shodan Jouryoku. You gain the Strength Rank 2 extraordinary ability. Mastery in this technique applies to Strength Rank 2 instead.</p>\n\n\n\n",
+      "value": "<p>As Shodan Jouryoku. You gain the Strength Rank 2 extraordinary ability. Mastery in this technique applies to Strength Rank 2 instead.</p>\n<hr><p><b>Requires:</b> Strength Rank 1 (a) and Taijutsu 7 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You open and close the Heal Gate quickly, and are granted a burst of energy that allows you to ignore the fatigued and exhausted conditions, as well as granting you 2d6+2 temporary HP. This technique's effects are not cumulative. If used while the technique is still active, it does not refresh the duration.</p>\n\n\n\n",
+      "value": "<p>You open and close the Heal Gate quickly, and are granted a burst of energy that allows you to ignore the fatigued and exhausted conditions, as well as granting you 2d6+2 temporary HP. This technique's effects are not cumulative. If used while the technique is still active, it does not refresh the duration.</p>\n<hr><p><b>Requires:</b> Kyu-mon Kai (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "d5dd93ab",
+          "uuid": "Compendium.naruto-d20.techniques.Item.8PfCntX00bnLgvtE",
+          "name": "KYU-MON KAI (HEAL GATE RELEASE)",
+          "img": "systems/pf1/icons/spells/beam-magenta-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

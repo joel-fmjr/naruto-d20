@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You erect a layer of Chakra around you that blends into the environment, granting you a +8 bonus to Hide checks while you remain in the same type of environment, and allowing you to make a Hide check even while being observed if you stand still for at least one round. Creatures who can See (Through) Chakra gain a +8 bonus to Spot checks against you. If you take any hostile action, the technique ends.</p>\n\n\n\n",
+      "value": "<p>You erect a layer of Chakra around you that blends into the environment, granting you a +8 bonus to Hide checks while you remain in the same type of environment, and allowing you to make a Hide check even while being observed if you stand still for at least one round. Creatures who can See (Through) Chakra gain a +8 bonus to Spot checks against you. If you take any hostile action, the technique ends.</p>\n<hr><p><b>Requires:</b> Hide and Survival 6 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

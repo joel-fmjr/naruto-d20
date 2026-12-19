@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You carve fiery runes into yourself, which becomes dormant until activated. While dormant, the runes increase your land speed by 5 ft.<br><br>The seal's activation and bonuses are identical to those of Ketsuyoujutsu: Kaisoku, and once activated it also disappears much like Kaisoku. This techniques takes up one seal slot, and you deal yourself 3 damage when performing it. Only one Fiendish Celerity or Fiendish Potence (see next technique) seal can be applied on you at the same time. This technique cannot be used more than once every 24 hours.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra and deal yourself 1 additional damage to increase the bonus on activation by +1 (up to +12 total).</p>\n\n",
+      "value": "<p>You carve fiery runes into yourself, which becomes dormant until activated. While dormant, the runes increase your land speed by 5 ft.<br><br>The seal's activation and bonuses are identical to those of Ketsuyoujutsu: Kaisoku, and once activated it also disappears much like Kaisoku. This techniques takes up one seal slot, and you deal yourself 3 damage when performing it. Only one Fiendish Celerity or Fiendish Potence (see next technique) seal can be applied on you at the same time. This technique cannot be used more than once every 24 hours.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra and deal yourself 1 additional damage to increase the bonus on activation by +1 (up to +12 total).</p>\n<hr><p><b>Requires:</b> Blood Mage (f), Path of the Fiendfire (f), Ketsuyoujutsu: Kaisoku (t) and Ignis Vitae subtype</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,29 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "b97b97e8",
+          "uuid": "Compendium.naruto-d20.feats.Item.emcS0uSEcUqy8Skm",
+          "name": "BLOOD MAGE",
+          "img": "icons/skills/wounds/blood-drip-droplet-red.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "2d3479c5",
+          "uuid": "Compendium.naruto-d20.feats.Item.UaCmWUGy8Wc0io2O",
+          "name": "PATH OF THE FIENDFIRE",
+          "img": "icons/magic/fire/beam-jet-stream-yellow.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "b1ad22d0",
+          "uuid": "Compendium.naruto-d20.techniques.Item.irJBUn2k0KI1JiRl",
+          "name": "KETSUYOUJUTSU: KAISOKU (BLOOD SORCERY: CELERITY)",
+          "img": "systems/pf1/icons/spells/shielding-spirit-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

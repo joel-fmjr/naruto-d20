@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You create a globe of rapidly spinning winds around you, limiting your fall speed to 10 ft per round, and you will not suffer damage when landing. This technique can be used once per day, even while in mid-air, to slow your descent and land safely.</p>\n\n\n<p><b>Mastery:</b> The third and fifth steps each allow you to use this technique an additional time per day.</p>\n",
+      "value": "<p>You create a globe of rapidly spinning winds around you, limiting your fall speed to 10 ft per round, and you will not suffer damage when landing. This technique can be used once per day, even while in mid-air, to slow your descent and land safely.</p>\n\n\n<p><b>Mastery:</b> The third and fifth steps each allow you to use this technique an additional time per day.</p>\n<hr><p><b>Requires:</b> Primary Affinity (Wind) and Sarutobi no Jutsu (2)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -68,7 +68,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "2e773121",
+          "uuid": "Compendium.naruto-d20.techniques.Item.aUbfWYnKDyIzC8lp",
+          "name": "SARUTOBI NO JUTSU (FLYING MONKEY TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
+          "minimumMastery": 2
+        }
+      ],
       "supplements": [],
       "children": []
     },

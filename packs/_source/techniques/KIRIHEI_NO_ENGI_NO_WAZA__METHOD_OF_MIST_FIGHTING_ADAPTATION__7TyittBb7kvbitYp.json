@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>While in thick mist or smoke, you suffer no miss chance due to concealment against targets within 5 ft of you, and can see clearly for that distance.</p>\n\n\n<p><b>Mastery:</b> The second step requires ECL 5 or higher and increases the range at which you can see through mist or fog to 10 ft. The fourth step requires ECL 10 or higher, and increases that range to 15 ft. Neither step increases the range at which you can ignore concealment.</p>\n",
+      "value": "<p>While in thick mist or smoke, you suffer no miss chance due to concealment against targets within 5 ft of you, and can see clearly for that distance.</p>\n\n\n<p><b>Mastery:</b> The second step requires ECL 5 or higher and increases the range at which you can see through mist or fog to 10 ft. The fourth step requires ECL 10 or higher, and increases that range to 15 ft. Neither step increases the range at which you can ignore concealment.</p>\n<hr><p><b>Requires:</b> Spot 5 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>While in this stance, each time an adjacent opponent misses you with a melee attack, you may make an at- tack of opportunity as an instant action costing 6 Chakra. You gain a +2 bonus to the attack roll for such attacks.</p>\n\n\n\n",
+      "value": "<p>While in this stance, each time an adjacent opponent misses you with a melee attack, you may make an at- tack of opportunity as an instant action costing 6 Chakra. You gain a +2 bonus to the attack roll for such attacks.</p>\n<hr><p><b>Requires:</b> Jiki-Uchi (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "fe7c8d84",
+          "uuid": "Compendium.naruto-d20.techniques.Item.7SOLkSJsXce4JI6k",
+          "name": "JIKI-UCHI (OPPORTUNITY STRIKE)",
+          "img": "systems/pf1/icons/feats/combat-expertise.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You create a weightless blade of Chakra which appears in your hand, and instantly dissipates if it leaves your grasp. The blade has the same statistics as a short sword made for a creature of your size. It is a Chakraenhanced weapon, has 4 HP and 6 hardness. and can only be damaged by Chakra-enhanced attacks.</p>\n\n\n\n",
+      "value": "<p>You create a weightless blade of Chakra which appears in your hand, and instantly dissipates if it leaves your grasp. The blade has the same statistics as a short sword made for a creature of your size. It is a Chakraenhanced weapon, has 4 HP and 6 hardness. and can only be damaged by Chakra-enhanced attacks.</p>\n<hr><p><b>Requires:</b> Wis 13 and Chakra Control 6 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

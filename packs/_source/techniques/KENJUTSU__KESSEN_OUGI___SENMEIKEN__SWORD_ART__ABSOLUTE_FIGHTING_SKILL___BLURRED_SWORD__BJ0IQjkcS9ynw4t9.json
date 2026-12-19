@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must be under the effects of Speed Rank 2 or greater, and your weapon must be sheathed. Make a single melee attack against all creatures in the area, which deals an additional 2d4 damage, +1d4 per 4 levels (up to 6d4 total). This additional damage is not multiplied on critical hits, and you cannot apply sneak attack damage with these attacks.<br><br>After using this technique, the used weapon can be sheathed or left unsheathed (your choice).</p>\n\n\n\n",
+      "value": "<p>You must be under the effects of Speed Rank 2 or greater, and your weapon must be sheathed. Make a single melee attack against all creatures in the area, which deals an additional 2d4 damage, +1d4 per 4 levels (up to 6d4 total). This additional damage is not multiplied on critical hits, and you cannot apply sneak attack damage with these attacks.<br><br>After using this technique, the used weapon can be sheathed or left unsheathed (your choice).</p>\n<hr><p><b>Requires:</b> Kenjutsu: Iaido (5) and Speed Rank 2 (a)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -83,7 +83,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "9b201ddd",
+          "uuid": "Compendium.naruto-d20.techniques.Item.vKWzQMFfyl2kIBWR",
+          "name": "KENJUTSU: IAIDO (SWORD ART: IAIDO)",
+          "img": "systems/pf1/icons/feats/improved-disarm.png",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

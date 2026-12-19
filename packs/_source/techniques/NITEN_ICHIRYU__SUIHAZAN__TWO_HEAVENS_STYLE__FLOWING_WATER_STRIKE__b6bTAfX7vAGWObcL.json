@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Make a single melee attack with each of your weapons. Material Focus - Two held melee weapons.</p>\n\n\n\n",
+      "value": "<p>Make a single melee attack with each of your weapons. Material Focus - Two held melee weapons.</p>\n<hr><p><b>Requires:</b> Two-Weapon Fighting (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -77,7 +77,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0b3e0cf1",
+          "uuid": "Compendium.naruto-d20.feats.Item.aQEwcC4quMa8c8uA",
+          "name": "Two-Weapon Fighting",
+          "img": "systems/pf1/icons/feats/two-weapon-fighting.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

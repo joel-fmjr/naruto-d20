@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You cast an illusion of shifting light and Chakra upon yourself, making it seem as though you move at great speed. Cannot be used in darkness or at low levels of illumination. This technique affects any creature that can see you while this technique is in effect (naturally, excluding blind creatures or those who do not rely on sight), and makes them suffer a 30% miss chance on any attack directed against you.<br><br>Creatures who can See Through Chakra ignore this miss chance, and any other creature can make a save to disbelieve the illusion when it makes an attack against you, which does not remove the miss chance but does allow the effect to be dispelled from the creature. Once dispelled from a creature, that creature remains unaffected by this technique until it is used again.</p>\n\n\n\n",
+      "value": "<p>You cast an illusion of shifting light and Chakra upon yourself, making it seem as though you move at great speed. Cannot be used in darkness or at low levels of illumination. This technique affects any creature that can see you while this technique is in effect (naturally, excluding blind creatures or those who do not rely on sight), and makes them suffer a 30% miss chance on any attack directed against you.<br><br>Creatures who can See Through Chakra ignore this miss chance, and any other creature can make a save to disbelieve the illusion when it makes an attack against you, which does not remove the miss chance but does allow the effect to be dispelled from the creature. Once dispelled from a creature, that creature remains unaffected by this technique until it is used again.</p>\n<hr><p><b>Requires:</b> Genjutsu 8 ranks and Genjutsu Adept (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -73,7 +73,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "4c47105d",
+          "uuid": "Compendium.naruto-d20.feats.Item.0wSiiEScoGkk264U",
+          "name": "GENJUTSU ADEPT",
+          "img": "icons/magic/perception/eye-ringed-glow-angry-red.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

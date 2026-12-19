@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You concentrate Chakra into your hand and touch a creature, forcing the Chakra into its body, curing one poison effect. It will not suffer any secondary damage from the poison, if it hasn't already. If you have 9 or more ranks in Craft (Pharmaceutical) and Knowledge (Earth and Life Sciences), you can extract a dose of the poison.<br><br>The dose must be used within 1 hour, or it becomes unusable, and can only be used to create an antidote.</p>\n\n\n\n",
+      "value": "<p>You concentrate Chakra into your hand and touch a creature, forcing the Chakra into its body, curing one poison effect. It will not suffer any secondary damage from the poison, if it hasn't already. If you have 9 or more ranks in Craft (Pharmaceutical) and Knowledge (Earth and Life Sciences), you can extract a dose of the poison.<br><br>The dose must be used within 1 hour, or it becomes unusable, and can only be used to create an antidote.</p>\n<hr><p><b>Requires:</b> Chakra Control 8 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

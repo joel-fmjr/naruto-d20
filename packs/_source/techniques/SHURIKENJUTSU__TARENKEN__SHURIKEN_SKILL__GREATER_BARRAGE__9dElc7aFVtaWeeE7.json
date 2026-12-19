@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Shurikenjutsu: Renken, except as above, and you throw two shuriken, plus 1 per 2 levels (up to 10 total), and suffer a -1 penalty to attacks per 2 shuriken thrown instead.</p>\n\n\n\n",
+      "value": "<p>This technique functions as Shurikenjutsu: Renken, except as above, and you throw two shuriken, plus 1 per 2 levels (up to 10 total), and suffer a -1 penalty to attacks per 2 shuriken thrown instead.</p>\n<hr><p><b>Requires:</b> Shurikenjutsu: Renken (2)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "7490b12c",
+          "uuid": "Compendium.naruto-d20.techniques.Item.LLGKMuVkIeFXcT22",
+          "name": "SHURIKENJUTSU: RENKEN (SHURIKEN SKILL: BARRAGE)",
+          "img": "systems/pf1/icons/skills/weapon_01.jpg",
+          "minimumMastery": 2
+        }
+      ],
       "supplements": [],
       "children": []
     },

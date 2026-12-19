@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You damage the mind of a creature you currently possess with Shintenshin no Jutsu, dealing 3d6 damage and having it make a Will save to avoid 1d10 Charisma damage. This damage does not affect your own body and mind. The second time this technique is used within a 24 hour period, you are @Condition[fatigued]{fatigued} for the rest of the encounter. The third time leaves you exhausted for the rest of the encounter, and the possession ends immediately after using this technique. While exhausted, this technique cannot be used.</p>\n\n\n\n",
+      "value": "<p>You damage the mind of a creature you currently possess with Shintenshin no Jutsu, dealing 3d6 damage and having it make a Will save to avoid 1d10 Charisma damage. This damage does not affect your own body and mind. The second time this technique is used within a 24 hour period, you are @Condition[fatigued]{fatigued} for the rest of the encounter. The third time leaves you exhausted for the rest of the encounter, and the possession ends immediately after using this technique. While exhausted, this technique cannot be used.</p>\n<hr><p><b>Requires:</b> Shintenshin no Jutsu (5)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -81,7 +81,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "8ad877ad",
+          "uuid": "Compendium.naruto-d20.techniques.Item.PG8w4c1owmLNJSFp",
+          "name": "SHINTENSHIN NO JUTSU (MIND TRANSFER TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/explosion-orange-1.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

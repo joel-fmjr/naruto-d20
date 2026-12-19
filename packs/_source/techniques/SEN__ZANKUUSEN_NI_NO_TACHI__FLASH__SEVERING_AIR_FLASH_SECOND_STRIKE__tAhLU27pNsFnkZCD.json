@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions like Zankuusen. The maximum number of rays is 1 per 4 levels, and each ray deals 1d6+2 force damage. The knockback increases to 15 ft and the DC to avoid being @Condition[stunned]{stunned} increases to 14. You may have the rays pass through any organic matter (including creatures) on their way to their intended target(s), though each creature they pass through will apply a cumulative -1 penalty to the attack roll for that ray attack.</p>\n\n\n\n",
+      "value": "<p>This technique functions like Zankuusen. The maximum number of rays is 1 per 4 levels, and each ray deals 1d6+2 force damage. The knockback increases to 15 ft and the DC to avoid being @Condition[stunned]{stunned} increases to 14. You may have the rays pass through any organic matter (including creatures) on their way to their intended target(s), though each creature they pass through will apply a cumulative -1 penalty to the attack roll for that ray attack.</p>\n<hr><p><b>Requires:</b> Chakra Control 12 ranks and Sen: Zankuusen Kai (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -88,7 +88,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "19a8660a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Gvm4MjKXYCt2a71G",
+          "name": "SEN: ZANKUUSEN KAI (FLASH: REVISED SEVERING AIR FLASH)",
+          "img": "systems/pf1/icons/feats/blind-fight.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

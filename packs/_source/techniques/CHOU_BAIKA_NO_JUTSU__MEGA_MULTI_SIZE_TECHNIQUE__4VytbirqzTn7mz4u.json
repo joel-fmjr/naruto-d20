@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is simply a more extreme version of Baika no Jutsu and functions identically to it, with the following exceptions:<br><br>You grow two sizes, and the bonuses and penalties increase to +8 Strength, -4 Dexterity, +4 Constitution, +3 natural armor bonus to Defense, -2 size penalty to Defense and attack rolls, +8 to Grapple checks and -8 to Hide checks. You occupy a 15 ft square, and the Fortitude save DC to maintain the transformation becomes 18. Size increases from techniques do not stack.<br><br>When used, you must eat three times as much food the following day or become @Condition[fatigued]{fatigued}. If used without having the Akimichi Toughness feat, you become @Condition[exhausted]{exhausted} instead.</p>\n\n\n\n",
+      "value": "<p>This technique is simply a more extreme version of Baika no Jutsu and functions identically to it, with the following exceptions:<br><br>You grow two sizes, and the bonuses and penalties increase to +8 Strength, -4 Dexterity, +4 Constitution, +3 natural armor bonus to Defense, -2 size penalty to Defense and attack rolls, +8 to Grapple checks and -8 to Hide checks. You occupy a 15 ft square, and the Fortitude save DC to maintain the transformation becomes 18. Size increases from techniques do not stack.<br><br>When used, you must eat three times as much food the following day or become @Condition[fatigued]{fatigued}. If used without having the Akimichi Toughness feat, you become @Condition[exhausted]{exhausted} instead.</p>\n<hr><p><b>Requires:</b> Baika no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -70,7 +70,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "536e9c0f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.rh7v7JF5ydPEFHqZ",
+          "name": "BAIKA NO JUTSU (MULTI-SIZE TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/beam-red-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

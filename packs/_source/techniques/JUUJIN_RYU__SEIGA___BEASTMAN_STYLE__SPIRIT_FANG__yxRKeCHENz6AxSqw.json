@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The animal companion gains a +1 enhancement bonus to attack and damage rolls with all of its natural weapons, which now count as Chakra-enhanced when trying to bypass damage reduction.</p>\n\n\n\n",
+      "value": "<p>The animal companion gains a +1 enhancement bonus to attack and damage rolls with all of its natural weapons, which now count as Chakra-enhanced when trying to bypass damage reduction.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -75,7 +75,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "5cf36f56",
+          "uuid": "Compendium.naruto-d20.feats.Item.sqWYo0oiqqWowE8i",
+          "name": "MOUJUU AISHOU",
+          "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

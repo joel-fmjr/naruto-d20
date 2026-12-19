@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Your Animal Companion gains the Speed Rank 1 extraordinary ability. This technique must be learned for each of your animal companions separately.</p>\n\n\n\n",
+      "value": "<p>Your Animal Companion gains the Speed Rank 1 extraordinary ability. This technique must be learned for each of your animal companions separately.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -63,7 +63,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "d4b9ddb2",
+          "uuid": "Compendium.naruto-d20.feats.Item.sqWYo0oiqqWowE8i",
+          "name": "MOUJUU AISHOU",
+          "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

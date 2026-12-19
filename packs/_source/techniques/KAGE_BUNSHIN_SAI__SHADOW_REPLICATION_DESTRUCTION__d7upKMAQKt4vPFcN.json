@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You cause a Kage Bunshin to explode, dealing 4d8 points of damage to creatures in the area. If a Tajuu Kage Bunshin is sacrificed, the explosion deals 4d6 damage, and the save DC is reduced by 2. If a creature is grappling with a clone that explodes, it takes a -4 penalty to its save. If it is @Condition[pinned]{pinned} by a clone that explodes, the penalty increases to -8.</p>\n\n<hr><p><b>Empower:</b> Spend 6 Chakra to target an additional clone to explode (up to 1 clone per 2 levels total).</p>\n\n",
+      "value": "<p>You cause a Kage Bunshin to explode, dealing 4d8 points of damage to creatures in the area. If a Tajuu Kage Bunshin is sacrificed, the explosion deals 4d6 damage, and the save DC is reduced by 2. If a creature is grappling with a clone that explodes, it takes a -4 penalty to its save. If it is @Condition[pinned]{pinned} by a clone that explodes, the penalty increases to -8.</p>\n\n<hr><p><b>Empower:</b> Spend 6 Chakra to target an additional clone to explode (up to 1 clone per 2 levels total).</p>\n<hr><p><b>Requires:</b> Kage Bunshin no Jutsu (2)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -92,7 +92,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "114ff329",
+          "uuid": "Compendium.naruto-d20.techniques.Item.skctJowLf9ifdtHl",
+          "name": "KAGE BUNSHIN NO JUTSU (SHADOW REPLICATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-eerie-2.jpg",
+          "minimumMastery": 2
+        }
+      ],
       "supplements": [],
       "children": []
     },

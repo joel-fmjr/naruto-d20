@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must control 2 puppets with the Wire components, and all squares adjacent to the target must be unoccupied in order for you to use this technique. Each puppet will draw the other's Wire, running it between them and move around the target in a flurry of razor-sharp attacks. Both puppets will make an attack using the Wire as a weapon, including a bonus for flanking. Each attack deals 3d6 slashing damage and has a critical of 20, x2. The target must save or be @Condition[dazed;duration=1]{dazed} for 1 round, even if both attacks miss.<br><br>The puppets will end up in two squares adjacent to the target, so that they are flanking them.</p>\n\n\n\n",
+      "value": "<p>You must control 2 puppets with the Wire components, and all squares adjacent to the target must be unoccupied in order for you to use this technique. Each puppet will draw the other's Wire, running it between them and move around the target in a flurry of razor-sharp attacks. Both puppets will make an attack using the Wire as a weapon, including a bonus for flanking. Each attack deals 3d6 slashing damage and has a critical of 20, x2. The target must save or be @Condition[dazed;duration=1]{dazed} for 1 round, even if both attacks miss.<br><br>The puppets will end up in two squares adjacent to the target, so that they are flanking them.</p>\n<hr><p><b>Requires:</b> Ninpou: Chakra no Ito (4) and Puppetry (a)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -80,7 +80,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "2aa9d5b3",
+          "uuid": "Compendium.naruto-d20.techniques.Item.ijlhp67CjUqOzX04",
+          "name": "NINPOU: CHAKRA NO ITO (NINJA ART: CHAKRA THREADS)",
+          "img": "systems/pf1/icons/spells/wind-red-2.jpg",
+          "minimumMastery": 4
+        }
+      ],
       "supplements": [],
       "children": []
     },

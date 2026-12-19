@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Ryu Kan Sen, except as above. The penalty is reduced to -2 when used as an attack action. If used as an instant action, you suffer no penalties. The attack will deal an additional d6 damage on hit (of a type appropriate for the weapon used).</p>\n\n\n\n",
+      "value": "<p>This technique functions as Ryu Kan Sen, except as above. The penalty is reduced to -2 when used as an attack action. If used as an instant action, you suffer no penalties. The attack will deal an additional d6 damage on hit (of a type appropriate for the weapon used).</p>\n<hr><p><b>Requires:</b> Tumble 10 ranks and Ryu Kan Sen (1)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "935cd658",
+          "uuid": "Compendium.naruto-d20.techniques.Item.QD2NDZ2G24WJBYE8",
+          "name": "RYU KAN SEN (COILING DRAGON FLASH)",
+          "img": "systems/pf1/icons/skills/weapon_17.jpg",
+          "minimumMastery": 1
+        }
+      ],
       "supplements": [],
       "children": []
     },

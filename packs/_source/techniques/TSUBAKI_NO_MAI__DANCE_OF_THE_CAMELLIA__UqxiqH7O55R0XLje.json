@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Make a Full Attack with your bone weapon against the target, gaining an additional attack at your highest attack bonus -5. For 1 round after the attacks, you gain a +1 bonus to Reflex saves, and a +1 dodge bonus to Defense.</p>\n\n\n\n",
+      "value": "<p>Make a Full Attack with your bone weapon against the target, gaining an additional attack at your highest attack bonus -5. For 1 round after the attacks, you gain a +1 bonus to Reflex saves, and a +1 dodge bonus to Defense.</p>\n<hr><p><b>Requires:</b> Bone Weapon (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

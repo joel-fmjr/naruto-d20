@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Though weaker than Chidori, this technique is more practical as it lasts longer and is easier and cheaper to perform. The effects are similar to those of Chidori (except as noted above), with the following exceptions:<br><br>Attacks with a Raikiri deal 1d8+1 piercing, 1d6+1 sonic and 1d4+1 electric damage, and have a critical of (18-20, x2).<br><br>Raikiri does not gain special bonuses when used with Taijutsu: Ougi - Rendan Kidouki.<br><br>When combined with Ryuutsuki, a Raikiri cannot be empowered, but it will deal triple damage on hit, or quadruple damage if it is a critical hit.</p>\n\n\n\n",
+      "value": "<p>Though weaker than Chidori, this technique is more practical as it lasts longer and is easier and cheaper to perform. The effects are similar to those of Chidori (except as noted above), with the following exceptions:<br><br>Attacks with a Raikiri deal 1d8+1 piercing, 1d6+1 sonic and 1d4+1 electric damage, and have a critical of (18-20, x2).<br><br>Raikiri does not gain special bonuses when used with Taijutsu: Ougi - Rendan Kidouki.<br><br>When combined with Ryuutsuki, a Raikiri cannot be empowered, but it will deal triple damage on hit, or quadruple damage if it is a critical hit.</p>\n<hr><p><b>Requires:</b> Chidori (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -79,7 +79,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "90c417a0",
+          "uuid": "Compendium.naruto-d20.techniques.Item.a6fWcAPXX1anD70t",
+          "name": "CHIDORI (THOUSAND BIRDS)",
+          "img": "systems/pf1/icons/spells/rock-royal-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

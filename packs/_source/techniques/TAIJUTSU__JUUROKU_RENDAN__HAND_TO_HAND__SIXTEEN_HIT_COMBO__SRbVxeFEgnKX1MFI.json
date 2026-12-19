@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique has you make a series of quick, consecutive attacks that can leave a foe reeling. Make three unarmed attacks at a -5 penalty. Each attack deals 2d6 damage, plus your Strength modifier, on hit. If at least one attack hits, the target is @Condition[stunned]{stunned} for 1d4 rounds (Fortitude negates).<br><br>This technique can only be used if you've caught the target with Taijutsu: Ougi - Rendan Kidouki.</p>\n\n\n\n",
+      "value": "<p>This technique has you make a series of quick, consecutive attacks that can leave a foe reeling. Make three unarmed attacks at a -5 penalty. Each attack deals 2d6 damage, plus your Strength modifier, on hit. If at least one attack hits, the target is @Condition[stunned]{stunned} for 1d4 rounds (Fortitude negates).<br><br>This technique can only be used if you've caught the target with Taijutsu: Ougi - Rendan Kidouki.</p>\n<hr><p><b>Requires:</b> Taijutsu: Ougi Rendan Kidouki (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -91,7 +91,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "f5530a8a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.zJqsdpYcqEBloyg3",
+          "name": "TAIJUTSU OUGI: RENDAN KIDOUKI (TAIJUTSU SECRET SKILL: COMBO STARTER)",
+          "img": "systems/pf1/icons/feats/improved-critical.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

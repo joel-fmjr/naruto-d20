@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You throw a weapon at the target, immediately followed by a Reppushou to enhance its effectiveness, granting the attack 2d6 bonus damage (not multiplied on critical hits), as well as a +1 damage bonus, and its range increment increases by 50% (stacks with the Far Shot feat).</p>\n\n\n\n",
+      "value": "<p>You throw a weapon at the target, immediately followed by a Reppushou to enhance its effectiveness, granting the attack 2d6 bonus damage (not multiplied on critical hits), as well as a +1 damage bonus, and its range increment increases by 50% (stacks with the Far Shot feat).</p>\n<hr><p><b>Requires:</b> BaB +3, Reppushou (2) and Shurikenjutsu - Nageriki (1)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -73,7 +73,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "d098f28d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.6uJvl6HLnxlpiCtW",
+          "name": "REPPUSHOU (GALE CRUSHER)",
+          "img": "systems/pf1/icons/spells/beam-red-2.jpg",
+          "minimumMastery": 2
+        },
+        {
+          "_id": "2c979fa5",
+          "uuid": "Compendium.naruto-d20.techniques.Item.6bHX7to1LArAwuDL",
+          "name": "SHURIKENJUTSU: NAGERIKI (SHURIKEN SKILL: POWER THROW)",
+          "img": "systems/pf1/icons/feats/athletic.jpg",
+          "minimumMastery": 1
+        }
+      ],
       "supplements": [],
       "children": []
     },

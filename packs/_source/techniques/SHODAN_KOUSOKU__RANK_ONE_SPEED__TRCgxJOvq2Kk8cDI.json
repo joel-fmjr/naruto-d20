@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You gain the Speed Rank 1 extraordinary ability.</p>\n\n\n<p><b>Mastery:</b> The fifth step of mastery allows you to have Speed Rank 1 active for up to 5 rounds per day without paying the Chakra cost.</p>\n",
+      "value": "<p>You gain the Speed Rank 1 extraordinary ability.</p>\n\n\n<p><b>Mastery:</b> The fifth step of mastery allows you to have Speed Rank 1 active for up to 5 rounds per day without paying the Chakra cost.</p>\n<hr><p><b>Requires:</b> Taijutsu 5 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

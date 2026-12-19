@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Make an unarmed attack against the target. If the attack hits, the target must make a Fortitude save. If the save succeeds, the attack deals normal damage, but you may apply your Strength modifier 1.5 times to the damage (instead of the usual 1 times). If the save fails, the attack deals double damage, and you may make a free grapple attempt against the target, which does not provoke an attack of opportunity.<br><br>Creatures immune to critical hits or sneak attacks will always take damage as though they had succeeded at their save, though you may still get the grapple attempt if the save was failed.</p>\n\n\n\n",
+      "value": "<p>Make an unarmed attack against the target. If the attack hits, the target must make a Fortitude save. If the save succeeds, the attack deals normal damage, but you may apply your Strength modifier 1.5 times to the damage (instead of the usual 1 times). If the save fails, the attack deals double damage, and you may make a free grapple attempt against the target, which does not provoke an attack of opportunity.<br><br>Creatures immune to critical hits or sneak attacks will always take damage as though they had succeeded at their save, though you may still get the grapple attempt if the save was failed.</p>\n<hr><p><b>Requires:</b> Combat Martial Arts (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -82,7 +82,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "567a524f",
+          "uuid": "Compendium.naruto-d20.feats.Item.sIQgsQIMEGCsiSYO",
+          "name": "Combat Martial Arts",
+          "img": "icons/weapons/fist/claw-gauntlet-gray.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

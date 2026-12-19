@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You focus immense destructive power into a Small, flying bird sculpture, having statistics according to Kibaku Nendo, but its flight speed is doubled, and the explosion is a 100 ft Burst that deals 13d8 fire damage.</p>\n\n\n\n",
+      "value": "<p>You focus immense destructive power into a Small, flying bird sculpture, having statistics according to Kibaku Nendo, but its flight speed is doubled, and the explosion is a 100 ft Burst that deals 13d8 fire damage.</p>\n<hr><p><b>Requires:</b> Kibaku Nendo (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -85,7 +85,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "3294c4d0",
+          "uuid": "Compendium.naruto-d20.techniques.Item.LKhUi7T5qWmFzMUC",
+          "name": "KIBAKU NENDO (EXPLODING CLAY)",
+          "img": "systems/pf1/icons/spells/beam-sky-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

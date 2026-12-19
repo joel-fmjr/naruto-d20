@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>As Shodan Jouryoku. You gain the Strength Rank 3 extraordinary ability. Mastery in this technique applies to Strength Rank 3 instead.</p>\n\n\n\n",
+      "value": "<p>As Shodan Jouryoku. You gain the Strength Rank 3 extraordinary ability. Mastery in this technique applies to Strength Rank 3 instead.</p>\n<hr><p><b>Requires:</b> Strength Rank 2 (a) and Taijutsu 9 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

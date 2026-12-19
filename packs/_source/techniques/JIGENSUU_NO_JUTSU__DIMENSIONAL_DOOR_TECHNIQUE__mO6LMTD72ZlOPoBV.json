@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The target is teleported anywhere within Medium range, following the same limitations as Jigen Ugoku no Jutsu regarding moving through obstacles and potentially taking damage (above). The subject cannot be teleported underground if there is no space for it to appear.</p>\n\n\n\n",
+      "value": "<p>The target is teleported anywhere within Medium range, following the same limitations as Jigen Ugoku no Jutsu regarding moving through obstacles and potentially taking damage (above). The subject cannot be teleported underground if there is no space for it to appear.</p>\n<hr><p><b>Requires:</b> Chakra Control 12 ranks, Ninjutsu 12 ranks, Retrieval Expert (f), Jigen Ugoku no Jutsu (t) and 3 other Spacetime techniques</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -76,7 +76,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "945a2cbb",
+          "uuid": "Compendium.naruto-d20.feats.Item.IsyWcIQYUAeAmiia",
+          "name": "RETRIEVAL EXPERT",
+          "img": "icons/skills/targeting/crosshair-bars-yellow.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "ee3ef812",
+          "uuid": "Compendium.naruto-d20.techniques.Item.eKGWsGQQXBqH5aTF",
+          "name": "JIGEN UGOKU NO JUTSU (DIMENSIONAL SHIFT TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-fire-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

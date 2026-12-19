@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>As Kai-mon Kai, except as above, and you open the Heal Gate, gaining Fast Healing 2 in addition to the bonuses of Kai-mon Kai. You also ignore any fatigue or exhaustion you may suffer from while the Heal Gate is open, and any Strength or Dexterity damage is temporarily ineffective (it will return when this technique ends). You take 3 Chakra damage  (but no normal damage) per round while this gate is opened.</p>\n\n\n<p><b>Mastery:</b> The first, third and fifth steps increase the Fast Healing value by 1 (each). The fifth step also reduces the Chakra damage taken to 2 per round.<br><br>The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.</p>\n",
+      "value": "<p>As Kai-mon Kai, except as above, and you open the Heal Gate, gaining Fast Healing 2 in addition to the bonuses of Kai-mon Kai. You also ignore any fatigue or exhaustion you may suffer from while the Heal Gate is open, and any Strength or Dexterity damage is temporarily ineffective (it will return when this technique ends). You take 3 Chakra damage  (but no normal damage) per round while this gate is opened.</p>\n\n\n<p><b>Mastery:</b> The first, third and fifth steps increase the Fast Healing value by 1 (each). The fifth step also reduces the Chakra damage taken to 2 per round.<br><br>The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.</p>\n<hr><p><b>Requires:</b> Kai-mon Kai (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -87,7 +87,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "57674fa1",
+          "uuid": "Compendium.naruto-d20.techniques.Item.LK2D9Wq8YIgih9Ms",
+          "name": "KAI-MON KAI (INITIAL GATE RELEASE)",
+          "img": "systems/pf1/icons/spells/beam-magenta-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

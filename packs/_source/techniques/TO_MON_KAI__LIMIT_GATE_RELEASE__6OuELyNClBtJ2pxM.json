@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>As Shou-Mon Kai, except as above, and you open the Limit Gate, improving the bonuses to +8 Strength and Dexterity, and +30 ft land speed. Your Chakra Signature increases by two steps and can no longer be suppressed. The temporary Chakra gained increases to 16.<br><br>The damage you take increases to 6 damage per round. The save DC increases to 25, and you become @Condition[exhausted]{exhausted} until 30 minutes after the encounter ends on a failed save instead. The penalty to ability scores increases to -4.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.<br><br>The fifth step reduces damage taken to 5 per round, and reduced the penalty to ability scores after use to -2.</p>\n",
+      "value": "<p>As Shou-Mon Kai, except as above, and you open the Limit Gate, improving the bonuses to +8 Strength and Dexterity, and +30 ft land speed. Your Chakra Signature increases by two steps and can no longer be suppressed. The temporary Chakra gained increases to 16.<br><br>The damage you take increases to 6 damage per round. The save DC increases to 25, and you become @Condition[exhausted]{exhausted} until 30 minutes after the encounter ends on a failed save instead. The penalty to ability scores increases to -4.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.<br><br>The fifth step reduces damage taken to 5 per round, and reduced the penalty to ability scores after use to -2.</p>\n<hr><p><b>Requires:</b> Shou-mon Kai (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -66,7 +66,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "99c5907c",
+          "uuid": "Compendium.naruto-d20.techniques.Item.nO7JrYxpeLKt3nnJ",
+          "name": "SHOU-MON KAI (HARM GATE RELEASE)",
+          "img": "systems/pf1/icons/spells/light-air-fire-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Used when you take damage from any source, you sac- rifice a kikaichuu inside your body to absorb 8 of the damage.</p>\n\n\n\n",
+      "value": "<p>Used when you take damage from any source, you sac- rifice a kikaichuu inside your body to absorb 8 of the damage.</p>\n<hr><p><b>Requires:</b> Kikai Host (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

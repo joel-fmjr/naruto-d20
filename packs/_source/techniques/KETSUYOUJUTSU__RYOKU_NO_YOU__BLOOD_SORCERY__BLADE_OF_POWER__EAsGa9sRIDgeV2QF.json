@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is the most basic among Blood Sorcery techniques, and creates a special dagger infused with your essence called a dagger of power, which is required for almost all other Blood Sorcery techniques. The dagger used becomes host to part of your vital essence, and anyone other than you holding it suffers a negative level until it releases the weapon (level 1 characters take 2 Constitution damage while holding it). The weapon will not be receptive to any further weapon seals, and only you can use it to perform Blood Sorcery techniques with.<br><br>If you create a dagger of power this way while the previous one still exists, the previous dagger is immediately destroyed, regardless of range and any protections it may have, and you suffer 1d6 negative levels for 1 week that cannot be healed by techniques, spells or effects as your essence must recover the part it lost. The weapon created counts as Chakra-enhanced when attempting to bypass any damage reductions.<br><br>XP- 50 XP.</p>\n\n\n\n",
+      "value": "<p>This technique is the most basic among Blood Sorcery techniques, and creates a special dagger infused with your essence called a dagger of power, which is required for almost all other Blood Sorcery techniques. The dagger used becomes host to part of your vital essence, and anyone other than you holding it suffers a negative level until it releases the weapon (level 1 characters take 2 Constitution damage while holding it). The weapon will not be receptive to any further weapon seals, and only you can use it to perform Blood Sorcery techniques with.<br><br>If you create a dagger of power this way while the previous one still exists, the previous dagger is immediately destroyed, regardless of range and any protections it may have, and you suffer 1d6 negative levels for 1 week that cannot be healed by techniques, spells or effects as your essence must recover the part it lost. The weapon created counts as Chakra-enhanced when attempting to bypass any damage reductions.<br><br>XP- 50 XP.</p>\n<hr><p><b>Requires:</b> Blood Mage (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -67,7 +67,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "cb637e5d",
+          "uuid": "Compendium.naruto-d20.feats.Item.emcS0uSEcUqy8Skm",
+          "name": "BLOOD MAGE",
+          "img": "icons/skills/wounds/blood-drip-droplet-red.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

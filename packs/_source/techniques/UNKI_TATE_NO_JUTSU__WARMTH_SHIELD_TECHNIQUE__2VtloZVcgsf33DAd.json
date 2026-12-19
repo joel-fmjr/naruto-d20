@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You surround yourself with a thin layer of insulating Chakra to shield you from cold weather. If the outside temperature is between 40°F and 10°F (4°C and -12C°), you will not suffer any adverse effects of cold weather,and will feel as though the temperature was moderate.</p>\n\n\n<p><b>Mastery:</b> Each step decreases the minimum temperature at which this technique works by 2°F (-1°C), down to 0°F (-17°C).</p>\n",
+      "value": "<p>You surround yourself with a thin layer of insulating Chakra to shield you from cold weather. If the outside temperature is between 40°F and 10°F (4°C and -12C°), you will not suffer any adverse effects of cold weather,and will feel as though the temperature was moderate.</p>\n\n\n<p><b>Mastery:</b> Each step decreases the minimum temperature at which this technique works by 2°F (-1°C), down to 0°F (-17°C).</p>\n<hr><p><b>Requires:</b> Ryokujun no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -67,7 +67,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "31339d0e",
+          "uuid": "Compendium.naruto-d20.techniques.Item.WtvuvDBf4POJv2YR",
+          "name": "RYOKUJUN NO JUTSU (ENERGY SHIELD TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/enchant-royal-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Zanmaken Ni no Tachi, except that when the ray hits, it bounces to the nearest creature that meets its criteria, and will continue to bounce until there are no more available targets, until it has hit 1 target per 4 levels, or until it would deal no damage. The damage is rolled once. Each bounce, the damage is halved (rounded down). You must still make an attack roll for each bounce.<br><br>If a bounce misses, it will still bounce to another target. The ray will not bounce to creatures it has already (tried to) hit. The penalty to hit for passing through other creatures still applies.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d6, up to 1d6 per level or 18d6 damage total, whichever is lower.</p>\n\n",
+      "value": "<p>This technique functions as Zanmaken Ni no Tachi, except that when the ray hits, it bounces to the nearest creature that meets its criteria, and will continue to bounce until there are no more available targets, until it has hit 1 target per 4 levels, or until it would deal no damage. The damage is rolled once. Each bounce, the damage is halved (rounded down). You must still make an attack roll for each bounce.<br><br>If a bounce misses, it will still bounce to another target. The ray will not bounce to creatures it has already (tried to) hit. The penalty to hit for passing through other creatures still applies.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d6, up to 1d6 per level or 18d6 damage total, whichever is lower.</p>\n<hr><p><b>Requires:</b> Chakra Control 15 ranks and Ken: Zanmaken Ni no Tachi (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -87,7 +87,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a4e2de01",
+          "uuid": "Compendium.naruto-d20.techniques.Item.BvN2RJG0nzuG8Lxm",
+          "name": "KEN: ZANMAKEN NI NO TACHI (SWORD: DEMON SLAYING SWORD SECOND STRIKE)",
+          "img": "systems/pf1/icons/skills/weapon_12.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

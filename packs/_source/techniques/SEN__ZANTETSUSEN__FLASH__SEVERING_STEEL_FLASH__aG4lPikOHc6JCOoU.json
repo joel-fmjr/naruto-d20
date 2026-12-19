@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Make a melee attack against all creatures in the area, which will deal half damage and knock back targets hit for 1d3 x 5 ft. Targets hit are also knocked @Condition[prone]{prone} (Fortitude negates). You may use this technique against inanimate, unattended objects of Medium-size or smaller.</p>\n\n\n\n",
+      "value": "<p>Make a melee attack against all creatures in the area, which will deal half damage and knock back targets hit for 1d3 x 5 ft. Targets hit are also knocked @Condition[prone]{prone} (Fortitude negates). You may use this technique against inanimate, unattended objects of Medium-size or smaller.</p>\n<hr><p><b>Requires:</b> Taijutsu 10 ranks and Ken: Zankuusen (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -78,7 +78,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "9443615a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GL0w8xXkGuTj1Yz6",
+          "name": "SEN: ZANKUUSEN (FLASH: SEVERING AIR FLASH)",
+          "img": "systems/pf1/icons/spells/rip-acid-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

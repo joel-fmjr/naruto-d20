@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You touch a swamp you've created with the Yomi Numa technique, reducing its duration to 1r/level and having it deal 1d6 acid damage each round to creatures trapped in it. Creatures walking on the swamp without protective footwear take only 1 acid damage per round. The swamp does not affect any creature with your Chakra signature.</p>\n\n\n\n",
+      "value": "<p>You touch a swamp you've created with the Yomi Numa technique, reducing its duration to 1r/level and having it deal 1d6 acid damage each round to creatures trapped in it. Creatures walking on the swamp without protective footwear take only 1 acid damage per round. The swamp does not affect any creature with your Chakra signature.</p>\n<hr><p><b>Requires:</b> Chakra Control 14 ranks and Yomi Numa (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -85,7 +85,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "48f3d8fa",
+          "uuid": "Compendium.naruto-d20.techniques.Item.ABwlDSgRqWARyzer",
+          "name": "YOMI NUMA (HELL SWAMP)",
+          "img": "systems/pf1/icons/spells/beam-red-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

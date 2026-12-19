@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is identical to Shou Rakumugai no Jutsu, except as above, and the fall height is reduced by 50 ft instead.</p>\n\n\n\n",
+      "value": "<p>This technique is identical to Shou Rakumugai no Jutsu, except as above, and the fall height is reduced by 50 ft instead.</p>\n<hr><p><b>Requires:</b> Jou Rakumugai no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -63,7 +63,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "55468469",
+          "uuid": "Compendium.naruto-d20.techniques.Item.7ypXXbkMnaQLybf3",
+          "name": "JOU RAKUMUGAI NO JUTSU (GREATER HARMLESS FALL TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-sky-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

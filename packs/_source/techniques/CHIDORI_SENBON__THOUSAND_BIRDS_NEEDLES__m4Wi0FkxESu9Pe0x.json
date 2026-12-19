@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must have a chidori or raikiri effect (or a derivative thereof) active. You channel Chakra into the effect and fire two needles of electricity, dealing 1d4+1 electric damage each. You can select a target within range for each needle, and can target the same creature multiple times. The needles automatically hit, ignoring cover and concealment (except total cover or concealment), and cannot be evaded with avoiding an attack actions.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to fire an additional needle, up to 1 per level or 10 total (whichever is lower).</p>\n\n",
+      "value": "<p>You must have a chidori or raikiri effect (or a derivative thereof) active. You channel Chakra into the effect and fire two needles of electricity, dealing 1d4+1 electric damage each. You can select a target within range for each needle, and can target the same creature multiple times. The needles automatically hit, ignoring cover and concealment (except total cover or concealment), and cannot be evaded with avoiding an attack actions.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to fire an additional needle, up to 1 per level or 10 total (whichever is lower).</p>\n<hr><p><b>Requires:</b> Chakra Control 15 ranks and Chidori (5)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -88,7 +88,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0c412fd3",
+          "uuid": "Compendium.naruto-d20.techniques.Item.a6fWcAPXX1anD70t",
+          "name": "CHIDORI (THOUSAND BIRDS)",
+          "img": "systems/pf1/icons/spells/rock-royal-3.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

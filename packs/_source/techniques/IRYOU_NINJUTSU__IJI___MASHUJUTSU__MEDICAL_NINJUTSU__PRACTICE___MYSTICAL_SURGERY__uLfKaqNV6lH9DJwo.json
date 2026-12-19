@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>If you start surgery on a creature within the next 3 rounds, you may do so as though you had a surgery kit.</p>\n\n\n\n",
+      "value": "<p>If you start surgery on a creature within the next 3 rounds, you may do so as though you had a surgery kit.</p>\n<hr><p><b>Requires:</b> Chakra Control 6 ranks and Chakra Scalpel (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

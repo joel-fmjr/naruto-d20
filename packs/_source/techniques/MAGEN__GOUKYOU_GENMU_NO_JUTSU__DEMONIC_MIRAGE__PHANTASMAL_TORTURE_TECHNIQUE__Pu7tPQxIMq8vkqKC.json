@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The subject writhes in pain as they experience their flesh being ripped from its body and their flesh being burned and torn from their bones. The subject suffers 1d4+1 damage each round, and a -1 penalty to skill checks, ability checks and attack rolls that stacks up to eight times. Once the technique expires, these penalties persist, but are reduced by one each round until they disappear entirely. If the subject is reduced to 0 HP, it stops taking damage and becomes unable to act while the technique lasts. This technique can be dispelled.</p>\n\n\n\n",
+      "value": "<p>The subject writhes in pain as they experience their flesh being ripped from its body and their flesh being burned and torn from their bones. The subject suffers 1d4+1 damage each round, and a -1 penalty to skill checks, ability checks and attack rolls that stacks up to eight times. Once the technique expires, these penalties persist, but are reduced by one each round until they disappear entirely. If the subject is reduced to 0 HP, it stops taking damage and becomes unable to act while the technique lasts. This technique can be dispelled.</p>\n<hr><p><b>Requires:</b> Genjutsu 13 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

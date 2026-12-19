@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You can only use this stance while your Hiraishin is active. Half your unarmed attack damage becomes electric, and you gain electric resistance 5. On a critical hit, unarmed attacks deal 1d10 bonus electricity damage.</p>\n\n\n\n",
+      "value": "<p>You can only use this stance while your Hiraishin is active. Half your unarmed attack damage becomes electric, and you gain electric resistance 5. On a critical hit, unarmed attacks deal 1d10 bonus electricity damage.</p>\n<hr><p><b>Requires:</b> Hiraishin (a) and Up the Walls (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

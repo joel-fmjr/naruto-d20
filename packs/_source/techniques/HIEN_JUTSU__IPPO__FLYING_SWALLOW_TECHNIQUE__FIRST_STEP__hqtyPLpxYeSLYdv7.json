@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You channel a focused stream of wind Chakra into your held weapon(s). The Chakra extends the cutting edge of the blade(s), granting you a +1 bonus to attack rolls with them against creatures that cannot See (Through) Chakra and your attacks with these weapons count as Chakra enhanced. The technique immediately ends for any weapon that leaves your grip.</p>\n\n\n\n",
+      "value": "<p>You channel a focused stream of wind Chakra into your held weapon(s). The Chakra extends the cutting edge of the blade(s), granting you a +1 bonus to attack rolls with them against creatures that cannot See (Through) Chakra and your attacks with these weapons count as Chakra enhanced. The technique immediately ends for any weapon that leaves your grip.</p>\n<hr><p><b>Requires:</b> primary affinity (Wind)</p>\n",
       "summary": "",
       "instructions": ""
     },

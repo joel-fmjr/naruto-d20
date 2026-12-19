@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique's effect is identical to Kaihoudan, except it originates from a puppet controlled by you, using it's attack bonus modified by your Intelligence modifier.<br><br>The puppet in question must be animated with 4 HD or more, and be equipped with an Elemental Cannon loaded with a Water Scroll. The attack consumes 2 charges from the scroll. The technique consumes 2 of the puppet's Chakra, and you can have the puppet pay up to 3 of the technique's cost.</p>\n\n\n\n",
+      "value": "<p>This technique's effect is identical to Kaihoudan, except it originates from a puppet controlled by you, using it's attack bonus modified by your Intelligence modifier.<br><br>The puppet in question must be animated with 4 HD or more, and be equipped with an Elemental Cannon loaded with a Water Scroll. The attack consumes 2 charges from the scroll. The technique consumes 2 of the puppet's Chakra, and you can have the puppet pay up to 3 of the technique's cost.</p>\n<hr><p><b>Requires:</b> Ninpou: Chakra no Ito (4) and Puppetry (a)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -72,7 +72,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "42aff27e",
+          "uuid": "Compendium.naruto-d20.techniques.Item.ijlhp67CjUqOzX04",
+          "name": "NINPOU: CHAKRA NO ITO (NINJA ART: CHAKRA THREADS)",
+          "img": "systems/pf1/icons/spells/wind-red-2.jpg",
+          "minimumMastery": 4
+        }
+      ],
       "supplements": [],
       "children": []
     },

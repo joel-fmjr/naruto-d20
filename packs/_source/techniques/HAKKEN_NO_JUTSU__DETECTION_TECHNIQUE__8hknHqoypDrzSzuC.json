@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You focus Chakra into your nostrils, gaining the Scent Extraordinary quality, when you come within 5 ft. of the source of a scent, you must make a Wisdom check (DC 15) to pinpoint it.</p>\n\n\n\n",
+      "value": "<p>You focus Chakra into your nostrils, gaining the Scent Extraordinary quality, when you come within 5 ft. of the source of a scent, you must make a Wisdom check (DC 15) to pinpoint it.</p>\n<hr><p><b>Requires:</b> Survival 5 ranks and Track (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -67,7 +67,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "81134041",
+          "uuid": "Compendium.naruto-d20.feats.Item.AkeCCqycM8ywq8MK",
+          "name": "Track",
+          "img": "icons/creatures/abilities/paw-print-orange.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

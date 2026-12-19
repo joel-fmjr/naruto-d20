@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Shunkoku Meihoujin: Bushi, but instead summons a Noble rank summon.</p>\n\n\n\n",
+      "value": "<p>This technique functions as Shunkoku Meihoujin: Bushi, but instead summons a Noble rank summon.</p>\n<hr><p><b>Requires:</b> Kuchiyose no Jutsu (4) and Shunkoku Meihoujin: Shugorei (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -65,7 +65,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "ec88dfec",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GftGhlpU0eHBzEde",
+          "name": "KUCHIYOSE NO JUTSU (SUMMONING TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
+          "minimumMastery": 4
+        },
+        {
+          "_id": "9d8838ef",
+          "uuid": "Compendium.naruto-d20.techniques.Item.bvQvQrAIApSbCV7H",
+          "name": "SHUNKOKU MEIHOUJIN: SHUGOREI (MOMENTANEOUS ALLY FORMATION: GUARDIAN)",
+          "img": "systems/pf1/icons/spells/wind-red-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

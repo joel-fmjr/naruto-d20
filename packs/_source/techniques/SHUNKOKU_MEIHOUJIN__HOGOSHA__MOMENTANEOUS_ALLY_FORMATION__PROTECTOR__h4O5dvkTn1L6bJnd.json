@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Shunkoku Meihoujin: Bushi, but instead summons a Protector rank summon.</p>\n\n\n\n",
+      "value": "<p>This technique functions as Shunkoku Meihoujin: Bushi, but instead summons a Protector rank summon.</p>\n<hr><p><b>Requires:</b> Kuchiyose no Jutsu (2) and Shunkoku Meihoujin: Bushi (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -65,7 +65,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "77b7e974",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GftGhlpU0eHBzEde",
+          "name": "KUCHIYOSE NO JUTSU (SUMMONING TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
+          "minimumMastery": 2
+        },
+        {
+          "_id": "bb68728a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.VoxCyLas2uPJQFpo",
+          "name": "SHUNKOKU MEIHOUJIN: BUSHI (MOMENTANEOUS ALLY FORMATION: SOLDIER)",
+          "img": "systems/pf1/icons/spells/fireball-eerie-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

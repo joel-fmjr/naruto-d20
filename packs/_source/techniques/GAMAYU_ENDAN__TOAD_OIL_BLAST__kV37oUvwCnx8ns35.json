@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>To use this collaborative technique, you must have summoned a Toad with the Spit Oil ability, and said summon must be within 5 ft. of you, both of you ready to act on the same initiative. The toad spits out a long cone of oil, which you ignite with your Chakra to create a blazing cone of destruction. Any creature in the area suffers 8d8 fire damage. If the Toad is Gargantuan, this technique deals 8d10 damage instead, and a Colossal one increases it further to 8d12.<br><br>The cone's length is based on the Toad's size: Medium (30 ft.), Large (50 ft.), Huge (80 ft.), Gargantuan (100 ft.) or Colossal (120 ft.).</p>\n\n\n\n",
+      "value": "<p>To use this collaborative technique, you must have summoned a Toad with the Spit Oil ability, and said summon must be within 5 ft. of you, both of you ready to act on the same initiative. The toad spits out a long cone of oil, which you ignite with your Chakra to create a blazing cone of destruction. Any creature in the area suffers 8d8 fire damage. If the Toad is Gargantuan, this technique deals 8d10 damage instead, and a Colossal one increases it further to 8d12.<br><br>The cone's length is based on the Toad's size: Medium (30 ft.), Large (50 ft.), Huge (80 ft.), Gargantuan (100 ft.) or Colossal (120 ft.).</p>\n<hr><p><b>Requires:</b> Blood Pact (Toad) (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -88,7 +88,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "bf6e38bc",
+          "uuid": "Compendium.naruto-d20.feats.Item.AkWei4i68c68iooU",
+          "name": "BLOOD PACT (Toad)",
+          "img": "icons/creatures/amphibians/bullfrog-glowing-green.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

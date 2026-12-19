@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must be wielding a light slashing weapon in both hands to use this technique. You make a melee attack with your main hand at a -4 penalty, which deals damage as though you hit with both weapons. On a critical hit, only the main hand's damage it multiplied.</p>\n\n\n<p><b>Mastery:</b> The third step grants Kawarimi Defense 1 to the attack.<br><br>The fifth step reduces the attack penalty to -2. Material Focus - Two light slashing weapons.</p>\n",
+      "value": "<p>You must be wielding a light slashing weapon in both hands to use this technique. You make a melee attack with your main hand at a -4 penalty, which deals damage as though you hit with both weapons. On a critical hit, only the main hand's damage it multiplied.</p>\n\n\n<p><b>Mastery:</b> The third step grants Kawarimi Defense 1 to the attack.<br><br>The fifth step reduces the attack penalty to -2. Material Focus - Two light slashing weapons.</p>\n<hr><p><b>Requires:</b> Two-Weapon Fighting (f) and BaB +3</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -81,7 +81,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "3d079edf",
+          "uuid": "Compendium.naruto-d20.feats.Item.aQEwcC4quMa8c8uA",
+          "name": "Two-Weapon Fighting",
+          "img": "systems/pf1/icons/feats/two-weapon-fighting.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

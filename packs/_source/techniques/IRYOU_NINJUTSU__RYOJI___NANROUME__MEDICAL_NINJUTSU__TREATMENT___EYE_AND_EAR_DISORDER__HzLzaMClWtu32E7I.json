@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You cure the target of temporary blindness or deafness (choose one). Once per day, you can use this technique to reduce a target's penalties to attack rolls, saves and skill checks suffered by mangekyou blindness by 2.</p>\n\n\n\n",
+      "value": "<p>You cure the target of temporary blindness or deafness (choose one). Once per day, you can use this technique to reduce a target's penalties to attack rolls, saves and skill checks suffered by mangekyou blindness by 2.</p>\n<hr><p><b>Requires:</b> Chakra Control 13 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

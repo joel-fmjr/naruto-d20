@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>As Ishimaru Ryu: Shodan Dachi, except as above, and you also gain a +2 competence bonus to unarmed attack rolls. If an unarmed attack made by you kills or disables an opponent (such as unconsciousness by lethal damage), you may make an attack of opportunity against any creature adjacent to you.</p>\n\n\n\n",
+      "value": "<p>As Ishimaru Ryu: Shodan Dachi, except as above, and you also gain a +2 competence bonus to unarmed attack rolls. If an unarmed attack made by you kills or disables an opponent (such as unconsciousness by lethal damage), you may make an attack of opportunity against any creature adjacent to you.</p>\n<hr><p><b>Requires:</b> Ishimaru Ryu: Shodan Dachi (1)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "1cc524e2",
+          "uuid": "Compendium.naruto-d20.techniques.Item.JrnkXzhTc9Lon2Lt",
+          "name": "ISHIMARU RYU: SHODAN DACHI (ISHIMARY STYLE: FIRST STANCE)",
+          "img": "systems/pf1/icons/feats/shatter-defenses.jpg",
+          "minimumMastery": 1
+        }
+      ],
       "supplements": [],
       "children": []
     },

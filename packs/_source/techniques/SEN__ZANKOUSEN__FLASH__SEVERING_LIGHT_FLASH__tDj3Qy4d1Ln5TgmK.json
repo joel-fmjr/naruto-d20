@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You focus Chakra into your weapon, allowing you to make a melee attack at a target at range. If the attack hits, it deals 1d4 force damage, and the target must make a save to avoid their held weapon(s) take 1 damage per level (maximum 10), which bypasses all hardness. Weapons with mastercraft qualities or weapon seals are unaffected.</p>\n\n\n\n",
+      "value": "<p>You focus Chakra into your weapon, allowing you to make a melee attack at a target at range. If the attack hits, it deals 1d4 force damage, and the target must make a save to avoid their held weapon(s) take 1 damage per level (maximum 10), which bypasses all hardness. Weapons with mastercraft qualities or weapon seals are unaffected.</p>\n<hr><p><b>Requires:</b> Seishou Bakuha (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -93,7 +93,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "2c84ab92",
+          "uuid": "Compendium.naruto-d20.techniques.Item.11BqJupOnTfnNy0Z",
+          "name": "SEISHOU BAKUHA (ENERGY EXPLOSION)",
+          "img": "systems/pf1/icons/spells/haste-royal-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

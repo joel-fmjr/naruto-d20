@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique can only be performed if the target creature is your size category or smaller, and you are in a grapple with them. Make a grapple check. If successful, you deal your normal unarmed attack damage plus 3d6, and the target is left @Condition[prone]{prone} and no longer grappled by you. In addition, the target loses their Dexterity bonus to Defense until its next turn (Fortitude negates).</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the bonus damage by 1d6, up to 5d6 total bonus damage.</p>\n\n",
+      "value": "<p>This technique can only be performed if the target creature is your size category or smaller, and you are in a grapple with them. Make a grapple check. If successful, you deal your normal unarmed attack damage plus 3d6, and the target is left @Condition[prone]{prone} and no longer grappled by you. In addition, the target loses their Dexterity bonus to Defense until its next turn (Fortitude negates).</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the bonus damage by 1d6, up to 5d6 total bonus damage.</p>\n<hr><p><b>Requires:</b> Combat Throw (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -81,7 +81,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "78e06476",
+          "uuid": "Compendium.naruto-d20.feats.Item.4eiMu0UwYU0geEo0",
+          "name": "Combat Throw",
+          "img": "icons/weapons/fist/claw-hooked-grey.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

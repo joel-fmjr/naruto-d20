@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Used by demon hunters to mark their prey, this technique leaves a cross-shaped seal on the target's body, which takes up a seal slot. While it lasts, the seal can be instantly detected and pinpointed by anyone sensing Chakra, as long as it is within range of the senses. Evil outsiders are unable to see, sense or feel the mark.</p>\n\n\n\n",
+      "value": "<p>Used by demon hunters to mark their prey, this technique leaves a cross-shaped seal on the target's body, which takes up a seal slot. While it lasts, the seal can be instantly detected and pinpointed by anyone sensing Chakra, as long as it is within range of the senses. Evil outsiders are unable to see, sense or feel the mark.</p>\n<hr><p><b>Requires:</b> Concentration 7 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

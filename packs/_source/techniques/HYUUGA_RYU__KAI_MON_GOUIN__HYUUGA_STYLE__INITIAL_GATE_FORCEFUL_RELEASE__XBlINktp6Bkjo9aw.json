@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You make an attack that reaches deeper within the target's Chakra pathways, targeting the Initial Gate.<br><br>You must be in the Hyuuga Ryu: Jyuuken - Nidan Dachi stance to use this technique. Make a jyuuken attack against the target. If the target is hit, it suffers normal damage and must make a save. If they fail, the Initial Gate is forced open, and the target will gain the benefit of Kai-mon Kai (See Hachimon Tonkou, p239). For the duration of this technique, the Gate cannot be closed, and if the target does not have the Initiate of the Eight Celestial Gates feat, they will suffer double damage from the Gate. Once the duration ends, the target can close the Gate, even if they do not know Kai-mon Kai, but they will suffer the normal effects of it being closed.<br><br>Alternatively, this technique can be used to cancel its own effects on another creature, which also instantly closes the Gate. Doing so costs no Chakra, but you must make an opposed level check against the creature who used this technique on the target to successfully end its effects.</p>\n\n\n\n",
+      "value": "<p>You make an attack that reaches deeper within the target's Chakra pathways, targeting the Initial Gate.<br><br>You must be in the Hyuuga Ryu: Jyuuken - Nidan Dachi stance to use this technique. Make a jyuuken attack against the target. If the target is hit, it suffers normal damage and must make a save. If they fail, the Initial Gate is forced open, and the target will gain the benefit of Kai-mon Kai (See Hachimon Tonkou, p239). For the duration of this technique, the Gate cannot be closed, and if the target does not have the Initiate of the Eight Celestial Gates feat, they will suffer double damage from the Gate. Once the duration ends, the target can close the Gate, even if they do not know Kai-mon Kai, but they will suffer the normal effects of it being closed.<br><br>Alternatively, this technique can be used to cancel its own effects on another creature, which also instantly closes the Gate. Doing so costs no Chakra, but you must make an opposed level check against the creature who used this technique on the target to successfully end its effects.</p>\n<hr><p><b>Requires:</b> Hyuuga Ryu: Jyuuken Nidan Dachi (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -83,7 +83,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "e1aaab3a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.uD8n9gfd8YUw9rsn",
+          "name": "HYUUGA RYU: JYUUKEN - NIDAN DACHI (HYUUGA STYLE: GENTLE FIST - SECOND STANCE)",
+          "img": "systems/pf1/icons/feats/acrobatic.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The target immediately @Condition[stable]{stabilizes}.</p>\n\n\n\n",
+      "value": "<p>The target immediately @Condition[stable]{stabilizes}.</p>\n<hr><p><b>Requires:</b> Chakra Control 8 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

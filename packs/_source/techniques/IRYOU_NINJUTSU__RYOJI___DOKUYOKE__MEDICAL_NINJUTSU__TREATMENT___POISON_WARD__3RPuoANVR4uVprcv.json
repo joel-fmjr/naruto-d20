@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The target becomes immune to the next disease or poison that tries to affect it.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to make the target immune to another disease or poison, up to 1 every 5 levels or 5 total (whichever is lower).</p>\n\n",
+      "value": "<p>The target becomes immune to the next disease or poison that tries to affect it.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to make the target immune to another disease or poison, up to 1 every 5 levels or 5 total (whichever is lower).</p>\n<hr><p><b>Requires:</b> Chakra Control 15 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

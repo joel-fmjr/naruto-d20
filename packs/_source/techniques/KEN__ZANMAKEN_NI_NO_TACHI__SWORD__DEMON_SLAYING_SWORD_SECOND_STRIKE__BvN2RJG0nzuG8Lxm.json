@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Zanmaken, except if a ray is fired, it may pass through any organic matter (including creatures) to reach its intended target, though you suffer a -1 penalty to hit for each creature it passes through. The damage (or bonus damage if used as a melee attack) increases to 4d6 force damage. Using this technique as a melee attack will not increase its perform time.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d6, up to 1d6 per level or 15d6 damage total, whichever is lower.</p>\n\n",
+      "value": "<p>This technique functions as Zanmaken, except if a ray is fired, it may pass through any organic matter (including creatures) to reach its intended target, though you suffer a -1 penalty to hit for each creature it passes through. The damage (or bonus damage if used as a melee attack) increases to 4d6 force damage. Using this technique as a melee attack will not increase its perform time.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d6, up to 1d6 per level or 15d6 damage total, whichever is lower.</p>\n<hr><p><b>Requires:</b> Chakra Control 11 ranks and Ken: Zanmaken (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -93,7 +93,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "5b3a1f50",
+          "uuid": "Compendium.naruto-d20.techniques.Item.12L3DY8QKER6EPNh",
+          "name": "KEN: ZANMAKEN (SWORD: DEMON SLAYING SWORD)",
+          "img": "systems/pf1/icons/feats/vital-strike.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

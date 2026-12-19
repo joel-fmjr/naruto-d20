@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is identical to Kenjutsu: Kodachi Ryu Kaiten Kenbu, except as above, and the target must either be flat-footed or be under the effect of your Ryuusui no Ugoki. You make a Full Attack with both your weapons, gaining a +3 bonus to attack and damage rolls. The target loses its Dexterity bonus to Defense only against the first attack from each weapon.</p>\n\n\n\n",
+      "value": "<p>This technique is identical to Kenjutsu: Kodachi Ryu Kaiten Kenbu, except as above, and the target must either be flat-footed or be under the effect of your Ryuusui no Ugoki. You make a Full Attack with both your weapons, gaining a +3 bonus to attack and damage rolls. The target loses its Dexterity bonus to Defense only against the first attack from each weapon.</p>\n<hr><p><b>Requires:</b> Two-Weapon Fighting (f), Kenjutsu: Kodachi Ryuu - Kaiten Kenbu (3) and Ryuusui no Ugoki (1)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -76,7 +76,29 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "5514b6d9",
+          "uuid": "Compendium.naruto-d20.feats.Item.aQEwcC4quMa8c8uA",
+          "name": "Two-Weapon Fighting",
+          "img": "systems/pf1/icons/feats/two-weapon-fighting.jpg",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "e03ef44a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.R44TBlIZUJSd8RIg",
+          "name": "RYUUSUI NO UGOKI (DECEITFUL WATER MOVEMENT)",
+          "img": "systems/pf1/icons/skills/weapon_04.jpg",
+          "minimumMastery": 1
+        },
+        {
+          "_id": "4b3da353",
+          "uuid": "Compendium.naruto-d20.techniques.Item.o3WTR5mWQne3jQ8D",
+          "name": "KODACHI RYU: KAITEN KENBU (KODACHI STYLE: SWIRLING SWORD DANCE)",
+          "img": "systems/pf1/icons/skills/weapon_11.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

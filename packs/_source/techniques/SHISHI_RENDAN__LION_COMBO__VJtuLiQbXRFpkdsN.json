@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Make an unarmed Full Attack against the target. If at least one attack hits, you gain a free trip attempt against the target, for which you gain a +2 bonus to the check per attack that hit. If the trip attempt is successful, you may make an attack of opportunity against the target, which is made as though you performed Todome (p231).<br><br>If used as a follow-up to Kage Buyou, the trip attempt automatically succeeds, and the target will be @Condition[prone]{prone} when it lands. If the target was knocked up high enough to take fall damage when landing, it cannot make a Tumble check to reduce or avoid that damage. You will land in a square adjacent to the target.</p>\n\n\n\n",
+      "value": "<p>Make an unarmed Full Attack against the target. If at least one attack hits, you gain a free trip attempt against the target, for which you gain a +2 bonus to the check per attack that hit. If the trip attempt is successful, you may make an attack of opportunity against the target, which is made as though you performed Todome (p231).<br><br>If used as a follow-up to Kage Buyou, the trip attempt automatically succeeds, and the target will be @Condition[prone]{prone} when it lands. If the target was knocked up high enough to take fall damage when landing, it cannot make a Tumble check to reduce or avoid that damage. You will land in a square adjacent to the target.</p>\n<hr><p><b>Requires:</b> Kage Buyou (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -78,7 +78,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a633c711",
+          "uuid": "Compendium.naruto-d20.techniques.Item.EawPFhmHIghgxq8r",
+          "name": "KAGE BUYOU (SHADOW DANCE)",
+          "img": "systems/pf1/icons/spells/rip-acid-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

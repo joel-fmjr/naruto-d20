@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must be under the effects of Shikakyu no Jutsu and have a Dog or Wolf companion to use this technique.<br><br>You send Chakra into your animal companion, transforming it into an exact replica of you (as affected by Shikakyu no Jutsu), except it retains its own ability scores (modified by its new size if necessary). If the companion falls unconscious, the transformation automatically ends.</p>\n\n\n\n",
+      "value": "<p>You must be under the effects of Shikakyu no Jutsu and have a Dog or Wolf companion to use this technique.<br><br>You send Chakra into your animal companion, transforming it into an exact replica of you (as affected by Shikakyu no Jutsu), except it retains its own ability scores (modified by its new size if necessary). If the companion falls unconscious, the transformation automatically ends.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (f) and Shikakyu no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -73,7 +73,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "497d1f3b",
+          "uuid": "Compendium.naruto-d20.feats.Item.sqWYo0oiqqWowE8i",
+          "name": "MOUJUU AISHOU",
+          "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "58e93005",
+          "uuid": "Compendium.naruto-d20.techniques.Item.glmb5WVkWSEX6qgV",
+          "name": "SHIKAKYU NO JUTSU (QUADRUPED TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/wind-sky-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

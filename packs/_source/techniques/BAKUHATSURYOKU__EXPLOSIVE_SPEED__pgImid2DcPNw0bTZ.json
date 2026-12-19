@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must be in the Shunpo stance to use this technique. You take a number of Shunpo leaps equal to a move action in a straight line, and each creature standing adjacent to a square you pass through suffers 3d6 damage and is pushed back 5 feet. Unlike normal Shunpo movement, you can be easily spotted while moving.<br><br>You can make fewer leaps if you wish, though you must make at least 2 leaps.</p>\n\n\n\n",
+      "value": "<p>You must be in the Shunpo stance to use this technique. You take a number of Shunpo leaps equal to a move action in a straight line, and each creature standing adjacent to a square you pass through suffers 3d6 damage and is pushed back 5 feet. Unlike normal Shunpo movement, you can be easily spotted while moving.<br><br>You can make fewer leaps if you wish, though you must make at least 2 leaps.</p>\n<hr><p><b>Requires:</b> Shunpo (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -82,7 +82,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "6752db53",
+          "uuid": "Compendium.naruto-d20.techniques.Item.26WpSCaS2MwCIh6t",
+          "name": "SHUNPO (FLASH STEP)",
+          "img": "systems/pf1/icons/spells/slice-sky-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

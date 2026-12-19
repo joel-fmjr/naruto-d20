@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You strike a creature up to one size category larger than yourself with a simple lariat, making an unarmed attack that deals damage as though you were one size category larger, and deals 2 additional damage per Strength Rank you are currently benefiting from (maximum +6 damage).<br><br>This technique may be used as part of a charge.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to make a trip attempt as a free action after the attack, without provoking an attack of opportunity.</p>\n",
+      "value": "<p>You strike a creature up to one size category larger than yourself with a simple lariat, making an unarmed attack that deals damage as though you were one size category larger, and deals 2 additional damage per Strength Rank you are currently benefiting from (maximum +6 damage).<br><br>This technique may be used as part of a charge.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to make a trip attempt as a free action after the attack, without provoking an attack of opportunity.</p>\n<hr><p><b>Requires:</b> Combat Martial Arts (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -77,7 +77,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "60a64de0",
+          "uuid": "Compendium.naruto-d20.feats.Item.sIQgsQIMEGCsiSYO",
+          "name": "Combat Martial Arts",
+          "img": "icons/weapons/fist/claw-gauntlet-gray.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

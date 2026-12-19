@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You turn 3 Diminutive or Tiny paper objects per level into solid and sharp improvised weapons, which can be wielded as melee or thrown weapons with a range increment of 10 ft. The weapon's base damage is 1d3 for Diminutive objects (advanced seals, exploding tags, playing cards, etc.) and 1d4 for Tiny objects (an average size sheet of paper). Once a hardened object is no longer held by you, it returns to its previous state after one round.<br><br>This technique cannot solidify more than one Chakra-bearing object (like an exploding tag or advanced seal) among the objects it affects. If such an object is thrown and hits a creature, they are denied a Reflex save against the object, unless it is removed before it activates.</p>\n\n\n\n",
+      "value": "<p>You turn 3 Diminutive or Tiny paper objects per level into solid and sharp improvised weapons, which can be wielded as melee or thrown weapons with a range increment of 10 ft. The weapon's base damage is 1d3 for Diminutive objects (advanced seals, exploding tags, playing cards, etc.) and 1d4 for Tiny objects (an average size sheet of paper). Once a hardened object is no longer held by you, it returns to its previous state after one round.<br><br>This technique cannot solidify more than one Chakra-bearing object (like an exploding tag or advanced seal) among the objects it affects. If such an object is thrown and hits a creature, they are denied a Reflex save against the object, unless it is removed before it activates.</p>\n<hr><p><b>Requires:</b> 4 ranks Craft (Visual Arts)</p>\n",
       "summary": "",
       "instructions": ""
     },

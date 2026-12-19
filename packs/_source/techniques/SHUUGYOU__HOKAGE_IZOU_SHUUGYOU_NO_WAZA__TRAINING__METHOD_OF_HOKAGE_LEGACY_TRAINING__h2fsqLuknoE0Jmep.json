@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Using a host of clones to improve the efficiency of your training. When you start to learn a technique, you may spend an Action Point to gain +10 to the Learn check, and reduce the time per attempt by half (before applying time reductions from your Learn check result). This does not apply to mastering techniques.<br><br>If used, you suffer 40d6 nonlethal damage at the end of the training day (or 20d6 if only half a day was spent), though the damage cannot exceed your maximum hp.<br><br>Note: This training technique is extremely powerful and should be denied to player characters.</p>\n\n\n\n",
+      "value": "<p>Using a host of clones to improve the efficiency of your training. When you start to learn a technique, you may spend an Action Point to gain +10 to the Learn check, and reduce the time per attempt by half (before applying time reductions from your Learn check result). This does not apply to mastering techniques.<br><br>If used, you suffer 40d6 nonlethal damage at the end of the training day (or 20d6 if only half a day was spent), though the damage cannot exceed your maximum hp.<br><br>Note: This training technique is extremely powerful and should be denied to player characters.</p>\n<hr><p><b>Requires:</b> Kage Bunshin no Jutsu (5), Tajuu Kage Bunshin no Jutsu (5), One-Man Army (f) and Chakra Pool 145+</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -73,7 +73,29 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a2886b08",
+          "uuid": "Compendium.naruto-d20.techniques.Item.skctJowLf9ifdtHl",
+          "name": "KAGE BUNSHIN NO JUTSU (SHADOW REPLICATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-eerie-2.jpg",
+          "minimumMastery": 5
+        },
+        {
+          "_id": "252f032f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.7SmaBZR30LcyEZIe",
+          "name": "TAJUU KAGE BUNSHIN NO JUTSU (MULTIPLE SHADOW REPLICATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/rock-orange-2.jpg",
+          "minimumMastery": 5
+        },
+        {
+          "_id": "08d496b9",
+          "uuid": "Compendium.naruto-d20.feats.Item.Ecq0gQi4QGWSkOA2",
+          "name": "ONE-MAN ARMY",
+          "img": "icons/magic/symbols/cog-orange-red.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

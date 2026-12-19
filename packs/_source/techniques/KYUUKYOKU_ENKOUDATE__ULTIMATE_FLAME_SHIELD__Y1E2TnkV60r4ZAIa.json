@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You focus Chakra around your body, forming an invisible shield that reacts to all incoming attacks, releasing a burst of flame to deflect or mitigate the damage.<br><br>You gain a +4 deflection bonus to Defense, DR 15/and a Fire and Cold resistance of 30. Any creature that hits with an unarmed or weapon attack and does not deal damage (due to your DR and resistances) suffers 1d4 fire damage per hit (CR applies).<br><br>The technique ends when an attack breaches the DR.</p>\n\n\n\n",
+      "value": "<p>You focus Chakra around your body, forming an invisible shield that reacts to all incoming attacks, releasing a burst of flame to deflect or mitigate the damage.<br><br>You gain a +4 deflection bonus to Defense, DR 15/and a Fire and Cold resistance of 30. Any creature that hits with an unarmed or weapon attack and does not deal damage (due to your DR and resistances) suffers 1d4 fire damage per hit (CR applies).<br><br>The technique ends when an attack breaches the DR.</p>\n<hr><p><b>Requires:</b> Enkoudate no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -81,7 +81,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0ae9bf05",
+          "uuid": "Compendium.naruto-d20.techniques.Item.DRDScEuDEi7cveiE",
+          "name": "ENKOUDATE NO JUTSU (BLAZING SHIELD TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/rock-royal-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

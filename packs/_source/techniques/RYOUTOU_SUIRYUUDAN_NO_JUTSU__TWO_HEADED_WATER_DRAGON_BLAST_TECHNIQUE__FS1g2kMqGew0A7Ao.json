@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This advanced technique creates two large dragon heads, each dealing 7d6+3 water damage to creatures within their respective areas. Both dragon heads can target the same square, though a creature must save against each of them seperately.</p>\n\n\n\n",
+      "value": "<p>This advanced technique creates two large dragon heads, each dealing 7d6+3 water damage to creatures within their respective areas. Both dragon heads can target the same square, though a creature must save against each of them seperately.</p>\n<hr><p><b>Requires:</b> Suiryuudan no Jutsu (2)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -83,7 +83,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "cb8c181d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.v0GEFUpd9WDl4i5P",
+          "name": "SUIRYUUDAN NO JUTSU (WATER DRAGON BLAST TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-eerie-3.jpg",
+          "minimumMastery": 2
+        }
+      ],
       "supplements": [],
       "children": []
     },

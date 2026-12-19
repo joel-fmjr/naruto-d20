@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You can effortlessly leap into the sky, and gain a +60 bonus to Jump checks. In addition, the maximum height cap on jumps is removed while this technique is active.</p>\n\n\n\n",
+      "value": "<p>You can effortlessly leap into the sky, and gain a +60 bonus to Jump checks. In addition, the maximum height cap on jumps is removed while this technique is active.</p>\n<hr><p><b>Requires:</b> Hanten Chouyaku (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -67,7 +67,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "00c258c1",
+          "uuid": "Compendium.naruto-d20.techniques.Item.d153QIEiDZsJMQpp",
+          "name": "HANTEN CHOUYAKU (LEAP TO THE SKY)",
+          "img": "systems/pf1/icons/spells/heal-royal-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

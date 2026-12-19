@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You use your Chakra to form a powerful electric aura around you, which crackles with energy. Each round, other creatures caught within the area during your turn suffers 8d4 electric damage. While active, you gain a +2 bonus to Reflex saves against electric effects, but suffer a -8 penalty to Hide and Move Silently checks, as well as taking a -4 penalty to saves against any Water effects.</p>\n\n\n\n",
+      "value": "<p>You use your Chakra to form a powerful electric aura around you, which crackles with energy. Each round, other creatures caught within the area during your turn suffers 8d4 electric damage. While active, you gain a +2 bonus to Reflex saves against electric effects, but suffer a -8 penalty to Hide and Move Silently checks, as well as taking a -4 penalty to saves against any Water effects.</p>\n<hr><p><b>Requires:</b> Seidenki Reiki no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -84,7 +84,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "9ddbe3b8",
+          "uuid": "Compendium.naruto-d20.techniques.Item.nHI58LJFJ7e5KpyN",
+          "name": "SEIDENKI REIKI NO JUTSU (STATIC ELECTRICITY AURA TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/beam-blue-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

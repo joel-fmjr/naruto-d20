@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You flicker in and out of existence, allowing you to make an Escape Artist attempt to free yourself from bonds or confinements, to which you gain a +20 bonus.</p>\n\n\n\n",
+      "value": "<p>You flicker in and out of existence, allowing you to make an Escape Artist attempt to free yourself from bonds or confinements, to which you gain a +20 bonus.</p>\n<hr><p><b>Requires:</b> Retrieval Expert (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -68,7 +68,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "58420622",
+          "uuid": "Compendium.naruto-d20.feats.Item.IsyWcIQYUAeAmiia",
+          "name": "RETRIEVAL EXPERT",
+          "img": "icons/skills/targeting/crosshair-bars-yellow.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

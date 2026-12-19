@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You touch a creature of the same size category as you, allowing your body to morph into an exact replica as you assume the target's appearance, voice and scent, and your Chakra signature seems identical to the target, though any item or ability requiring the target's Chakra Signature will not work for you. You may suffer penalties if they are missing a limb you would ordinarily have, but do not gain any ability scores or special benefits from their shape.<br><br>While transformed, your body is less resistant to pain, incurring a -2 penalty to Fortitude saves and reducing your MAS by 15 (if it was 50) or 5. Creatures that can See (Through) Chakra can make a Spot check (DC 25) to see a pattern of Chakra around you, after which a Ninjutsu check (DC 21) identifies it as a transformation technique.</p>\n\n\n\n",
+      "value": "<p>You touch a creature of the same size category as you, allowing your body to morph into an exact replica as you assume the target's appearance, voice and scent, and your Chakra signature seems identical to the target, though any item or ability requiring the target's Chakra Signature will not work for you. You may suffer penalties if they are missing a limb you would ordinarily have, but do not gain any ability scores or special benefits from their shape.<br><br>While transformed, your body is less resistant to pain, incurring a -2 penalty to Fortitude saves and reducing your MAS by 15 (if it was 50) or 5. Creatures that can See (Through) Chakra can make a Spot check (DC 25) to see a pattern of Chakra around you, after which a Ninjutsu check (DC 21) identifies it as a transformation technique.</p>\n<hr><p><b>Requires:</b> Face Masking (f) and Henge no Jutsu (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -80,7 +80,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a53a168b",
+          "uuid": "Compendium.naruto-d20.feats.Item.CcUCm8a2WOm4w4MM",
+          "name": "FACE MASKING",
+          "img": "icons/magic/symbols/mask-metal-silver-white.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "4bcc0c78",
+          "uuid": "Compendium.naruto-d20.techniques.Item.ZIjWvA34WfM5DB9j",
+          "name": "HENGE NO JUTSU (TRANSFORMATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/rip-sky-2.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

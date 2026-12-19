@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You send a volley of deadly sand pellets to rain down on an area for one round. Creatures within the area take 2d6 Piercing and 2d6 Earth damage, and have their land and flight movement speed halved, though it does not restrict them from running.</p>\n\n\n\n",
+      "value": "<p>You send a volley of deadly sand pellets to rain down on an area for one round. Creatures within the area take 2d6 Piercing and 2d6 Earth damage, and have their land and flight movement speed halved, though it does not restrict them from running.</p>\n<hr><p><b>Requires:</b> Sand's Embrace (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

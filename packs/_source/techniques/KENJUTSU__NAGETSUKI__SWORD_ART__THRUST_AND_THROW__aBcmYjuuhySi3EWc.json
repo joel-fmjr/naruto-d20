@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The charge attack deals 1d4 additional piercing damage per 2 levels (up to 5d4), and knocks the target back 1d4 x 5 ft. If the target is of a larger size category than you, it is not knocked back. This technique can be used once per encounter.</p>\n\n\n\n",
+      "value": "<p>The charge attack deals 1d4 additional piercing damage per 2 levels (up to 5d4), and knocks the target back 1d4 x 5 ft. If the target is of a larger size category than you, it is not knocked back. This technique can be used once per encounter.</p>\n<hr><p><b>Requires:</b> Kenjutsu: Kiritsuki (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -77,7 +77,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "e4d614d3",
+          "uuid": "Compendium.naruto-d20.techniques.Item.ZerxK0RPtkIOa2qQ",
+          "name": "KENJUTSU: KIRITSUKI (SWORD ART: CUT AND THRUST)",
+          "img": "systems/pf1/icons/spells/slice-sky-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

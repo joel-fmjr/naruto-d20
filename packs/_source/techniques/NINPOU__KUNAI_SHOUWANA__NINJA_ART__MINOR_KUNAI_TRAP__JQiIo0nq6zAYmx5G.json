@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>As Ninpou: Kunai Wana. You set a Minor Kunai Trap instead.</p>\n\n\n\n",
+      "value": "<p>As Ninpou: Kunai Wana. You set a Minor Kunai Trap instead.</p>\n<hr><p><b>Requires:</b> Knowledge (Ninja Lore) or Craft (Mechanical) 4 Ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

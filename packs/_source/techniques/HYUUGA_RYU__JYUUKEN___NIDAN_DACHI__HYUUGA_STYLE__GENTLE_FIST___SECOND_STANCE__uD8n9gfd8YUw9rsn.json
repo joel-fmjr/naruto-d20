@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Functions as Hyuuga Ryuu: Jyuuken - Shodan Dachi, except as above. The attacks deal 1d8 damage, and you can apply your Dexterity or Wisdom modifier instead of your Strength modifier to attack rolls (whichever is higher). If the Tenketsu Sealing ability is active, Jyuuken attacks in this stance deal 1d4 points of bonus damage on critical hit, per multiplier (1d4 on x2, 2d4 on x3, etc). In addition, the chance to strike incorporeal creatures increases to 50%.</p>\n\n\n<p><b>Mastery:</b> Each step increases your chance to strike an incorporeal creature with Jyuuken attacks while in this stance by 5%, and also allows you to add up to 2 points of your Dexterity or Wisdom modifier as a bonus to damage rolls for Jyuuken attacks in this stance.</p>\n",
+      "value": "<p>Functions as Hyuuga Ryuu: Jyuuken - Shodan Dachi, except as above. The attacks deal 1d8 damage, and you can apply your Dexterity or Wisdom modifier instead of your Strength modifier to attack rolls (whichever is higher). If the Tenketsu Sealing ability is active, Jyuuken attacks in this stance deal 1d4 points of bonus damage on critical hit, per multiplier (1d4 on x2, 2d4 on x3, etc). In addition, the chance to strike incorporeal creatures increases to 50%.</p>\n\n\n<p><b>Mastery:</b> Each step increases your chance to strike an incorporeal creature with Jyuuken attacks while in this stance by 5%, and also allows you to add up to 2 points of your Dexterity or Wisdom modifier as a bonus to damage rolls for Jyuuken attacks in this stance.</p>\n<hr><p><b>Requires:</b> Byakugan (a) and Hyuuga Ryu: Jyuuken - Shodan Dachi (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -80,7 +80,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "5eac0cb7",
+          "uuid": "Compendium.naruto-d20.techniques.Item.oPYVEpunzFDHck1d",
+          "name": "HYUUGA RYU: JYUUKEN - SHODAN DACHI (HYUUGA STYLE: GENTLE FIST - FIRST STANCE)",
+          "img": "systems/pf1/icons/skills/weapon_17.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },
