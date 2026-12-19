@@ -73,7 +73,29 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "8fc304d3",
+          "uuid": "Compendium.naruto-d20.feats.Item.WUgkCCUuKyogIqgk",
+          "name": "Mirror Arts",
+          "img": "icons/magic/perception/eye-ringed-green.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "f4b7a0d0",
+          "uuid": "Compendium.naruto-d20.feats.Item.IsyWcIQYUAeAmiia",
+          "name": "RETRIEVAL EXPERT",
+          "img": "icons/skills/targeting/crosshair-bars-yellow.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "673ec16e",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Zot5aeM1NuPjHsmb",
+          "name": "ADVANCED SEAL: KAGAMI SHASAI (ADVANCED SEAL: MIRROR BOND)",
+          "img": "systems/pf1/icons/spells/shielding-acid-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

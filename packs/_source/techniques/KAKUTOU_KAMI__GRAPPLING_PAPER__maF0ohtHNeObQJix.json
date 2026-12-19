@@ -77,7 +77,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0c697bff",
+          "uuid": "Compendium.naruto-d20.techniques.Item.e9P5tQcQ0z1u3kUx",
+          "name": "KAMI NO ARASHI (PAPER STORM)",
+          "img": "systems/pf1/icons/spells/wind-sky-1.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

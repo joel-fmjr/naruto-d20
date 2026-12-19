@@ -86,7 +86,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "2d3d8ead",
+          "uuid": "Compendium.naruto-d20.techniques.Item.OmHFeNEmL0AtTPat",
+          "name": "MEIMU NO KAMAE (POSE OF DELUSION)",
+          "img": "systems/pf1/icons/spells/wind-grasp-air-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

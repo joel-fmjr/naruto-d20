@@ -71,7 +71,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "81a9064e",
+          "uuid": "Compendium.naruto-d20.feats.Item.eEiMSIuqsGm0qEsC",
+          "name": "SHADOW ARTS",
+          "img": "icons/creatures/unholy/demon-fanged-horned-yellow.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "dfc24454",
+          "uuid": "Compendium.naruto-d20.techniques.Item.gyYAeNIslRqH8emA",
+          "name": "SHIKAKU INPEI (DEAD SPACE CONCEALMENT)",
+          "img": "systems/pf1/icons/spells/beam-sky-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

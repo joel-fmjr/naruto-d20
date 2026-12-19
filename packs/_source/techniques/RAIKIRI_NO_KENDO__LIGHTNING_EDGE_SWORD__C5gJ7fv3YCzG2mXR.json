@@ -91,7 +91,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "45392e33",
+          "uuid": "Compendium.naruto-d20.techniques.Item.WhCNl5LsETml2RUe",
+          "name": "RAIKIRI (LIGHTNING EDGE)",
+          "img": "systems/pf1/icons/spells/rock-royal-2.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

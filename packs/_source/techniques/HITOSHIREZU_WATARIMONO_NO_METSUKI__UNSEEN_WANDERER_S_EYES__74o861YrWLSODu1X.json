@@ -72,7 +72,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "e695e0b1",
+          "uuid": "Compendium.naruto-d20.techniques.Item.sP1tnQ6E0Q7PQ2lk",
+          "name": "FUKUROUGAN (OWL'S EYES)",
+          "img": "systems/pf1/icons/spells/lighting-sky-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

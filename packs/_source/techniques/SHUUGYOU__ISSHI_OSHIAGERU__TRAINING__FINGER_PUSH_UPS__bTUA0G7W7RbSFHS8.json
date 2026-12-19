@@ -65,7 +65,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "db7e9c0a",
+          "uuid": "Compendium.naruto-d20.feats.Item.MyE42Q864gqCsYMC",
+          "name": "TRAINING",
+          "img": "icons/magic/symbols/cog-glowing-green.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "dcc6675f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Y7pft4BnfaVH4wvv",
+          "name": "SHUUGYOU: KATATE OSHIAGERU (TRAINING: ONE-HANDED PUSH UPS)",
+          "img": "systems/pf1/icons/feats/combat-casting.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

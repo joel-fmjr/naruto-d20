@@ -95,7 +95,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "796d64c3",
+          "uuid": "Compendium.naruto-d20.techniques.Item.1O3fhodbpjcWH1HW",
+          "name": "SEISHUKU AME RYUU: HISSORI CHOBO OUDA (SILENT RAIN STYLE: STILL POINT STRIKE)",
+          "img": "systems/pf1/icons/feats/improved-critical.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

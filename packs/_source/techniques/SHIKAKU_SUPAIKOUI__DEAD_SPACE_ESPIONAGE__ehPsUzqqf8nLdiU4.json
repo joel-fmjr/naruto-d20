@@ -71,7 +71,29 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "7c2712b8",
+          "uuid": "Compendium.naruto-d20.feats.Item.eEiMSIuqsGm0qEsC",
+          "name": "SHADOW ARTS",
+          "img": "icons/creatures/unholy/demon-fanged-horned-yellow.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "e0284a79",
+          "uuid": "Compendium.naruto-d20.techniques.Item.gyYAeNIslRqH8emA",
+          "name": "SHIKAKU INPEI (DEAD SPACE CONCEALMENT)",
+          "img": "systems/pf1/icons/spells/beam-sky-2.jpg",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "daf67ba8",
+          "uuid": "Compendium.naruto-d20.techniques.Item.H2ZmwbUxIeBQySqm",
+          "name": "KAWARIMI NO JUTSU (BODY SUBSTITUTION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/rock-royal-3.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

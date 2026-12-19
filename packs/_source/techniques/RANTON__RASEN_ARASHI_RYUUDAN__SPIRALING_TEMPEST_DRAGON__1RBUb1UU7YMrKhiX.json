@@ -75,7 +75,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "c1b896b3",
+          "uuid": "Compendium.naruto-d20.techniques.Item.46B0VFjH4xVpLB0E",
+          "name": "RANTON: RASEN ARASHI (STORM RELEASE: SPIRALING TEMPEST)",
+          "img": "systems/pf1/icons/spells/beam-orange-3.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

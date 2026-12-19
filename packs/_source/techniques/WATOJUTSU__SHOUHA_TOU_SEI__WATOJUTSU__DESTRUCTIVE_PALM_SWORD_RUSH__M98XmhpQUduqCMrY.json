@@ -88,7 +88,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "7376e3f5",
+          "uuid": "Compendium.naruto-d20.techniques.Item.UnPcYnRoye6Qam0K",
+          "name": "WATOJUTSU: SHUUGEKI TOU SEI (WATOJUTSU: KICKING SWORD RUSH)",
+          "img": "systems/pf1/icons/feats/scorpion-style.jpg",
+          "minimumMastery": 2
+        }
+      ],
       "supplements": [],
       "children": []
     },

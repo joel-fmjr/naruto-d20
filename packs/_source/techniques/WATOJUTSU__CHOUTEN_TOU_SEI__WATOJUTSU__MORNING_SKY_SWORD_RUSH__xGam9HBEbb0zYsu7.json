@@ -84,7 +84,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0b4ea2bd",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GMxiaCf1FS1iVglM",
+          "name": "CHOUYAKU NO JUTSU (JUMP TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/heal-jade-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

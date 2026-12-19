@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0742677a",
+          "uuid": "Compendium.naruto-d20.feats.Item.aQEwcC4quMa8c8uA",
+          "name": "Two-Weapon Fighting",
+          "img": "systems/pf1/icons/feats/two-weapon-fighting.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

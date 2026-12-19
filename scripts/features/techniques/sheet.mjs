@@ -228,12 +228,14 @@ export function createTechniqueItemSheet() {
       // ── Links tab — structured for PF1e's table/sub-nav layout ──
       const linkCat = (id, labelKey, helpKey) => ({
         id,
+        isPrerequisite: id === "prerequisites",
         label: loc(labelKey),
         help: loc(helpKey),
         items: (system.links?.[id] ?? []).map((l, index) => ({
           uuid: l.uuid,
           name: l.name || l.uuid,
           img: l.img || "icons/svg/item-bag.svg",
+          minimumMastery: l.minimumMastery ?? 0,
           broken: false,
           index,
         })),
@@ -302,6 +304,7 @@ export function createTechniqueItemSheet() {
       html.on("click", ".use-action", this._onUseAction.bind(this));
       html.on("click", ".learn-technique", this._onLearnTechnique.bind(this));
       html.on("click", ".reset-learning", this._onResetLearning.bind(this));
+      html.on("change", ".prerequisite-mastery", this._onPrerequisiteMastery.bind(this));
       html.on("click", ".master-technique", this._onMasterTechnique.bind(this));
       html.on("click", ".reset-mastery", this._onResetMastery.bind(this));
       html.on("click", ".add-action", this._onAddAction.bind(this));
@@ -344,6 +347,7 @@ export function createTechniqueItemSheet() {
     }
 
     async _updateObject(event, formData) {
+      if (!game.user.isGM) delete formData["system.learning.ignorePrerequisites"];
       if (typeof formData["system.automation.empower.damageTypes"] === "string") {
         formData["system.automation.empower.damageTypes"] = formData[
           "system.automation.empower.damageTypes"
@@ -694,6 +698,21 @@ export function createTechniqueItemSheet() {
       const existing = this.item.system.links?.[category] ?? [];
       await this.item.update({
         [`system.links.${category}`]: existing.filter((e) => e.uuid !== uuid),
+      });
+    }
+
+    async _onPrerequisiteMastery(event) {
+      const index = Number(event.currentTarget.dataset.index);
+      const existing = this.item.system.links?.prerequisites ?? [];
+      if (!Number.isInteger(index) || !existing[index]) return;
+      const minimumMastery = Math.max(
+        0,
+        Math.min(5, Math.floor(Number(event.currentTarget.value) || 0)),
+      );
+      await this.item.update({
+        "system.links.prerequisites": existing.map((entry, i) =>
+          i === index ? { ...entry, minimumMastery } : entry,
+        ),
       });
     }
 

@@ -65,7 +65,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0cd61c5f",
+          "uuid": "Compendium.naruto-d20.feats.Item.MyE42Q864gqCsYMC",
+          "name": "TRAINING",
+          "img": "icons/magic/symbols/cog-glowing-green.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

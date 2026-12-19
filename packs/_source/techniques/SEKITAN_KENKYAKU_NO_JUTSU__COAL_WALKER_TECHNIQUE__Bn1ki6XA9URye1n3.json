@@ -72,7 +72,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "b2c19634",
+          "uuid": "Compendium.naruto-d20.techniques.Item.maSWAFhNBcFfxxa8",
+          "name": "TADAYOU (WATER STRIDER)",
+          "img": "systems/pf1/icons/spells/enchant-blue-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

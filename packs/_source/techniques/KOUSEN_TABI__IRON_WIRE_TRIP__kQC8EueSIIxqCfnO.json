@@ -75,7 +75,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "37e1561d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.r7lhDx2JVqsyH9NG",
+          "name": "KOUSEN RYU (IRON WIRE STYLE)",
+          "img": "systems/pf1/icons/skills/weapon_15.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -73,7 +73,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "713069f4",
+          "uuid": "Compendium.naruto-d20.techniques.Item.H2ZmwbUxIeBQySqm",
+          "name": "KAWARIMI NO JUTSU (BODY SUBSTITUTION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/rock-royal-3.jpg",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "cc62d1cb",
+          "uuid": "Compendium.naruto-d20.techniques.Item.hSYaDjhX9AVTrBPe",
+          "name": "DOCHUU ENGYOU NO JUTSU (UNDERGROUND DISPLACEMENT TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/needles-fire-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

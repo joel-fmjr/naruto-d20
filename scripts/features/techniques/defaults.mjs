@@ -69,6 +69,7 @@ export function applyTechniqueSystemDefaults(system, { collectionType = "array" 
 
   system.learning ??= {};
   system.learning.learned ??= false;
+  system.learning.ignorePrerequisites ??= false;
   system.learning.progress ??= 0;
   system.learning.attemptsUsed ??= 0;
   system.learning.failureInsight ??= 0;

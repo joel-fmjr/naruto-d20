@@ -85,7 +85,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a68156f1",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Q6XTnaxVPirlPINU",
+          "name": "DAICHI SHOKUJOU NO JUTSU (EARTHEN MACE TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

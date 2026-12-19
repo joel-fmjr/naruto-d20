@@ -107,6 +107,13 @@
         Learned
       </label>
 
+      {{#if item.actor}}
+      <label class="gm-learning__learned checkbox">
+        <input type="checkbox" name="system.learning.ignorePrerequisites" {{checked system.learning.ignorePrerequisites}}>
+        {{localize "NarutoD20.Links.Prerequisites.Ignore"}}
+      </label>
+      {{/if}}
+
       <div class="gm-learning__grid">
         <label class="gm-field" title="Successes accumulated so far">
           <span>Successes</span>
@@ -403,6 +410,7 @@
           <table class="item-links">
             <tr>
               <th>{{localize "PF1.Item"}}</th>
+              {{#if isPrerequisite}}<th>{{localize "NarutoD20.Links.Prerequisites.Mastery"}}</th>{{/if}}
               <th class="controls"></th>
             </tr>
             {{#each items}}
@@ -416,6 +424,11 @@
                 </a>
                 {{/if}}
               </td>
+              {{#if ../isPrerequisite}}
+              <td>
+                <input class="prerequisite-mastery" data-index="{{@index}}" type="number" min="0" max="5" step="1" value="{{minimumMastery}}" aria-label="{{localize 'NarutoD20.Links.Prerequisites.Mastery'}}" title="{{localize 'NarutoD20.Links.Prerequisites.MasteryHint'}}" {{#unless @root.editable}}disabled{{/unless}}>
+              </td>
+              {{/if}}
               <td class="controls">
                 {{#if @root.owner}}
                 <a class="link-control delete-link" data-uuid="{{uuid}}" data-index="{{@index}}" data-type="{{../id}}"

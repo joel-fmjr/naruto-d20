@@ -85,7 +85,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "e4a9fbc5",
+          "uuid": "Compendium.naruto-d20.techniques.Item.etmoiDtgNLgn37HC",
+          "name": "KOUSEN SHIBARI NO JUTSU (IRON WIRE BIND TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/slice-orange-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

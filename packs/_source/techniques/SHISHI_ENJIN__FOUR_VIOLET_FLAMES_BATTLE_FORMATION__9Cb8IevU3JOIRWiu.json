@@ -75,7 +75,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a46d7a63",
+          "uuid": "Compendium.naruto-d20.techniques.Item.rhSU1CuD2j2bv0jQ",
+          "name": "KEKKAI NO IN (BARRIER SEAL)",
+          "img": "systems/pf1/icons/spells/protect-red-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -70,7 +70,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "be7e941d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.YY0NUFLmsjbp7Vrl",
+          "name": "KUROI CHOCHO BUNSHIN NO JUTSU (BLACK BUTTERFLY REPLICATION)",
+          "img": "systems/pf1/icons/spells/fire-arrows-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

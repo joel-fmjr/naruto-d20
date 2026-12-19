@@ -70,7 +70,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "d7d2e18e",
+          "uuid": "Compendium.naruto-d20.feats.Item.IsyWcIQYUAeAmiia",
+          "name": "RETRIEVAL EXPERT",
+          "img": "icons/skills/targeting/crosshair-bars-yellow.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "ef9f053c",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Ah8yDZSG0PLb90DZ",
+          "name": "SHUNDA (BLINK ATTACK)",
+          "img": "systems/pf1/icons/spells/beam-eerie-3.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -77,7 +77,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "704df878",
+          "uuid": "Compendium.naruto-d20.techniques.Item.kA0Jqcj0MH7k1Nbk",
+          "name": "SEIREIHA (SOUL EDGE)",
+          "img": "systems/pf1/icons/spells/light-royal-1.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -83,7 +83,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "1fb52a7a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.YoLzrjq0N8ZaJgLn",
+          "name": "SOUJUTSU: JUUGEKI (SPEAR ART: HEAVY STRIKE)",
+          "img": "systems/pf1/icons/feats/improved-disarm.png",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

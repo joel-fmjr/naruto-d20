@@ -74,7 +74,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "cad576c1",
+          "uuid": "Compendium.naruto-d20.techniques.Item.JJMJ0gy4FnJiJDNK",
+          "name": "SOUJUTSU: HASSUN (SPEAR ART: HASSUN)",
+          "img": "systems/pf1/icons/skills/weapon_18.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },
