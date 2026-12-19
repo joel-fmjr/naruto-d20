@@ -24,3 +24,8 @@ techniques from a group or all techniques in a style. Examples include Chidori
 no Muchi, Seirei Henkou: Tenrappa Bakuha, Kussetsu Seki no Jutsu, and several
 Watoujutsu techniques. Their named prerequisites can be linked, but those group
 requirements still need manual verification.
+
+Speed and Strength Rank requirements link to the corresponding rank training
+technique. A learned technique satisfies the link without an active rank buff.
+If a character gained the rank ability through another source, the GM can use
+the per-character prerequisite override after checking that ability.

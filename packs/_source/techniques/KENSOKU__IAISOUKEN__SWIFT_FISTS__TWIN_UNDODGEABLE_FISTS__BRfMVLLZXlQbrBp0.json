@@ -78,6 +78,13 @@
           "name": "KENSOKU: IAIKEN (SWIFT FISTS: UNDODGEABLE FIST)",
           "img": "systems/pf1/icons/feats/blind-fight.jpg",
           "minimumMastery": 3
+        },
+        {
+          "_id": "5a1c1237",
+          "uuid": "Compendium.naruto-d20.techniques.Item.E6EsTFPCMQhE5fI0",
+          "name": "SANDAN KOUSOKU (RANK THREE SPEED)",
+          "img": "systems/pf1/icons/feats/combat-casting.jpg",
+          "minimumMastery": 0
         }
       ],
       "supplements": [],

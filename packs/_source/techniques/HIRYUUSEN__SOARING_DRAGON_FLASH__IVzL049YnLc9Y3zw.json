@@ -89,6 +89,13 @@
           "name": "HIRAMEKU (FLICKER)",
           "img": "systems/pf1/icons/feats/combat-expertise.jpg",
           "minimumMastery": 0
+        },
+        {
+          "_id": "2b1fcf0b",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Hf6OyWsMtqJF7ndD",
+          "name": "GODAN KOUSOKU (RANK FIVE SPEED)",
+          "img": "systems/pf1/icons/feats/diehard.jpg",
+          "minimumMastery": 0
         }
       ],
       "supplements": [],

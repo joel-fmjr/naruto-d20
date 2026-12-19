@@ -89,7 +89,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "db3a6fc2",
+          "uuid": "Compendium.naruto-d20.techniques.Item.T8XcfdviCklzMsnb",
+          "name": "NIDAN KOUSOKU (RANK TWO SPEED)",
+          "img": "systems/pf1/icons/feats/persuasive.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

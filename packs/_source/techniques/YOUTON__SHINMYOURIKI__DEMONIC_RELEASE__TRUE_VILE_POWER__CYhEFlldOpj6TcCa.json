@@ -82,6 +82,13 @@
           "name": "VILE TECHNIQUE",
           "img": "icons/magic/unholy/beam-impact-purple.webp",
           "minimumMastery": 0
+        },
+        {
+          "_id": "7bef5eca",
+          "uuid": "Compendium.naruto-d20.techniques.Item.J9xySG2rHMr9SpUW",
+          "name": "NIDAN JOURYOKU (RANK TWO STRENGTH)",
+          "img": "systems/pf1/icons/feats/great-fortitude.jpg",
+          "minimumMastery": 0
         }
       ],
       "supplements": [],

@@ -77,6 +77,13 @@
           "name": "TRAINING",
           "img": "icons/magic/symbols/cog-glowing-green.webp",
           "minimumMastery": 0
+        },
+        {
+          "_id": "78d4f258",
+          "uuid": "Compendium.naruto-d20.techniques.Item.ujan06r0vx0nXOKm",
+          "name": "YONDAN JOURYOKU (RANK FOUR STRENGTH)",
+          "img": "systems/pf1/icons/feats/iron-will.jpg",
+          "minimumMastery": 0
         }
       ],
       "supplements": [],
