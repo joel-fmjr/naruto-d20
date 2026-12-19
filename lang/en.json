@@ -682,6 +682,10 @@
       "UseFree": "Free Rounds",
       "PayChakra": "Pay Chakra"
     },
+    "DefensivePerform": {
+      "Flavor": "Defensive Perform: {name}",
+      "Mastery": "Mastery"
+    },
     "DispelCheck": {
       "Flavor": "Dispel check: {name}",
       "Bonus": "Chakra Control ranks",
