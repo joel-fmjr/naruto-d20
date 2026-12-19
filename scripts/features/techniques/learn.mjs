@@ -271,6 +271,78 @@ export function isTechniqueEffectivelyLearned(item) {
   );
 }
 
+/** Check linked items against the actor's copies, including their learned state and mastery. */
+export async function findMissingPrerequisites(
+  item,
+  actor,
+  { resolve = globalThis.fromUuid } = {},
+) {
+  if (item.actor && item.system.learning?.ignorePrerequisites === true) return [];
+  const missing = [];
+  for (const link of item.system.links?.prerequisites ?? []) {
+    let source = null;
+    try {
+      source = await resolve(link.uuid);
+    } catch {
+      // A broken link must not silently allow learning.
+    }
+    const identity = new Set(
+      [
+        link.uuid,
+        source?.uuid,
+        source?._stats?.compendiumSource,
+        source?.flags?.core?.sourceId,
+      ].filter(Boolean),
+    );
+    const candidates = Array.from(actor.items ?? []).filter((owned) => {
+      if (source && owned.type !== source.type) return false;
+      const origins = [
+        owned.uuid,
+        owned._stats?.compendiumSource,
+        owned.flags?.core?.sourceId,
+      ].filter(Boolean);
+      if (origins.some((id) => identity.has(id))) return true;
+      // Older imported items may lack provenance. Never equate two distinct known sources.
+      return (
+        source &&
+        !owned._stats?.compendiumSource &&
+        !owned.flags?.core?.sourceId &&
+        owned.name === source.name
+      );
+    });
+    const required = Math.max(0, Math.min(5, Math.floor(Number(link.minimumMastery) || 0)));
+    const satisfied = candidates.some((owned) => {
+      if (owned.type === TECHNIQUE_ITEM_TYPE) {
+        return (
+          isTechniqueEffectivelyLearned(owned) && (Number(owned.system.mastery) || 0) >= required
+        );
+      }
+      return required === 0;
+    });
+    if (!satisfied) missing.push({ name: link.name || source?.name || link.uuid, required });
+  }
+  return missing;
+}
+
+async function validatePrerequisites(item, actor) {
+  const missing = await findMissingPrerequisites(item, actor);
+  if (!missing.length) return true;
+  const names = missing
+    .map(({ name, required }) =>
+      required
+        ? `${name} (${game.i18n.localize("NarutoD20.Links.Prerequisites.Mastery")} ${required})`
+        : name,
+    )
+    .join(", ");
+  ui.notifications.warn(
+    game.i18n.format("NarutoD20.Links.Prerequisites.Missing", {
+      name: item.name,
+      prerequisites: names,
+    }),
+  );
+  return false;
+}
+
 export function buildLearningView(item, actor, mode = getTrainingMode()) {
   const learning = item.system.learning ?? {};
   const resolution = getTechniqueLearningResolution(item, actor);
@@ -370,6 +442,7 @@ export async function attemptLearnTechnique(item) {
 
   const learning = item.system.learning ?? {};
   if (!validateLearningState(item, actor, learning)) return;
+  if (!(await validatePrerequisites(item, actor))) return;
 
   const learningSkill = await resolveTechniqueLearningSkill(item, actor);
   if (!learningSkill) return;
@@ -412,6 +485,7 @@ export async function learnTechniqueViaEmpathy(actor, srcItem) {
     return;
   }
   if (!srcItem || srcItem.type !== TECHNIQUE_ITEM_TYPE) return;
+  if (!(await validatePrerequisites(srcItem, actor))) return;
 
   const existing = actor.items.find(
     (i) => i.type === TECHNIQUE_ITEM_TYPE && i.name === srcItem.name,

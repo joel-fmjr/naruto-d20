@@ -1,0 +1,63 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { findMissingPrerequisites } from "../scripts/features/techniques/learn.mjs";
+
+const source = { uuid: "Compendium.test.Item.base", name: "Base", type: "naruto-d20.technique" };
+const link = { uuid: source.uuid, name: source.name, minimumMastery: 2 };
+const resolve = async () => source;
+const owned = (learned, mastery) => ({
+  name: "Base",
+  type: "naruto-d20.technique",
+  _stats: { compendiumSource: source.uuid },
+  system: { discipline: "Ninjutsu", learning: { learned }, mastery },
+});
+const target = (links = [link]) => ({ system: { links: { prerequisites: links }, learning: {} } });
+
+describe("technique prerequisites", () => {
+  it("requires an actor's learned technique at the minimum mastery", async () => {
+    for (const items of [[], [owned(false, 5)], [owned(true, 1)]]) {
+      assert.equal((await findMissingPrerequisites(target(), { items }, { resolve })).length, 1);
+    }
+    assert.deepEqual(
+      await findMissingPrerequisites(target(), { items: [owned(true, 2)] }, { resolve }),
+      [],
+    );
+  });
+  it("accepts legacy copies without provenance, but not different known sources", async () => {
+    const legacy = owned(true, 3);
+    delete legacy._stats;
+    assert.deepEqual(
+      await findMissingPrerequisites(target(), { items: [legacy] }, { resolve }),
+      [],
+    );
+    legacy._stats = { compendiumSource: "Compendium.other.Item.base" };
+    assert.equal(
+      (await findMissingPrerequisites(target(), { items: [legacy] }, { resolve })).length,
+      1,
+    );
+  });
+  it("handles feats, broken links, and a per-actor GM override", async () => {
+    const feat = { uuid: "Item.feat", name: "Feat", type: "feat" };
+    const featLink = { uuid: feat.uuid, name: feat.name };
+    const featResolve = async () => feat;
+    assert.deepEqual(
+      await findMissingPrerequisites(
+        target([featLink]),
+        { items: [feat] },
+        { resolve: featResolve },
+      ),
+      [],
+    );
+    assert.equal(
+      (await findMissingPrerequisites(target([link]), { items: [] }, { resolve: async () => null }))
+        .length,
+      1,
+    );
+    const item = target();
+    item.actor = {};
+    item.system.learning.ignorePrerequisites = true;
+    assert.deepEqual(await findMissingPrerequisites(item, { items: [] }, { resolve }), []);
+    delete item.actor;
+    assert.equal((await findMissingPrerequisites(item, { items: [] }, { resolve })).length, 1);
+  });
+});

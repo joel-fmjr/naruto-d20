@@ -260,7 +260,11 @@
       "OnlyItems": "Apenas itens podem ser vinculados.",
       "Prerequisites": {
         "Label": "Pré-requisitos",
-        "Hint": "Outras técnicas ou talentos que devem ser aprendidos primeiro."
+        "Hint": "Outras técnicas ou talentos que devem ser aprendidos primeiro.",
+        "Ignore": "Ignorar pré-requisitos",
+        "Mastery": "Maestria mín.",
+        "MasteryHint": "Maestria mínima exigida para uma técnica (0–5). Use 0 para talentos.",
+        "Missing": "Não é possível aprender {name}. Pré-requisitos não atendidos: {prerequisites}."
       },
       "Supplements": {
         "Label": "Complementos",

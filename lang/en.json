@@ -260,7 +260,11 @@
       "OnlyItems": "Only items can be linked.",
       "Prerequisites": {
         "Label": "Prerequisites",
-        "Hint": "Other techniques or feats that must be learned first."
+        "Hint": "Other techniques or feats that must be learned first.",
+        "Ignore": "Ignore prerequisites",
+        "Mastery": "Min. mastery",
+        "MasteryHint": "Minimum mastery required for a technique (0–5). Use 0 for feats.",
+        "Missing": "Cannot learn {name}. Missing prerequisites: {prerequisites}."
       },
       "Supplements": {
         "Label": "Supplements",
