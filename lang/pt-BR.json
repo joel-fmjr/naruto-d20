@@ -682,6 +682,10 @@
       "UseFree": "Gratuidade",
       "PayChakra": "Pagar Chakra"
     },
+    "DefensivePerform": {
+      "Flavor": "Perform defensivo: {name}",
+      "Mastery": "Maestria"
+    },
     "DispelCheck": {
       "Flavor": "Teste de dispel: {name}",
       "Bonus": "Graduações de Chakra Control",
