@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>A powerful improved version of the classic Uchiha fireball technique, you fire a flaming orb that travels up to the technique's range (your choice) as a line attack, then explodes. Creatures caught in the explosive Burst take 7d6 fire damage, while creatures only caught in the Line take half as much damage.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level of 18d6 (whichever is lower).</p>\n<p><b>Mastery:</b> Increase the range by 5 ft per step, or increase the radius of the Burst by 5 ft per two steps (chosen when performing).</p>\n",
+      "value": "<p>A powerful improved version of the classic Uchiha fireball technique, you fire a flaming orb that travels up to the technique's range (your choice) as a line attack, then explodes. Creatures caught in the explosive Burst take 7d6 fire damage, while creatures only caught in the Line take half as much damage.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level of 18d6 (whichever is lower).</p>\n<p><b>Mastery:</b> Increase the range by 5 ft per step, or increase the radius of the Burst by 5 ft per two steps (chosen when performing).</p>\n<hr><p><b>Requires:</b> Goukakyuu no Jutsu (5)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -89,7 +89,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "90243a37",
+          "uuid": "Compendium.naruto-d20.techniques.Item.QQvrR7CAV8Zdt7TB",
+          "name": "GOUKAKYUU NO JUTSU (GRAND FIREBALL TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/air-burst-air-2.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

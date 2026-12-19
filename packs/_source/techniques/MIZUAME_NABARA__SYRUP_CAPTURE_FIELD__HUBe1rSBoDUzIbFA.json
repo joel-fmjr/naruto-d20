@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You spit out a large quantity of sticky liquid that covers the area. Creatures within the area cannot run or charge, and move at half their speed during their turn. They also suffer a -2 penalty to Defense and Reflex saves. Characters that use the Tadayou technique before moving through the area remain unaffected</p>\n\n\n<p><b>Mastery:</b> The third step allows you to increase the Cost to 6 and increase the area to a 15 ft square.<br><br>The fifth step allows you to increase the Cost to 8 and increase the area to a 20 ft square.</p>\n",
+      "value": "<p>You spit out a large quantity of sticky liquid that covers the area. Creatures within the area cannot run or charge, and move at half their speed during their turn. They also suffer a -2 penalty to Defense and Reflex saves. Characters that use the Tadayou technique before moving through the area remain unaffected</p>\n\n\n<p><b>Mastery:</b> The third step allows you to increase the Cost to 6 and increase the area to a 15 ft square.<br><br>The fifth step allows you to increase the Cost to 8 and increase the area to a 20 ft square.</p>\n<hr><p><b>Requires:</b> Yutsuba no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -78,7 +78,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "b071db77",
+          "uuid": "Compendium.naruto-d20.techniques.Item.OPxKzj7zuBIh4Elq",
+          "name": "YUTSUBA NO JUTSU (OILY SPIT TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/beam-orange-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

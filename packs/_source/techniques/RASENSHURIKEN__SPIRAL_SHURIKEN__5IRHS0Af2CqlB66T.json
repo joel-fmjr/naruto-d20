@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique takes the base form of a Rasengan and infuses it with potent wind Chakra, creating a spiraling sphere emitting a high-pitched scream, circled by a white blade of wind. The technique functions as Rasengan, but its empowerment is altered and it does not include a knockback.<br><br>If not used before the duration expires, the Rasenshuriken fades into nothingness.<br><br>Creatures who fail their save are knocked back 2d6 x 5 feet and are trapped in a vortex of microscropic needles of wind. While trapped, the target is unable to act, and suffers 3d6 wind damage as well as 1d6 permanent Chakra coil damage each round. Creatures within a 10ft Burst radius of the target also suffer 2d6 wind damage each round until they move out of the vortex.<br><br>If the attack hits, you suffer 4d6 temporary Chakra Coil damage (Fortitude DC 25 halves) and 1d10 Strength damage (Fortitude DC 20 halves). If at least half the technique's cost was paid with senjutsu Chakra (see the Sage's Handbook supplement),  these drawbacks are negated.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d8, up to 40d8 total (not limited by level). The Perform Requirements do not increase.</p>\n<p><b>Mastery:</b> The first, third and fifth steps increase the duration of the vortex by 1 round each, though no chakra coil damage is dealt after the second round.<br><br>Note: This technique is extremely powerful and should be denied to player characters.</p>\n",
+      "value": "<p>This technique takes the base form of a Rasengan and infuses it with potent wind Chakra, creating a spiraling sphere emitting a high-pitched scream, circled by a white blade of wind. The technique functions as Rasengan, but its empowerment is altered and it does not include a knockback.<br><br>If not used before the duration expires, the Rasenshuriken fades into nothingness.<br><br>Creatures who fail their save are knocked back 2d6 x 5 feet and are trapped in a vortex of microscropic needles of wind. While trapped, the target is unable to act, and suffers 3d6 wind damage as well as 1d6 permanent Chakra coil damage each round. Creatures within a 10ft Burst radius of the target also suffer 2d6 wind damage each round until they move out of the vortex.<br><br>If the attack hits, you suffer 4d6 temporary Chakra Coil damage (Fortitude DC 25 halves) and 1d10 Strength damage (Fortitude DC 20 halves). If at least half the technique's cost was paid with senjutsu Chakra (see the Sage's Handbook supplement),  these drawbacks are negated.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d8, up to 40d8 total (not limited by level). The Perform Requirements do not increase.</p>\n<p><b>Mastery:</b> The first, third and fifth steps increase the duration of the vortex by 1 round each, though no chakra coil damage is dealt after the second round.<br><br>Note: This technique is extremely powerful and should be denied to player characters.</p>\n<hr><p><b>Requires:</b> Chakra Control 20 ranks, Ninjutsu 20 ranks, Wind Affinity (primary), Oodama Rasengan (5) and Rasengan (5)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -94,7 +94,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "ce74fe4f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.qKbl63B7Gx7snnrm",
+          "name": "OODAMA RASENGAN (GREAT SPHERE SPIRAL BLAST)",
+          "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
+          "minimumMastery": 5
+        },
+        {
+          "_id": "83da31fa",
+          "uuid": "Compendium.naruto-d20.techniques.Item.3L0NuE8cSAcGwpue",
+          "name": "RASENGAN (SPIRAL BLAST)",
+          "img": "systems/pf1/icons/spells/beam-eerie-3.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You freeze moisture from the air, forming thin blades of ice that spin around you at high speed, dealing 3d6 cold and 2d6 wind damage to other creatures within the area.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the wind or cold damage by 1d6 (up to 7d6 per damage type or 1d6 per level total, whichever is lower).</p>\n\n",
+      "value": "<p>You freeze moisture from the air, forming thin blades of ice that spin around you at high speed, dealing 3d6 cold and 2d6 wind damage to other creatures within the area.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the wind or cold damage by 1d6 (up to 7d6 per damage type or 1d6 per level total, whichever is lower).</p>\n<hr><p><b>Requires:</b> Hyouma (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

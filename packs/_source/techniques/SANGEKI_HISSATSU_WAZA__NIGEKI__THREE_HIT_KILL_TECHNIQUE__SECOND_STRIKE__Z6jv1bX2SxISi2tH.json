@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The second of a three-move combination attack, this works exactly as Sangeki Hissatsu Waza: Igeki, except as above, the technique can only be used on a target hit by Igeki with the same weapon within the last three rounds, and you can also make a second attack at a -5 penalty. Both attacks benefit from the same bonuses (as Igeki), and deal an additional 1d6+1 damage each (Fortitude negates).</p>\n\n\n\n",
+      "value": "<p>The second of a three-move combination attack, this works exactly as Sangeki Hissatsu Waza: Igeki, except as above, the technique can only be used on a target hit by Igeki with the same weapon within the last three rounds, and you can also make a second attack at a -5 penalty. Both attacks benefit from the same bonuses (as Igeki), and deal an additional 1d6+1 damage each (Fortitude negates).</p>\n<hr><p><b>Requires:</b> BaB +6 and Sangeki Hissatsu Waza: Igeki (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -76,7 +76,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "e998f6e1",
+          "uuid": "Compendium.naruto-d20.techniques.Item.w3SdE2c3FFsMFRgR",
+          "name": "SANGEKI HISSATSU WAZA: IGEKI (THREE-HIT KILL TECHNIQUE: FIRST STRIKE)",
+          "img": "systems/pf1/icons/feats/acrobatic.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

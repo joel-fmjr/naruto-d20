@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You send forth waves of Chakra through the ground, compressing and collapsing a large area of soft ground (such as loose dirt or sand). The technique's area reaches below the surface, up to 5 foot per level deep. Any creatures that are underground suffer 9d10 damage.</p>\n\n\n\n",
+      "value": "<p>You send forth waves of Chakra through the ground, compressing and collapsing a large area of soft ground (such as loose dirt or sand). The technique's area reaches below the surface, up to 5 foot per level deep. Any creatures that are underground suffer 9d10 damage.</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a) and Sabaku Sousou (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -83,7 +83,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "5d75b497",
+          "uuid": "Compendium.naruto-d20.techniques.Item.rGM0ily5I3qidLqR",
+          "name": "SABAKU SOUSOU (DESERT FUNERAL)",
+          "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

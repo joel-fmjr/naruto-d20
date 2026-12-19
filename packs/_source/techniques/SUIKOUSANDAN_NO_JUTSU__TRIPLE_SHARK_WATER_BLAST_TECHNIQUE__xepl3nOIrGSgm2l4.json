@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This advanced version of Suikoudan no Jutsu creates three sharks of water, each targeting one creature (not necessarily a different creature). The sharks each deal 7d6 damage.</p>\n\n\n<p><b>Mastery:</b> The fifth step increases the damage per shark to 8d6.</p>\n",
+      "value": "<p>This advanced version of Suikoudan no Jutsu creates three sharks of water, each targeting one creature (not necessarily a different creature). The sharks each deal 7d6 damage.</p>\n\n\n<p><b>Mastery:</b> The fifth step increases the damage per shark to 8d6.</p>\n<hr><p><b>Requires:</b> Suikoudan no Jutsu (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -81,7 +81,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "9606fb45",
+          "uuid": "Compendium.naruto-d20.techniques.Item.vPxdNmfKM5XYnYd0",
+          "name": "SUIKOUDAN NO JUTSU (SHARK WATER BLAST TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/explosion-sky-2.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

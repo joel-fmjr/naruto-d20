@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This oddly named technique does not actually have anything to do with eels or talons, and was often used by shinobi of the Hidden Mist when traveling or fighting over water. You gain the effects of the Tadayou and Issui Suberi no Jutsu techniques, without needing to make any checks. You also benefit from Speed Rank 1 while you are on water. The technique ends when you step on land. On the round the technique would end, you can spend 1 Chakra to extend its duration by 1 round.</p>\n\n\n\n",
+      "value": "<p>This oddly named technique does not actually have anything to do with eels or talons, and was often used by shinobi of the Hidden Mist when traveling or fighting over water. You gain the effects of the Tadayou and Issui Suberi no Jutsu techniques, without needing to make any checks. You also benefit from Speed Rank 1 while you are on water. The technique ends when you step on land. On the round the technique would end, you can spend 1 Chakra to extend its duration by 1 round.</p>\n<hr><p><b>Requires:</b> Tadayou (t) and Issui Suberi no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "b93bd23e",
+          "uuid": "Compendium.naruto-d20.techniques.Item.maSWAFhNBcFfxxa8",
+          "name": "TADAYOU (WATER STRIDER)",
+          "img": "systems/pf1/icons/spells/enchant-blue-1.jpg",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "3592eba5",
+          "uuid": "Compendium.naruto-d20.techniques.Item.tjRMHsBals4jSTSG",
+          "name": "ISSUI SUBERI NO JUTSU (CURRENTS SLIDING TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/rip-sky-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Zankuusen, except as above. The maximum number of rays is 1 per 3 levels, and each ray deals 1d6+1 force damage. The knockback increases to 10 ft, and the DC to avoid being @Condition[stunned]{stunned} increases to 12.</p>\n\n\n\n",
+      "value": "<p>This technique functions as Zankuusen, except as above. The maximum number of rays is 1 per 3 levels, and each ray deals 1d6+1 force damage. The knockback increases to 10 ft, and the DC to avoid being @Condition[stunned]{stunned} increases to 12.</p>\n<hr><p><b>Requires:</b> Sen: Zankuusen (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -88,7 +88,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "6506d2e2",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GL0w8xXkGuTj1Yz6",
+          "name": "SEN: ZANKUUSEN (FLASH: SEVERING AIR FLASH)",
+          "img": "systems/pf1/icons/spells/rip-acid-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You insert a trigger into the target's mind, causing it to perform a specific action when the trigger is met. The target is unaware of this trigger, and the condition must be a simple one (such as someone speaking a certain code word or phrase). When the subject's trigger is activated, it will perform a simple action that is not harmful to itself (such as speaking a short phrase), without being aware of it, unless someone later reminds them of it.</p>\n\n\n\n",
+      "value": "<p>You insert a trigger into the target's mind, causing it to perform a specific action when the trigger is met. The target is unaware of this trigger, and the condition must be a simple one (such as someone speaking a certain code word or phrase). When the subject's trigger is activated, it will perform a simple action that is not harmful to itself (such as speaking a short phrase), without being aware of it, unless someone later reminds them of it.</p>\n<hr><p><b>Requires:</b> Genjutsu 9 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

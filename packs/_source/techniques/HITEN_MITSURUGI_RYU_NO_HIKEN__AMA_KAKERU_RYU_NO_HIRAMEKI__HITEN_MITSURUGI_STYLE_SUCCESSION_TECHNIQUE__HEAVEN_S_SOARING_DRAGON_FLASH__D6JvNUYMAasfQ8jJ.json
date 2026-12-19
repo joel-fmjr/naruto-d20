@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This ultimate technique of the Hiten Mitsurugi style is the reason why there is only one master and one student at any time, as the technique is passed on only in a fight to the death between master and student. Should the student live, they are the new master. Should the student fail, they die, and the master will find a new student to teach.<br><br>You muse be moving at Speed Rank 4 or higher, and your weapon must be sheathed in a solid sheath. Make an attack against the target, which must make a Fortitude save. If the target fails, it is slain immediately. If the target succeeds, it suffers 8d6 damage of a type appropriate for your weapon, and an additional 5d6 damage of the same type on its next turn (Fortitude halves the additional damage). If the attack misses, the target loses its Dexterity bonus to Defense (Reflex negates), and you make a second attack at a -5 penalty, whose effects are as the first attack, but the save DC is decreased by 5, and the damage suffered on a successful save is reduced to 6d6, plus 4d6 additional damage the next turn.<br><br>You become @Condition[fatigued]{fatigued} once this technique has finished, and your katana will be unsheathed and held in hand. If used while fatigued, you take a -4 penalty to meet the Perform Requirements. If used while exhausted, you take a -8 penalty to meet the Perform Requirements, fall unconscious for 1d4 hours after using the technique, and will be exhausted once you wake.<br><br>If you fail to meet the Perform Requirements when attempting to perform this technique, you provoke attacks of opportunity, fall @Condition[prone]{prone}, and lose your Dexterity bonus to Defense until your next turn.<br><br>This technique's Rank counts as 12 for the purpose of its Learn DC and identifying it.</p>\n\n\n<p><b>Mastery:</b> Each step reduces the attack penalty to the second attack by -1, and increases the save DC of the second attack by 1 (thus improving it to be identical to the first attack at the fifth step).</p>\n",
+      "value": "<p>This ultimate technique of the Hiten Mitsurugi style is the reason why there is only one master and one student at any time, as the technique is passed on only in a fight to the death between master and student. Should the student live, they are the new master. Should the student fail, they die, and the master will find a new student to teach.<br><br>You muse be moving at Speed Rank 4 or higher, and your weapon must be sheathed in a solid sheath. Make an attack against the target, which must make a Fortitude save. If the target fails, it is slain immediately. If the target succeeds, it suffers 8d6 damage of a type appropriate for your weapon, and an additional 5d6 damage of the same type on its next turn (Fortitude halves the additional damage). If the attack misses, the target loses its Dexterity bonus to Defense (Reflex negates), and you make a second attack at a -5 penalty, whose effects are as the first attack, but the save DC is decreased by 5, and the damage suffered on a successful save is reduced to 6d6, plus 4d6 additional damage the next turn.<br><br>You become @Condition[fatigued]{fatigued} once this technique has finished, and your katana will be unsheathed and held in hand. If used while fatigued, you take a -4 penalty to meet the Perform Requirements. If used while exhausted, you take a -8 penalty to meet the Perform Requirements, fall unconscious for 1d4 hours after using the technique, and will be exhausted once you wake.<br><br>If you fail to meet the Perform Requirements when attempting to perform this technique, you provoke attacks of opportunity, fall @Condition[prone]{prone}, and lose your Dexterity bonus to Defense until your next turn.<br><br>This technique's Rank counts as 12 for the purpose of its Learn DC and identifying it.</p>\n\n\n<p><b>Mastery:</b> Each step reduces the attack penalty to the second attack by -1, and increases the save DC of the second attack by 1 (thus improving it to be identical to the first attack at the fifth step).</p>\n<hr><p><b>Requires:</b> Speed Rank 4 (a), Kenjutsu: Iaido (5) and Iainuki (5) and Hiten Mitsurugi Ryu: Hiken - Kuzu Ryu Sen (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -89,7 +89,29 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "61c0c4f4",
+          "uuid": "Compendium.naruto-d20.techniques.Item.vKWzQMFfyl2kIBWR",
+          "name": "KENJUTSU: IAIDO (SWORD ART: IAIDO)",
+          "img": "systems/pf1/icons/feats/improved-disarm.png",
+          "minimumMastery": 5
+        },
+        {
+          "_id": "6c272278",
+          "uuid": "Compendium.naruto-d20.techniques.Item.uRtCgS8GlPDKlovA",
+          "name": "KENJUTSU: IAINUKI (SWORD ART: IAINUKI)",
+          "img": "systems/pf1/icons/skills/weapon_17.jpg",
+          "minimumMastery": 5
+        },
+        {
+          "_id": "ce26b22d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.CEgGr4lO86j3FS9z",
+          "name": "HITEN MITSURUGI RYU: HIKEN - KUZU RYU SEN (HITEN MITSURUGI STYLE: SECRET TECHNIQUE - NINE-HEADED DRAGON FLASH)",
+          "img": "systems/pf1/icons/feats/improved-trip.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

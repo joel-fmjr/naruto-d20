@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique allows you to erase your presence from the target's senses and create eight illusory replicas that attack the target from all sides. Make a melee attack against the target. If the subject failed its save, the attack gains a +10 bonus to the attack roll, Kawarimi Defense 3, and the subject loses its Dexterity bonus to Defense against the attack.<br><br>If you can use the Shiden technique (p226), you may increase the Chakra Cost by 6 and increase the Perform Requirements by 4 to allow this technique to be used from 30 ft. away, adding the same conditions and effects of Shiden to the attack.<br><br>This technique counts as a Rank 12 genjutsu technique for the purpose of identifying it.</p>\n\n\n\n",
+      "value": "<p>This technique allows you to erase your presence from the target's senses and create eight illusory replicas that attack the target from all sides. Make a melee attack against the target. If the subject failed its save, the attack gains a +10 bonus to the attack roll, Kawarimi Defense 3, and the subject loses its Dexterity bonus to Defense against the attack.<br><br>If you can use the Shiden technique (p226), you may increase the Chakra Cost by 6 and increase the Perform Requirements by 4 to allow this technique to be used from 30 ft. away, adding the same conditions and effects of Shiden to the attack.<br><br>This technique counts as a Rank 12 genjutsu technique for the purpose of identifying it.</p>\n<hr><p><b>Requires:</b> Genjutsu 15 ranks and Hasamiuchi (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -75,7 +75,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "93ae95e5",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Jga4AptBycuTIDva",
+          "name": "HASAMIUCHI (FLANKING STRIKE)",
+          "img": "systems/pf1/icons/spells/evil-eye-eerie-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

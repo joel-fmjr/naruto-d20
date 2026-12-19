@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is an improved version of Kamaitachi no Jutsu, and functions like it. The slashing winds deal 6d6 wind damage, and creatures caught must make a Fortitude save to avoid being pushed back 1d6x5 ft. The increase to Perform Requirements when using a fan or other suitable implement increases to 4.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chaka to increase the damage by 1 die, up to 1 die per level or 12d6 (whichever is lower). Every 2 Chakra you spend this way increases the Perform Requirements by 1.</p>\n\n",
+      "value": "<p>This technique is an improved version of Kamaitachi no Jutsu, and functions like it. The slashing winds deal 6d6 wind damage, and creatures caught must make a Fortitude save to avoid being pushed back 1d6x5 ft. The increase to Perform Requirements when using a fan or other suitable implement increases to 4.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chaka to increase the damage by 1 die, up to 1 die per level or 12d6 (whichever is lower). Every 2 Chakra you spend this way increases the Perform Requirements by 1.</p>\n<hr><p><b>Requires:</b> Kamaitachi no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -84,7 +84,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "33f167c2",
+          "uuid": "Compendium.naruto-d20.techniques.Item.s4aHjMcPS459qFO3",
+          "name": "KAMAITACHI (SICKLING WIND BLAST)",
+          "img": "systems/pf1/icons/spells/air-burst-air-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You create a blade of wind that cleaves through all enemies in the area, dealing 7d8 wind damage. The line cannot extend further than 100 ft.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 4 (up to 7d8+20 damage total).</p>\n\n",
+      "value": "<p>You create a blade of wind that cleaves through all enemies in the area, dealing 7d8 wind damage. The line cannot extend further than 100 ft.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 4 (up to 7d8+20 damage total).</p>\n<hr><p><b>Requires:</b> Ninjutsu 12 ranks and Kazegama no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -103,7 +103,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "f3688083",
+          "uuid": "Compendium.naruto-d20.techniques.Item.uU8DJq1Hbuca0pwT",
+          "name": "KAZEGAMA NO JUTSU (WIND SCYTHE TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/explosion-sky-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

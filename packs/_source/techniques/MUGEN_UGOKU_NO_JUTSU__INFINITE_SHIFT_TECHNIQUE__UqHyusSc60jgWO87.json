@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is identical to Jigen Ugoku no Jutsu. You can shift through up to 15 ft of concrete per level.</p>\n\n\n\n",
+      "value": "<p>This technique is identical to Jigen Ugoku no Jutsu. You can shift through up to 15 ft of concrete per level.</p>\n<hr><p><b>Requires:</b> Chakra Control 15 ranks, Ninjutsu 15 ranks, Retrieval Expert (f) and Jigen Ugoku no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "ff822889",
+          "uuid": "Compendium.naruto-d20.feats.Item.IsyWcIQYUAeAmiia",
+          "name": "RETRIEVAL EXPERT",
+          "img": "icons/skills/targeting/crosshair-bars-yellow.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "6a0c8fc3",
+          "uuid": "Compendium.naruto-d20.techniques.Item.eKGWsGQQXBqH5aTF",
+          "name": "JIGEN UGOKU NO JUTSU (DIMENSIONAL SHIFT TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-fire-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

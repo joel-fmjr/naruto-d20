@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must be in the Kousen Ryu stance to use this technique, which allows you to make a single attack with your wire weapon against all creatures in the area.<br><br>Such attacks deal normal damage but cannot score a critical hit. The range is 20 ft when using iron wire, or 30 ft when using battle wire.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the base damage of the wire weapon by 1 die (up to 5 extra dice). Can only be done if you have 2 or more Livewire levels.</p>\n\n",
+      "value": "<p>You must be in the Kousen Ryu stance to use this technique, which allows you to make a single attack with your wire weapon against all creatures in the area.<br><br>Such attacks deal normal damage but cannot score a critical hit. The range is 20 ft when using iron wire, or 30 ft when using battle wire.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the base damage of the wire weapon by 1 die (up to 5 extra dice). Can only be done if you have 2 or more Livewire levels.</p>\n<hr><p><b>Requires:</b> Kousen Ryu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -79,7 +79,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "8644868f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.r7lhDx2JVqsyH9NG",
+          "name": "KOUSEN RYU (IRON WIRE STYLE)",
+          "img": "systems/pf1/icons/skills/weapon_15.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

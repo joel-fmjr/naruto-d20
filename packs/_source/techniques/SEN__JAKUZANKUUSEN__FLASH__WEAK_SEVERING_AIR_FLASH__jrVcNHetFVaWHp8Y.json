@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You make a (ranged) touch attack against the target. If it hits, the target is thrown back 1d6 x 5 ft if you used a melee touch attack or 1d4 x 5 ft if you made a ray attack. If the target collides with an object larger than it, it suffers 1d4 bludgeoning damage per 10 ft travelled, and falls @Condition[prone]{prone} in front of the object, not travelling further.</p>\n\n\n\n",
+      "value": "<p>You make a (ranged) touch attack against the target. If it hits, the target is thrown back 1d6 x 5 ft if you used a melee touch attack or 1d4 x 5 ft if you made a ray attack. If the target collides with an object larger than it, it suffers 1d4 bludgeoning damage per 10 ft travelled, and falls @Condition[prone]{prone} in front of the object, not travelling further.</p>\n<hr><p><b>Requires:</b> Seishou Bakuha (t) and Sen: Zankuusen (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -87,7 +87,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0005e06b",
+          "uuid": "Compendium.naruto-d20.techniques.Item.11BqJupOnTfnNy0Z",
+          "name": "SEISHOU BAKUHA (ENERGY EXPLOSION)",
+          "img": "systems/pf1/icons/spells/haste-royal-3.jpg",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "fef62cbc",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GL0w8xXkGuTj1Yz6",
+          "name": "SEN: ZANKUUSEN (FLASH: SEVERING AIR FLASH)",
+          "img": "systems/pf1/icons/spells/rip-acid-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

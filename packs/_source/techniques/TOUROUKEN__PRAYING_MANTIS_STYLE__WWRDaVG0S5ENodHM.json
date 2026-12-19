@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You gain a +2 bonus to Balance and Tumble checks, and can make 1 additional attack of opportunity per round.</p>\n\n\n\n",
+      "value": "<p>You gain a +2 bonus to Balance and Tumble checks, and can make 1 additional attack of opportunity per round.</p>\n<hr><p><b>Requires:</b> Defensive Martial Arts (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "9798bf36",
+          "uuid": "Compendium.naruto-d20.feats.Item.oUOmk6QEUgOk2SMY",
+          "name": "Defensive Martial Arts",
+          "img": "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

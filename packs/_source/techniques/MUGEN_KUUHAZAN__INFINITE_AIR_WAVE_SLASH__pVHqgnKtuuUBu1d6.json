@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Kuuhazan (p182), except as above, and you make a Full Attack instead.</p>\n\n\n\n",
+      "value": "<p>This technique functions as Kuuhazan (p182), except as above, and you make a Full Attack instead.</p>\n<hr><p><b>Requires:</b> Kuuhazan (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -74,7 +74,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "c8ccacf3",
+          "uuid": "Compendium.naruto-d20.techniques.Item.BvEENczwNSBhrboK",
+          "name": "KUUHAZAN (AIR WAVE SLASH)",
+          "img": "systems/pf1/icons/spells/air-burst-air-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You summon terrible images, memories and thoughts within your mind to trigger a controlled breakdown, which allows you to immediately enter your Blazing Rage, but causes you to suffer a -2 penalty to saves against Fear effects for the duration of the Rage (or Kyuubi Manifestation), plus 1d4 minutes afterward.<br><br>Once the Rage ends, you suffer 1 temporary Charisma damage (Will DC 16 negates).</p>\n\n\n\n",
+      "value": "<p>You summon terrible images, memories and thoughts within your mind to trigger a controlled breakdown, which allows you to immediately enter your Blazing Rage, but causes you to suffer a -2 penalty to saves against Fear effects for the duration of the Rage (or Kyuubi Manifestation), plus 1d4 minutes afterward.<br><br>Once the Rage ends, you suffer 1 temporary Charisma damage (Will DC 16 negates).</p>\n<hr><p><b>Requires:</b> Blazing Rage (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

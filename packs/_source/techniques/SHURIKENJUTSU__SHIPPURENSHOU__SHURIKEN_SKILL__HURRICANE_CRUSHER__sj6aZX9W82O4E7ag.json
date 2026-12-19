@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Shurikenjutsu: Reppurenshou, except as above, and you make a second thrown weapon attack at a -5 penalty, which benefits from the same bonuses.</p>\n\n\n\n",
+      "value": "<p>This technique functions as Shurikenjutsu: Reppurenshou, except as above, and you make a second thrown weapon attack at a -5 penalty, which benefits from the same bonuses.</p>\n<hr><p><b>Requires:</b> BaB +6, Reppushou (5) and Shurikenjutsu: Reppurenshou (5)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -66,7 +66,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "b7470b8d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.6uJvl6HLnxlpiCtW",
+          "name": "REPPUSHOU (GALE CRUSHER)",
+          "img": "systems/pf1/icons/spells/beam-red-2.jpg",
+          "minimumMastery": 5
+        },
+        {
+          "_id": "83e29484",
+          "uuid": "Compendium.naruto-d20.techniques.Item.dyjpA68whcLkk6Y3",
+          "name": "SHURIKENJUTSU: REPPURENSHOU (SHURIKEN SKILL: FIERCE GALE CRUSHER)",
+          "img": "systems/pf1/icons/spells/fire-arrows-sky-1.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

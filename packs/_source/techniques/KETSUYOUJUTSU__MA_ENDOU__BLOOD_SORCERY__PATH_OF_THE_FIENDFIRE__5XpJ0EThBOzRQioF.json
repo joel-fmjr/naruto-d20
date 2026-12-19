@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique can only be used on a fire elemental that would grant you XP when defeated, whose current HP is below half its maximum and whose CP is higher than 30. You seal the target's essence in a special mixture, which must be consumed within 3 rounds. When consumed, you suffer 5 negative levels for 1 week, and are @Condition[exhausted]{exhausted} while they last, in addition to suffering from a blazing fever that causes a -4 penalty to Intelligence-, Wisdom- and Charisma-based checks, as well as Concentration checks, and you are unable to think clearly. Once the exhaustion clears, so does the fever. In addition, you are unable to take any action for 1d4 minutes after consuming the mixture as searing pain cripples your mind and body.<br><br>Once all the effects above subside, you lose all elemental affinities, gain the Ignis Vitae subtype (p345) and can no longer gain elemental affinities from any source other than the Ignis Vitae subtype.<br><br>Up to four empty void seals (from Ketsuyoujutsu: Kuuin) can be used to absorb the shock, reducing the negative levels by 1 per empty seal. Any creature that isn't you can consume the mixture, but doing so has no effects (other than ingesting an exceptionally awfultasting gruel)<br><br>This technique, leads to Path of the Fiendfire, an offensive branch of Blood Sorcery which grants access to powerful techniques (p346).</p>\n\n\n\n",
+      "value": "<p>This technique can only be used on a fire elemental that would grant you XP when defeated, whose current HP is below half its maximum and whose CP is higher than 30. You seal the target's essence in a special mixture, which must be consumed within 3 rounds. When consumed, you suffer 5 negative levels for 1 week, and are @Condition[exhausted]{exhausted} while they last, in addition to suffering from a blazing fever that causes a -4 penalty to Intelligence-, Wisdom- and Charisma-based checks, as well as Concentration checks, and you are unable to think clearly. Once the exhaustion clears, so does the fever. In addition, you are unable to take any action for 1d4 minutes after consuming the mixture as searing pain cripples your mind and body.<br><br>Once all the effects above subside, you lose all elemental affinities, gain the Ignis Vitae subtype (p345) and can no longer gain elemental affinities from any source other than the Ignis Vitae subtype.<br><br>Up to four empty void seals (from Ketsuyoujutsu: Kuuin) can be used to absorb the shock, reducing the negative levels by 1 per empty seal. Any creature that isn't you can consume the mixture, but doing so has no effects (other than ingesting an exceptionally awfultasting gruel)<br><br>This technique, leads to Path of the Fiendfire, an offensive branch of Blood Sorcery which grants access to powerful techniques (p346).</p>\n<hr><p><b>Requires:</b> Blood Mage (f), Path of the Fiendfire (f) and 5 Ketsuyoujutsu techniques</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -76,7 +76,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "3f336890",
+          "uuid": "Compendium.naruto-d20.feats.Item.emcS0uSEcUqy8Skm",
+          "name": "BLOOD MAGE",
+          "img": "icons/skills/wounds/blood-drip-droplet-red.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "1876ceb2",
+          "uuid": "Compendium.naruto-d20.feats.Item.UaCmWUGy8Wc0io2O",
+          "name": "PATH OF THE FIENDFIRE",
+          "img": "icons/magic/fire/beam-jet-stream-yellow.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You conjure a storm of firebolts that rains down on an area, dealing 16d6 fire damage.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 24d6, whichever is lower.</p>\n\n",
+      "value": "<p>You conjure a storm of firebolts that rains down on an area, dealing 16d6 fire damage.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 24d6, whichever is lower.</p>\n<hr><p><b>Requires:</b> Ninjutsu 19 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

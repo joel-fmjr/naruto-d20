@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You focus Chakra through your body or through a held weapon, firing off swirling rays of condensed air. Each 'flash' is a ray attack that will deal 1d4 force da-mage on hit. In addition, each hit will throw the target back 5 ft (Fortitude negates). In addition, targets hit must make a Fortitude save for each ray to avoid being @Condition[stunned;duration=1]{stunned} for 1 round by the pain (non-cumulative). You can make up to 1 ray attack per 2 levels.</p>\n\n\n\n",
+      "value": "<p>You focus Chakra through your body or through a held weapon, firing off swirling rays of condensed air. Each 'flash' is a ray attack that will deal 1d4 force da-mage on hit. In addition, each hit will throw the target back 5 ft (Fortitude negates). In addition, targets hit must make a Fortitude save for each ray to avoid being @Condition[stunned;duration=1]{stunned} for 1 round by the pain (non-cumulative). You can make up to 1 ray attack per 2 levels.</p>\n<hr><p><b>Requires:</b> Seishou Bakuha (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -78,7 +78,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0e6d0f42",
+          "uuid": "Compendium.naruto-d20.techniques.Item.11BqJupOnTfnNy0Z",
+          "name": "SEISHOU BAKUHA (ENERGY EXPLOSION)",
+          "img": "systems/pf1/icons/spells/haste-royal-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

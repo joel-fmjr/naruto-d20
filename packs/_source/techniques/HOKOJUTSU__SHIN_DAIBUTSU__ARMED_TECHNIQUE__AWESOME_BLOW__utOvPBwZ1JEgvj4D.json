@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is identical to Hokojutsu: Daibutsu, but the bonus damage increases to 3d6, plus 1d6 per 4 levels (maximum 8d6 total).</p>\n\n\n\n",
+      "value": "<p>This technique is identical to Hokojutsu: Daibutsu, but the bonus damage increases to 3d6, plus 1d6 per 4 levels (maximum 8d6 total).</p>\n<hr><p><b>Requires:</b> Hokojutsu: Daibutsu (4)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "7ef84946",
+          "uuid": "Compendium.naruto-d20.techniques.Item.3cfWNHfzzekMofV9",
+          "name": "HOKOJUTSU: DAIBUTSU (ARMED TECHNIQUE: POWERFUL BLOW)",
+          "img": "systems/pf1/icons/skills/weapon_13.jpg",
+          "minimumMastery": 4
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You make a Full Attack, converting any number of attacks into Zankousen attacks at the cost of 3 Chakra per attack. This technique cannot benefit from additional attacks by the use of techniques like Renzuki or Tsubaki no Mai.</p>\n\n\n\n",
+      "value": "<p>You make a Full Attack, converting any number of attacks into Zankousen attacks at the cost of 3 Chakra per attack. This technique cannot benefit from additional attacks by the use of techniques like Renzuki or Tsubaki no Mai.</p>\n<hr><p><b>Requires:</b> Chakra Control 9 ranks and Sen: Zankousen (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -83,7 +83,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "d821666a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.tDj3Qy4d1Ln5TgmK",
+          "name": "SEN: ZANKOUSEN (FLASH: SEVERING LIGHT FLASH)",
+          "img": "systems/pf1/icons/feats/medusas-wrath.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You focus Chakra into a part of your body, which you use to strike the ground below you to create a powerful shockwave. Any creature finding itself underground and within 30 ft of the surface is thrown upwards 1d6 x 5 ft and takes 2d6 bludgeoning damage. Creatures standing on the ground are instead knocked @Condition[prone]{prone} (Reflex negates). You are unaffected by this technique.</p>\n\n\n\n",
+      "value": "<p>You focus Chakra into a part of your body, which you use to strike the ground below you to create a powerful shockwave. Any creature finding itself underground and within 30 ft of the surface is thrown upwards 1d6 x 5 ft and takes 2d6 bludgeoning damage. Creatures standing on the ground are instead knocked @Condition[prone]{prone} (Reflex negates). You are unaffected by this technique.</p>\n<hr><p><b>Requires:</b> Hijutsu: Senninriki (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -83,7 +83,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "da9468d2",
+          "uuid": "Compendium.naruto-d20.techniques.Item.vmar7r8b1b3IW9Hs",
+          "name": "SENNINRIKI (STRENGTH OF A THOUSAND)",
+          "img": "systems/pf1/icons/feats/improved-grapple.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

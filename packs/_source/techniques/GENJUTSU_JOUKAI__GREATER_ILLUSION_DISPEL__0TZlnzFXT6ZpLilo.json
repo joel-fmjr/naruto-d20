@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Genjutsu Kai. The bonus to the dispel check is up to +15.</p>\n\n\n<p><b>Mastery:</b> Each step increases the maximum bonus to the dispel check by +2. The fifth step allows you to pay double the cost to make two dispel checks, either against the same effect or two separate ones. Obtaining mastery requires you to be ECL 8 for the first step, +2 for each additional step.</p>\n",
+      "value": "<p>This technique functions as Genjutsu Kai. The bonus to the dispel check is up to +15.</p>\n\n\n<p><b>Mastery:</b> Each step increases the maximum bonus to the dispel check by +2. The fifth step allows you to pay double the cost to make two dispel checks, either against the same effect or two separate ones. Obtaining mastery requires you to be ECL 8 for the first step, +2 for each additional step.</p>\n<hr><p><b>Requires:</b> Genjutsu Kai (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "fb2920f0",
+          "uuid": "Compendium.naruto-d20.techniques.Item.WlW5M1BFj7CfGnLN",
+          "name": "GENJUTSU KAI (ILLUSION DISPEL)",
+          "img": "systems/pf1/icons/spells/light-royal-1.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

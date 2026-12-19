@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The second of a three-move combination attack, this works exactly as Sangeki Hissatsu Waza: Nigeki, except as above, the technique can only be used on a target hit by Nigeki with the same weapon within the last five rounds, and you can also make a third attack at a -10<br><br>penalty. All attacks benefit from the same bonuses (as Nigeki), and each hit provokes a Massive Damage save.</p>\n\n\n\n",
+      "value": "<p>The second of a three-move combination attack, this works exactly as Sangeki Hissatsu Waza: Nigeki, except as above, the technique can only be used on a target hit by Nigeki with the same weapon within the last five rounds, and you can also make a third attack at a -10<br><br>penalty. All attacks benefit from the same bonuses (as Nigeki), and each hit provokes a Massive Damage save.</p>\n<hr><p><b>Requires:</b> BaB +11, Sangeki Hissatsu Waza: Igeki (5) and Sangeki Hissatsu Waza: Nigeki (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -76,7 +76,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "6239f44f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.w3SdE2c3FFsMFRgR",
+          "name": "SANGEKI HISSATSU WAZA: IGEKI (THREE-HIT KILL TECHNIQUE: FIRST STRIKE)",
+          "img": "systems/pf1/icons/feats/acrobatic.jpg",
+          "minimumMastery": 5
+        },
+        {
+          "_id": "41f6217c",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Z6jv1bX2SxISi2tH",
+          "name": "SANGEKI HISSATSU WAZA: NIGEKI (THREE-HIT KILL TECHNIQUE: SECOND STRIKE)",
+          "img": "systems/pf1/icons/feats/improved-unarmed-strike.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

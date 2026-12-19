@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions like Kage Bunshin no Jutsu, except it creates a single clone that acts immediately, and disappears on your next turn. You can only create one such clone per round.</p>\n\n\n\n",
+      "value": "<p>This technique functions like Kage Bunshin no Jutsu, except it creates a single clone that acts immediately, and disappears on your next turn. You can only create one such clone per round.</p>\n<hr><p><b>Requires:</b> Kage Bunshin no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "fb74c3cd",
+          "uuid": "Compendium.naruto-d20.techniques.Item.skctJowLf9ifdtHl",
+          "name": "KAGE BUNSHIN NO JUTSU (SHADOW REPLICATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-eerie-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

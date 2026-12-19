@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique can only be performed if the target is your size category or smaller and you are in a grapple with them. Make an opposed grapple check. If you succeed, you deal your unarmed attack damage to the target, plus 3d6 bonus damage. In addition, you can either knock the target @Condition[prone]{prone} and initiate a pin OR throw the target up to 10 ft away and leave it prone, dealing 1d6 additional damage.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the bonus damage by 1d6, up to 6d6 total bonus damage.</p>\n\n",
+      "value": "<p>This technique can only be performed if the target is your size category or smaller and you are in a grapple with them. Make an opposed grapple check. If you succeed, you deal your unarmed attack damage to the target, plus 3d6 bonus damage. In addition, you can either knock the target @Condition[prone]{prone} and initiate a pin OR throw the target up to 10 ft away and leave it prone, dealing 1d6 additional damage.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the bonus damage by 1d6, up to 6d6 total bonus damage.</p>\n<hr><p><b>Requires:</b> Combat Throw (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -77,7 +77,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "729c39e0",
+          "uuid": "Compendium.naruto-d20.feats.Item.4eiMu0UwYU0geEo0",
+          "name": "Combat Throw",
+          "img": "icons/weapons/fist/claw-hooked-grey.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

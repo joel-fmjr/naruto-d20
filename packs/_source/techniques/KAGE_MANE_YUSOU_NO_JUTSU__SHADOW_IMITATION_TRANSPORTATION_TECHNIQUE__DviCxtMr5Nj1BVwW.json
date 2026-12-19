@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You merge with your shadow and move yourself behind a subject of your Kage Mane no Jutsu, arriving in the square directly behind them on your next turn. This movement does not provoke attacks of opportunity.</p>\n\n\n\n",
+      "value": "<p>You merge with your shadow and move yourself behind a subject of your Kage Mane no Jutsu, arriving in the square directly behind them on your next turn. This movement does not provoke attacks of opportunity.</p>\n<hr><p><b>Requires:</b> Kage Mane no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -69,7 +69,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "7986cd4a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.tGhHWSmqArmGxfcK",
+          "name": "KAGE MANE NO JUTSU (SHADOW IMITATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-sky-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

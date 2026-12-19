@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You stretch your shadows even further (not counting against Kage Mane's limit), and attempt to strangle the targets with your shadow, dealing 6d8 damage. Any creature suffering damage must also make a Massive Damage save.</p>\n\n\n\n",
+      "value": "<p>You stretch your shadows even further (not counting against Kage Mane's limit), and attempt to strangle the targets with your shadow, dealing 6d8 damage. Any creature suffering damage must also make a Massive Damage save.</p>\n<hr><p><b>Requires:</b> Kage Mane no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -80,7 +80,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "df0d5e1e",
+          "uuid": "Compendium.naruto-d20.techniques.Item.tGhHWSmqArmGxfcK",
+          "name": "KAGE MANE NO JUTSU (SHADOW IMITATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-sky-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

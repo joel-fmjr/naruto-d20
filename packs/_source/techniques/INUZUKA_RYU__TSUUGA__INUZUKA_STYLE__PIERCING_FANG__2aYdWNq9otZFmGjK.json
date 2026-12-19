@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must be using either the Shikakyu no Jutsu technique or the Feral Combat class ability in order to use this technique, and there must be enough space be- tween you and the target to execute a charge attack. Make a charge attack with a claw or feral combat attack. If it hits, you may add your Strength modifier to the damage twice (instead of the normal once), and you ignore up to 5 hardness.<br><br>Animal companions can use this technique, but only while affected by Juujin Bunshin no Jutsu.</p>\n\n\n<p><b>Mastery:</b> Each step allows you to ignore an additional point of hardness.<br><br>The fifth step allows you to spend 8 additional Chakra to make an additional attack at your highest attack bonus -5. This can only be done once per encounter, and only if you have at least 6 levels of Beastmaster.</p>\n",
+      "value": "<p>You must be using either the Shikakyu no Jutsu technique or the Feral Combat class ability in order to use this technique, and there must be enough space be- tween you and the target to execute a charge attack. Make a charge attack with a claw or feral combat attack. If it hits, you may add your Strength modifier to the damage twice (instead of the normal once), and you ignore up to 5 hardness.<br><br>Animal companions can use this technique, but only while affected by Juujin Bunshin no Jutsu.</p>\n\n\n<p><b>Mastery:</b> Each step allows you to ignore an additional point of hardness.<br><br>The fifth step allows you to spend 8 additional Chakra to make an additional attack at your highest attack bonus -5. This can only be done once per encounter, and only if you have at least 6 levels of Beastmaster.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (t) and Shikakyu no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -77,7 +77,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "adfb825d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.glmb5WVkWSEX6qgV",
+          "name": "SHIKAKYU NO JUTSU (QUADRUPED TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/wind-sky-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

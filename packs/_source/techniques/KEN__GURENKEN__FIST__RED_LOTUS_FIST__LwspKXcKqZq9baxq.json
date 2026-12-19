@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You hold potent Chakra in your extremities. Your unarmed attacks count as armed and deal lethal damage, plus an additional 1 bonus force damage on hit.</p>\n\n\n\n",
+      "value": "<p>You hold potent Chakra in your extremities. Your unarmed attacks count as armed and deal lethal damage, plus an additional 1 bonus force damage on hit.</p>\n<hr><p><b>Requires:</b> Chakra Control 8 ranks and Seishou Bakuha (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "73c06ef9",
+          "uuid": "Compendium.naruto-d20.techniques.Item.11BqJupOnTfnNy0Z",
+          "name": "SEISHOU BAKUHA (ENERGY EXPLOSION)",
+          "img": "systems/pf1/icons/spells/haste-royal-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You charge a creature that failed its save against Nigeki Rendan - Hana on your previous turn. If you are not under the effects of the Kairiki technique or are unable to charge the target, you cannot use this technique. This technique can be used once per encounter.<br><br>Make an unarmed charge attack against the target. On hit, the attack deals an additional 5d6 damage and knocks the target @Condition[prone]{prone}.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to increase the damage by 2d6, up to 1d6 per level or 11d6 total.</p>\n\n",
+      "value": "<p>You charge a creature that failed its save against Nigeki Rendan - Hana on your previous turn. If you are not under the effects of the Kairiki technique or are unable to charge the target, you cannot use this technique. This technique can be used once per encounter.<br><br>Make an unarmed charge attack against the target. On hit, the attack deals an additional 5d6 damage and knocks the target @Condition[prone]{prone}.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to increase the damage by 2d6, up to 1d6 per level or 11d6 total.</p>\n<hr><p><b>Requires:</b> Nigeki Rendan - Hana (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -85,7 +85,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "54028a16",
+          "uuid": "Compendium.naruto-d20.techniques.Item.h7ZF36GIBbmRFp50",
+          "name": "NIGEKI RENDAN - HANA (TWO-HIT COMBO - FLOWER)",
+          "img": "systems/pf1/icons/feats/cleave.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must be in a Jyuuken stance and have your Byakugan ability active to use this technique. You make a Jyuuken attack at your highest attack bonus against each creature in the area, and those creatures are knocked back 5 ft. These attacks are considered Hyuuga Ryu: Jyuuken - Shodan Dachi attacks, regardless of which Jyuuken stance you are in.<br><br>Once you've used this technique, you can perform it again as an instant action up to once per round for the rest of the encounter. Doing so grants you a +4 deflection bonus to Defense against all attacks from a single opponent, in addition to Kaiten's normal effects.</p>\n\n\n\n",
+      "value": "<p>You must be in a Jyuuken stance and have your Byakugan ability active to use this technique. You make a Jyuuken attack at your highest attack bonus against each creature in the area, and those creatures are knocked back 5 ft. These attacks are considered Hyuuga Ryu: Jyuuken - Shodan Dachi attacks, regardless of which Jyuuken stance you are in.<br><br>Once you've used this technique, you can perform it again as an instant action up to once per round for the rest of the encounter. Doing so grants you a +4 deflection bonus to Defense against all attacks from a single opponent, in addition to Kaiten's normal effects.</p>\n<hr><p><b>Requires:</b> Byakugan (a), Hyuuga Ryu: Jyuuken - Shodan Dachi (1) and Byakugan Sight (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -77,7 +77,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "63d430ef",
+          "uuid": "Compendium.naruto-d20.techniques.Item.oPYVEpunzFDHck1d",
+          "name": "HYUUGA RYU: JYUUKEN - SHODAN DACHI (HYUUGA STYLE: GENTLE FIST - FIRST STANCE)",
+          "img": "systems/pf1/icons/skills/weapon_17.jpg",
+          "minimumMastery": 1
+        },
+        {
+          "_id": "b208f2bb",
+          "uuid": "Compendium.naruto-d20.feats.Item.4E4OaYgayA6k6YCQ",
+          "name": "BYAKUGAN SIGHT",
+          "img": "icons/magic/perception/eye-ringed-green.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You can make a melee or thrown weapon attack against the target without having to move. The target must make a Spot check (DC equal to the attack roll) or be denied its Dexterity bonus to Defense. A thrown weapon attack ignores all range penalties, and bypasses any obstacles (including cover) between you and the target, as long as you know the exact square the target is occupying.</p>\n\n\n\n",
+      "value": "<p>You can make a melee or thrown weapon attack against the target without having to move. The target must make a Spot check (DC equal to the attack roll) or be denied its Dexterity bonus to Defense. A thrown weapon attack ignores all range penalties, and bypasses any obstacles (including cover) between you and the target, as long as you know the exact square the target is occupying.</p>\n<hr><p><b>Requires:</b> Retrieval Expert (f), Chakra Control and Ninjutsu 10 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "29aed4e1",
+          "uuid": "Compendium.naruto-d20.feats.Item.IsyWcIQYUAeAmiia",
+          "name": "RETRIEVAL EXPERT",
+          "img": "icons/skills/targeting/crosshair-bars-yellow.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

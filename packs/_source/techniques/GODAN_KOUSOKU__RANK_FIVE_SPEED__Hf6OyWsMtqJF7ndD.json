@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>As Shodan Kousoku. You gain the Speed Rank 5 extraordinary ability. Mastery in this technique applies to Speed Rank 5 instead.</p>\n\n\n\n",
+      "value": "<p>As Shodan Kousoku. You gain the Speed Rank 5 extraordinary ability. Mastery in this technique applies to Speed Rank 5 instead.</p>\n<hr><p><b>Requires:</b> Speed Rank 4 (a), Taijutsu 15 ranks, Taijutsu Adept (f) and Training (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -63,7 +63,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a7e21f4f",
+          "uuid": "Compendium.naruto-d20.feats.Item.I8uQQAeI62I8Kocu",
+          "name": "TAIJUTSU ADEPT",
+          "img": "icons/weapons/fist/claw-gauntlet-gray.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "6c53c756",
+          "uuid": "Compendium.naruto-d20.feats.Item.MyE42Q864gqCsYMC",
+          "name": "TRAINING",
+          "img": "icons/magic/symbols/cog-glowing-green.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

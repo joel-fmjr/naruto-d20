@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is a sister to Fuinjutsu: Keiyaku Houjin, and allows you to summon a creature marked by it if it is within range (determined by the Fuinjutsu: Keiyaku Houjin seal when it was made), which appears in a square adjacent to you. The technique costs 2 Chakra, plus half the level or HD of the summoned creature (minimum 6 Chakra).<br><br>A creature cannot be summoned by this technique more than once per week.</p>\n\n<hr><p><b>Empower:</b> You can summon up to one additional creature per 6 levels by spending the appropriate cost.</p>\n\n",
+      "value": "<p>This technique is a sister to Fuinjutsu: Keiyaku Houjin, and allows you to summon a creature marked by it if it is within range (determined by the Fuinjutsu: Keiyaku Houjin seal when it was made), which appears in a square adjacent to you. The technique costs 2 Chakra, plus half the level or HD of the summoned creature (minimum 6 Chakra).<br><br>A creature cannot be summoned by this technique more than once per week.</p>\n\n<hr><p><b>Empower:</b> You can summon up to one additional creature per 6 levels by spending the appropriate cost.</p>\n<hr><p><b>Requires:</b> Ninjutsu 12 ranks and Retrieval Expert (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -66,7 +66,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "ef192c20",
+          "uuid": "Compendium.naruto-d20.feats.Item.IsyWcIQYUAeAmiia",
+          "name": "RETRIEVAL EXPERT",
+          "img": "icons/skills/targeting/crosshair-bars-yellow.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

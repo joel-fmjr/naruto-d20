@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You combine three basic elements into a single attack, dealing 5d6 damage three times, each time from a different energy type from among the following: cold, earth, electric, fire, water and wind (Reflex halves, one save per element). Add the appropriate descriptors to the technique.<br><br>To deal damage of a certain type, you must have the appropriate elemental affinity (katon for fire, etc). An elementalist increases the damage dealt by their specialized element. Range is not affected.</p>\n\n\n\n",
+      "value": "<p>You combine three basic elements into a single attack, dealing 5d6 damage three times, each time from a different energy type from among the following: cold, earth, electric, fire, water and wind (Reflex halves, one save per element). Add the appropriate descriptors to the technique.<br><br>To deal damage of a certain type, you must have the appropriate elemental affinity (katon for fire, etc). An elementalist increases the damage dealt by their specialized element. Range is not affected.</p>\n<hr><p><b>Requires:</b> three elemental affinities</p>\n",
       "summary": "",
       "instructions": ""
     },

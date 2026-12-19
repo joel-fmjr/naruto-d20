@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You speak in a clear voice, giving the target an order that it can understand (if no common language exists, you can only convey basic instructions such as 'go there' or 'fight that person'). The subject obeys the order, and prioritizes it above all other things, completing it to the best of its ability. Other creatures can determine that its actions are being influenced with a Sense Motive check (DC 15).<br><br>An obviously self-destructive order will not be carried out, and each time you target the same creature within a 24 hour period beyond the first time, it gains a +2 cumulative bonus to its Will save to resist it. The technique automatically ends if the instructions given have been completed.</p>\n\n\n\n",
+      "value": "<p>You speak in a clear voice, giving the target an order that it can understand (if no common language exists, you can only convey basic instructions such as 'go there' or 'fight that person'). The subject obeys the order, and prioritizes it above all other things, completing it to the best of its ability. Other creatures can determine that its actions are being influenced with a Sense Motive check (DC 15).<br><br>An obviously self-destructive order will not be carried out, and each time you target the same creature within a 24 hour period beyond the first time, it gains a +2 cumulative bonus to its Will save to resist it. The technique automatically ends if the instructions given have been completed.</p>\n<hr><p><b>Requires:</b> Genjutsu 15 ranks, Bluff or Diplomacy 15 ranks and Zokuyuuin no Jutsu (5)</p>\n",
       "summary": "",
       "instructions": ""
     },

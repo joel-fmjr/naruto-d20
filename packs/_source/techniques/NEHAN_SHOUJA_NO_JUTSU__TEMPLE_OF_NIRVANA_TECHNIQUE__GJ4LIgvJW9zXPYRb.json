@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>bonus to their save for every 5 HD or levels they have over 5 (up to +3 at level 20). This technique can be dispelled.</p>\n\n\n\n",
+      "value": "<p>bonus to their save for every 5 HD or levels they have over 5 (up to +3 at level 20). This technique can be dispelled.</p>\n<hr><p><b>Requires:</b> Jukusui no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -79,7 +79,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "918d3edf",
+          "uuid": "Compendium.naruto-d20.techniques.Item.qgfOLe5XVPtyM75e",
+          "name": "JUKUSUI NO JUTSU (SLEEP TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fog-magenta-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

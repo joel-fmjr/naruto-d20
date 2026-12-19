@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You throw a sphere of volatile, electric energy at the area, which explodes to deal 3d10 electric damage.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d10 (up to 6d10).</p>\n\n",
+      "value": "<p>You throw a sphere of volatile, electric energy at the area, which explodes to deal 3d10 electric damage.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d10 (up to 6d10).</p>\n<hr><p><b>Requires:</b> Raishuriken no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -87,7 +87,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "8b656809",
+          "uuid": "Compendium.naruto-d20.techniques.Item.HAAxf5JOCsoXTQh3",
+          "name": "RAISHURIKEN NO JUTSU (LIGHTNING SHURIKEN TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/air-burst-air-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

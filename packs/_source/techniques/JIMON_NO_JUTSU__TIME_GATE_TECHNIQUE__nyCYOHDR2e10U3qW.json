@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You form an invisible tear in spacetime within 10 ft of you, which links to a location within range. The first creature of Medium size or smaller that passes through is teleported immediately to the linked location (following the same rules as Mugen Ugoku no Jutsu).<br><br>Once the technique ends, you become @Condition[fatigued]{fatigued} and must make a Fortitude save (DC 25) to avoid becoming @Condition[exhausted]{exhausted} instead.</p>\n\n<hr><p><b>Empower:</b> Spend 6 Chakra to increase the number of creatures that can pass through the gate by 1 (maximum 1, +1 per 10 levels total)</p>\n\n",
+      "value": "<p>You form an invisible tear in spacetime within 10 ft of you, which links to a location within range. The first creature of Medium size or smaller that passes through is teleported immediately to the linked location (following the same rules as Mugen Ugoku no Jutsu).<br><br>Once the technique ends, you become @Condition[fatigued]{fatigued} and must make a Fortitude save (DC 25) to avoid becoming @Condition[exhausted]{exhausted} instead.</p>\n\n<hr><p><b>Empower:</b> Spend 6 Chakra to increase the number of creatures that can pass through the gate by 1 (maximum 1, +1 per 10 levels total)</p>\n<hr><p><b>Requires:</b> Chakra Control 21 ranks, Ninjutsu 21 ranks, Retrieval Expert (f), Mugen Ugoku no Jutsu (t) and 8 other Spacetime techniques</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -70,7 +70,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "d63b21c7",
+          "uuid": "Compendium.naruto-d20.feats.Item.IsyWcIQYUAeAmiia",
+          "name": "RETRIEVAL EXPERT",
+          "img": "icons/skills/targeting/crosshair-bars-yellow.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "aa767e2f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.UqHyusSc60jgWO87",
+          "name": "MUGEN UGOKU NO JUTSU (INFINITE SHIFT TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

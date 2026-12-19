@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>| Spot   |   Attack | Damage   |<br>|--------|----------|----------|<br>| ≤ 10   |       +1 | 2d6      |<br>| 15     |       +2 | 3d6      |<br>| 20     |       +2 | 4d6      |<br>| 25     |       +3 | 5d6      |<br>| 30     |       +4 | 6d6      |<br>| 35     |       +4 | 7d6      |<br>| 40     |       +5 | 8d6      |<br>| ≥ 40   |       +6 | 9d6      |<br><br>This technique is identical to Kyujutsu: Tsukeme, but the bonuses (based on the result of the Spot check) are improved, as shown in the table.</p>\n\n\n\n",
+      "value": "<p>| Spot   |   Attack | Damage   |<br>|--------|----------|----------|<br>| ≤ 10   |       +1 | 2d6      |<br>| 15     |       +2 | 3d6      |<br>| 20     |       +2 | 4d6      |<br>| 25     |       +3 | 5d6      |<br>| 30     |       +4 | 6d6      |<br>| 35     |       +4 | 7d6      |<br>| 40     |       +5 | 8d6      |<br>| ≥ 40   |       +6 | 9d6      |<br><br>This technique is identical to Kyujutsu: Tsukeme, but the bonuses (based on the result of the Spot check) are improved, as shown in the table.</p>\n<hr><p><b>Requires:</b> Dead Aim (f), Spot 9 ranks and Kyujutsu: Tsukeme (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "8eb68be8",
+          "uuid": "Compendium.naruto-d20.feats.Item.ooUgg8IGMWaGYuic",
+          "name": "Dead Aim",
+          "img": "icons/skills/targeting/crosshair-scope-sniper-green.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "2ebca8ed",
+          "uuid": "Compendium.naruto-d20.techniques.Item.gfV0U1cbMBn9rIze",
+          "name": "KYUJUTSU: TSUKEME (BOW ART: AIMED SHOT)",
+          "img": "systems/pf1/icons/feats/deflect-arrows.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You can unseal objects from a storage scroll, which you may have appear in hand, ready to use.</p>\n\n\n\n",
+      "value": "<p>You can unseal objects from a storage scroll, which you may have appear in hand, ready to use.</p>\n<hr><p><b>Requires:</b> Ninjutsu 9 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

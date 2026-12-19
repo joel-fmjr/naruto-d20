@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Make an attack against the target, dealing 4d6 additional damage if it hits (not multiplied on critical hits). If the attack hits, you can make a single attack at each other creature adjacent to you, at a -5 penalty, which deals half as much damage as the first attack.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the additional damage by 1d6, up to 1d6 per level or 16d6 total (whichever is lower).</p>\n\n",
+      "value": "<p>Make an attack against the target, dealing 4d6 additional damage if it hits (not multiplied on critical hits). If the attack hits, you can make a single attack at each other creature adjacent to you, at a -5 penalty, which deals half as much damage as the first attack.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the additional damage by 1d6, up to 1d6 per level or 16d6 total (whichever is lower).</p>\n<hr><p><b>Requires:</b> BaB +10</p>\n",
       "summary": "",
       "instructions": ""
     },

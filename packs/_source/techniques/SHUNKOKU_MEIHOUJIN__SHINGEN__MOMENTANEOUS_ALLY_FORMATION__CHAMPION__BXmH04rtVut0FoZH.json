@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Shunkoku Meihoujin: Bushi, but instead summons a Champion rank summon, and the cost increases by 2 per Level of the summon. A Champion summoned in this manner will not require or demand payment or compensation.</p>\n\n\n\n",
+      "value": "<p>This technique functions as Shunkoku Meihoujin: Bushi, but instead summons a Champion rank summon, and the cost increases by 2 per Level of the summon. A Champion summoned in this manner will not require or demand payment or compensation.</p>\n<hr><p><b>Requires:</b> Kuchiyose no Jutsu (5) and Shunkoku Meihoujin: Seihei (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -65,7 +65,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0a6c83d8",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GftGhlpU0eHBzEde",
+          "name": "KUCHIYOSE NO JUTSU (SUMMONING TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
+          "minimumMastery": 5
+        },
+        {
+          "_id": "c4dc5252",
+          "uuid": "Compendium.naruto-d20.techniques.Item.m7tclBA4rcIsfh3T",
+          "name": "SHUNKOKU MEIHOUJIN: SEIHEI (MOMENTANEOUS ALLY FORMATION: NOBLE)",
+          "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

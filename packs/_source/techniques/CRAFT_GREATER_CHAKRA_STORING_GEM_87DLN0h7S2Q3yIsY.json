@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You become able to craft Greater Chakra Storing Gems (see Craft (Calligraphy) skill). This is a Ninjutsu subtype if learned with Craft (Calligraphy) or a Fuinjutsu subtype if learned with Fuinjutsu.</p>\n\n\n\n",
+      "value": "<p>You become able to craft Greater Chakra Storing Gems (see Craft (Calligraphy) skill). This is a Ninjutsu subtype if learned with Craft (Calligraphy) or a Fuinjutsu subtype if learned with Fuinjutsu.</p>\n<hr><p><b>Requires:</b> Craft Sealed Item (f) and Craft (Calligraphy) or Fuinjutsu 8 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

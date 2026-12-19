@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This advanced form of Risai Butsu exerts such power that the target's chest cavity looks like it might cave in. This technique functions as Juuryu: Risai Butsu, except as noted above, and the attack instead deals unarmed damage as though you were two size categories larger, plus 2 per Strength Rank you currently benefit from. If hit, the target also suffers 1d6 damage per two levels (10d6 maximum; Fortitude halves).</p>\n\n\n<p><b>Mastery:</b> The third step has the target fall @Condition[prone]{prone} if they fail their Fortitude save.<br><br>The fifth step increases the bonus damage by 2d6, and increases the maximum bonus damage to 12d6.</p>\n",
+      "value": "<p>This advanced form of Risai Butsu exerts such power that the target's chest cavity looks like it might cave in. This technique functions as Juuryu: Risai Butsu, except as noted above, and the attack instead deals unarmed damage as though you were two size categories larger, plus 2 per Strength Rank you currently benefit from. If hit, the target also suffers 1d6 damage per two levels (10d6 maximum; Fortitude halves).</p>\n\n\n<p><b>Mastery:</b> The third step has the target fall @Condition[prone]{prone} if they fail their Fortitude save.<br><br>The fifth step increases the bonus damage by 2d6, and increases the maximum bonus damage to 12d6.</p>\n<hr><p><b>Requires:</b> Combat Martial Arts (f) and Juuryu: Risai Butsu (2)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -86,7 +86,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "4f0a60b8",
+          "uuid": "Compendium.naruto-d20.feats.Item.sIQgsQIMEGCsiSYO",
+          "name": "Combat Martial Arts",
+          "img": "icons/weapons/fist/claw-gauntlet-gray.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "6f675605",
+          "uuid": "Compendium.naruto-d20.techniques.Item.iOJgiNYcsm657x7R",
+          "name": "JUURYU: RISAI BUTSU (TEN-TON STYLE: LARIAT)",
+          "img": "systems/pf1/icons/feats/greater-grapple.jpg",
+          "minimumMastery": 2
+        }
+      ],
       "supplements": [],
       "children": []
     },

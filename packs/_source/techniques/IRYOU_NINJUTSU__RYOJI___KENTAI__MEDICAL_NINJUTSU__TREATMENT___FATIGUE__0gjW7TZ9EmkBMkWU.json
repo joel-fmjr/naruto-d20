@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The target is healed of fatigue, and if it is suffering from exhaustion, it becomes @Condition[fatigued]{fatigued} instead. In addition, the target is healed of 1d4 temporary ability damage to a single ability score. Using this technique on the same target more than once per day increases the Cost by 2 each time.</p>\n\n\n\n",
+      "value": "<p>The target is healed of fatigue, and if it is suffering from exhaustion, it becomes @Condition[fatigued]{fatigued} instead. In addition, the target is healed of 1d4 temporary ability damage to a single ability score. Using this technique on the same target more than once per day increases the Cost by 2 each time.</p>\n<hr><p><b>Requires:</b> Chakra Control 6 ranks and Iryou Ninjutsu: Ryoji - Kekki (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -74,7 +74,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "fec58099",
+          "uuid": "Compendium.naruto-d20.techniques.Item.FaYn4qrw7LD5BgPm",
+          "name": "IRYOU NINJUTSU: RYOJI – KEKKI (MEDICAL NINJUTSU: TREATMENT – VIGOR)",
+          "img": "systems/pf1/icons/spells/slice-orange-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

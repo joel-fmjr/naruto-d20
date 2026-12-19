@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You send powerful and disturbing visions to disturb the target's rest. The subject suffers 1d10 damage and does not benefit from a night's rest as they normally would. The subject will become @Condition[fatigued]{fatigued} and be unable to naturally recover hit points or Chakra for one day.<br><br>The target may receive a bonus or penalty to their save based on how well you know them. If you know nothing about the target, they gain a +10 bonus. If you have some second-hand knowledge, they gain a +5 bonus. If you are intimately familiar with them, they suffer a -5 penalty.<br><br>This technique cannot be dispelled, and cannot be used on a creature more than once per week.</p>\n\n\n\n",
+      "value": "<p>You send powerful and disturbing visions to disturb the target's rest. The subject suffers 1d10 damage and does not benefit from a night's rest as they normally would. The subject will become @Condition[fatigued]{fatigued} and be unable to naturally recover hit points or Chakra for one day.<br><br>The target may receive a bonus or penalty to their save based on how well you know them. If you know nothing about the target, they gain a +10 bonus. If you have some second-hand knowledge, they gain a +5 bonus. If you are intimately familiar with them, they suffer a -5 penalty.<br><br>This technique cannot be dispelled, and cannot be used on a creature more than once per week.</p>\n<hr><p><b>Requires:</b> Genjutsu 12 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

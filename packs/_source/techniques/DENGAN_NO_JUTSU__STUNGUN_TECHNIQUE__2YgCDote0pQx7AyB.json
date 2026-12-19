@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You release a ray of shocking currents. If it hits, the ray deals 1d2 electric damage and forces the target to make a save against suffering 2d4 nonlethal damage. This counts as a stun effect.</p>\n\n\n\n",
+      "value": "<p>You release a ray of shocking currents. If it hits, the ray deals 1d2 electric damage and forces the target to make a save against suffering 2d4 nonlethal damage. This counts as a stun effect.</p>\n<hr><p><b>Requires:</b> primary affinity (Lightning) and Raishuriken no Jutsu (2)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -87,7 +87,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "83ce920c",
+          "uuid": "Compendium.naruto-d20.techniques.Item.HAAxf5JOCsoXTQh3",
+          "name": "RAISHURIKEN NO JUTSU (LIGHTNING SHURIKEN TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/air-burst-air-1.jpg",
+          "minimumMastery": 2
+        }
+      ],
       "supplements": [],
       "children": []
     },

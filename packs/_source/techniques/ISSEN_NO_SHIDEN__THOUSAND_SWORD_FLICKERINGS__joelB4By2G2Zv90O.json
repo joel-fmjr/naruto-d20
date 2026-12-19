@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>To use this technique, you must have a Speed Rank of 4 or higher active. You move forward up to 30 ft, making a series of extremely fast and subtle attacks. You can make a single melee attack against up to one creature per level inside the area (maximum 15).<br><br>These attacks cannot score a critical hit, and apply a number of sneak attack dice up to your Intelligence modifier (maximum 3d6). You do not provoke attacks of opportunity while moving this way.</p>\n\n\n\n",
+      "value": "<p>To use this technique, you must have a Speed Rank of 4 or higher active. You move forward up to 30 ft, making a series of extremely fast and subtle attacks. You can make a single melee attack against up to one creature per level inside the area (maximum 15).<br><br>These attacks cannot score a critical hit, and apply a number of sneak attack dice up to your Intelligence modifier (maximum 3d6). You do not provoke attacks of opportunity while moving this way.</p>\n<hr><p><b>Requires:</b> Speed Rank 4 (a) and Shiden (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -74,7 +74,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "37bca4c2",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Na99tdrdOY3ixaAi",
+          "name": "SHIDEN (SWORD FLICKER)",
+          "img": "systems/pf1/icons/skills/weapon_14.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

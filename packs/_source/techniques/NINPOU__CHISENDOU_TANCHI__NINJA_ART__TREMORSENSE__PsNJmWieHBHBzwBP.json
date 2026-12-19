@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You gain the Tremorsense ability (p365), with a 30 ft range.</p>\n\n\n<p><b>Mastery:</b> The first, third and fifth steps increase the range of the Tremorsense by 10 ft each.</p>\n",
+      "value": "<p>You gain the Tremorsense ability (p365), with a 30 ft range.</p>\n\n\n<p><b>Mastery:</b> The first, third and fifth steps increase the range of the Tremorsense by 10 ft each.</p>\n<hr><p><b>Requires:</b> Primary Affinity (Earth)</p>\n",
       "summary": "",
       "instructions": ""
     },

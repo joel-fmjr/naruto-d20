@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You raise a wall of ice, which is 4 inches thick, has 12 HP, 2 hardness and can be broken by a Strength check (DC 15).</p>\n\n\n<p><b>Mastery:</b> Each step increases the number of times per day you can use this technique as a defensive maneuver by 1. The first step allows you to defend against attacks from sources of a CR up to your level or 5 (whichever is lower). Each additional step increases the CR by 5.</p>\n",
+      "value": "<p>You raise a wall of ice, which is 4 inches thick, has 12 HP, 2 hardness and can be broken by a Strength check (DC 15).</p>\n\n\n<p><b>Mastery:</b> Each step increases the number of times per day you can use this technique as a defensive maneuver by 1. The first step allows you to defend against attacks from sources of a CR up to your level or 5 (whichever is lower). Each additional step increases the CR by 5.</p>\n<hr><p><b>Requires:</b> Advanced Bloodline (Hyouma) (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -70,7 +70,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "bbcc071d",
+          "uuid": "Compendium.naruto-d20.feats.Item.m4TxQ7pLs2NvK8Ra",
+          "name": "Advanced Bloodline (Hyouma)",
+          "img": "icons/magic/water/snowflake-ice-snow-white.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

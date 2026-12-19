@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You carve glowing runes into your skin, creating a dormant seal that can be activated as an instant action to grant you a +2 competence bonus to a single Will save, opposed level or caster check or a +4 competence bonus to a single Concentration check. The seal can be activated only if its bonus would be used, and disappears afterwards. You take 3 damage every time you attempt to perform this technique. Your body cannot carry more than one Acuity seal.</p>\n\n<hr><p><b>Empower:</b> Spend double the Chakra and double the damage dealt to yourself to double the bonuses granted. Doing so makes you unable to use this technique or Ketsuyoujutsu: Gouki for 24 hours.</p>\n\n",
+      "value": "<p>You carve glowing runes into your skin, creating a dormant seal that can be activated as an instant action to grant you a +2 competence bonus to a single Will save, opposed level or caster check or a +4 competence bonus to a single Concentration check. The seal can be activated only if its bonus would be used, and disappears afterwards. You take 3 damage every time you attempt to perform this technique. Your body cannot carry more than one Acuity seal.</p>\n\n<hr><p><b>Empower:</b> Spend double the Chakra and double the damage dealt to yourself to double the bonuses granted. Doing so makes you unable to use this technique or Ketsuyoujutsu: Gouki for 24 hours.</p>\n<hr><p><b>Requires:</b> Blood Mage (f) and 4 Ketsuyoujutsu techniques</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -70,7 +70,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "ea46373e",
+          "uuid": "Compendium.naruto-d20.feats.Item.emcS0uSEcUqy8Skm",
+          "name": "BLOOD MAGE",
+          "img": "icons/skills/wounds/blood-drip-droplet-red.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You spit out a long stream of spider silk towards a creature, attempting to stick to it and fling it away. The target must be your size category or smaller. If hit, the target is thrown 1d6 x 5 ft in a direction of your choosing (except directly away from you), and may suffer fall damage. If the target impacts a hard object or surface, it suffers 1d4 damage per 10 ft of the knockback.</p>\n\n\n\n",
+      "value": "<p>You spit out a long stream of spider silk towards a creature, attempting to stick to it and fling it away. The target must be your size category or smaller. If hit, the target is thrown 1d6 x 5 ft in a direction of your choosing (except directly away from you), and may suffer fall damage. If the target impacts a hard object or surface, it suffers 1d4 damage per 10 ft of the knockback.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

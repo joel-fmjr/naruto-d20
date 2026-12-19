@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This advanced form of Sennei Jashuu functions the same, except as above. The snakes have 30 ft range and take a -5 penalty to their attacks. Up to one snake can constrict a Tiny or smaller character, doubling for each size category larger (a Medium creature can be constricted by up to four snakes). After the snakes retract, you suffer 1d6 temporary Strength damage (Fortitude DC 19 negates).</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to summon an additional snake, up to 1 per level or 15 total (whichever is lower).</p>\n<p><b>Mastery:</b> The first through fourth steps decrease the Fortitude save DC to avoid Strength damage by 1. The fifth step removes the Strength damage entirely.</p>\n",
+      "value": "<p>This advanced form of Sennei Jashuu functions the same, except as above. The snakes have 30 ft range and take a -5 penalty to their attacks. Up to one snake can constrict a Tiny or smaller character, doubling for each size category larger (a Medium creature can be constricted by up to four snakes). After the snakes retract, you suffer 1d6 temporary Strength damage (Fortitude DC 19 negates).</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to summon an additional snake, up to 1 per level or 15 total (whichever is lower).</p>\n<p><b>Mastery:</b> The first through fourth steps decrease the Fortitude save DC to avoid Strength damage by 1. The fifth step removes the Strength damage entirely.</p>\n<hr><p><b>Requires:</b> Blood Pact (Snake) (f) and Sennei Jashuu (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -70,7 +70,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "9e9f2a09",
+          "uuid": "Compendium.naruto-d20.feats.Item.Q2oOcEKU6EUmYKcE",
+          "name": "BLOOD PACT (Snake)",
+          "img": "icons/creatures/reptiles/snake-fangs-bite-green.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "6c94e77a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.CINLfMyrGuJsN5B0",
+          "name": "SENNEI JASHUU (HIDDEN SNAKE HANDS)",
+          "img": "systems/pf1/icons/spells/lighting-royal-1.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

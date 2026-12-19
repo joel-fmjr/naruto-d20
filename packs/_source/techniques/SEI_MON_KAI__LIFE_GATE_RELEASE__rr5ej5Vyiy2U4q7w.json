@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>As Kai-mon Kai, except as above, and you open the Life Gate, improving the bonuses to +4 Strength and Dexterity, and +15 ft land speed. Your Chakra Signa-ture increases by one step, and you gain 8 temporary Chakra. Each use halves the Chakra gained from opening any further Gates within the next 24 hours. The damage you take increases to 4 damage per round, and the fatigue lasts for 5 minutes after the encounter ends, with the save DC to negate it increasing to 20.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.<br><br>The fifth step reduces damage taken to 3 per round.</p>\n",
+      "value": "<p>As Kai-mon Kai, except as above, and you open the Life Gate, improving the bonuses to +4 Strength and Dexterity, and +15 ft land speed. Your Chakra Signa-ture increases by one step, and you gain 8 temporary Chakra. Each use halves the Chakra gained from opening any further Gates within the next 24 hours. The damage you take increases to 4 damage per round, and the fatigue lasts for 5 minutes after the encounter ends, with the save DC to negate it increasing to 20.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.<br><br>The fifth step reduces damage taken to 3 per round.</p>\n<hr><p><b>Requires:</b> Kyu-mon Kai (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -84,7 +84,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "f62a2d1b",
+          "uuid": "Compendium.naruto-d20.techniques.Item.8PfCntX00bnLgvtE",
+          "name": "KYU-MON KAI (HEAL GATE RELEASE)",
+          "img": "systems/pf1/icons/spells/beam-magenta-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

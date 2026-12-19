@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You gain DR 10/Ballistic, as well as fire and electricity resistance 10. The armor can soak up 10 points of physical and energy damage each per level (maximum 150 of each), after which it expires. While in effect, you add the weight of the sand to your worn equipment.</p>\n\n\n\n",
+      "value": "<p>You gain DR 10/Ballistic, as well as fire and electricity resistance 10. The armor can soak up 10 points of physical and energy damage each per level (maximum 150 of each), after which it expires. While in effect, you add the weight of the sand to your worn equipment.</p>\n<hr><p><b>Requires:</b> Sand's Embrace (a) and Sand Manipulation (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

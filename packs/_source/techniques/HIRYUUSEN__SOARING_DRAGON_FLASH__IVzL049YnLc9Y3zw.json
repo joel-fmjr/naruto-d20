@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is identical to Hirameku except as above, and you count as invisible while moving (as the fifth step Mastery of Hirameku). High Speed Sight 7 or higher allows a creature to ignore the invisibility.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to make the movement as though you had a flight speed with perfect maneuverability.</p>\n",
+      "value": "<p>This technique is identical to Hirameku except as above, and you count as invisible while moving (as the fifth step Mastery of Hirameku). High Speed Sight 7 or higher allows a creature to ignore the invisibility.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to make the movement as though you had a flight speed with perfect maneuverability.</p>\n<hr><p><b>Requires:</b> Shunpo (t), Hirameku (t) and Speed Rank 5 (a)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -75,7 +75,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "372d5378",
+          "uuid": "Compendium.naruto-d20.techniques.Item.26WpSCaS2MwCIh6t",
+          "name": "SHUNPO (FLASH STEP)",
+          "img": "systems/pf1/icons/spells/slice-sky-1.jpg",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "b4f42807",
+          "uuid": "Compendium.naruto-d20.techniques.Item.p58qi8qfFPO4IVvY",
+          "name": "HIRAMEKU (FLICKER)",
+          "img": "systems/pf1/icons/feats/combat-expertise.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The target must be unable to pinpoint your location (such as while hidden, invisible of fully concealed). You make a Full Attack with your held weapon, gaining a +2 bonus to attack and damage rolls. The target is denied its Dexterity bonus to Defense against the first attack, and the attacks deal damage as though the weapon was one size category larger.</p>\n\n\n\n",
+      "value": "<p>The target must be unable to pinpoint your location (such as while hidden, invisible of fully concealed). You make a Full Attack with your held weapon, gaining a +2 bonus to attack and damage rolls. The target is denied its Dexterity bonus to Defense against the first attack, and the attacks deal damage as though the weapon was one size category larger.</p>\n<hr><p><b>Requires:</b> Ryuusui no Ugoki (t) and BaB +5</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -79,7 +79,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "0fd80e6a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.R44TBlIZUJSd8RIg",
+          "name": "RYUUSUI NO UGOKI (DECEITFUL WATER MOVEMENT)",
+          "img": "systems/pf1/icons/skills/weapon_04.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

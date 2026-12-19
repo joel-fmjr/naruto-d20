@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You strike with light but quick blows. This attack must be used as a follow-up to Taijutsu: Ougi - Rendan Kidouki, against the same target, gaining two additional attacks at a -5 penalty. These additional attacks cannot score critical hits, and you suffer a -6 penalty to confirming any critical hits with the other attacks.<br><br>If both additional attacks hit, the subject is knocked back 10 ft (Fortitude negates).</p>\n\n\n\n",
+      "value": "<p>You strike with light but quick blows. This attack must be used as a follow-up to Taijutsu: Ougi - Rendan Kidouki, against the same target, gaining two additional attacks at a -5 penalty. These additional attacks cannot score critical hits, and you suffer a -6 penalty to confirming any critical hits with the other attacks.<br><br>If both additional attacks hit, the subject is knocked back 10 ft (Fortitude negates).</p>\n<hr><p><b>Requires:</b> Taijutsu: Ougi Rendan Kidouki (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -81,7 +81,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "3365ccbc",
+          "uuid": "Compendium.naruto-d20.techniques.Item.zJqsdpYcqEBloyg3",
+          "name": "TAIJUTSU OUGI: RENDAN KIDOUKI (TAIJUTSU SECRET SKILL: COMBO STARTER)",
+          "img": "systems/pf1/icons/feats/improved-critical.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

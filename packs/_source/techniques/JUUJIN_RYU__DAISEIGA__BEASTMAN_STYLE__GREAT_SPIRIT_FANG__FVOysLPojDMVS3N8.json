@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>The target Animal Companion must be under the effects of Juujin Ryu: Seiga or Juujin Ryu: Shinseiga to benefit from this technique.<br><br>The animal companion's next hit with a natural weapon deals an additional 2d6 damage, not multiplied on critical hits.</p>\n\n\n\n",
+      "value": "<p>The target Animal Companion must be under the effects of Juujin Ryu: Seiga or Juujin Ryu: Shinseiga to benefit from this technique.<br><br>The animal companion's next hit with a natural weapon deals an additional 2d6 damage, not multiplied on critical hits.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (f) and Juujin Ryuu: Seiga (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -83,7 +83,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "62ad8dde",
+          "uuid": "Compendium.naruto-d20.feats.Item.sqWYo0oiqqWowE8i",
+          "name": "MOUJUU AISHOU",
+          "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "6a692f6c",
+          "uuid": "Compendium.naruto-d20.techniques.Item.yxRKeCHENz6AxSqw",
+          "name": "JUUJIN RYU: SEIGA  (BEASTMAN STYLE: SPIRIT FANG)",
+          "img": "systems/pf1/icons/spells/fire-arrows-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

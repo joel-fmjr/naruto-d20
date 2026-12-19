@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You summon a creature of Soldier rank, which appears in a square adjacent to you and can act immediately, though it disappears on your next turn. The summoned creature cannot be a special summon (paragon, elite or unique), and you are still limited by the normal restrictions of summoning. The technique's cost is increased by 1 per Level of the summon.</p>\n\n\n<p><b>Mastery:</b> Each step increases the range at which you can make the summoned creature appear (up to 30 ft at the fifth step).</p>\n",
+      "value": "<p>You summon a creature of Soldier rank, which appears in a square adjacent to you and can act immediately, though it disappears on your next turn. The summoned creature cannot be a special summon (paragon, elite or unique), and you are still limited by the normal restrictions of summoning. The technique's cost is increased by 1 per Level of the summon.</p>\n\n\n<p><b>Mastery:</b> Each step increases the range at which you can make the summoned creature appear (up to 30 ft at the fifth step).</p>\n<hr><p><b>Requires:</b> Kuchiyose no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -65,7 +65,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "2febf0a2",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GftGhlpU0eHBzEde",
+          "name": "KUCHIYOSE NO JUTSU (SUMMONING TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

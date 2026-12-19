@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is identical to Juujin Ryuu: Seiga, except the enhancement bonus improves to +1 per 3 levels (up to +5).</p>\n\n\n\n",
+      "value": "<p>This technique is identical to Juujin Ryuu: Seiga, except the enhancement bonus improves to +1 per 3 levels (up to +5).</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (f), Juujin Ryu: Seiga (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -63,7 +63,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "35fa45b7",
+          "uuid": "Compendium.naruto-d20.feats.Item.sqWYo0oiqqWowE8i",
+          "name": "MOUJUU AISHOU",
+          "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "79412fa4",
+          "uuid": "Compendium.naruto-d20.techniques.Item.yxRKeCHENz6AxSqw",
+          "name": "JUUJIN RYU: SEIGA  (BEASTMAN STYLE: SPIRIT FANG)",
+          "img": "systems/pf1/icons/spells/fire-arrows-1.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

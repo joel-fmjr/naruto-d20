@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You teleport to a location you can see or have been to previously, bringing up to a single creature carrying up to their maximum load. You can teleport through up to 3 ft of concrete (or similar materials) per level. If you reach that limit before reaching the location, you appear outside the obstacle preventing you from moving further. You must grasp or hold the creature you bring along firmly: merely touching it is insufficient.<br><br>If the location is already occupied (by a creature, object or structure), you appear adjacent to it and suffer 1d6 damage. If all adjacent spaces are also occupied, you are moved 2d6 x 10 ft in a random direction and suffer 6d8 damage. Any creature you carry also suffers any damage taken this way.</p>\n\n\n\n",
+      "value": "<p>You teleport to a location you can see or have been to previously, bringing up to a single creature carrying up to their maximum load. You can teleport through up to 3 ft of concrete (or similar materials) per level. If you reach that limit before reaching the location, you appear outside the obstacle preventing you from moving further. You must grasp or hold the creature you bring along firmly: merely touching it is insufficient.<br><br>If the location is already occupied (by a creature, object or structure), you appear adjacent to it and suffer 1d6 damage. If all adjacent spaces are also occupied, you are moved 2d6 x 10 ft in a random direction and suffer 6d8 damage. Any creature you carry also suffers any damage taken this way.</p>\n<hr><p><b>Requires:</b> Chakra Control and Ninjutsu 10 ranks, Retrieval Expert (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -85,7 +85,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "eda0dd45",
+          "uuid": "Compendium.naruto-d20.feats.Item.IsyWcIQYUAeAmiia",
+          "name": "RETRIEVAL EXPERT",
+          "img": "icons/skills/targeting/crosshair-bars-yellow.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

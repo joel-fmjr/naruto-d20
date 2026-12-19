@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You attempt to repair a simple Large or smaller object, which is simple or moderate in complexity and primarily made of metal or rock. Make a Craft (Mechanical) check equal to the craft DC of the item. If you succeed, the item recovers 1 HP each minute. If you do not have the Mastercraft feat, there is a 10% chance any mastercraft quality is lost.</p>\n\n\n\n",
+      "value": "<p>You attempt to repair a simple Large or smaller object, which is simple or moderate in complexity and primarily made of metal or rock. Make a Craft (Mechanical) check equal to the craft DC of the item. If you succeed, the item recovers 1 HP each minute. If you do not have the Mastercraft feat, there is a 10% chance any mastercraft quality is lost.</p>\n<hr><p><b>Requires:</b> Craft (Mechanical) 8 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

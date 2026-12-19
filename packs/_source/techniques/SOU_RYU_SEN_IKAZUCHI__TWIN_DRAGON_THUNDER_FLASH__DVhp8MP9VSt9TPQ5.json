@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Sou Ryu Sen, except as above, and you swap the attacks, making the sheath attack first. If the sheath attack hits, the target is denied its Dexterity bonus to Defense against the Iaido attack.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to increase the Perform Requirements by 8 and the Cost by 5 to have the Iaido attack also target any creatures adjacent to the target, though doing so will cause you to suffer a -4 penalty to hit with that attack. If you fail to meet the higher Perform Requirements but do meet the normal ones, you perform this technique as normal, without its enhanced effects (at the normal Cost).</p>\n",
+      "value": "<p>This technique functions as Sou Ryu Sen, except as above, and you swap the attacks, making the sheath attack first. If the sheath attack hits, the target is denied its Dexterity bonus to Defense against the Iaido attack.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to increase the Perform Requirements by 8 and the Cost by 5 to have the Iaido attack also target any creatures adjacent to the target, though doing so will cause you to suffer a -4 penalty to hit with that attack. If you fail to meet the higher Perform Requirements but do meet the normal ones, you perform this technique as normal, without its enhanced effects (at the normal Cost).</p>\n<hr><p><b>Requires:</b> Kenjutsu: Iaido (4) and Sou Ryu Sen (1)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "ebeff8ce",
+          "uuid": "Compendium.naruto-d20.techniques.Item.vKWzQMFfyl2kIBWR",
+          "name": "KENJUTSU: IAIDO (SWORD ART: IAIDO)",
+          "img": "systems/pf1/icons/feats/improved-disarm.png",
+          "minimumMastery": 4
+        },
+        {
+          "_id": "66362fff",
+          "uuid": "Compendium.naruto-d20.techniques.Item.xhZ3Zspsh42aNjoO",
+          "name": "SOU RYU SEN (TWIN DRAGON FLASH)",
+          "img": "systems/pf1/icons/skills/weapon_07.jpg",
+          "minimumMastery": 1
+        }
+      ],
       "supplements": [],
       "children": []
     },

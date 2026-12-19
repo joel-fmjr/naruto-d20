@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This extremely powerful sealing technique draws from medical knowledge to render you nearly immortal, for a time. Once performed, your Chakra Pool is reduced to 1 and the seal will begin to form. After being performed, you do not regain any Chakra. Instead, any Chakra you would recover will charge the seal, until the seal has absorbed 250 Chakra, at which point the seal completely covers your body and will activate the next time your HP reaches -10 or lower.<br><br>1d4+1 Rounds after the seal activates, you are brought back from the dead and your HP is set to 1. This will not regrow any lost limbs, though @Condition[bleed;remove]{bleeding} wounds will close.</p>\n\n\n\n",
+      "value": "<p>This extremely powerful sealing technique draws from medical knowledge to render you nearly immortal, for a time. Once performed, your Chakra Pool is reduced to 1 and the seal will begin to form. After being performed, you do not regain any Chakra. Instead, any Chakra you would recover will charge the seal, until the seal has absorbed 250 Chakra, at which point the seal completely covers your body and will activate the next time your HP reaches -10 or lower.<br><br>1d4+1 Rounds after the seal activates, you are brought back from the dead and your HP is set to 1. This will not regrow any lost limbs, though @Condition[bleed;remove]{bleeding} wounds will close.</p>\n<hr><p><b>Requires:</b> Iryou Ninjutsu: Hiken Katou Saisei (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -67,7 +67,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "74beddee",
+          "uuid": "Compendium.naruto-d20.techniques.Item.6XYgCt1GsTDgkT4y",
+          "name": "IRYOU NINJUTSU: HIKEN – KATOU SAISEI (MEDICAL NINJUTSU: SECRETS – MINOR REBIRTH)",
+          "img": "systems/pf1/icons/spells/rip-sky-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

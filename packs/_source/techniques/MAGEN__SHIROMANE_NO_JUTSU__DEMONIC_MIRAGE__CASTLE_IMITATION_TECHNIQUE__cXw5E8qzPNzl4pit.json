@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You create an illusory setting, changing the appearance of the environment completely, though you cannot hide creatures, structures and equipment. As usual, the illusion is merely aesthetic and provides no actual protection or cover. If you move more than 1,000 ft. from the illusion, it automatically fades.</p>\n\n\n\n",
+      "value": "<p>You create an illusory setting, changing the appearance of the environment completely, though you cannot hide creatures, structures and equipment. As usual, the illusion is merely aesthetic and provides no actual protection or cover. If you move more than 1,000 ft. from the illusion, it automatically fades.</p>\n<hr><p><b>Requires:</b> Jougenzou no Jutsu (1)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -75,7 +75,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "706e471a",
+          "uuid": "Compendium.naruto-d20.techniques.Item.rxjNXDmPqbz1IT0Y",
+          "name": "JOUGENZOU NO JUTSU (ADVANCED ILLUSION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/horror-eerie-3.jpg",
+          "minimumMastery": 1
+        }
+      ],
       "supplements": [],
       "children": []
     },

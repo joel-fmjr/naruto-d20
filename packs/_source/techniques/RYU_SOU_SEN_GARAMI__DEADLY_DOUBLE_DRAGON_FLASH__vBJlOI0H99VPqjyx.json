@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Ryu Sou Sen, except as above. You must be moving at Speed Rank 1 or higher to use this technique. You attack the target (as per Ryu Sou Sen). Your critical threat range increases by 1 for these attacks, and the damage die of your weapon increases by one size (d6 becomes d8, 2d6 becomes 2d8, etc).</p>\n\n\n\n",
+      "value": "<p>This technique functions as Ryu Sou Sen, except as above. You must be moving at Speed Rank 1 or higher to use this technique. You attack the target (as per Ryu Sou Sen). Your critical threat range increases by 1 for these attacks, and the damage die of your weapon increases by one size (d6 becomes d8, 2d6 becomes 2d8, etc).</p>\n<hr><p><b>Requires:</b> Speed Rank 1 (a) and Ryu Sou Sen (2)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "4a055373",
+          "uuid": "Compendium.naruto-d20.techniques.Item.o4aOhxXd4WtGfkiw",
+          "name": "RYU SOU SEN (DOUBLE DRAGON FLASH)",
+          "img": "systems/pf1/icons/skills/weapon_14.jpg",
+          "minimumMastery": 2
+        }
+      ],
       "supplements": [],
       "children": []
     },

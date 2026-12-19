@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You focus your Chakra around you, into razor-sharp cherry blossom petals that create a swirling, destructive storm that can shred your enemies to bits. Make a melee attack against all creatures inside the area, which deals 2d6 x 1d4 damage, increasing to 2d6 x 1d4+1 on a critical hit. The attack benefits from Kawarimi Defense 2.</p>\n\n\n\n",
+      "value": "<p>You focus your Chakra around you, into razor-sharp cherry blossom petals that create a swirling, destructive storm that can shred your enemies to bits. Make a melee attack against all creatures inside the area, which deals 2d6 x 1d4 damage, increasing to 2d6 x 1d4+1 on a critical hit. The attack benefits from Kawarimi Defense 2.</p>\n<hr><p><b>Requires:</b> 3 or more Shinmei Ryu: Ken and/or Zan techniques</p>\n",
       "summary": "",
       "instructions": ""
     },

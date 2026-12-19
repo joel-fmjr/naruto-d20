@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You draw the string of your greatbow to it's fullest potential and loose a powerful shot. Make an attack against the target. If the target is within 5 range increments, you can apply the Power Attack feat (despite it not being a melee attack) to the attack.<br><br>You may choose to increase the perform time to a full-round action to gain a +2 bonus to the attack roll.</p>\n\n\n\n",
+      "value": "<p>You draw the string of your greatbow to it's fullest potential and loose a powerful shot. Make an attack against the target. If the target is within 5 range increments, you can apply the Power Attack feat (despite it not being a melee attack) to the attack.<br><br>You may choose to increase the perform time to a full-round action to gain a +2 bonus to the attack roll.</p>\n<hr><p><b>Requires:</b> proficiency with Daikyuu and Power Attack (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -77,7 +77,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "ddbc9366",
+          "uuid": "Compendium.naruto-d20.feats.Item.KEGcsQcMQYOK08Ic",
+          "name": "Power Attack",
+          "img": "systems/pf1/icons/feats/power-attack.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

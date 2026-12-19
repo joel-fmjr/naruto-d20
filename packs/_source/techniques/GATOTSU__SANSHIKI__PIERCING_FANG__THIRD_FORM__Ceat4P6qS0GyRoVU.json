@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You make a melee attack with your held weapon, which deals an additional 2d6 damage (not multiplied on critical hits). If hit, the target must make a save to avoid losing its Dexterity bonus to Defense for 1 round. Damage dealt by this technique is piercing damage.</p>\n<p>If the target was falling (uncontrollably), it takes additional d6 damage.</p>\n",
+      "value": "<p>You make a melee attack with your held weapon, which deals an additional 2d6 damage (not multiplied on critical hits). If hit, the target must make a save to avoid losing its Dexterity bonus to Defense for 1 round. Damage dealt by this technique is piercing damage.</p>\n<p>If the target was falling (uncontrollably), it takes additional d6 damage.</p>\n<hr><p><b>Requires:</b> Gatotsu: Isshiki (3) and Gatotsu: Nishiki (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -81,7 +81,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a5344570",
+          "uuid": "Compendium.naruto-d20.techniques.Item.G7yk5aL2kP4b5Rqz",
+          "name": "GATOTSU: ISSHIKI (PIERCING FANG: FIRST FORM)",
+          "img": "systems/pf1/icons/skills/weapon_12.jpg",
+          "minimumMastery": 3
+        },
+        {
+          "_id": "5a03b46c",
+          "uuid": "Compendium.naruto-d20.techniques.Item.dEBVJxwqjHxbLBSz",
+          "name": "GATOTSU: NISHIKI (PIERCING FANG: SECOND FORM)",
+          "img": "systems/pf1/icons/skills/weapon_03.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must be next to an empty square to use this technique, with which you summon a clone that pulls you out of harms way. In addition, you cannot use this technique if immobilized, entangled or otherwise prevented from moving to a different square, and can only use this technique once per day.<br><br>Avoiding an Attack (1/day): Minimum DC 22. Can be used against techniques allowing a Reflex save for half damage, in which case the Perform DC increases by an additional 5. Can defend against a source with a CR of 5 or lower. If successful, a clone throws you into an adjacent square. You do not provoke attacks of opportunity with this movement. If the attack required an attack roll, you avoid it. If the attack required a Reflex save, you may make a second save and use the higher of both saves as your final result, and you count ass though having Evasion (or Improved Evasion if you already have Evasion) against that specific attack.<br><br>The summoned clone expires immediately, and you suffer 1d4+1 damage from its creation.</p>\n\n\n<p><b>Mastery:</b> Each step allows you to use the technique an additional time per day, and increases the CR which you can evade up to a certain number, which may also increase the cost.<br><br>The first step increases the maximum CR to 10. Each subsequent step increases the CR by an additional five (up to 25 at step four), but also increases the cost to do so by one per step (up to 7 Chakra at step four).</p>\n",
+      "value": "<p>You must be next to an empty square to use this technique, with which you summon a clone that pulls you out of harms way. In addition, you cannot use this technique if immobilized, entangled or otherwise prevented from moving to a different square, and can only use this technique once per day.<br><br>Avoiding an Attack (1/day): Minimum DC 22. Can be used against techniques allowing a Reflex save for half damage, in which case the Perform DC increases by an additional 5. Can defend against a source with a CR of 5 or lower. If successful, a clone throws you into an adjacent square. You do not provoke attacks of opportunity with this movement. If the attack required an attack roll, you avoid it. If the attack required a Reflex save, you may make a second save and use the higher of both saves as your final result, and you count ass though having Evasion (or Improved Evasion if you already have Evasion) against that specific attack.<br><br>The summoned clone expires immediately, and you suffer 1d4+1 damage from its creation.</p>\n\n\n<p><b>Mastery:</b> Each step allows you to use the technique an additional time per day, and increases the CR which you can evade up to a certain number, which may also increase the cost.<br><br>The first step increases the maximum CR to 10. Each subsequent step increases the CR by an additional five (up to 25 at step four), but also increases the cost to do so by one per step (up to 7 Chakra at step four).</p>\n<hr><p><b>Requires:</b> Kage Bunshin no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -76,7 +76,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "619a4f02",
+          "uuid": "Compendium.naruto-d20.techniques.Item.skctJowLf9ifdtHl",
+          "name": "KAGE BUNSHIN NO JUTSU (SHADOW REPLICATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-eerie-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

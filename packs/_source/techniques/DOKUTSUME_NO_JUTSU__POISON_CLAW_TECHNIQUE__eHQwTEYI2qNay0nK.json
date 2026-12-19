@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You focus a toxic configuration of Chakra into your hand, which the touched creature's body reacts to as if it were poison. This technique delivers a contact poison with primary and secondary damage of 2d4 Constitution, and a save DC equal to this technique's.</p>\n\n\n\n",
+      "value": "<p>You focus a toxic configuration of Chakra into your hand, which the touched creature's body reacts to as if it were poison. This technique delivers a contact poison with primary and secondary damage of 2d4 Constitution, and a save DC equal to this technique's.</p>\n<hr><p><b>Requires:</b> Ninjutsu 12 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

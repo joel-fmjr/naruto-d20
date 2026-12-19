@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You create an earthen dragon that dives towards a primary target within the area, then surges toward up to one secondary target per 2 levels within the area, maximum 10 secondary targets total, dealing half the primary damage to each of them. The damage and cost depend on the size of the dragon:<br><br>- Small (8 Chakra): 6d6 earth damage.<br>- Medium (12 Chakra): 9d6 earth damage.<br>- Large (17 Chakra): 12d6 earth damage.</p>\n\n\n\n",
+      "value": "<p>You create an earthen dragon that dives towards a primary target within the area, then surges toward up to one secondary target per 2 levels within the area, maximum 10 secondary targets total, dealing half the primary damage to each of them. The damage and cost depend on the size of the dragon:<br><br>- Small (8 Chakra): 6d6 earth damage.<br>- Medium (12 Chakra): 9d6 earth damage.<br>- Large (17 Chakra): 12d6 earth damage.</p>\n<hr><p><b>Requires:</b> Ninjutsu 15 ranks and Chakra Control 15 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You focus your Chakra into the wires coiled around a creature trapped by Kousen Shibari no Jutsu, creating a powerful magnet that attracts all unattended metal objects of a Small or smaller size within 30 ft. Attracted objects deal damage as though the target was struck by falling objects.</p>\n\n\n\n",
+      "value": "<p>You focus your Chakra into the wires coiled around a creature trapped by Kousen Shibari no Jutsu, creating a powerful magnet that attracts all unattended metal objects of a Small or smaller size within 30 ft. Attracted objects deal damage as though the target was struck by falling objects.</p>\n<hr><p><b>Requires:</b> Kousen Shibari no Jutsu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -68,7 +68,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a06cdc78",
+          "uuid": "Compendium.naruto-d20.techniques.Item.etmoiDtgNLgn37HC",
+          "name": "KOUSEN SHIBARI NO JUTSU (IRON WIRE BIND TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/slice-orange-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

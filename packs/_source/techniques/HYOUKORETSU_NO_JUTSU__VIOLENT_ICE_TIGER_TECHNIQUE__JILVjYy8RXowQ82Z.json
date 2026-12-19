@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is similar to Daikodan no Jutsu (p153), except as above, but you sends out a smaller ice tiger dealing 6d6 cold damage to the primary target, and half as much to the secondary targets (maximum 10). Unlike Daikodan no Jutsu, creatures hit suffer no secondary effects.</p>\n\n\n\n",
+      "value": "<p>This technique is similar to Daikodan no Jutsu (p153), except as above, but you sends out a smaller ice tiger dealing 6d6 cold damage to the primary target, and half as much to the secondary targets (maximum 10). Unlike Daikodan no Jutsu, creatures hit suffer no secondary effects.</p>\n<hr><p><b>Requires:</b> Ninjutsu 12 ranks and Chakra Control 12 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

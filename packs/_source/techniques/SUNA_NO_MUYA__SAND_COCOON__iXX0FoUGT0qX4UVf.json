@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You create a cocoon of sand around yourself or a willing creature, protecting the held creature from attacks and area effects as though it had full cover.<br><br>The cocoon has a hardness of 8, 3 hit points per level, and is immune to earth damage. It can be attacked from within, or broken with a Break check (DC 35). If the cocoon suffers fire damage equal to half its hit points or more, it turns to glass, and becomes useless once the duration expires (though it is still destroyed if it suffers enough fire damage in one hit).</p>\n\n\n<p><b>Mastery:</b> Every step of Mastery after the first adds an additional use of this technique per day, and allows you to defend against attacks from a higher CR.<br><br>The first step of Mastery increases that CR to 5. Each additional step of Mastery increases the CR by an additional 5, but increases the cost of using the technique as a defensive maneuver by 1 while doing so.</p>\n",
+      "value": "<p>You create a cocoon of sand around yourself or a willing creature, protecting the held creature from attacks and area effects as though it had full cover.<br><br>The cocoon has a hardness of 8, 3 hit points per level, and is immune to earth damage. It can be attacked from within, or broken with a Break check (DC 35). If the cocoon suffers fire damage equal to half its hit points or more, it turns to glass, and becomes useless once the duration expires (though it is still destroyed if it suffers enough fire damage in one hit).</p>\n\n\n<p><b>Mastery:</b> Every step of Mastery after the first adds an additional use of this technique per day, and allows you to defend against attacks from a higher CR.<br><br>The first step of Mastery increases that CR to 5. Each additional step of Mastery increases the CR by an additional 5, but increases the cost of using the technique as a defensive maneuver by 1 while doing so.</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a) and Sabaku Kyuu (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "280dfa6f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.iXorWMicykGhq1fC",
+          "name": "SABAKU KYUU (DESERT COFFIN)",
+          "img": "systems/pf1/icons/spells/beam-eerie-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

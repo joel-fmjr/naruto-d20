@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You bind a target to their blood pact, solidifying their connection to it permanently. The process is painful, and the target suffers 1d6 temporary Strength and Dexterity damage, as well as having to make a save (DC 20) to avoid falling @Condition[unconscious]{unconscious} for 1d6 hours. Once successfully completed, the target can summon creatures of their Blood Pact as though using a Greater Summoning Scroll (see p63). In addition, they can ignore the hand seals component when summoning a creature by increasing the Perform Requirements of the summoning technique by 5.</p>\n\n\n\n",
+      "value": "<p>You bind a target to their blood pact, solidifying their connection to it permanently. The process is painful, and the target suffers 1d6 temporary Strength and Dexterity damage, as well as having to make a save (DC 20) to avoid falling @Condition[unconscious]{unconscious} for 1d6 hours. Once successfully completed, the target can summon creatures of their Blood Pact as though using a Greater Summoning Scroll (see p63). In addition, they can ignore the hand seals component when summoning a creature by increasing the Perform Requirements of the summoning technique by 5.</p>\n<hr><p><b>Requires:</b> Kuchiyose no Jutsu (1), Blood Pact (f) and Craft Sealed Item (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -76,7 +76,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "213cfd31",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GftGhlpU0eHBzEde",
+          "name": "KUCHIYOSE NO JUTSU (SUMMONING TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
+          "minimumMastery": 1
+        },
+        {
+          "_id": "d1cde5a6",
+          "uuid": "Compendium.naruto-d20.feats.Item.eIKs4MoUAs2qYAGs",
+          "name": "CRAFT SEALED ITEM",
+          "img": "icons/magic/symbols/runes-carved-stone-purple.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You shed your damaged body like a snake shedding its skin, and emerge unscathed. You are cured of all poisons and diseases, and are healed 10 HP per level. This technique also removes being @Condition[blind;remove]{blinded}, @Condition[dazzled;remove]{dazzled}, @Condition[deaf;remove]{deafened}, @Condition[exhausted;remove]{exhausted}, @Condition[fatigued;remove]{fatigued}, @Condition[nauseated;remove]{nauseated}, @Condition[paralyzed;remove]{paralyzed}, @Condition[sickened;remove]{sickened} and @Condition[stunned;remove]{stunned}.<br><br>If you are unable to act normally, you can still activate this technique, though doing so requires a Concentration (DC 20) or Chakra Control check (DC 45). The cost of this technique is half of your maximum Chakra Pool.<br><br>XP - 5,000 XP.</p>\n\n\n\n",
+      "value": "<p>You shed your damaged body like a snake shedding its skin, and emerge unscathed. You are cured of all poisons and diseases, and are healed 10 HP per level. This technique also removes being @Condition[blind;remove]{blinded}, @Condition[dazzled;remove]{dazzled}, @Condition[deaf;remove]{deafened}, @Condition[exhausted;remove]{exhausted}, @Condition[fatigued;remove]{fatigued}, @Condition[nauseated;remove]{nauseated}, @Condition[paralyzed;remove]{paralyzed}, @Condition[sickened;remove]{sickened} and @Condition[stunned;remove]{stunned}.<br><br>If you are unable to act normally, you can still activate this technique, though doing so requires a Concentration (DC 20) or Chakra Control check (DC 45). The cost of this technique is half of your maximum Chakra Pool.<br><br>XP - 5,000 XP.</p>\n<hr><p><b>Requires:</b> Blood Pact (Snake) (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -68,7 +68,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "7441e5cc",
+          "uuid": "Compendium.naruto-d20.feats.Item.Q2oOcEKU6EUmYKcE",
+          "name": "BLOOD PACT (Snake)",
+          "img": "icons/creatures/reptiles/snake-fangs-bite-green.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

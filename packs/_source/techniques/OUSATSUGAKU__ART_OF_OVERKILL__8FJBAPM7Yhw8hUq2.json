@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is identical to Keirigan Jutsu: Hissatsugaku, except as above.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to affect another target creature, up to 1 target per 4 levels total.</p>\n\n",
+      "value": "<p>This technique is identical to Keirigan Jutsu: Hissatsugaku, except as above.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to affect another target creature, up to 1 target per 4 levels total.</p>\n<hr><p><b>Requires:</b> Hissatsugaku (5), Keirigan +4 (a) and Executioner's Mark (a)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -65,7 +65,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "76075e5e",
+          "uuid": "Compendium.naruto-d20.techniques.Item.9uDHej1kGWMGBN2v",
+          "name": "HISSATSUGAKU (ART OF THE DEATHBLOW)",
+          "img": "systems/pf1/icons/spells/beam-orange-2.jpg",
+          "minimumMastery": 5
+        }
+      ],
       "supplements": [],
       "children": []
     },

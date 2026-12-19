@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>All your unarmed attacks count as Kensoku: Iaiken attacks, with the same bonuses. You take a -2 penalty to attack rolls, and gain a +2 bonus to any rolls made to confirm critical hits with such attacks. Inflicting the dazed condition multiple times in a round does not extend its duration.</p>\n\n\n\n",
+      "value": "<p>All your unarmed attacks count as Kensoku: Iaiken attacks, with the same bonuses. You take a -2 penalty to attack rolls, and gain a +2 bonus to any rolls made to confirm critical hits with such attacks. Inflicting the dazed condition multiple times in a round does not extend its duration.</p>\n<hr><p><b>Requires:</b> Speed Rank 3 (a) and Kensoku: Iaiken (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "4cf21773",
+          "uuid": "Compendium.naruto-d20.techniques.Item.v0wUbdZtIDsUBXdA",
+          "name": "KENSOKU: IAIKEN (SWIFT FISTS: UNDODGEABLE FIST)",
+          "img": "systems/pf1/icons/feats/blind-fight.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

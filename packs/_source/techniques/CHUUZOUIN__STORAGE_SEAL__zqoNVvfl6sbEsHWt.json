@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique is the same as Gesouin, except:<br><br>- The seal holds 20 lbs /level.<br>- The cost to add more objects increases to 2.<br>- The DC to undo the seal is 22.<br>- Each step of mastery increases the capacity by 10 lbs.</p>\n\n\n\n",
+      "value": "<p>This technique is the same as Gesouin, except:<br><br>- The seal holds 20 lbs /level.<br>- The cost to add more objects increases to 2.<br>- The DC to undo the seal is 22.<br>- Each step of mastery increases the capacity by 10 lbs.</p>\n<hr><p><b>Requires:</b> Gesouin (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -64,7 +64,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "1ee2e579",
+          "uuid": "Compendium.naruto-d20.techniques.Item.WqUdbtSBeUBcsFml",
+          "name": "GESOUIN (MINOR STORAGE SEAL)",
+          "img": "systems/pf1/icons/spells/shielding-acid-3.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

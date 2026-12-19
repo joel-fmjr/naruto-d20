@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique can only be used if you wield two weapons and missed the target by 5 or less with a melee attack this round. You make an attack that deals normal damage, and may choose to make a sunder or disarm attempt instead. The attack is made with the weapon that didn't miss (i.e. if your main hand attack missed, this is an attack with your off-hand weapon).</p>\n\n\n\n",
+      "value": "<p>This technique can only be used if you wield two weapons and missed the target by 5 or less with a melee attack this round. You make an attack that deals normal damage, and may choose to make a sunder or disarm attempt instead. The attack is made with the weapon that didn't miss (i.e. if your main hand attack missed, this is an attack with your off-hand weapon).</p>\n<hr><p><b>Requires:</b> Two-Weapon Fighting (f) and BaB +4</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -83,7 +83,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "cca610d9",
+          "uuid": "Compendium.naruto-d20.feats.Item.aQEwcC4quMa8c8uA",
+          "name": "Two-Weapon Fighting",
+          "img": "systems/pf1/icons/feats/two-weapon-fighting.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

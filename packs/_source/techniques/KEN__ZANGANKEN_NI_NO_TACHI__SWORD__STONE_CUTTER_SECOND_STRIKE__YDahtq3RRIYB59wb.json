@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Zanganken, but you can make a second Zanganken attack against any inanimate object(s) in the square directly behind the target. You may choose to leave the target completely unharmed, only attacking the object(s) behind them.</p>\n\n\n\n",
+      "value": "<p>This technique functions as Zanganken, but you can make a second Zanganken attack against any inanimate object(s) in the square directly behind the target. You may choose to leave the target completely unharmed, only attacking the object(s) behind them.</p>\n<hr><p><b>Requires:</b> Chakra Control 8 ranks and Ken: Zanganken (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -74,7 +74,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "323e8625",
+          "uuid": "Compendium.naruto-d20.techniques.Item.rPETPvxOBsRXKo8l",
+          "name": "KEN: ZANGANKEN (SWORD: STONE CUTTER)",
+          "img": "systems/pf1/icons/feats/improved-grapple.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

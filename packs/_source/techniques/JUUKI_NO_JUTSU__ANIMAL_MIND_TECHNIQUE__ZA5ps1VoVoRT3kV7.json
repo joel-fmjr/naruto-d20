@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>Your Chakra signature is disguised, making it seem like an animal's signature to anyone Sensing Chakra. Creatures that detect your Signature can make a save to see through the illusion. Using any Chakra will cancel the technique's effects.</p>\n\n\n\n",
+      "value": "<p>Your Chakra signature is disguised, making it seem like an animal's signature to anyone Sensing Chakra. Creatures that detect your Signature can make a save to see through the illusion. Using any Chakra will cancel the technique's effects.</p>\n<hr><p><b>Requires:</b> Genjutsu and Chakra Control 8 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },

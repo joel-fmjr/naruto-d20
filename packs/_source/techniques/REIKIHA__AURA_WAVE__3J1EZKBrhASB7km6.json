@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You send out a burst of Chakra that deals 3d6 force and 1d6 fire damage. The explosion damages unattended objects, though will not set fire to them, and it will blow out small fires (such as candles) within 15 ft. of the center of the blast.</p>\n\n\n\n",
+      "value": "<p>You send out a burst of Chakra that deals 3d6 force and 1d6 fire damage. The explosion damages unattended objects, though will not set fire to them, and it will blow out small fires (such as candles) within 15 ft. of the center of the blast.</p>\n<hr><p><b>Requires:</b> Seishou Bakuha (3)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -88,7 +88,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "fce40c9f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.11BqJupOnTfnNy0Z",
+          "name": "SEISHOU BAKUHA (ENERGY EXPLOSION)",
+          "img": "systems/pf1/icons/spells/haste-royal-3.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

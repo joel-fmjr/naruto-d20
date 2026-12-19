@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You carve glowing runes into your skin, which fade to black, granting you low-light vision. You take 1 damage every time you attempt to perform this technique.</p>\n\n\n\n",
+      "value": "<p>You carve glowing runes into your skin, which fade to black, granting you low-light vision. You take 1 damage every time you attempt to perform this technique.</p>\n<hr><p><b>Requires:</b> Blood Mage (f)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -70,7 +70,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "f23db40b",
+          "uuid": "Compendium.naruto-d20.feats.Item.emcS0uSEcUqy8Skm",
+          "name": "BLOOD MAGE",
+          "img": "icons/skills/wounds/blood-drip-droplet-red.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

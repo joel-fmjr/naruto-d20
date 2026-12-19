@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You imbue one of your kikaichuu with the ability to suck out poison from the target, reversing any damage and removing the need for any additional saves. The used kikaichuu returns to your body, where it must rest for 1 day until it can be used again. This technique can only be used on a creature that is also a host to kikaichuu.</p>\n\n\n\n",
+      "value": "<p>You imbue one of your kikaichuu with the ability to suck out poison from the target, reversing any damage and removing the need for any additional saves. The used kikaichuu returns to your body, where it must rest for 1 day until it can be used again. This technique can only be used on a creature that is also a host to kikaichuu.</p>\n<hr><p><b>Requires:</b> Kikai Host (a)</p>\n",
       "summary": "",
       "instructions": ""
     },

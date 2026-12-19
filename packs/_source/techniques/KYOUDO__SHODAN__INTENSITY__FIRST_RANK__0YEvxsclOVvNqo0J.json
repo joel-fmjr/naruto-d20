@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>You must have ingested a Chakra Growth shinobi drug in order to complete this training, which grants you a +5 bonus to your maximum Chakra Pool.</p>\n\n\n\n",
+      "value": "<p>You must have ingested a Chakra Growth shinobi drug in order to complete this training, which grants you a +5 bonus to your maximum Chakra Pool.</p>\n<hr><p><b>Requires:</b> Training (f) and Chakra Control 6 ranks</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -63,7 +63,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "706fa59a",
+          "uuid": "Compendium.naruto-d20.feats.Item.MyE42Q864gqCsYMC",
+          "name": "TRAINING",
+          "img": "icons/magic/symbols/cog-glowing-green.webp",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

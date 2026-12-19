@@ -13,7 +13,7 @@
   },
   "system": {
     "description": {
-      "value": "<p>This technique functions as Shunkoku Meihoujin: Bushi, but instead summons a Guardian rank summon.</p>\n\n\n\n",
+      "value": "<p>This technique functions as Shunkoku Meihoujin: Bushi, but instead summons a Guardian rank summon.</p>\n<hr><p><b>Requires:</b> Kuchiyose no Jutsu (3) and Shunkoku Meihoujin: Hogosha (t)</p>\n",
       "summary": "",
       "instructions": ""
     },
@@ -65,7 +65,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "b177554f",
+          "uuid": "Compendium.naruto-d20.techniques.Item.GftGhlpU0eHBzEde",
+          "name": "KUCHIYOSE NO JUTSU (SUMMONING TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
+          "minimumMastery": 3
+        },
+        {
+          "_id": "85e83b1b",
+          "uuid": "Compendium.naruto-d20.techniques.Item.h4O5dvkTn1L6bJnd",
+          "name": "SHUNKOKU MEIHOUJIN: HOGOSHA (MOMENTANEOUS ALLY FORMATION: PROTECTOR)",
+          "img": "systems/pf1/icons/spells/fireball-red-2.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },
