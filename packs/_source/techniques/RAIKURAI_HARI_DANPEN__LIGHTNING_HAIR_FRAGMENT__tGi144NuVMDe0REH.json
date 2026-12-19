@@ -79,7 +79,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "fd096fbb",
+          "uuid": "Compendium.naruto-d20.techniques.Item.Da9tvCa1Uj9OXvb6",
+          "name": "HARI SENBON (NEEDLE HAIR SENBON)",
+          "img": "systems/pf1/icons/spells/wind-sky-1.jpg",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "41f7d012",
+          "uuid": "Compendium.naruto-d20.techniques.Item.LeZYGP1qcOKyPDkn",
+          "name": "RAIDATE NO JUTSU (LIGHTNING SHIELD TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fire-arrows-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

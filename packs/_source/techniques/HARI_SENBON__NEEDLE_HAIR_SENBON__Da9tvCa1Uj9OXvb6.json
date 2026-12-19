@@ -82,7 +82,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "6946f604",
+          "uuid": "Compendium.naruto-d20.techniques.Item.y4MQXJNNPuIpUboh",
+          "name": "HARI JIZOU (HAIR NEEDLE GUARDIAN)",
+          "img": "systems/pf1/icons/spells/fireball-sky-1.jpg",
+          "minimumMastery": 0
+        }
+      ],
       "supplements": [],
       "children": []
     },

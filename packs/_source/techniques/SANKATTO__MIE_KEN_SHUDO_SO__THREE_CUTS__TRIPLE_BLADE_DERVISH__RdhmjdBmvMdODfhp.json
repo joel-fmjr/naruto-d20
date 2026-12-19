@@ -83,7 +83,22 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "d4c3159c",
+          "uuid": "Compendium.naruto-d20.techniques.Item.0HefbZX0OvndA0m4",
+          "name": "HIKIRO RENKEN (FLYING DEMON STRIKE)",
+          "img": "systems/pf1/icons/spells/explosion-sky-2.jpg",
+          "minimumMastery": 0
+        },
+        {
+          "_id": "246ca9b4",
+          "uuid": "Compendium.naruto-d20.techniques.Item.J2DITucBAqWqxsf6",
+          "name": "SANKATTO: SHODAN DACHI (THREE CUTS: FIRST STANCE)",
+          "img": "systems/pf1/icons/feats/greater-trip.jpg",
+          "minimumMastery": 3
+        }
+      ],
       "supplements": [],
       "children": []
     },

@@ -71,7 +71,15 @@
     ],
     "scriptCalls": [],
     "links": {
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "_id": "a38419c2",
+          "uuid": "Compendium.naruto-d20.techniques.Item.skctJowLf9ifdtHl",
+          "name": "KAGE BUNSHIN NO JUTSU (SHADOW REPLICATION TECHNIQUE)",
+          "img": "systems/pf1/icons/spells/fireball-eerie-2.jpg",
+          "minimumMastery": 1
+        }
+      ],
       "supplements": [],
       "children": []
     },
