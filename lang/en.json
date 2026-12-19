@@ -287,6 +287,10 @@
         "Name": "Custom Buff Compendia",
         "Hint": "Comma-separated compendium pack IDs to search in addition to naruto-d20.technique-buffs (e.g. my-module.extra-buffs)."
       },
+      "IncludeWorldBuffs": {
+        "Name": "Search World Items for Buffs",
+        "Hint": "Also search buff items in the world when applying technique buffs. Compendium matches take priority."
+      },
       "EnforceLearning": {
         "Name": "Enforce Technique Learning",
         "Hint": "When enabled, unlearned techniques cannot be performed until learned."

@@ -381,15 +381,16 @@ function resolveBuffDurationFromAction(action) {
 
 /**
  * Search naruto-d20.technique-buffs (and custom compendia) for a buff by name.
- * Also searches world items (game.items) of type "buff" — compendia take priority.
+ * Optionally searches world items (game.items) of type "buff" — compendia take priority.
  * Returns { exact: [...], variants: [...] } where variants match "Name (X)" pattern.
  */
 export async function findBuffByName(name) {
   const { exact, variants } = await findCompendiumBuffMatches(name);
-  const worldMatches = findWorldBuffMatches(name);
-
-  exact.push(...worldMatches.exact);
-  variants.push(...worldMatches.variants);
+  if (game.settings.get(MODULE_ID, "includeWorldBuffs")) {
+    const worldMatches = findWorldBuffMatches(name);
+    exact.push(...worldMatches.exact);
+    variants.push(...worldMatches.variants);
+  }
 
   return { exact, variants };
 }
