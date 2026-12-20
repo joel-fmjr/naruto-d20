@@ -17,11 +17,26 @@
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +1 bonus on attack and damage rolls with ranged weapons against opponents within 30 feet.</p>",
       "summary": "The character gets a +1 bonus on attack and damage rolls with ranged weapons against opponents within 30 feet.",
-      "instructions": ""
+      "instructions": "<p>Automation: enable this feat only for ranged weapon attacks against opponents within 30 feet.</p>"
     },
     "tags": [],
-    "disabled": false,
-    "changes": [],
+    "disabled": true,
+    "changes": [
+      {
+        "_id": "a1f2977ee88b21e3",
+        "formula": "1",
+        "target": "rattack",
+        "type": "untyped",
+        "operator": "add"
+      },
+      {
+        "_id": "46aad52a8d226953",
+        "formula": "1",
+        "target": "rwdamage",
+        "type": "untyped",
+        "operator": "add"
+      }
+    ],
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -49,7 +64,7 @@
       "tags": [
         "D20 Modern"
       ],
-      "hasChanges": false,
+      "hasChanges": true,
       "activeEffect": false
     }
   },

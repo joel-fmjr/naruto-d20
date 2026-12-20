@@ -21,7 +21,15 @@
     },
     "tags": [],
     "disabled": false,
-    "changes": [],
+    "changes": [
+      {
+        "_id": "8f31a823c2ea76c4",
+        "formula": "4",
+        "target": "chakraPool",
+        "type": "inherent",
+        "operator": "add"
+      }
+    ],
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -48,7 +56,8 @@
       "source": "Community Compendium",
       "tags": [
         "Community"
-      ]
+      ],
+      "hasChanges": true
     }
   },
   "_key": "!items!SWkIiAGe8kkckIMa"

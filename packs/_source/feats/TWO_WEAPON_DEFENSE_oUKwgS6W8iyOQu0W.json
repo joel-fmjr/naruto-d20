@@ -17,11 +17,19 @@
     "description": {
       "value": "<p><b>Prerequisite:</b> Two-Weapon Fighting.</p>\n<p><b>Benefit:</b> While wielding a weapon in both hands (not counting unarmed attacks), you gain a +1 shield bonus to Defense, which increases to +2 while fighting defensively or taking a total defense action.</p>",
       "summary": "While wielding a weapon in both hands (not counting unarmed attacks), you gain a +1 shield bonus to Defense, which…",
-      "instructions": ""
+      "instructions": "<p>Automation: enable this feat only while wielding two qualifying weapons. The change applies the normal shield bonus. While fighting defensively or using total defense, manually double the change formula; restore it afterwards.</p>"
     },
     "tags": [],
-    "disabled": false,
-    "changes": [],
+    "disabled": true,
+    "changes": [
+      {
+        "_id": "d91bbb4d81566b34",
+        "formula": "1",
+        "target": "sac",
+        "type": "base",
+        "operator": "add"
+      }
+    ],
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -50,7 +58,7 @@
         "Combat",
         "Weapon"
       ],
-      "hasChanges": false,
+      "hasChanges": true,
       "activeEffect": false
     }
   },

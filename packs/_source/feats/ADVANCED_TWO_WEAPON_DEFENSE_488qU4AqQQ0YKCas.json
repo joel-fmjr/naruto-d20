@@ -17,11 +17,19 @@
     "description": {
       "value": "<p><b>Prerequisite:</b> Improved Two-Weapon Defense, TwoWeapon Defense, Two-Weapon Fighting.</p>\n<p><b>Benefit:</b> As Two-Weapon Defense, but the bonus increases to +3, or +6 when fighting defensively or using the total defense action.</p>",
       "summary": "As Two-Weapon Defense, but the bonus increases to +3, or +6 when fighting defensively or using the total defense action.",
-      "instructions": ""
+      "instructions": "<p>Automation: enable this feat only while wielding two qualifying weapons. The change applies the normal shield bonus. While fighting defensively or using total defense, manually double the change formula; restore it afterwards.</p>"
     },
     "tags": [],
-    "disabled": false,
-    "changes": [],
+    "disabled": true,
+    "changes": [
+      {
+        "_id": "d9cd1a4a2712ee57",
+        "formula": "3",
+        "target": "sac",
+        "type": "base",
+        "operator": "add"
+      }
+    ],
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -50,7 +58,7 @@
         "Combat",
         "Weapon"
       ],
-      "hasChanges": false,
+      "hasChanges": true,
       "activeEffect": false
     }
   },

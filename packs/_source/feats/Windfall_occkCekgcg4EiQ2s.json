@@ -17,11 +17,19 @@
     "description": {
       "value": "<p><b>Benefit:</b> The character's Wealth bonus increases by +3. Also, this feat provides a +1 bonus on all Profession checks.</p>\n<p><b>Special:</b> A character can select this feat multiple times. Each time, both of its effects stack.</p>",
       "summary": "The character's Wealth bonus increases by +3. Also, this feat provides a +1 bonus on all Profession checks.",
-      "instructions": ""
+      "instructions": "<p>Automation: the Profession bonus is automatic. Increase Wealth by 3 manually; the Wealth bonus is not automated.</p>"
     },
     "tags": [],
     "disabled": false,
-    "changes": [],
+    "changes": [
+      {
+        "_id": "122cc7060761cbd4",
+        "formula": "1",
+        "target": "skill.pro",
+        "type": "untyped",
+        "operator": "add"
+      }
+    ],
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -49,7 +57,7 @@
       "tags": [
         "D20 Modern"
       ],
-      "hasChanges": false,
+      "hasChanges": true,
       "activeEffect": false
     }
   },

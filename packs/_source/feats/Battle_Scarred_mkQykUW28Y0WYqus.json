@@ -17,11 +17,26 @@
     "description": {
       "value": "<p><b>Benefit:</b> You get a +2 bonus on all Fortitude saves and Sense Motive checks in combat.</p>",
       "summary": "You get a +2 bonus on all Fortitude saves and Sense Motive checks in combat.",
-      "instructions": ""
+      "instructions": "<p>Automation: enable this feat during combat and disable it outside combat.</p>"
     },
     "tags": [],
-    "disabled": false,
-    "changes": [],
+    "disabled": true,
+    "changes": [
+      {
+        "_id": "98d5c3e2151e64cf",
+        "formula": "2",
+        "target": "fort",
+        "type": "untyped",
+        "operator": "add"
+      },
+      {
+        "_id": "2f347658489e875a",
+        "formula": "2",
+        "target": "skill.sen",
+        "type": "untyped",
+        "operator": "add"
+      }
+    ],
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -49,7 +64,7 @@
       "tags": [
         "Community"
       ],
-      "hasChanges": false,
+      "hasChanges": true,
       "activeEffect": false
     }
   },

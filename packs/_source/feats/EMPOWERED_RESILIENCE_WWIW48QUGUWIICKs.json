@@ -17,11 +17,19 @@
     "description": {
       "value": "<p><b>Prerequisite:</b> Chakra Control 6 ranks, Chakra Pool 16.</p>\n<p><b>Benefit:</b> You may spend an instant action and 1 point of Chakra to gain a +4 resistance bonus to all saves until your next turn. Must be declared before rolling a save.</p>",
       "summary": "You may spend an instant action and 1 point of Chakra to gain a +4 resistance bonus to all saves until your next…",
-      "instructions": ""
+      "instructions": "<p>Automation: spend 1 Chakra manually and enable this feat for its duration; disable it at the start of your next turn.</p>"
     },
     "tags": [],
-    "disabled": false,
-    "changes": [],
+    "disabled": true,
+    "changes": [
+      {
+        "_id": "3f7aa4d9e82c5b99",
+        "formula": "4",
+        "target": "allSavingThrows",
+        "type": "resist",
+        "operator": "add"
+      }
+    ],
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -49,7 +57,7 @@
       "tags": [
         "General"
       ],
-      "hasChanges": false,
+      "hasChanges": true,
       "activeEffect": true
     }
   },
