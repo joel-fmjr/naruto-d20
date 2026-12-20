@@ -39,6 +39,17 @@ import {
 
 // Back-compat re-exports: external call sites and the mastery flow reuse these.
 export { getMaxAttempts as getLearningMaxAttempts };
+
+export function getTechniqueLearningMaxAttempts(item, actor, skillKey) {
+  const base = getMaxAttempts(actor, skillKey);
+  if (base === null) return null;
+  const discipline = item.system?.discipline;
+  if (DISCIPLINE_SKILL_MAP[discipline] !== skillKey) return base;
+  return Math.max(
+    1,
+    base + (Number(actor.flags?.[MODULE_ID]?.learn?.[skillKey]?.attemptsBonus) || 0),
+  );
+}
 export const LEARNING_MODES = PROGRESSION_MODES;
 
 const TRAINING_SUBTYPE_SEPARATOR_RE = /\s*(?:,|\/|\bor\b)\s*/i;
@@ -384,7 +395,7 @@ export function buildLearningView(item, actor, mode = getTrainingMode()) {
     requiredSuccesses: targetProgress,
     derivedSuccesses: getDerivedTargetProgress(item, mode),
     successesOverride: learning.successesOverride ?? null,
-    maxAttempts: getMaxAttempts(actor, skillKey),
+    maxAttempts: getTechniqueLearningMaxAttempts(item, actor, skillKey),
     mode,
     isFourHourBlocks: mode === PROGRESSION_MODES.FOUR_HOUR_BLOCKS,
     hasSkill: !!skillKey || resolution.requiresChoice || resolution.requiresSkill,
@@ -756,7 +767,7 @@ export function buildLearnAttemptResult(
 ) {
   const learnDC = Number(item.system.derived?.learnDC ?? 10) || 10;
   const targetProgress = getLearningTargetProgress(item, mode);
-  const maxAttempts = getMaxAttempts(actor, skillKey);
+  const maxAttempts = getTechniqueLearningMaxAttempts(item, actor, skillKey);
   const oldProgress = Number(baseLearning.progress ?? 0) || 0;
   const oldAttempts = Number(baseLearning.attemptsUsed ?? 0) || 0;
   const baseFailureInsight = Math.min(

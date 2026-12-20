@@ -25,7 +25,7 @@
       {
         "_id": "Am2eKai0KMIGOimQ",
         "formula": "2",
-        "target": "learnNin",
+        "target": "skill.nin",
         "type": "untyped",
         "operator": "add"
       },
@@ -33,6 +33,20 @@
         "_id": "aCQEcY88sGC4iO0q",
         "formula": "1",
         "target": "techDcNin",
+        "type": "untyped",
+        "operator": "add"
+      },
+      {
+        "_id": "5d90f902c49e8e26",
+        "formula": "1",
+        "target": "learnAttemptsNin",
+        "type": "untyped",
+        "operator": "add"
+      },
+      {
+        "_id": "9d6ef1baca8d1f1f",
+        "formula": "1",
+        "target": "performThresholdNin",
         "type": "untyped",
         "operator": "add"
       }

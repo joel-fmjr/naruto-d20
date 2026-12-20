@@ -1,0 +1,73 @@
+{
+  "_id": "218b34cc45151657",
+  "name": "GENIUS NINJA (Genjutsu)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-blue.webp",
+  "_stats": {
+    "coreVersion": "13.350",
+    "systemId": "pf1",
+    "systemVersion": "11.11",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  },
+  "system": {
+    "subType": "feat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p><b>Prerequisite:</b> Can only be taken as a first level heroic character. Relevant ability score 13+.</p>\n<p><b>Benefit:</b> When learning Genjutsu techniques, you can learn techniques of a Rank 1 higher than normal, and you gain a +2 bonus to Learn checks. You count as 5 years older when meeting requirements or determining your age category (max age 15). In addition, your Reputation in your home village is increased by 2.</p>\n<p><b>Special:</b> You can select this feat more than once. Choose a different technique type every time you do. The age reductions do not stack. (Optional: Your GM may decide to have Genius Ninja apply to all technique types)</p>",
+      "summary": "Learn Genjutsu techniques one Rank higher than normal and gain a +2 bonus to Genjutsu Learn checks.",
+      "instructions": ""
+    },
+    "tags": [],
+    "disabled": false,
+    "changes": [
+      {
+        "_id": "f0f618778f149ded",
+        "formula": "2",
+        "target": "learnGnj",
+        "type": "untyped",
+        "operator": "add"
+      },
+      {
+        "_id": "767b1f318bbd2836",
+        "formula": "1",
+        "target": "learnRankGnj",
+        "type": "untyped",
+        "operator": "add"
+      }
+    ],
+    "links": {
+      "prerequisites": [],
+      "supplements": [],
+      "children": []
+    },
+    "actions": [],
+    "scriptCalls": [],
+    "flags": {
+      "boolean": {},
+      "dictionary": {}
+    },
+    "showInQuickbar": false,
+    "showInCombat": false
+  },
+  "effects": [],
+  "folder": "sIYCY0IyyIAy8mqI",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "naruto-d20": {
+      "discipline": "",
+      "source": "Core Rulebook",
+      "tags": [
+        "General",
+        "First Level"
+      ],
+      "hasChanges": true,
+      "activeEffect": false
+    }
+  },
+  "_key": "!items!218b34cc45151657"
+}

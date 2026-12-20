@@ -4,6 +4,8 @@
  * Foundry globals, so the pure helpers here are unit-testable under node:test.
  */
 
+import { MAIN_DISCIPLINES } from "../core/constants.mjs";
+
 export const FEAT_PACK_IDS = ["naruto-d20.feats", "pf1.feats"];
 export const TECHNIQUE_PACK_IDS = ["naruto-d20.techniques"];
 
@@ -15,6 +17,14 @@ export function normalizeItemName(value) {
     .replace(/['']/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+}
+
+export function expandOccupationFeatOptions(options) {
+  return options.flatMap((name) =>
+    normalizeItemName(name) === "genius ninja"
+      ? MAIN_DISCIPLINES.map((discipline) => `GENIUS NINJA (${discipline})`)
+      : [name],
+  );
 }
 
 function findBestIndexMatch(index, targetName, type) {

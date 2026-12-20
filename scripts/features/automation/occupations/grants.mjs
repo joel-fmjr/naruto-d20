@@ -14,6 +14,7 @@ import {
   FEAT_PACK_IDS,
   TECHNIQUE_PACK_IDS,
   buildEmbeddedGrantData,
+  expandOccupationFeatOptions,
   findCompendiumItemByName,
   normalizeItemName,
 } from "../../../data/item-grants.mjs";
@@ -97,7 +98,7 @@ export function buildOccupationItemUpdate(
 
 async function resolveOccupationSelections(occupationItem, occupation) {
   const skillSelectCount = Number(occupation.skillSelectCount ?? 0) || 0;
-  const featOptions = occupation.featOptions ?? [];
+  const featOptions = expandOccupationFeatOptions(occupation.featOptions ?? []);
   const techniqueOptions = occupation.techniqueOptions ?? [];
   const needsSkill = skillSelectCount > 0;
   const needsFeat = featOptions.length > 1;

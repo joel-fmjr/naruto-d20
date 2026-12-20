@@ -13,6 +13,7 @@
 import { existsSync, readFileSync, readdirSync } from "fs";
 import { dirname, join, relative, resolve } from "path";
 import { fileURLToPath } from "url";
+import { expandOccupationFeatOptions } from "../scripts/data/item-grants.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(__dirname, "..");
@@ -600,7 +601,7 @@ function validateOccupationReferences(packName, filename, occupation) {
   const featNames = lookupNamesForPack("feats");
   const techniqueNames = lookupNamesForPack("techniques");
 
-  for (const featName of occupation.featOptions ?? []) {
+  for (const featName of expandOccupationFeatOptions(occupation.featOptions ?? [])) {
     if (!hasExactLookupName(featNames, featName)) {
       error(packName, filename, `occupation feat option not found: ${featName}`);
     }
