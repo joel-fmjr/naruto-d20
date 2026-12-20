@@ -110,6 +110,20 @@
         "gnj": "CD de Técnica: Genjutsu",
         "nin": "CD de Técnica: Ninjutsu",
         "tai": "CD de Técnica: Taijutsu"
+      },
+      "LearnAttempts": {
+        "ckc": "Tentativas adicionais de aprendizado: Chakra Control",
+        "fui": "Tentativas adicionais de aprendizado: Fuinjutsu",
+        "gnj": "Tentativas adicionais de aprendizado: Genjutsu",
+        "nin": "Tentativas adicionais de aprendizado: Ninjutsu",
+        "tai": "Tentativas adicionais de aprendizado: Taijutsu"
+      },
+      "PerformThreshold": {
+        "ckc": "Limite efetivo de perícia para executar: Chakra Control",
+        "fui": "Limite efetivo de perícia para executar: Fuinjutsu",
+        "gnj": "Limite efetivo de perícia para executar: Genjutsu",
+        "nin": "Limite efetivo de perícia para executar: Ninjutsu",
+        "tai": "Limite efetivo de perícia para executar: Taijutsu"
       }
     },
     "Breakdown": {
@@ -342,28 +356,38 @@
         "Label": "Rolar teste de dispel ao usar (d20 + graduações de Chakra Control, bônus de treinado até +3, limite da técnica no total)"
       },
       "Maintenance": {
-        "Enabled": { "Label": "Ativar manutenção no início do turno" },
+        "Enabled": {
+          "Label": "Ativar manutenção no início do turno"
+        },
         "Resource": {
           "Label": "Recurso do custo de manutenção",
           "None": "Nenhum",
           "Chakra": "Chakra",
           "Hp": "Pontos de Vida"
         },
-        "Cost": { "Label": "Custo de manutenção (fórmula ou valor)" },
+        "Cost": {
+          "Label": "Custo de manutenção (fórmula ou valor)"
+        },
         "Policy": {
           "Label": "Política de manutenção",
           "Prompt": "Perguntar (pagar ou encerrar)",
           "Forced": "Forçada (automática; encerra se for letal)"
         },
-        "Interval": { "Label": "Intervalo de renovação (rodadas)" },
+        "Interval": {
+          "Label": "Intervalo de renovação (rodadas)"
+        },
         "Waiver": {
           "Label": "Isenção por maestria",
           "None": "Nenhuma",
           "Step": "Degrau (remove o custo)",
           "FreeUse": "Uso grátis (carga diária)"
         },
-        "WaiverStep": { "Label": "Degrau de maestria da isenção" },
-        "FreeRounds": { "Label": "Rodadas grátis concedidas" },
+        "WaiverStep": {
+          "Label": "Degrau de maestria da isenção"
+        },
+        "FreeRounds": {
+          "Label": "Rodadas grátis concedidas"
+        },
         "Choice": {
           "Label": "Escolha por turno",
           "None": "Nenhuma",
@@ -372,8 +396,12 @@
         "AllowStanceStacking": {
           "Label": "Pode permanecer ativa junto com outras stances"
         },
-        "Element": { "Label": "Escolher elemento(s) de dano na entrada" },
-        "ElementDoubleStep": { "Label": "Degrau de maestria que permite dois elementos" }
+        "Element": {
+          "Label": "Escolher elemento(s) de dano na entrada"
+        },
+        "ElementDoubleStep": {
+          "Label": "Degrau de maestria que permite dois elementos"
+        }
       },
       "BuffName": {
         "Label": "Nome do Item de Buff",

@@ -25,7 +25,7 @@
       {
         "_id": "4kqo26SEwuOK460O",
         "formula": "2",
-        "target": "learnFui",
+        "target": "skill.fui",
         "type": "untyped",
         "operator": "add"
       },
@@ -33,6 +33,20 @@
         "_id": "qsKYs0c0EC2Y04aG",
         "formula": "1",
         "target": "techDcFui",
+        "type": "untyped",
+        "operator": "add"
+      },
+      {
+        "_id": "10e2538314b71fbf",
+        "formula": "1",
+        "target": "learnAttemptsFui",
+        "type": "untyped",
+        "operator": "add"
+      },
+      {
+        "_id": "ff2b9b9b90feec33",
+        "formula": "1",
+        "target": "performThresholdFui",
         "type": "untyped",
         "operator": "add"
       }

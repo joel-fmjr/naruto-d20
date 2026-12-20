@@ -54,6 +54,8 @@ export function prepareBaseActorData(actor) {
     s.abilityMod = 0;
     s.buffBonus = 0; // changes engine overwrites this in step [2]
     s.rankBonus = 0;
+    s.attemptsBonus = 0;
+    s.performThresholdBonus = 0;
     s.synergyBonus = 0;
     s.total = 0;
     s.conditional = 0;

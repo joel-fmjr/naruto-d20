@@ -19,6 +19,9 @@ export const HERO_STAT_DEFAULTS = [
 export const learnBuffPath = (k) => `${moduleFlagsPath}.learn.${k}.buffBonus`;
 export const learnMiscPath = (k) => `${moduleFlagsPath}.learn.${k}.miscBonus`;
 export const learnRankBonusPath = (k) => `${moduleFlagsPath}.learn.${k}.rankBonus`;
+export const learnAttemptsBonusPath = (k) => `${moduleFlagsPath}.learn.${k}.attemptsBonus`;
+export const performThresholdBonusPath = (k) =>
+  `${moduleFlagsPath}.learn.${k}.performThresholdBonus`;
 export const learningCurrentTechniqueIdPath = `${moduleFlagsPath}.learning.currentTechniqueId`;
 export const masteryCurrentTechniqueIdPath = `${moduleFlagsPath}.mastery.currentTechniqueId`;
 
@@ -56,6 +59,29 @@ export const conditionLowReserveFatiguePendingPath = `${moduleFlagsPath}.conditi
  * Adding a new buff target = adding one entry here.
  */
 export const BUFF_TARGETS = {
+  ...Object.fromEntries(
+    ["ckc", "fui", "gnj", "nin", "tai"].flatMap((key) => {
+      const suffix = key[0].toUpperCase() + key.slice(1);
+      return [
+        [
+          `learnAttempts${suffix}`,
+          {
+            label: `NarutoD20.BuffTargets.LearnAttempts.${key}`,
+            path: learnAttemptsBonusPath(key),
+            category: "technique",
+          },
+        ],
+        [
+          `performThreshold${suffix}`,
+          {
+            label: `NarutoD20.BuffTargets.PerformThreshold.${key}`,
+            path: performThresholdBonusPath(key),
+            category: "technique",
+          },
+        ],
+      ];
+    }),
+  ),
   chakraPool: {
     label: "NarutoD20.BuffTargets.ChakraPool",
     path: chakraPoolMaxBonusPath,

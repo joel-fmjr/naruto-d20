@@ -25,7 +25,7 @@
       {
         "_id": "mYaCoMyY2MMua6O2",
         "formula": "2",
-        "target": "learnTai",
+        "target": "skill.tai",
         "type": "untyped",
         "operator": "add"
       },
@@ -33,6 +33,20 @@
         "_id": "e2MwYW2IkkU0YiSQ",
         "formula": "1",
         "target": "techDcTai",
+        "type": "untyped",
+        "operator": "add"
+      },
+      {
+        "_id": "6e5c8f4d67f0787f",
+        "formula": "1",
+        "target": "learnAttemptsTai",
+        "type": "untyped",
+        "operator": "add"
+      },
+      {
+        "_id": "55e2fc41635f9c8e",
+        "formula": "1",
+        "target": "performThresholdTai",
         "type": "untyped",
         "operator": "add"
       }

@@ -72,7 +72,7 @@ Uma aba dedicada é adicionada à ficha, com:
 - Status de Chakra Pool / Reserve (valor e máximo editáveis, com tooltip de origem dos bônus)
 - Natureza primária e secundária (afinidade elemental)
 - As 5 learn checks com tooltip de detalhamento ao passar o mouse
-- O talento Genius Ninja pode receber uma Change de valor `1` no alvo **Maximum Learn Rank** da disciplina escolhida; o bônus de +2 usa o alvo **Learn** correspondente
+- As variantes de Genius Ninja aplicam +2 em **Learn** e +1 em **Maximum Learn Rank** para a disciplina escolhida. Os talentos Adept aplicam seus bônus à perícia, à CD e ao aprendizado e à execução de técnicas da respectiva disciplina.
 - Lista de técnicas agrupadas por disciplina e rank, com filtros
 - Área para arrastar técnicas do sidebar ou de compêndios
 - Botões de abrir / usar / aprender / duplicar / excluir por linha

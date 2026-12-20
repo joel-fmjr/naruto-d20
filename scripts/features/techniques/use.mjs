@@ -415,12 +415,20 @@ function promptEmpowerSteps(item, config, maxSteps) {
   });
 }
 
+export function effectivePerformThreshold(item, actor) {
+  const skillKey = DISCIPLINE_SKILL_MAP[item.system?.discipline];
+  const bonus = skillKey
+    ? Number(actor.flags?.[MODULE_ID]?.learn?.[skillKey]?.performThresholdBonus) || 0
+    : 0;
+  return Math.max(0, item.system.derived.skillThreshold - bonus);
+}
+
 async function resolvePerformCheck(item, actor, { dcBonus = 0, note = "" } = {}) {
   const sys = item.system;
   const derived = sys.derived;
   const skillKey = DISCIPLINE_SKILL_MAP[sys.discipline];
   const skillRanks = skillKey ? (actor.system.skills?.[skillKey]?.rank ?? 0) : Infinity;
-  const threshold = derived.skillThreshold;
+  const threshold = effectivePerformThreshold(item, actor);
   const performDC = derived.performDC + Math.max(0, Number(dcBonus) || 0);
   const masteryPerform = derived.masteryPerform ?? 0;
   const masteryNote =

@@ -110,6 +110,20 @@
         "gnj": "Technique DC: Genjutsu",
         "nin": "Technique DC: Ninjutsu",
         "tai": "Technique DC: Taijutsu"
+      },
+      "LearnAttempts": {
+        "ckc": "Extra Learn Attempts: Chakra Control",
+        "fui": "Extra Learn Attempts: Fuinjutsu",
+        "gnj": "Extra Learn Attempts: Genjutsu",
+        "nin": "Extra Learn Attempts: Ninjutsu",
+        "tai": "Extra Learn Attempts: Taijutsu"
+      },
+      "PerformThreshold": {
+        "ckc": "Effective Perform Skill Threshold: Chakra Control",
+        "fui": "Effective Perform Skill Threshold: Fuinjutsu",
+        "gnj": "Effective Perform Skill Threshold: Genjutsu",
+        "nin": "Effective Perform Skill Threshold: Ninjutsu",
+        "tai": "Effective Perform Skill Threshold: Taijutsu"
       }
     },
     "Breakdown": {
@@ -342,34 +356,52 @@
         "Label": "Roll a dispel check on use (d20 + Chakra Control ranks, trained bonus up to +3, technique cap on the total)"
       },
       "Maintenance": {
-        "Enabled": { "Label": "Enable start-of-turn maintenance" },
+        "Enabled": {
+          "Label": "Enable start-of-turn maintenance"
+        },
         "Resource": {
           "Label": "Upkeep cost resource",
           "None": "None",
           "Chakra": "Chakra",
           "Hp": "Hit Points"
         },
-        "Cost": { "Label": "Upkeep cost (formula or amount)" },
+        "Cost": {
+          "Label": "Upkeep cost (formula or amount)"
+        },
         "Policy": {
           "Label": "Upkeep policy",
           "Prompt": "Prompt (pay or end)",
           "Forced": "Forced (auto, ends if lethal)"
         },
-        "Interval": { "Label": "Refresh interval (rounds)" },
+        "Interval": {
+          "Label": "Refresh interval (rounds)"
+        },
         "Waiver": {
           "Label": "Mastery waiver",
           "None": "None",
           "Step": "Step (waives the cost)",
           "FreeUse": "Free use (daily charge)"
         },
-        "WaiverStep": { "Label": "Mastery step for the waiver" },
-        "FreeRounds": { "Label": "Free rounds granted by a free-use waiver" },
-        "Choice": { "Label": "Per-turn choice", "None": "None", "Mode": "Mode swap (Dex/Str)" },
+        "WaiverStep": {
+          "Label": "Mastery step for the waiver"
+        },
+        "FreeRounds": {
+          "Label": "Free rounds granted by a free-use waiver"
+        },
+        "Choice": {
+          "Label": "Per-turn choice",
+          "None": "None",
+          "Mode": "Mode swap (Dex/Str)"
+        },
         "AllowStanceStacking": {
           "Label": "Can remain active alongside other stances"
         },
-        "Element": { "Label": "Choose damage element(s) on entry" },
-        "ElementDoubleStep": { "Label": "Mastery step that allows two elements" }
+        "Element": {
+          "Label": "Choose damage element(s) on entry"
+        },
+        "ElementDoubleStep": {
+          "Label": "Mastery step that allows two elements"
+        }
       },
       "BuffName": {
         "Label": "Buff Item Name",
