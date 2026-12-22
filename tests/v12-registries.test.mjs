@@ -130,4 +130,26 @@ describe("rank roll data", () => {
     handler(buff, data);
     assert.equal(typeof data.item.speedRank, "object");
   });
+
+  it("adds the carrying multiplier once when several strength rank buffs are active", () => {
+    const hook = getHandler();
+    const rank = (id, grantType, level) => ({
+      id,
+      type: "buff",
+      system: { active: true, level },
+      flags: { "naruto-d20": { maintenanceBuff: { key: "JOURYOKU", grantType } } },
+    });
+    const carry = (...buffs) => {
+      const actor = { items: buffs };
+      return buffs.map((buff) => {
+        const data = { item: {} };
+        hook(Object.assign(buff, { actor }), data);
+        return data.item.strRank.carryMult;
+      });
+    };
+    assert.deepEqual(carry(rank("a", "temp", 2), rank("b", "paid", 3)), [0, 2]);
+    assert.deepEqual(carry(rank("a", "bonus", 2), rank("b", "paid", 3)), [0, 2.5]);
+    // A penalty lowers the rank but never what the character can carry.
+    assert.deepEqual(carry(rank("a", "penalty", 1), rank("b", "paid", 3)), [0, 2]);
+  });
 });

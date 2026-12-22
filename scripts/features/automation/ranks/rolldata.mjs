@@ -28,11 +28,13 @@ function _onGetRollData(item, data) {
     });
     // Only the carrier's changes apply the effective values; every other
     // active rank buff of this key is zeroed to prevent double application.
-    level = item.id === carrierId ? effective : 0;
+    const isCarrier = item.id === carrierId;
+    level = isCarrier ? effective : 0;
     if (flag.key === "JOURYOKU") {
       data.item.strRank = {
         ...strRankValues(level),
-        carryMult: strRankValues(carryEffective).carryMult,
+        // Rank penalties do not lower what the character can carry.
+        carryMult: strRankValues(isCarrier ? carryEffective : 0).carryMult,
       };
       return;
     }
