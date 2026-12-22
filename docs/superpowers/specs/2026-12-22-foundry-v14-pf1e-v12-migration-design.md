@@ -279,3 +279,33 @@ a player without GM rights.
   card, no chakra spent. Rank and stance buffs that grant temporary chakra fail as well.
 - **Not checked:** chakra and HP upkeep prompts as a player, changing a technique's image or content
   source, and saving a formula typed in PF1e's change editor.
+
+## Phase 5 results (2026-12-22)
+
+Checked in Foundry 14.371 with PF1e 12.1, in a new world as a player without GM rights, and in a fresh
+copy of `kaihou` next to 2.5.1 on v13.
+
+- **QA script:** `docs/manual-qa.md` now describes v14, and the whole script passes in a new world.
+  Phase 4's open checks pass too: technique image, content source, and a formula typed in the change
+  editor.
+- **Same numbers as v13:** five `kaihou` characters used every learned technique with fixed dice, with
+  up to three weapons each: 308 uses, 125 of them with rolls. Chakra, HP, buffs, attack and damage
+  totals match. The differences below are the only ones.
+- **Found by that comparison:** a purely ranged technique rolled Strength damage at ×0.5 and lost the
+  strength rank bonus, because PF1e's attack dialog has no "inherit" entry for ranged attacks. Fixed.
+  A ranged weapon with Strength damage gets ×0.5 on both versions.
+- **Found by the final review:** on Foundry 14 any update of the actor makes PF1e fill its live actions
+  again, so changing HP while the attack dialog was open dropped the technique's damage and save, with
+  the chakra still spent. Fixed, and checked live with three techniques. A technique that replaces the
+  weapon's damage also uses ×1 Strength again, as in 2.5.1.
+- **Different because of PF1e 12.1:** Helpless, Dying and Unconscious no longer lower Dexterity to 0.
+  Without those conditions the affected character matches v13 in all 61 uses.
+- **Different on purpose:** the carrying multiplier of the strength rank counts once. Version 2.5.1 added
+  it once per active strength rank buff, so a character with a paid and a temporary rank carries less
+  now. Migrated Athletics has the armor check penalty (decided in phase 1).
+- **PF1e 12.1 bugs, not ours:** a weapon's manual extra attacks lose their bonus (restored only for
+  technique attacks); the content source window logs an error when it redraws, also on PF1e items; roll
+  data fails while a combat exists but was not started.
+- **Kept from v13:** renewing an active buff rewrites its duration but does not restart its clock, and the
+  5 free rounds of mastery last one interval.
+- **Left for 3.1:** Foundry warns that the two compendium browsers use its old window class.
