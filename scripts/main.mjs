@@ -2,16 +2,18 @@
  * Naruto D20 — Main Entry Point
  *
  * Hook lifecycle ordering:
- *  [1] Foundry "init"              → Register DataModel, item sheet, world settings
- *  [2] "pf1PostInit"               → Register buffTargets (CONFIG.PF1 is now set); register chakra conditions
- *  [3] "pf1PrepareBaseActorData"   → Init flag schema + reset computed fields
- *  [4] "pf1GetChangeFlat"          → Map buff targets to flag paths (changes engine)
- *  [5] "pf1PrepareDerivedActorData"→ Compute all Shinobi statistics
- *  [6] "pf1RegisterDamageTypes"    → Register elemental damage types
- *  [7] Foundry "setup"             → Push Chakra tab, register UI hooks
- *  [8] "preCreateActor"            → Seed default flags on new actors
- *  [9] Foundry "ready"             → GM-only one-time migrations
- * [10] "pf1ActorRest"              → Restore chakra pool, clear temp, recover reserve
+ *  [1] Foundry "init"                 → Register DataModel, item sheet, world settings
+ *  [2] "pf1.register.DamageTypes"     → Register elemental damage types
+ *      "pf1.register.Conditions"      → Register chakra conditions
+ *  [3] "pf1.init"                     → Register buff targets, weapon config, patches (no i18n yet)
+ *  [4] "i18nInit"                     → Order buff targets by localized label
+ *  [5] Foundry "setup"                → Sheet patches, UI and automation hooks, public API
+ *  [6] "pf1.actor.prepareBaseData"    → Init flag schema + reset computed fields
+ *  [7] "pf1.change.targets"           → Map buff targets to flag paths (changes engine)
+ *  [8] "pf1.actor.prepareDerivedData" → Compute all Shinobi statistics
+ *  [9] "preCreateActor"               → Seed default flags on new actors
+ * [10] Foundry "ready"                → GM-only one-time migrations
+ * [11] "pf1ActorRest"                 → Restore chakra pool, clear temp, recover reserve
  */
 
 import { registerInitHook } from "./lifecycle/init.mjs";
@@ -22,11 +24,13 @@ import { registerActorCreateHook } from "./lifecycle/actor-create.mjs";
 import { registerReadyHook } from "./lifecycle/ready.mjs";
 import { registerRestHook } from "./lifecycle/rest.mjs";
 import { registerDamageTypes } from "./data/damage-types.mjs";
+import { registerChakraConditions } from "./features/chakra/conditions.mjs";
 
 registerInitHook();
 registerPf1InitHook();
 registerActorDataHooks();
-Hooks.once("pf1RegisterDamageTypes", registerDamageTypes);
+Hooks.once("pf1.register.DamageTypes", registerDamageTypes);
+Hooks.once("pf1.register.Conditions", registerChakraConditions);
 registerSetupHook();
 registerActorCreateHook();
 registerReadyHook();

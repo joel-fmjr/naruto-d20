@@ -12,7 +12,6 @@ import { installTechniqueRangePatch } from "../features/techniques/range.mjs";
 import { registerStrengthRankCombat } from "../features/automation/combat/strength-rank-combat.mjs";
 import { registerSpeedRankAttack } from "../features/automation/combat/speed-rank-attack.mjs";
 import { registerAttackNoManeuver } from "../features/automation/combat/attack-no-maneuver.mjs";
-import { registerChakraConditions } from "../features/chakra/conditions.mjs";
 import { registerTrainingWeightCarryPatch } from "../features/automation/training/weight-carry.mjs";
 
 export function registerPf1InitHook() {
@@ -28,7 +27,6 @@ export function registerPf1InitHook() {
       strengthRankCombat: registerStrengthRankCombat,
       speedRankAttack: registerSpeedRankAttack,
       attackNoManeuver: registerAttackNoManeuver,
-      chakraConditions: registerChakraConditions,
       trainingWeightCarry: registerTrainingWeightCarryPatch,
     });
   });

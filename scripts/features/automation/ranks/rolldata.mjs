@@ -8,12 +8,14 @@ import {
 } from "./effective-level.mjs";
 
 export function registerRankRollData() {
-  Hooks.on("pf1GetRollData", _onGetRollData);
+  // Fires for actors, items and actions alike.
+  Hooks.on("pf1.rollData", _onGetRollData);
 }
 
 function _onGetRollData(item, data) {
+  if (item.type !== "buff" || !item.actor) return;
   const flag = getRankMaintenanceFlag(item);
-  if (!flag || item.type !== "buff" || !item.actor) return;
+  if (!flag) return;
 
   let level;
   if (!item.system?.active) {

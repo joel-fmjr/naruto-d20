@@ -5,20 +5,20 @@ import { LEARN_KEYS, resolveSkillAbility } from "./skills.mjs";
  * Naruto D20 — Derived Data Calculations
  *
  * Two functions registered as PF1e hooks in main.mjs:
- *   prepareBaseActorData   → pf1PrepareBaseActorData  (resets computed fields so the
+ *   prepareBaseActorData   → pf1.actor.prepareBaseData  (resets computed fields so the
  *                            changes engine writes buff bonuses onto a clean slate)
- *   prepareDerivedActorData → pf1PrepareDerivedActorData (reads buff values after the
+ *   prepareDerivedActorData → pf1.actor.prepareDerivedData (reads buff values after the
  *                            changes engine ran and computes all totals)
  *
  * Hook sequence guaranteed by PF1e:
- *   [1] pf1PrepareBaseActorData  — our schema init, buff values reset to 0
- *   [2] PF1e changes engine      — writes buffBonus values via pf1GetChangeFlat paths
- *   [3] pf1PrepareDerivedActorData — our calculations read the committed buff values
+ *   [1] pf1.actor.prepareBaseData  — our schema init, buff values reset to 0
+ *   [2] PF1e changes engine      — writes buffBonus values via pf1.change.targets paths
+ *   [3] pf1.actor.prepareDerivedData — our calculations read the committed buff values
  */
 
 /**
  * Ensure the naruto-d20 flag schema exists and reset all computed fields.
- * Called during pf1PrepareBaseActorData — before the changes engine runs.
+ * Called during pf1.actor.prepareBaseData — before the changes engine runs.
  * @param {Actor} actor
  */
 export function prepareBaseActorData(actor) {
@@ -72,7 +72,7 @@ export function prepareBaseActorData(actor) {
 
 /**
  * Compute all derived Shinobi statistics after the PF1e changes engine has run.
- * Called during pf1PrepareDerivedActorData — buff bonuses are already committed.
+ * Called during pf1.actor.prepareDerivedData — buff bonuses are already committed.
  * @param {Actor} actor
  */
 export function prepareDerivedActorData(actor) {
@@ -96,7 +96,7 @@ export function prepareDerivedActorData(actor) {
     s.abilityLabel = abilityLabels[abilityKey] ?? abilityKey;
     s.base = charLevel;
     s.abilityMod = actor.system.abilities?.[abilityKey]?.mod || 0;
-    s.synergyBonus = (actor.system.skills[key]?.rank ?? 0) >= 2 ? 2 : 0;
+    s.synergyBonus = (actor.system.skills?.[key]?.rank ?? 0) >= 2 ? 2 : 0;
     // buffBonus was written by the changes engine between the two hooks
     s.total =
       s.base +
@@ -146,19 +146,7 @@ function _applyElementalResistance(actor, nData, charLevel) {
   if (!resElement) return;
 
   actor.system.traits ??= {};
-  const eres = actor.system.traits.eres;
-
-  if (Array.isArray(eres)) {
-    if (!eres.find((e) => e.types?.includes(resElement))) {
-      eres.push({ amount: resValue, types: [resElement], operator: true });
-    }
-  } else if (typeof eres === "string") {
-    if (!eres.toLowerCase().includes(resElement)) {
-      actor.system.traits.eres = eres
-        ? `${eres}; ${resElement} ${resValue}`
-        : `${resElement} ${resValue}`;
-    }
-  } else {
-    actor.system.traits.eres = [{ amount: resValue, types: [resElement], operator: true }];
-  }
+  const eres = (actor.system.traits.eres ??= []);
+  if (eres.some((entry) => entry.types.has(resElement))) return;
+  eres.push({ formula: String(resValue), amount: resValue, types: new Set([resElement]) });
 }
