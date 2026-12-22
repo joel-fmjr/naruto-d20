@@ -26,8 +26,9 @@ const SOURCE_FLAG = MODULE_ID;
 const DEFAULT_BUFF_PACK_ID = "naruto-d20.technique-buffs";
 const buffIndexCache = new Map();
 
-export function extractTemporaryChakraGrant(changes = []) {
-  return changes.reduce((total, change) => {
+/** `changes` as PF1e 12 stores them: keyed by ID. */
+export function extractTemporaryChakraGrant(changes = {}) {
+  return Object.values(changes).reduce((total, change) => {
     if (change?.target !== "temporaryChakra") return total;
     if ((change.operator ?? "add") !== "add") return total;
     const amount = Math.max(0, Number(change.formula ?? change.value ?? 0) || 0);
@@ -81,13 +82,13 @@ export async function applyTechniqueBuff(item, actor, action) {
   const duration = context.duration ?? resolveBuffDurationFromAction(action);
 
   for (const targetActor of applyTargets) {
-    await removeConflictingExclusiveStances(targetActor, item);
-    await applyBuffToTarget(buffDoc, targetActor, {
+    const applied = await applyBuffToTarget(buffDoc, targetActor, {
       duration,
       level: context.level,
       maintenanceBuff: context.maintenanceBuff,
       stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
     });
+    if (applied) await removeConflictingExclusiveStances(targetActor, item);
   }
 }
 
@@ -122,15 +123,9 @@ export async function applyModeBuff(item, actor, modeId = null, interval = 1) {
   const buffDoc = await resolveBuffDocument(buffEntry);
   if (!buffDoc) return;
 
-  await removeConflictingExclusiveStances(actor, item);
+  const previous = findMaintenanceBuffForTechnique(actor, item.id);
 
-  // Drop any previously applied mode buff for this technique before applying the new one.
-  const existing = findMaintenanceBuffForTechnique(actor, item.id);
-  if (existing && existing.flags?.[SOURCE_FLAG]?.sourceId !== buffDoc.uuid) {
-    await removeMaintenanceBuff(actor, existing.id);
-  }
-
-  await applyBuffToTarget(buffDoc, actor, {
+  const applied = await applyBuffToTarget(buffDoc, actor, {
     duration: toggleMaintenanceBuffDuration(),
     maintenanceBuff: maintenanceBuffFlagData({
       sourceTechniqueId: item.id,
@@ -141,6 +136,13 @@ export async function applyModeBuff(item, actor, modeId = null, interval = 1) {
     }),
     stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
   });
+  if (!applied) return;
+
+  // The old mode and any other stance leave only once the new buff is on.
+  if (previous && previous.flags?.[SOURCE_FLAG]?.sourceId !== buffDoc.uuid) {
+    await removeMaintenanceBuff(actor, previous.id);
+  }
+  await removeConflictingExclusiveStances(actor, item);
 }
 
 /**
@@ -167,15 +169,13 @@ export async function applyUpkeepBuff(item, actor, interval = 1, duration = null
   const buffDoc = await resolveBuffDocument(buffEntry);
   if (!buffDoc) return;
 
-  await removeConflictingExclusiveStances(actor, item);
-
   const facets = maintenanceFacets(item);
   const model = resolveMaintenanceModel(facets, duration);
 
   if (model === "duration") {
     const totalRounds = Number(duration.value);
     const startRound = game.combat?.round ?? null;
-    await applyBuffToTarget(buffDoc, actor, {
+    const applied = await applyBuffToTarget(buffDoc, actor, {
       duration: realMaintenanceBuffDuration({ totalRounds, worldTime: game.time.worldTime }),
       maintenanceBuff: maintenanceBuffFlagData({
         sourceTechniqueId: item.id,
@@ -188,11 +188,12 @@ export async function applyUpkeepBuff(item, actor, interval = 1, duration = null
       }),
       stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
     });
+    if (applied) await removeConflictingExclusiveStances(actor, item);
     await applyConditionBenefits(actor, facets);
     return;
   }
 
-  await applyBuffToTarget(buffDoc, actor, {
+  const applied = await applyBuffToTarget(buffDoc, actor, {
     duration: toggleMaintenanceBuffDuration(),
     maintenanceBuff: maintenanceBuffFlagData({
       sourceTechniqueId: item.id,
@@ -204,6 +205,7 @@ export async function applyUpkeepBuff(item, actor, interval = 1, duration = null
     }),
     stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
   });
+  if (applied) await removeConflictingExclusiveStances(actor, item);
   await applyConditionBenefits(actor, facets);
 }
 
@@ -481,13 +483,14 @@ function findWorldBuffMatches(name) {
  * Apply buff to a single target actor: refresh existing or create from compendium.
  * Tracks origin via flags["naruto-d20"].sourceId so update-vs-create works correctly.
  * If duration is provided it overrides whatever the compendium buff had stored.
+ * Resolves to whether the target now has the buff.
  */
 export async function applyBuffToTarget(buffDoc, targetActor, options = null) {
   if (!targetActor.isOwner) {
     ui.notifications.warn(
       game.i18n.format("NarutoD20.Automation.NoPermission", { name: targetActor.name }),
     );
-    return;
+    return false;
   }
 
   const { duration, level, maintenanceBuff, stanceSourceTechniqueId } =
@@ -502,14 +505,14 @@ export async function applyBuffToTarget(buffDoc, targetActor, options = null) {
       maintenanceBuff,
       stanceSourceTechniqueId,
     });
-  } else {
-    await createBuffOnTarget(buffDoc, targetActor, sourceId, {
-      duration,
-      level,
-      maintenanceBuff,
-      stanceSourceTechniqueId,
-    });
+    return true;
   }
+  return createBuffOnTarget(buffDoc, targetActor, sourceId, {
+    duration,
+    level,
+    maintenanceBuff,
+    stanceSourceTechniqueId,
+  });
 }
 
 function normalizeBuffApplyOptions(options) {
@@ -570,7 +573,7 @@ async function createBuffOnTarget(
 ) {
   const itemData = buffDoc.toObject();
   delete itemData._id;
-  const temporaryChakraGrant = extractTemporaryChakraGrant(itemData.system?.changes ?? []);
+  const temporaryChakraGrant = extractTemporaryChakraGrant(itemData.system?.changes);
 
   itemData.flags ??= {};
   itemData.flags[SOURCE_FLAG] ??= {};
@@ -596,7 +599,8 @@ async function createBuffOnTarget(
   }
   itemData.system.active = true;
 
-  await targetActor.createEmbeddedDocuments("Item", [itemData]);
+  const [created] = await targetActor.createEmbeddedDocuments("Item", [itemData]);
+  if (!created) return false;
 
   if (temporaryChakraGrant > 0) {
     const currentTemp = Math.max(
@@ -605,4 +609,5 @@ async function createBuffOnTarget(
     );
     await targetActor.update({ [chakraPoolTempPath]: currentTemp + temporaryChakraGrant });
   }
+  return true;
 }

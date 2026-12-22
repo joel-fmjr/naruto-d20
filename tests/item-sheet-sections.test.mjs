@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 
 let failTemplate = false;
+const DELETE = Symbol("delete");
+globalThis._del = DELETE;
+const hooks = {};
+globalThis.Hooks = { on: (name, fn) => (hooks[name] = fn) };
 globalThis.foundry = {
   applications: {
     handlebars: {
@@ -110,6 +114,57 @@ describe("Naruto Rank on buff sheets", () => {
   it("marks a technique's own rank buff as paid", async () => {
     const { html } = await section({ maintenanceBuff: { key: "JOURYOKU" } });
     assert.equal(html.isPaid, true);
+  });
+
+  it("stays off the buffs a technique maintains, which are not ranks", async () => {
+    const flags = { maintenanceBuff: { sourceTechniqueId: "tech1", model: "toggle" } };
+    assert.deepEqual(insertions(await draw(sheets.BuffSheetPF, itemWith(flags))), []);
+  });
+
+  describe("when the sheet saves", () => {
+    /** What is left to save when the form also submits the two selectors. */
+    const save = (stored, submitted, other = {}) => {
+      const changes = {
+        ...other,
+        flags: { "naruto-d20": { maintenanceBuff: submitted } },
+      };
+      hooks.preUpdateItem({ type: "buff", flags: { "naruto-d20": stored } }, changes);
+      return changes;
+    };
+
+    it("writes no flag on a common buff", () => {
+      const changes = save({}, { key: "", grantType: "temp" }, { name: "Haste" });
+      assert.deepEqual(changes, { name: "Haste" });
+    });
+
+    it("keeps the module's other flags in the same save", () => {
+      const changes = { flags: { "naruto-d20": { note: 1, maintenanceBuff: { key: "" } } } };
+      hooks.preUpdateItem({ type: "buff", flags: {} }, changes);
+      assert.deepEqual(changes, { flags: { "naruto-d20": { note: 1 } } });
+    });
+
+    it("saves a grant that has a type", () => {
+      const grant = { key: "KOUSOKU", grantType: "bonus" };
+      const changes = save({}, grant);
+      assert.deepEqual(changes.flags["naruto-d20"].maintenanceBuff, grant);
+    });
+
+    it("saves a new mode on a grant", () => {
+      const stored = { maintenanceBuff: { key: "KOUSOKU", grantType: "temp" } };
+      const changes = save(stored, { grantType: "bonus" });
+      assert.deepEqual(changes.flags["naruto-d20"].maintenanceBuff, { grantType: "bonus" });
+    });
+
+    it("removes the whole mark when the type goes back to None", () => {
+      const stored = { maintenanceBuff: { key: "KOUSOKU", grantType: "temp" } };
+      assert.equal(save(stored, { key: "" }).flags["naruto-d20"].maintenanceBuff, DELETE);
+    });
+
+    it("leaves automation's own updates alone", () => {
+      const stored = { maintenanceBuff: { sourceTechniqueId: "tech1" } };
+      const changes = save(stored, { startRound: 3 });
+      assert.deepEqual(changes.flags["naruto-d20"].maintenanceBuff, { startRound: 3 });
+    });
   });
 
   it("is read only when the sheet is", async () => {
