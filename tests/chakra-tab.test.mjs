@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, it } from "node:test";
+import "./support/fake-applications.mjs";
 import { createFakeSheets } from "./support/fake-actor-sheets.mjs";
 
 const hooks = {};

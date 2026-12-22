@@ -152,7 +152,7 @@ export function registerSynckitControl() {
       icon: "fa-solid fa-kit-medical",
       label: "NarutoD20.Synckit.HeaderButton",
       visible: app.isSafeEditable,
-      onClick: () => new TechniqueSynckitApp({ actor: app.actor }).render(true),
+      onClick: () => TechniqueSynckitApp.open(app.actor),
     });
   });
 }

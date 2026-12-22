@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
+import { answerDialogs, escapeHTML } from "./support/fake-applications.mjs";
+
 import {
   computeTechniqueDerived,
   createTechniqueDataModel,
@@ -12,6 +14,9 @@ const POOL = "flags.naruto-d20.chakra.pool.value";
 
 /** Foundry's Collection: a Map that iterates over its values. */
 class Collection extends Map {
+  find(predicate) {
+    return [...this.values()].find(predicate);
+  }
   *[Symbol.iterator]() {
     yield* this.values();
   }
@@ -197,6 +202,153 @@ describe("using a technique", () => {
     assert.equal(during, 5);
     assert.equal(rollData.size, 4);
     assert.deepEqual(hooks, {});
+  });
+
+  describe("its dialogs", () => {
+    beforeEach(() => {
+      globalThis.foundry.utils.escapeHTML = escapeHTML;
+      globalThis.foundry.utils.isEmpty = (object) => Object.keys(object).length === 0;
+      globalThis.game.user = { targets: new Set() };
+    });
+
+    /** Nothing was rolled, used, spent or posted. */
+    const assertUntouched = ({ actor, item, calls }) => {
+      assert.deepEqual(calls.rolls, []);
+      assert.deepEqual(calls.use, []);
+      assert.deepEqual(actor.updates, []);
+      assert.deepEqual(item.updates ?? [], []);
+      assert.deepEqual(cards, []);
+    };
+    const perform = async (options, ...answers) => {
+      const context = setup(options);
+      const dialogs = answerDialogs(...answers);
+      context.item.updates = [];
+      context.item.update = async (data) => context.item.updates.push(data);
+      context.actor.system.skills.nin.rank = 4;
+      options.prepare?.(context);
+      await performTechnique(context.item, "action1");
+      return { ...context, dialogs };
+    };
+
+    describe("rank mastery's daily free use", () => {
+      const rank = {
+        system: { mastery: 5, uses: { value: 1, per: "day", maxFormula: "1", cost: "0" } },
+        prepare: ({ item }) => (item.name = "NIDAN JOURYOKU <b>"),
+      };
+
+      it("touches nothing when cancelled or dismissed", async () => {
+        for (const answer of [{ press: "cancel" }, null])
+          assertUntouched(await perform(rank, answer));
+      });
+
+      it("spends the free use or the chakra, as chosen", async () => {
+        const free = await perform(rank, { press: "free" });
+        assert.deepEqual(free.item.updates, [{ "system.uses.value": 0 }]);
+        assert.equal(poolAfter(free.actor), undefined);
+        const paid = await perform(rank, { press: "pay" });
+        assert.deepEqual(paid.item.updates, []);
+        assert.equal(poolAfter(paid.actor), 15);
+      });
+
+      it("offers the free use first and escapes the names", async () => {
+        const { dialogs } = await perform(rank, null);
+        assert.equal(dialogs[0].buttons.find((button) => button.default).action, "free");
+        assert.match(dialogs[0].content, /NarutoD20/);
+        assert.ok(!dialogs[0].content.includes("<b>"));
+      });
+    });
+
+    describe("empowering", () => {
+      const empower = (extra = {}) => ({
+        system: {
+          automation: {
+            empower: { enabled: true, costPerStep: 2, formulaPerStep: "1d6", ...extra },
+          },
+        },
+      });
+
+      it("uses and spends nothing when cancelled or dismissed", async () => {
+        for (const answer of [{ press: "cancel" }, null])
+          assertUntouched(await perform(empower(), answer));
+      });
+
+      it("does not even roll when closed before the perform check", async () => {
+        const context = await perform(
+          { ...empower({ performIncreaseEvery: 1 }), prepare: undefined },
+          null,
+        );
+        assertUntouched(context);
+      });
+
+      it("charges the steps typed, held to the limit", async () => {
+        const two = await perform(empower(), { press: "roll", fields: { steps: 2 } });
+        assert.equal(poolAfter(two.actor), 11);
+        const many = await perform(empower(), { press: "roll", fields: { steps: 99 } });
+        assert.equal(poolAfter(many.actor), 1);
+        const { content } = two.dialogs[0];
+        assert.match(content, /name="steps" value="0" min="0" max="7"/);
+      });
+    });
+
+    describe("picking the attack", () => {
+      const strike = {
+        system: { weaponAttack: { enabled: true, filter: "unarmedOnly" } },
+        prepare: ({ actor, calls }) => {
+          const action = { id: "bite", hasAttack: true };
+          actor.itemTypes = {
+            attack: [
+              {
+                id: "claw",
+                name: "<i>Claw",
+                img: "claw.png",
+                system: { subType: "natural" },
+                actions: [action],
+                use: async (options) => {
+                  calls.use.push(options);
+                  return { shared: {} };
+                },
+              },
+            ],
+          };
+        },
+      };
+
+      it("attacks and spends nothing when cancelled or dismissed", async () => {
+        for (const answer of [{ press: "cancel" }, null]) {
+          const context = await perform(strike, answer);
+          assertUntouched(context);
+          assert.ok(context.dialogs[0].content.includes("&lt;i&gt;Claw"));
+        }
+      });
+
+      it("attacks with the chosen weapon and spends", async () => {
+        const { actor, calls, dialogs } = await perform(strike, {
+          press: "roll",
+          fields: { "weapon-attack-choice": 0 },
+        });
+        assert.equal(calls.use.length, 1);
+        assert.equal(poolAfter(actor), 15);
+        assert.equal(dialogs[0].buttons.find((button) => button.default).action, "roll");
+      });
+    });
+
+    describe("picking the stance's element", () => {
+      const stance = { system: { automation: { maintenance: { element: true, enabled: true } } } };
+
+      it("attacks and spends nothing when cancelled or dismissed", async () => {
+        for (const answer of [{ press: "cancel" }, null])
+          assertUntouched(await perform(stance, answer));
+      });
+
+      it("attacks and spends once an element is confirmed", async () => {
+        const { actor, calls } = await perform(stance, {
+          press: "confirm",
+          fields: { "maintenance-element-0": "fire" },
+        });
+        assert.equal(calls.use.length, 1);
+        assert.equal(poolAfter(actor), 15);
+      });
+    });
   });
 
   describe("through PF1e's own item use", () => {

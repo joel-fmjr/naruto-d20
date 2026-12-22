@@ -2,6 +2,7 @@ import { MAIN_DISCIPLINES, TECHNIQUE_ITEM_TYPE } from "../../core/constants.mjs"
 import { normalizeActionIds } from "./action-ids.mjs";
 import { attemptLearnTechnique } from "./learn.mjs";
 import { performTechnique } from "./use.mjs";
+import { askDialog } from "../../ui/dialogs.mjs";
 import { onActorSheetPart } from "../../ui/actor-sheet-parts.mjs";
 import { resolveDroppedItem } from "../../utils/drag-drop.mjs";
 import { TechniqueCompendiumBrowser } from "./browser.mjs";
@@ -108,9 +109,20 @@ function registerCreateDuplicateDeleteListeners(chakraTab, actor) {
     ev.preventDefault();
     const item = getTechniqueRowItem(actor, ev.currentTarget);
     if (!item) return;
-    const ok = await Dialog.confirm({
+    const name = foundry.utils.escapeHTML(item.name);
+    const ok = await askDialog({
       title: game.i18n.localize("NarutoD20.App.RemoveTechnique"),
-      content: `<p>${game.i18n.format("NarutoD20.App.RemoveTechniqueConfirm", { name: item.name })}</p>`,
+      content: `<p>${game.i18n.format("NarutoD20.App.RemoveTechniqueConfirm", { name })}</p>`,
+      buttons: [
+        {
+          action: "yes",
+          icon: "fa-solid fa-check",
+          label: "COMMON.Yes",
+          default: true,
+          value: true,
+        },
+        { action: "no", icon: "fa-solid fa-xmark", label: "COMMON.No", value: false },
+      ],
     });
     if (ok) await item.delete();
   });

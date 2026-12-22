@@ -19,6 +19,7 @@ import {
   resolveMaintenanceModel,
   toggleMaintenanceBuffDuration,
 } from "../maintenance/buffs.mjs";
+import { askDialog } from "../../../ui/dialogs.mjs";
 import { applyConditionBenefits } from "./condition-benefits.mjs";
 
 const SOURCE_FLAG = MODULE_ID;
@@ -237,45 +238,36 @@ export function promptModeChoice(
   item,
   { current = null, allowBreak = false, initial = false } = {},
 ) {
-  return new Promise((resolve) => {
-    let resolved = false;
-    const done = (value) => {
-      if (resolved) return;
-      resolved = true;
-      resolve(value);
-    };
+  const focused = maintenanceModeById(current)?.id ?? MAINTENANCE_MODES[0].id;
+  const buttons = MAINTENANCE_MODES.map((mode) => ({
+    action: mode.id,
+    label: game.i18n.localize(mode.labelKey),
+    default: mode.id === focused,
+    value: mode.id,
+  }));
+  if (allowBreak) {
+    buttons.push({
+      action: "break",
+      icon: "fas fa-times",
+      label: game.i18n.localize("NarutoD20.Maintenance.Break"),
+      value: "break",
+    });
+  }
 
-    const buttons = {};
-    for (const mode of MAINTENANCE_MODES) {
-      buttons[mode.id] = {
-        label: game.i18n.localize(mode.labelKey),
-        callback: () => done(mode.id),
-      };
-    }
-    if (allowBreak) {
-      buttons.break = {
-        icon: '<i class="fas fa-times"></i>',
-        label: game.i18n.localize("NarutoD20.Maintenance.Break"),
-        callback: () => done("break"),
-      };
-    }
+  const messageKey = initial
+    ? "NarutoD20.Maintenance.MessageInitial"
+    : "NarutoD20.Maintenance.Message";
 
-    const messageKey = initial
-      ? "NarutoD20.Maintenance.MessageInitial"
-      : "NarutoD20.Maintenance.Message";
-
-    new Dialog({
-      title: game.i18n.format("NarutoD20.Maintenance.Title", { name: item.name }),
-      content: `<p>${game.i18n.format(messageKey, { name: item.name })}</p>
-        <ul>
-          <li>${game.i18n.localize("NarutoD20.Maintenance.DexHint")}</li>
-          <li>${game.i18n.localize("NarutoD20.Maintenance.StrHint")}</li>
-        </ul>`,
-      buttons,
-      default: maintenanceModeById(current)?.id ?? MAINTENANCE_MODES[0].id,
-      // Closing the initial prompt cancels; closing maintenance breaks the stance.
-      close: () => done(initial ? null : allowBreak ? "break" : null),
-    }).render(true);
+  return askDialog({
+    title: game.i18n.format("NarutoD20.Maintenance.Title", { name: item.name }),
+    content: `<p>${game.i18n.format(messageKey, { name: foundry.utils.escapeHTML(item.name) })}</p>
+      <ul>
+        <li>${game.i18n.localize("NarutoD20.Maintenance.DexHint")}</li>
+        <li>${game.i18n.localize("NarutoD20.Maintenance.StrHint")}</li>
+      </ul>`,
+    buttons,
+    // Closing the initial prompt cancels; closing maintenance breaks the stance.
+    dismissed: !initial && allowBreak ? "break" : null,
   });
 }
 

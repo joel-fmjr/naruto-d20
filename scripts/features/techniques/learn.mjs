@@ -4,6 +4,7 @@ import {
   epsPath,
   learningCurrentTechniqueIdPath,
 } from "../../core/flag-paths.mjs";
+import { askDialog } from "../../ui/dialogs.mjs";
 import { rollD20Check } from "../chat/d20-check.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 import { normalizeActionIds } from "./action-ids.mjs";
@@ -208,51 +209,37 @@ export function getTechniqueLearningResolution(item, actor = null) {
 }
 
 async function promptTrainingDisciplineChoice(item, options) {
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = (value) => {
-      if (settled) return;
-      settled = true;
-      resolve(value);
-    };
+  const content = `
+    <div class="naruto-training-discipline-choice">
+      <p>${game.i18n.localize("NarutoD20.Cards.Learn.TrainingDisciplinePrompt")}</p>
+      ${options
+        .map(
+          (discipline, index) => `
+            <label class="checkbox">
+              <input type="radio" name="training-discipline" value="${discipline}" ${index === 0 ? "checked" : ""}>
+              ${localizeDiscipline(discipline)}
+            </label>
+          `,
+        )
+        .join("")}
+    </div>
+  `;
 
-    const selected = options[0] ?? "";
-    const content = `
-      <form class="naruto-training-discipline-choice">
-        <p>${game.i18n.localize("NarutoD20.Cards.Learn.TrainingDisciplinePrompt")}</p>
-        ${options
-          .map(
-            (discipline, index) => `
-              <label class="checkbox">
-                <input type="radio" name="training-discipline" value="${discipline}" ${index === 0 ? "checked" : ""}>
-                ${localizeDiscipline(discipline)}
-              </label>
-            `,
-          )
-          .join("")}
-      </form>
-    `;
-
-    new Dialog({
-      title: game.i18n.format("NarutoD20.App.ChooseLearnDiscipline", { name: item.name }),
-      content,
-      buttons: {
-        roll: {
-          label: game.i18n.localize("NarutoD20.Common.Roll"),
-          callback: (html) => {
-            const value =
-              html.find("input[name='training-discipline']:checked").val() || selected || null;
-            finish(canonicalizeDisciplineName(value));
-          },
-        },
-        cancel: {
-          label: game.i18n.localize("Cancel"),
-          callback: () => finish(null),
-        },
+  return askDialog({
+    title: game.i18n.format("NarutoD20.App.ChooseLearnDiscipline", { name: item.name }),
+    content,
+    buttons: [
+      {
+        action: "roll",
+        label: game.i18n.localize("NarutoD20.Common.Roll"),
+        default: true,
+        read: (form) =>
+          canonicalizeDisciplineName(
+            form.querySelector('input[name="training-discipline"]:checked').value,
+          ),
       },
-      default: "roll",
-      close: () => finish(null),
-    }).render(true);
+      { action: "cancel", label: game.i18n.localize("Cancel"), value: null },
+    ],
   });
 }
 

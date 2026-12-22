@@ -5,6 +5,7 @@ import { checkAndUpdateConditions } from "./conditions.mjs";
 import { buildNarutoRerollMessageData } from "../chat/rerolls.mjs";
 import { onActorSheetPart } from "../../ui/actor-sheet-parts.mjs";
 import { computeTapReservesDC } from "./tap-reserves-dc.mjs";
+import { openActorWindow } from "../../ui/dialogs.mjs";
 
 const SEAL_LABEL = { none: "no seal", half: "half-seal", hand: "hand seal" };
 /**
@@ -22,26 +23,34 @@ const SEAL_LABEL = { none: "no seal", half: "half-seal", hand: "hand seal" };
  * The chat card is produced by pf1.dice.d20Roll (skipDialog:true) so it matches
  * the system's standard d20 roll format with the per-source breakdown.
  */
-export class TapReservesDialog extends Application {
+export class TapReservesDialog extends foundry.applications.api.HandlebarsApplicationMixin(
+  foundry.applications.api.ApplicationV2,
+) {
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["pf1-v2", "naruto-tap-reserves", "standard-form"],
+    window: { title: "NarutoD20.App.TapReserves" },
+    position: { width: 380, height: "auto" },
+    form: { handler: TapReservesDialog.#onSubmit, closeOnSubmit: false },
+  };
+
+  static PARTS = {
+    form: { template: `modules/${MODULE_ID}/templates/actor/tap-reserves-dialog.hbs` },
+  };
+
+  #rolling = false;
+
   constructor(actor, options = {}) {
     super(options);
     this.actor = actor;
   }
 
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "tap-reserves-dialog",
-      classes: ["pf1", "dialog"],
-      template: `modules/${MODULE_ID}/templates/actor/tap-reserves-dialog.hbs`,
-      title: game.i18n.localize("NarutoD20.App.TapReserves"),
-      width: 380,
-      height: "auto",
-    });
+  static open(actor) {
+    return openActorWindow("naruto-tap-reserves", actor, (id) => new this(actor, { id }));
   }
 
   /** @override */
-  getData() {
+  async _prepareContext() {
     const nData = this.actor.flags?.[MODULE_ID]?.chakra ?? {};
     const reserveAvailable = nData.reserve?.value ?? 0;
 
@@ -58,53 +67,72 @@ export class TapReservesDialog extends Application {
   }
 
   /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    // The part's inputs are new elements on every render, so nothing is bound twice.
+    for (const input of this.element.querySelectorAll(
+      ".tap-amount, [name='seal-type'], .tap-swift",
+    )) {
+      input.addEventListener("input", () => this._updateDC());
+      input.addEventListener("change", () => this._updateDC());
+    }
+    this._updateDC();
+    // Every render comes from opening the window, with its fields reset.
+    this.element.querySelector(".tap-amount").focus();
+  }
 
-    // Live DC update when amount or seal type changes
-    html
-      .find(".tap-amount, [name='seal-type'], .tap-swift")
-      .on("input change", () => this._updateDC(html));
-
-    // Initialise DC display to match default values
-    this._updateDC(html);
-
-    html.find(".roll-btn").on("click", () => this._onRoll(html));
-    html.find(".cancel-btn").on("click", () => this.close());
-
-    // Allow Enter key to confirm
-    html.find(".tap-amount").on("keydown", (ev) => {
-      if (ev.key === "Enter") {
-        ev.preventDefault();
-        this._onRoll(html);
-      }
+  /** @override */
+  _attachFrameListeners() {
+    super._attachFrameListeners();
+    // Foundry's Escape keybinding is off while a field has the focus.
+    this.element.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.close();
     });
   }
 
   // ── Private helpers ──────────────────────────────────────────────────
 
-  _readValues(html) {
-    const amount = parseInt(html.find(".tap-amount").val()) || 0;
-    const seal = html.find("[name='seal-type']:checked").val() || "none";
-    const swift = html.find(".tap-swift").is(":checked");
-    const sitBonus = html.find(".situational-bonus").val()?.trim() ?? "";
-    const messageMode =
-      html.find(".message-mode").val() || game.settings.get("core", "messageMode");
-    return { amount, seal, swift, sitBonus, messageMode };
+  _readValues() {
+    const find = (selector) => this.element.querySelector(selector);
+    return {
+      amount: parseInt(find(".tap-amount").value) || 0,
+      seal: find("[name='seal-type']:checked")?.value || "none",
+      swift: find(".tap-swift").checked,
+      sitBonus: find(".situational-bonus").value.trim(),
+      messageMode: find(".message-mode").value || game.settings.get("core", "messageMode"),
+    };
   }
 
   _computeDC(amount, seal, swift = false) {
     return computeTapReservesDC(amount, seal, swift);
   }
 
-  _updateDC(html) {
-    const { amount, seal, swift } = this._readValues(html);
+  _updateDC() {
+    const { amount, seal, swift } = this._readValues();
     const dc = this._computeDC(Math.max(0, amount), seal, swift);
-    html.find(".tap-dc-value").text(dc);
+    this.element.querySelector(".tap-dc-value").textContent = dc;
   }
 
-  async _onRoll(html) {
-    const { amount, seal, swift, sitBonus, messageMode } = this._readValues(html);
+  static async #onSubmit() {
+    await this._onRoll();
+  }
+
+  /** One roll at a time, and only for someone who may change the actor. */
+  async _onRoll() {
+    if (this.#rolling || !this.actor.isOwner) return;
+    this.#rolling = true;
+    try {
+      await this.#tap();
+    } finally {
+      this.#rolling = false;
+    }
+  }
+
+  async #tap() {
+    const { amount, seal, swift, sitBonus, messageMode } = this._readValues();
 
     // ── Validation ─────────────────────────────────────────────────
     const reserveAvailable = this.actor.flags?.[MODULE_ID]?.chakra?.reserve?.value ?? 0;
@@ -188,7 +216,7 @@ export function registerTapReservesListener() {
   onActorSheetPart("chakra", (app, $part) => {
     $part.find(".tap-reserve-roll").on("click", (ev) => {
       ev.preventDefault();
-      new TapReservesDialog(app.actor).render(true);
+      TapReservesDialog.open(app.actor);
     });
   });
 }

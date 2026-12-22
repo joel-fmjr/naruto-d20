@@ -6,6 +6,7 @@ import {
   calculateChakraSpend,
   canPayChakra,
 } from "../chakra/spend.mjs";
+import { askDialog } from "../../ui/dialogs.mjs";
 import { skipRollDialog } from "../chat/d20-check.mjs";
 import { applyChatVisibility, chatVisibilityFrom } from "../chat/visibility.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
@@ -334,87 +335,73 @@ async function resolveEmpowerChoice(item, actor, baseCost) {
 }
 
 function promptRankMasteryFreeUse(actor, item, cost) {
-  return new Promise((resolve) => {
-    let resolved = false;
-    const done = (value) => {
-      if (resolved) return;
-      resolved = true;
-      resolve(value);
-    };
-
-    new Dialog({
-      title: game.i18n.format("NarutoD20.RankMasteryFreeUse.Title", { name: item.name }),
-      content: `<p>${game.i18n.format("NarutoD20.RankMasteryFreeUse.ActivationMessage", {
-        actor: actor.name,
-        name: item.name,
-        cost,
-      })}</p>`,
-      buttons: {
-        free: {
-          icon: '<i class="fas fa-certificate"></i>',
-          label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.UseFree"),
-          callback: () => done("free"),
-        },
-        pay: {
-          icon: '<i class="fas fa-fire"></i>',
-          label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.PayChakra"),
-          callback: () => done("pay"),
-        },
-        cancel: {
-          icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("NarutoD20.Common.Cancel"),
-          callback: () => done("cancel"),
-        },
+  const { escapeHTML } = foundry.utils;
+  return askDialog({
+    title: game.i18n.format("NarutoD20.RankMasteryFreeUse.Title", { name: item.name }),
+    content: `<p>${game.i18n.format("NarutoD20.RankMasteryFreeUse.ActivationMessage", {
+      actor: escapeHTML(actor.name),
+      name: escapeHTML(item.name),
+      cost,
+    })}</p>`,
+    buttons: [
+      {
+        action: "free",
+        icon: "fas fa-certificate",
+        label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.UseFree"),
+        default: true,
+        value: "free",
       },
-      default: "free",
-      close: () => done("cancel"),
-    }).render(true);
+      {
+        action: "pay",
+        icon: "fas fa-fire",
+        label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.PayChakra"),
+        value: "pay",
+      },
+      {
+        action: "cancel",
+        icon: "fas fa-times",
+        label: game.i18n.localize("NarutoD20.Common.Cancel"),
+        value: "cancel",
+      },
+    ],
+    dismissed: "cancel",
   });
 }
 
 function promptEmpowerSteps(item, config, maxSteps) {
-  return new Promise((resolve) => {
-    let resolved = false;
-    const done = (value) => {
-      if (resolved) return;
-      resolved = true;
-      resolve(value);
-    };
+  const { escapeHTML } = foundry.utils;
+  const content = `
+    <p>${game.i18n.format("NarutoD20.Empower.Prompt", {
+      name: escapeHTML(item.name),
+      cost: config.costPerStep,
+      formula: escapeHTML(config.formulaPerStep),
+    })}</p>
+    <div class="form-group">
+      <label>${game.i18n.localize("NarutoD20.Empower.Steps")}</label>
+      <input type="number" name="steps" value="0" min="0" max="${maxSteps}" step="1">
+    </div>`;
 
-    const content = `
-      <form>
-        <p>${game.i18n.format("NarutoD20.Empower.Prompt", {
-          name: item.name,
-          cost: config.costPerStep,
-          formula: config.formulaPerStep,
-        })}</p>
-        <div class="form-group">
-          <label>${game.i18n.localize("NarutoD20.Empower.Steps")}</label>
-          <input type="number" name="steps" value="0" min="0" max="${maxSteps}" step="1">
-        </div>
-      </form>`;
-
-    new Dialog({
-      title: game.i18n.format("NarutoD20.Empower.Title", { name: item.name }),
-      content,
-      buttons: {
-        roll: {
-          icon: '<i class="fas fa-bolt"></i>',
-          label: game.i18n.localize("NarutoD20.Common.Roll"),
-          callback: (html) => {
-            const raw = Number(html.find("input[name='steps']").val());
-            done(Math.max(0, Math.min(maxSteps, Math.floor(raw) || 0)));
-          },
-        },
-        cancel: {
-          icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("NarutoD20.Common.Cancel"),
-          callback: () => done(null),
+  return askDialog({
+    title: game.i18n.format("NarutoD20.Empower.Title", { name: item.name }),
+    content,
+    buttons: [
+      {
+        action: "roll",
+        icon: "fas fa-bolt",
+        label: game.i18n.localize("NarutoD20.Common.Roll"),
+        default: true,
+        read: (form) => {
+          const raw = Number(form.querySelector('input[name="steps"]').value);
+          return Math.max(0, Math.min(maxSteps, Math.floor(raw) || 0));
         },
       },
-      default: "roll",
-      close: () => done(null),
-    }).render(true);
+      {
+        action: "cancel",
+        icon: "fas fa-times",
+        label: game.i18n.localize("NarutoD20.Common.Cancel"),
+        value: null,
+      },
+    ],
   });
 }
 

@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
-globalThis.Application ??= class {
-  async close() {}
-};
+import { answerDialogs, escapeHTML } from "./support/fake-applications.mjs";
+
 Math.clamp ??= (value, min, max) => Math.min(Math.max(value, min), max);
 
 const { TapReservesDialog } = await import("../scripts/features/chakra/tap-reserves.mjs");
@@ -192,6 +191,34 @@ describe("PF1e 12 rolls", () => {
     await rollDispelCheck(makeActor(), { name: "Kai", system: { automation: {} } });
     assert.equal(prompts.length, 1);
     assert.equal(rolls.length, 1);
+  });
+
+  describe("choosing the discipline of a Training technique", () => {
+    const training = () => {
+      const made = makeTechnique({ learned: false });
+      made.item.system.discipline = "Training";
+      made.item.system.subtype = "Ninjutsu or Taijutsu";
+      globalThis.foundry.utils.escapeHTML = escapeHTML;
+      return made;
+    };
+
+    it("rolls and saves nothing when cancelled or dismissed", async () => {
+      for (const choice of [{ press: "cancel" }, null]) {
+        const { actor, item } = training();
+        answerDialogs(choice);
+        assert.equal(await attemptLearnTechnique(item), undefined);
+        assert.deepEqual(item.updates, []);
+        assert.deepEqual(actor.updates, []);
+        assert.deepEqual(rolls, []);
+      }
+    });
+
+    it("saves the discipline picked", async () => {
+      const { item } = training();
+      answerDialogs({ press: "roll", fields: { "training-discipline": "Taijutsu" } });
+      await attemptLearnTechnique(item);
+      assert.deepEqual(item.updates[0], { "system.learning.selectedDiscipline": "Taijutsu" });
+    });
   });
 
   describe("tapping reserves", () => {

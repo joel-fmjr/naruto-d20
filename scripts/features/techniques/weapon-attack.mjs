@@ -1,3 +1,4 @@
+import { askDialog } from "../../ui/dialogs.mjs";
 import { getTechniqueCasterLevel } from "./rolldata.mjs";
 import { setTechniqueSaveDCContext } from "./save-dc.mjs";
 import { getActiveElements } from "../automation/maintenance/element-damage.mjs";
@@ -600,35 +601,21 @@ async function selectTechniqueWeaponAttack(actor, technique, config) {
     return null;
   }
 
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = (value) => {
-      if (settled) return;
-      settled = true;
-      resolve(value);
-    };
-
-    const content = renderWeaponAttackSelectorContent(choices);
-    const dialog = new Dialog({
-      title: game.i18n.format("NarutoD20.App.ChooseAttack", { name: technique.name }),
-      content,
-      buttons: {
-        roll: {
-          label: game.i18n.localize("NarutoD20.Common.Roll"),
-          callback: (html) => {
-            const index = Number(html.find("input[name='weapon-attack-choice']:checked").val());
-            finish(Number.isInteger(index) ? choices[index] : null);
-          },
-        },
-        cancel: {
-          label: game.i18n.localize("Cancel"),
-          callback: () => finish(null),
+  return askDialog({
+    title: game.i18n.format("NarutoD20.App.ChooseAttack", { name: technique.name }),
+    content: renderWeaponAttackSelectorContent(choices),
+    buttons: [
+      {
+        action: "roll",
+        label: game.i18n.localize("NarutoD20.Common.Roll"),
+        default: true,
+        read: (form) => {
+          const checked = form.querySelector('input[name="weapon-attack-choice"]:checked');
+          return choices[Number(checked.value)] ?? null;
         },
       },
-      default: "roll",
-      close: () => finish(null),
-    });
-    dialog.render(true);
+      { action: "cancel", label: game.i18n.localize("Cancel"), value: null },
+    ],
   });
 }
 
@@ -704,7 +691,7 @@ function renderWeaponAttackSelectorContent(choices) {
     })
     .join("");
 
-  return `<form><div class="form-group stacked">${rows}</div></form>`;
+  return `<div class="form-group stacked">${rows}</div>`;
 }
 
 function escapeHTML(value) {

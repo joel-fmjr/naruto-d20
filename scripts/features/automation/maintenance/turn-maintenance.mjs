@@ -8,6 +8,7 @@ import {
   maintenanceRoundsRemaining,
   shouldChargeUpkeep,
 } from "./buffs.mjs";
+import { askDialog } from "../../../ui/dialogs.mjs";
 import { applyModeBuff, applyUpkeepBuff, promptModeChoice } from "../buffs/application.mjs";
 import { availableChakra, canPayChakra, payChakra } from "../../chakra/spend.mjs";
 import {
@@ -419,52 +420,48 @@ function promptChakraUpkeep(
   interval,
   { canUseFree = false, freeRounds = 5 } = {},
 ) {
-  return new Promise((resolve) => {
-    let done = false;
-    const finish = (value) => {
-      if (done) return;
-      done = true;
-      resolve(value);
-    };
-    const buttons = {};
-    if (canUseFree) {
-      buttons.free = {
-        icon: '<i class="fas fa-certificate"></i>',
-        label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.UseFree"),
-        callback: () => finish("free"),
-      };
-    }
-    buttons.maintain = {
-      icon: '<i class="fas fa-fire"></i>',
+  const { escapeHTML } = foundry.utils;
+  const buttons = [
+    {
+      action: "maintain",
+      icon: "fas fa-fire",
       label: game.i18n.localize("NarutoD20.RankBuffMaintenance.Maintain"),
-      callback: () => finish("maintain"),
-    };
-    buttons.deactivate = {
-      icon: '<i class="fas fa-times"></i>',
+      default: !canUseFree,
+      value: "maintain",
+    },
+    {
+      action: "deactivate",
+      icon: "fas fa-times",
       label: game.i18n.localize("NarutoD20.RankBuffMaintenance.Deactivate"),
-      callback: () => finish("deactivate"),
-    };
+      value: "deactivate",
+    },
+  ];
+  if (canUseFree) {
+    buttons.unshift({
+      action: "free",
+      icon: "fas fa-certificate",
+      label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.UseFree"),
+      default: true,
+      value: "free",
+    });
+  }
 
-    new Dialog({
-      title: game.i18n.format("NarutoD20.RankBuffMaintenance.Title", {
-        name: technique.name,
-      }),
-      content: `<p>${game.i18n.format("NarutoD20.RankBuffMaintenance.Message", {
-        actor: actor.name,
-        name: technique.name,
-        cost,
-        interval,
-      })}</p>${
-        canUseFree
-          ? `<p>${game.i18n.format("NarutoD20.RankMasteryFreeUse.MaintenanceMessage", {
-              rounds: freeRounds,
-            })}</p>`
-          : ""
-      }`,
-      buttons,
-      default: canUseFree ? "free" : "maintain",
-      close: () => finish("deactivate"),
-    }).render(true);
+  return askDialog({
+    title: game.i18n.format("NarutoD20.RankBuffMaintenance.Title", { name: technique.name }),
+    content: `<p>${game.i18n.format("NarutoD20.RankBuffMaintenance.Message", {
+      actor: escapeHTML(actor.name),
+      name: escapeHTML(technique.name),
+      cost,
+      interval,
+    })}</p>${
+      canUseFree
+        ? `<p>${game.i18n.format("NarutoD20.RankMasteryFreeUse.MaintenanceMessage", {
+            rounds: freeRounds,
+          })}</p>`
+        : ""
+    }`,
+    buttons,
+    dismissed: "deactivate",
   });
 }
 
@@ -533,35 +530,29 @@ async function applyTurnBenefits(actor, technique, facets) {
 }
 
 function promptHpUpkeep(technique, formula) {
-  return new Promise((resolve) => {
-    let done = false;
-    const finish = (v) => {
-      if (!done) {
-        done = true;
-        resolve(v);
-      }
-    };
-    new Dialog({
-      title: game.i18n.format("NarutoD20.Maintenance.UpkeepTitle", { name: technique.name }),
-      content: `<p>${game.i18n.format("NarutoD20.Maintenance.UpkeepMessage", {
-        name: technique.name,
-        formula,
-      })}</p>`,
-      buttons: {
-        pay: {
-          icon: '<i class="fas fa-heart-broken"></i>',
-          label: game.i18n.format("NarutoD20.Maintenance.PayHp", { formula }),
-          callback: () => finish("pay"),
-        },
-        break: {
-          icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("NarutoD20.Maintenance.Break"),
-          callback: () => finish("break"),
-        },
+  const { escapeHTML } = foundry.utils;
+  return askDialog({
+    title: game.i18n.format("NarutoD20.Maintenance.UpkeepTitle", { name: technique.name }),
+    content: `<p>${game.i18n.format("NarutoD20.Maintenance.UpkeepMessage", {
+      name: escapeHTML(technique.name),
+      formula: escapeHTML(formula),
+    })}</p>`,
+    buttons: [
+      {
+        action: "pay",
+        icon: "fas fa-heart-broken",
+        label: game.i18n.format("NarutoD20.Maintenance.PayHp", { formula }),
+        default: true,
+        value: "pay",
       },
-      default: "pay",
-      close: () => finish("break"),
-    }).render(true);
+      {
+        action: "break",
+        icon: "fas fa-times",
+        label: game.i18n.localize("NarutoD20.Maintenance.Break"),
+        value: "break",
+      },
+    ],
+    dismissed: "break",
   });
 }
 

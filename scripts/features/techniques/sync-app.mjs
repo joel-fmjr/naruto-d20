@@ -1,5 +1,6 @@
 import { MODULE_ID } from "../../core/constants.mjs";
 import { analyzeActor, syncSelected, STATUS } from "./sync.mjs";
+import { openActorWindow } from "../../ui/dialogs.mjs";
 
 /** Per-status display metadata. `sync: true` means the row gets a (checked) checkbox. */
 const STATUS_META = {
@@ -29,29 +30,36 @@ const STATUS_ORDER = { [STATUS.OUT_OF_DATE]: 0, [STATUS.ORPHAN]: 1, [STATUS.UP_T
  * Technique Synckit — per-actor window that lists each embedded technique with a
  * status badge (out of date / up to date / not in compendium) and re-syncs the
  * selected out-of-date ones from the `naruto-d20.techniques` compendium.
- *
- * Application (V1) to match pf1 v11.11's own app chrome (see CLAUDE.md).
  */
-export class TechniqueSynckitApp extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "naruto-technique-synckit",
+export class TechniqueSynckitApp extends foundry.applications.api.HandlebarsApplicationMixin(
+  foundry.applications.api.ApplicationV2,
+) {
+  static DEFAULT_OPTIONS = {
+    classes: ["pf1-v2", "naruto-technique-synckit"],
+    window: { icon: "fa-solid fa-kit-medical", resizable: true },
+    position: { width: 560, height: "auto" },
+    actions: {
+      selectOutdated: TechniqueSynckitApp.#onSelectOutdated,
+      sync: TechniqueSynckitApp.#onSync,
+    },
+  };
+
+  static PARTS = {
+    list: {
       template: `modules/${MODULE_ID}/templates/actor/technique-synckit.hbs`,
-      classes: ["pf1", "app", "naruto-technique-synckit"],
-      width: 560,
-      height: "auto",
-      resizable: true,
-    });
-  }
+      scrollable: [".synckit-list"],
+    },
+  };
 
-  constructor(options = {}) {
+  #syncing = false;
+
+  constructor({ actor, ...options }) {
     super(options);
-    this.actor = options.actor;
+    this.actor = actor;
   }
 
-  /** Unique per actor so two sheets don't share/steal one window. */
-  get id() {
-    return `naruto-technique-synckit-${this.actor?.id}`;
+  static open(actor) {
+    return openActorWindow("naruto-technique-synckit", actor, (id) => new this({ actor, id }));
   }
 
   get title() {
@@ -59,7 +67,8 @@ export class TechniqueSynckitApp extends Application {
     return this.actor?.name ? `${base} — ${this.actor.name}` : base;
   }
 
-  async getData() {
+  /** @override */
+  async _prepareContext() {
     const rows = await analyzeActor(this.actor);
 
     const decorated = rows
@@ -91,30 +100,28 @@ export class TechniqueSynckitApp extends Application {
     };
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    const root = html[0];
+  static #onSelectOutdated() {
+    for (const box of this.element.querySelectorAll("input.synckit-pick")) box.checked = true;
+  }
 
-    root.querySelector('[data-action="select-outdated"]')?.addEventListener("click", () => {
-      root.querySelectorAll("input.synckit-pick").forEach((cb) => {
-        cb.checked = true;
-      });
-    });
-
-    root.querySelector('[data-action="sync"]')?.addEventListener("click", async (ev) => {
-      ev.preventDefault();
-      const ids = [...root.querySelectorAll("input.synckit-pick:checked")].map(
-        (cb) => cb.dataset.itemId,
-      );
-      if (!ids.length) {
-        ui.notifications.warn(game.i18n.localize("NarutoD20.Synckit.NothingSelected"));
-        return;
-      }
-      ev.currentTarget.disabled = true;
+  static async #onSync(_event, target) {
+    if (this.#syncing || !this.actor.isOwner) return;
+    const ids = [...this.element.querySelectorAll("input.synckit-pick:checked")].map(
+      (box) => box.dataset.itemId,
+    );
+    if (!ids.length) {
+      ui.notifications.warn(game.i18n.localize("NarutoD20.Synckit.NothingSelected"));
+      return;
+    }
+    this.#syncing = true;
+    target.disabled = true;
+    try {
       const count = await syncSelected(this.actor, ids);
       ui.notifications.info(game.i18n.format("NarutoD20.Synckit.Synced", { count }));
-      this.render(true);
-      this.actor?.sheet?.render(false);
-    });
+    } finally {
+      this.#syncing = false;
+      await this.render();
+    }
+    this.actor?.sheet?.render();
   }
 }

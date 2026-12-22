@@ -4,6 +4,7 @@ import {
   findMaintenanceBuffForTechnique,
   getMaintenanceBuffFlag,
 } from "./buffs.mjs";
+import { askDialog } from "../../../ui/dialogs.mjs";
 
 /**
  * Maintenance techniques with element selection let the caster pick the damage
@@ -36,51 +37,40 @@ export function getActiveElements(actor, item) {
 }
 
 export function promptElements(item, count = 1) {
-  return new Promise((resolve) => {
-    let resolved = false;
-    const done = (value) => {
-      if (resolved) return;
-      resolved = true;
-      resolve(value);
-    };
+  const optionRows = ELEMENTS.map(
+    (e) => `<option value="${e.id}">${game.i18n.localize(e.labelKey)}</option>`,
+  ).join("");
+  const selects = Array.from(
+    { length: count },
+    (_, i) =>
+      `<div class="form-group">
+        <label>${game.i18n.format("NarutoD20.MaintenanceElement.SlotLabel", { n: i + 1 })}</label>
+        <select name="maintenance-element-${i}">${optionRows}</select>
+      </div>`,
+  ).join("");
 
-    const optionRows = ELEMENTS.map(
-      (e) => `<option value="${e.id}">${game.i18n.localize(e.labelKey)}</option>`,
-    ).join("");
-    const selects = Array.from(
-      { length: count },
-      (_, i) =>
-        `<div class="form-group">
-          <label>${game.i18n.format("NarutoD20.MaintenanceElement.SlotLabel", { n: i + 1 })}</label>
-          <select name="maintenance-element-${i}">${optionRows}</select>
-        </div>`,
-    ).join("");
-
-    new Dialog({
-      title: game.i18n.format("NarutoD20.MaintenanceElement.Title", { name: item.name }),
-      content: `<p>${game.i18n.localize("NarutoD20.MaintenanceElement.Prompt")}</p>${selects}`,
-      buttons: {
-        confirm: {
-          icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("NarutoD20.Common.Confirm"),
-          callback: (html) => {
-            const root = html[0] ?? html;
-            const elements = Array.from({ length: count }, (_, i) => {
-              const val = root.querySelector(`select[name="maintenance-element-${i}"]`)?.value;
-              return ELEMENT_IDS.includes(val) ? val : ELEMENT_IDS[0];
-            });
-            done(elements);
-          },
-        },
-        cancel: {
-          icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("NarutoD20.Common.Cancel"),
-          callback: () => done(null),
-        },
+  return askDialog({
+    title: game.i18n.format("NarutoD20.MaintenanceElement.Title", { name: item.name }),
+    content: `<p>${game.i18n.localize("NarutoD20.MaintenanceElement.Prompt")}</p>${selects}`,
+    buttons: [
+      {
+        action: "confirm",
+        icon: "fas fa-check",
+        label: game.i18n.localize("NarutoD20.Common.Confirm"),
+        default: true,
+        read: (form) =>
+          Array.from({ length: count }, (_, i) => {
+            const val = form.querySelector(`select[name="maintenance-element-${i}"]`)?.value;
+            return ELEMENT_IDS.includes(val) ? val : ELEMENT_IDS[0];
+          }),
       },
-      default: "confirm",
-      close: () => done(null),
-    }).render(true);
+      {
+        action: "cancel",
+        icon: "fas fa-times",
+        label: game.i18n.localize("NarutoD20.Common.Cancel"),
+        value: null,
+      },
+    ],
   });
 }
 
