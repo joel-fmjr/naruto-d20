@@ -697,7 +697,11 @@
       "UpkeepMessage": "{name} está ativo. Pague {formula} PV para manter, ou encerre.",
       "PayHp": "Pagar {formula} de PV",
       "HpCostFlavor": "Manutenção: {amount} PV perdidos.",
-      "UpkeepEnded": "{name} termina — o custo de manutenção te deixaria abaixo de 1 PV."
+      "ChakraDamageFlavor": "{name}: {amount} de dano de Chakra (reserva ativa {before}→{after})",
+      "ChakraDamageOverflow": " — e {hp} PV perdidos (excedente)",
+      "FastHealingFlavor": "{name}: Cura Acelerada {amount} (+{hp} PV)",
+      "UpkeepEnded": "{name} termina — o custo de manutenção te deixaria abaixo de 1 PV.",
+      "UpkeepExpired": "A duração de {name} acabou."
     },
     "MaintenanceElement": {
       "Title": "{name} — escolha o elemento",

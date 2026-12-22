@@ -8,6 +8,7 @@ import {
   STANCE_SOURCE_TECHNIQUE_ID_FLAG,
   STANCE_SOURCE_TECHNIQUE_ID_FLAG_PATH,
   allowsStanceStacking,
+  deleteBuff,
   findConflictingStanceBuffs,
   findMaintenanceBuffForTechnique,
   isStanceTechnique,
@@ -140,7 +141,7 @@ export async function applyModeBuff(item, actor, modeId = null, interval = 1) {
 
   // The old mode and any other stance leave only once the new buff is on.
   if (previous && previous.flags?.[SOURCE_FLAG]?.sourceId !== buffDoc.uuid) {
-    await removeMaintenanceBuff(actor, previous.id);
+    await deleteBuff(actor, previous.id);
   }
   await removeConflictingExclusiveStances(actor, item);
 }
@@ -216,17 +217,6 @@ async function removeConflictingExclusiveStances(actor, technique) {
     .filter(Boolean);
   if (!ids.length) return;
   await actor.deleteEmbeddedDocuments("Item", ids);
-}
-
-async function removeMaintenanceBuff(actor, itemId) {
-  if (!actor.items.has(itemId)) return;
-  try {
-    await actor.deleteEmbeddedDocuments("Item", [itemId]);
-  } catch (err) {
-    if (actor.items.has(itemId)) {
-      console.error(`naruto-d20 | failed to delete maintenance buff "${itemId}":`, err);
-    }
-  }
 }
 
 /**
