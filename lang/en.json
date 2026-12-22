@@ -44,7 +44,24 @@
       "Max": "Max",
       "Total": "Total",
       "Cancel": "Cancel",
-      "Confirm": "Confirm"
+      "Confirm": "Confirm",
+      "ActionPlural": "Actions",
+      "Charge": "Charge",
+      "ChargePlural": "Charges",
+      "DeleteAction": "Delete Action",
+      "DeleteItem": "Delete Item",
+      "DuplicateAction": "Duplicate Action",
+      "EditAction": "Edit Action",
+      "EditItem": "Edit Item",
+      "Instructions": "Instructions",
+      "Links": "Links",
+      "Roll": "Roll",
+      "ScriptCalls": {
+        "Create": "Create embedded script call",
+        "Name": "Script Calls"
+      },
+      "Tags": "Tags",
+      "Use": "Use"
     },
     "ChakraNature": {
       "None": "None",

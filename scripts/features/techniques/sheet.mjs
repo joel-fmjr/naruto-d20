@@ -464,7 +464,7 @@ export function createTechniqueItemSheet() {
       event.stopPropagation();
       const newId = foundry.utils.randomID(8);
       const actions = foundry.utils.deepClone(this.item.system.actions ?? []);
-      actions.push({ _id: newId, name: game.i18n.localize("PF1.Use") });
+      actions.push({ _id: newId, name: game.i18n.localize("NarutoD20.Common.Use") });
       await this.item.update({ "system.actions": actions });
       this.item.actions?.get(newId)?.sheet?.render(true);
     }
@@ -594,7 +594,7 @@ export function createTechniqueItemSheet() {
         <div class="damage-type-visual empty" data-name="${prefix}.${index}.types">
           <span>${game.i18n.localize("PF1.Undefined")}</span>
         </div>
-        <a class="damage-control delete-damage weapon-attack-damage-delete" data-tooltip="${game.i18n.localize("PF1.DeleteItem")}">
+        <a class="damage-control delete-damage weapon-attack-damage-delete" data-tooltip="${game.i18n.localize("NarutoD20.Common.DeleteItem")}">
           <i class="fa-solid fa-trash" inert></i>
         </a>
       `;

@@ -21,6 +21,7 @@ export function registerInitHook() {
       `modules/${MODULE_ID}/templates/actor/chakra-tab.hbs`,
       `modules/${MODULE_ID}/templates/actor/summary-stats.hbs`,
       `modules/${MODULE_ID}/templates/actor/tap-reserves-dialog.hbs`,
+      `modules/${MODULE_ID}/templates/actor/tooltip.hbs`,
       `modules/${MODULE_ID}/templates/item/technique-sheet.hbs`,
       `modules/${MODULE_ID}/templates/item/technique-header.hbs`,
       `modules/${MODULE_ID}/templates/item/rank-grant-config.hbs`,

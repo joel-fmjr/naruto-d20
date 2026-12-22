@@ -242,7 +242,7 @@
   <nav class="sheet-navigation tabs" data-group="primary">
     <a class="item active" data-tab="description" data-group="primary">{{localize "PF1.Description"}}</a>
     <a class="item"        data-tab="details"     data-group="primary">{{localize "PF1.Details"}}</a>
-    <a class="item"        data-tab="links"       data-group="primary">{{localize "PF1.Links"}}</a>
+    <a class="item"        data-tab="links"       data-group="primary">{{localize "NarutoD20.Common.Links"}}</a>
     <a class="item"        data-tab="advanced"    data-group="primary">{{localize "PF1.Advanced"}}</a>
     <a class="item"        data-tab="automation"  data-group="primary">{{localize "NarutoD20.Automation.Tab"}}</a>
   </nav>
@@ -261,7 +261,7 @@
       </div>
 
       <fieldset class="instructions{{#unless system.description.instructions}} placeholder{{/unless}}">
-        <legend><i class="icon fa-solid fa-circle-info fa-fw"></i> {{localize "PF1.Instructions"}}</legend>
+        <legend><i class="icon fa-solid fa-circle-info fa-fw"></i> {{localize "NarutoD20.Common.Instructions"}}</legend>
         <div class="instruction-content">
           {{editor instructionsHTML target="system.description.instructions" button=editable engine="prosemirror" editable=editable}}
         </div>
@@ -276,10 +276,10 @@
         <ol class="item-list action-parts">
           <li class="item-list-header flexrow">
             <div class="item-name">
-              <h3>{{localize "PF1.ActionPlural"}} <span class="perform-hint">{{performHint}}</span></h3>
+              <h3>{{localize "NarutoD20.Common.ActionPlural"}} <span class="perform-hint">{{performHint}}</span></h3>
             </div>
             <div class="item-detail item-uses">
-              <i class="icon-pf icon-battery-pack" data-tooltip="PF1.ChargePlural"></i>
+              <i class="icon-pf icon-battery-pack" data-tooltip="NarutoD20.Common.ChargePlural"></i>
             </div>
             <div class="action-controls item-controls">
               <a class="action-control add-action" data-tooltip="PF1.Add">
@@ -302,9 +302,9 @@
               <div class="item-detail item-uses flexrow"></div>
               <div class="action-controls item-controls">
                 <a class="use-action{{#unless @root.canUse}} disabled{{/unless}}" data-tooltip="Use"><i class="fa-solid fa-dice-d20" inert></i></a>
-                <a class="edit-action"      data-tooltip="PF1.EditAction">     <i class="fa-solid fa-edit"  inert></i></a>
-                <a class="duplicate-action" data-tooltip="PF1.DuplicateAction"><i class="fa-solid fa-copy"  inert></i></a>
-                <a class="delete-action"    data-tooltip="PF1.DeleteAction">   <i class="fa-solid fa-trash" inert></i></a>
+                <a class="edit-action"      data-tooltip="NarutoD20.Common.EditAction">     <i class="fa-solid fa-edit"  inert></i></a>
+                <a class="duplicate-action" data-tooltip="NarutoD20.Common.DuplicateAction"><i class="fa-solid fa-copy"  inert></i></a>
+                <a class="delete-action"    data-tooltip="NarutoD20.Common.DeleteAction">   <i class="fa-solid fa-trash" inert></i></a>
               </div>
             </li>
             {{/each}}
@@ -432,7 +432,7 @@
               <td class="controls">
                 {{#if @root.owner}}
                 <a class="link-control delete-link" data-uuid="{{uuid}}" data-index="{{@index}}" data-type="{{../id}}"
-                   data-tooltip="PF1.DeleteItem">
+                   data-tooltip="NarutoD20.Common.DeleteItem">
                   <i class="fa-solid fa-trash" inert></i>
                 </a>
                 {{/if}}
@@ -525,7 +525,7 @@
         {{!-- Script Calls --}}
         {{#if scriptCalls}}
         <div class="script-calls">
-          <h3 class="form-header">{{localize "PF1.ScriptCalls.Name"}}</h3>
+          <h3 class="form-header">{{localize "NarutoD20.Common.ScriptCalls.Name"}}</h3>
 
           {{#each scriptCalls}}
           <ol class="item-list" {{#each dataset as |value|}}data-{{@key}}="{{value}}"{{/each}}>
@@ -545,7 +545,7 @@
 
               <div class="item-controls">
                 {{#if @root.owner}}
-                <a class="item-control item-create" data-tooltip="PF1.ScriptCalls.Create">
+                <a class="item-control item-create" data-tooltip="NarutoD20.Common.ScriptCalls.Create">
                   <i class="fa-solid fa-plus" inert></i>
                 </a>
                 {{/if}}
@@ -576,9 +576,9 @@
                 {{/if}}
 
                 <div class="item-controls">
-                  <a class="item-control item-edit" data-tooltip="PF1.EditItem"><i class="fa-solid fa-edit" inert></i></a>
+                  <a class="item-control item-edit" data-tooltip="NarutoD20.Common.EditItem"><i class="fa-solid fa-edit" inert></i></a>
                   {{#if @root.owner}}
-                  <a class="item-control item-delete" data-tooltip="PF1.DeleteItem"><i class="fa-solid fa-trash" inert></i></a>
+                  <a class="item-control item-delete" data-tooltip="NarutoD20.Common.DeleteItem"><i class="fa-solid fa-trash" inert></i></a>
                   {{/if}}
                 </div>
               </li>
@@ -590,7 +590,7 @@
         {{/if}}
 
         {{!-- Tags --}}
-        <h3 class="form-header">{{localize "PF1.Tags"}}</h3>
+        <h3 class="form-header">{{localize "NarutoD20.Common.Tags"}}</h3>
         <div class="form-group">
           <div class="tag-list flexrow">
             {{#each tagList}}
@@ -702,7 +702,7 @@
                        name="system.weaponAttack.damageParts.{{i}}.types"
                        value="{{part.typesText}}">
                 {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=part.damage name=(concat "system.weaponAttack.damageParts." i ".types")}}
-                <a class="damage-control delete-damage weapon-attack-damage-delete" data-tooltip="{{localize 'PF1.DeleteItem'}}">
+                <a class="damage-control delete-damage weapon-attack-damage-delete" data-tooltip="{{localize 'NarutoD20.Common.DeleteItem'}}">
                   <i class="fa-solid fa-trash" inert></i>
                 </a>
               </li>
@@ -733,7 +733,7 @@
                        name="system.weaponAttack.nonCritDamageParts.{{i}}.types"
                        value="{{part.typesText}}">
                 {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=part.damage name=(concat "system.weaponAttack.nonCritDamageParts." i ".types")}}
-                <a class="damage-control delete-damage weapon-attack-damage-delete" data-tooltip="{{localize 'PF1.DeleteItem'}}">
+                <a class="damage-control delete-damage weapon-attack-damage-delete" data-tooltip="{{localize 'NarutoD20.Common.DeleteItem'}}">
                   <i class="fa-solid fa-trash" inert></i>
                 </a>
               </li>

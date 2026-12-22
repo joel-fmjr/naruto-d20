@@ -53,7 +53,7 @@ function _isChargeActionUse(actionUse) {
 
 function _createChargePenaltyBuffData(duration) {
   return {
-    name: game.i18n.localize("PF1.Charge"),
+    name: game.i18n.localize("NarutoD20.Common.Charge"),
     type: "buff",
     img: "systems/pf1/icons/actions/gladius.svg",
     flags: {
@@ -74,7 +74,7 @@ function _createChargePenaltyBuffData(duration) {
           priority: 0,
           target: "ac",
           formula: "-2",
-          flavor: game.i18n.localize("PF1.Charge"),
+          flavor: game.i18n.localize("NarutoD20.Common.Charge"),
         },
       ],
       subType: "temp",

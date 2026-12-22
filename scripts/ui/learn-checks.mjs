@@ -1,3 +1,4 @@
+import { MODULE_ID } from "../core/constants.mjs";
 import {
   buildLearnCheckBreakdown,
   buildChakraPoolBreakdown,
@@ -5,6 +6,8 @@ import {
 } from "../features/chakra/bonus-sources.mjs";
 import { rollD20Check } from "../features/chat/d20-check.mjs";
 import { buildNarutoRerollMessageData } from "../features/chat/rerolls.mjs";
+
+const TOOLTIP_TEMPLATE = `modules/${MODULE_ID}/templates/actor/tooltip.hbs`;
 
 const LEARN_LABELS = {
   ckc: "NarutoD20.Skills.ckc",
@@ -45,62 +48,48 @@ export function registerLearnCheckListeners() {
         });
       });
 
-    $html
-      .find("[data-naruto-tooltip^='learn.']")
-      .on("pointerenter", async function () {
-        const key = this.dataset.narutoTooltip.split(".")[1];
-        const breakdown = buildLearnCheckBreakdown(app.actor, key);
-        if (!breakdown) return;
+    bindBreakdownTooltip($html.find("[data-naruto-tooltip^='learn.']"), (element) => {
+      const key = element.dataset.narutoTooltip.split(".")[1];
+      const breakdown = buildLearnCheckBreakdown(app.actor, key);
+      return breakdown && { header: LEARN_LABELS[key] ?? key, sources: breakdown.sources };
+    });
 
-        const content = await foundry.applications.handlebars.renderTemplate(
-          "systems/pf1/templates/extended-tooltip.hbs",
-          {
-            header: game.i18n.localize(LEARN_LABELS[key] ?? key),
-            sources: [{ untyped: true, sources: breakdown.sources }],
-          },
-        );
-        game.tooltip.activate(this, { html: content, cssClass: "pf1 extended" });
-      })
-      .on("pointerleave", function () {
-        game.tooltip.deactivate();
+    for (const [selector, header, buildBreakdown] of [
+      [
+        "[data-naruto-tooltip='chakra.pool.max']",
+        "NarutoD20.BuffTargets.ChakraPool",
+        buildChakraPoolBreakdown,
+      ],
+      [
+        "[data-naruto-tooltip='chakra.reserve.max']",
+        "NarutoD20.BuffTargets.ChakraReserve",
+        buildChakraReserveBreakdown,
+      ],
+    ]) {
+      bindBreakdownTooltip($html.find(selector), () => {
+        const breakdown = buildBreakdown(app.actor);
+        return breakdown && { header, sources: breakdown.sources };
       });
-
-    // ── Chakra Pool Max tooltip ───────────────────────────────────────
-    $html
-      .find("[data-naruto-tooltip='chakra.pool.max']")
-      .on("pointerenter", async function () {
-        const breakdown = buildChakraPoolBreakdown(app.actor);
-        if (!breakdown) return;
-        const content = await foundry.applications.handlebars.renderTemplate(
-          "systems/pf1/templates/extended-tooltip.hbs",
-          {
-            header: game.i18n.localize("NarutoD20.BuffTargets.ChakraPool"),
-            sources: [{ untyped: true, sources: breakdown.sources }],
-          },
-        );
-        game.tooltip.activate(this, { html: content, cssClass: "pf1 extended" });
-      })
-      .on("pointerleave", function () {
-        game.tooltip.deactivate();
-      });
-
-    // ── Chakra Reserve Max tooltip ────────────────────────────────────
-    $html
-      .find("[data-naruto-tooltip='chakra.reserve.max']")
-      .on("pointerenter", async function () {
-        const breakdown = buildChakraReserveBreakdown(app.actor);
-        if (!breakdown) return;
-        const content = await foundry.applications.handlebars.renderTemplate(
-          "systems/pf1/templates/extended-tooltip.hbs",
-          {
-            header: game.i18n.localize("NarutoD20.BuffTargets.ChakraReserve"),
-            sources: [{ untyped: true, sources: breakdown.sources }],
-          },
-        );
-        game.tooltip.activate(this, { html: content, cssClass: "pf1 extended" });
-      })
-      .on("pointerleave", function () {
-        game.tooltip.deactivate();
-      });
+    }
   });
+}
+
+/**
+ * Show a "from sources" tooltip while the pointer is over the targets.
+ * `describe` returns the header's i18n key and the source rows, or a falsy value
+ * when the actor has nothing to show. The CSS classes are the ones PF1e styles
+ * its own source breakdowns with.
+ */
+function bindBreakdownTooltip($targets, describe) {
+  $targets
+    .on("pointerenter", async function () {
+      const tooltip = describe(this);
+      if (!tooltip) return;
+      const content = await foundry.applications.handlebars.renderTemplate(TOOLTIP_TEMPLATE, {
+        header: game.i18n.localize(tooltip.header),
+        sources: tooltip.sources,
+      });
+      game.tooltip.activate(this, { html: content, cssClass: "pf1 source-breakdown" });
+    })
+    .on("pointerleave", () => game.tooltip.deactivate());
 }

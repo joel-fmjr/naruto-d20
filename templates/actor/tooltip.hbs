@@ -1,0 +1,9 @@
+<h3>{{header}}</h3>
+
+{{#if sources.length}}
+<h4>{{localize "PF1.Sources.From"}}</h4>
+{{#each sources}}
+<span class="flavor">{{name}}</span>
+<span class="value untyped">{{numberFormat value sign=true}}</span>
+{{/each}}
+{{/if}}

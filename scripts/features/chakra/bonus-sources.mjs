@@ -25,7 +25,7 @@ const AFFINITY_SUBTYPE_ALIASES = {
 
 /**
  * Build the breakdown of a learn check for both the d20Roll parts array and
- * pf1's extended-tooltip sources list.
+ * the tooltip's sources list.
  *
  * Source-name discovery: `actor.getSourceDetails(flagPath)`
  * returns one `{name, value}` entry per change writing to that flag. We use those individual names when available
@@ -52,7 +52,7 @@ export function buildLearnCheckBreakdown(
   const baseOnly = hachimonTonkou || item?.system?.discipline === "Hachimon Tonkou";
 
   const parts = []; // labeled formula parts for pf1.dice.d20Roll
-  const sources = []; // {name, value, builtIn} rows for extended-tooltip.hbs
+  const sources = []; // {name, value, builtIn} rows for templates/actor/tooltip.hbs
   const characterLevelLabel = game.i18n.localize("NarutoD20.Breakdown.CharacterLevel");
   const buffBonusLabel = game.i18n.localize("NarutoD20.Breakdown.BuffBonus");
   const skillSynergyLabel = game.i18n.localize("NarutoD20.Breakdown.SkillSynergy");

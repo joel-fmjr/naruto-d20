@@ -614,7 +614,7 @@ async function selectTechniqueWeaponAttack(actor, technique, config) {
       content,
       buttons: {
         roll: {
-          label: game.i18n.localize("PF1.Roll"),
+          label: game.i18n.localize("NarutoD20.Common.Roll"),
           callback: (html) => {
             const index = Number(html.find("input[name='weapon-attack-choice']:checked").val());
             finish(Number.isInteger(index) ? choices[index] : null);

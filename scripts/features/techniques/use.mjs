@@ -400,7 +400,7 @@ function promptEmpowerSteps(item, config, maxSteps) {
       buttons: {
         roll: {
           icon: '<i class="fas fa-bolt"></i>',
-          label: game.i18n.localize("PF1.Roll"),
+          label: game.i18n.localize("NarutoD20.Common.Roll"),
           callback: (html) => {
             const raw = Number(html.find("input[name='steps']").val());
             done(Math.max(0, Math.min(maxSteps, Math.floor(raw) || 0)));

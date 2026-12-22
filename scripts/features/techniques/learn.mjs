@@ -238,7 +238,7 @@ async function promptTrainingDisciplineChoice(item, options) {
       content,
       buttons: {
         roll: {
-          label: game.i18n.localize("PF1.Roll"),
+          label: game.i18n.localize("NarutoD20.Common.Roll"),
           callback: (html) => {
             const value =
               html.find("input[name='training-discipline']:checked").val() || selected || null;
