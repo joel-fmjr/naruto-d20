@@ -1,0 +1,239 @@
+/**
+ * Compare the compendium source in the working tree with a previous commit and
+ * list every difference that the conversion to PF1e v12 does not explain.
+ *
+ * Usage:
+ *   node tools/compare-compendia.mjs [revision]   (default: HEAD)
+ */
+
+import { execFileSync } from "node:child_process";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
+
+import { renameSkill, renameTarget } from "./v11-ids.mjs";
+
+const MODULE_ID = "naruto-d20";
+const SOURCE_DIR = "packs/_source";
+const COMPENDIUM_UUID =
+  /Compendium\.([\w-]+\.[\w-]+)\.(?:[A-Z][A-Za-z]+\.)?([A-Za-z0-9]{16})(?![A-Za-z0-9])/g;
+
+/**
+ * @param {object[]} before - Documents of one pack before the conversion.
+ * @param {object[]} after - The same pack now.
+ * @returns {string[]} One line per unexpected difference.
+ */
+export function compareCompendia(before, after) {
+  return compareDocuments(before, after, "");
+}
+
+function compareDocuments(before, after, prefix, { isExpectedExtra = () => false } = {}) {
+  const found = [];
+  const current = new Map(after.map((doc) => [doc._id, doc]));
+  const known = new Set(before.map((doc) => doc._id));
+  for (const doc of before) {
+    const label = `${prefix}${doc.name} [${doc._id}]`;
+    const now = current.get(doc._id);
+    if (!now) found.push(`${label}: missing`);
+    else found.push(...compareDocument(doc, now).map((line) => `${label}: ${line}`));
+  }
+  for (const doc of after) {
+    if (known.has(doc._id) || isExpectedExtra(doc)) continue;
+    found.push(`${prefix}${doc.name} [${doc._id}]: new document`);
+  }
+  return found;
+}
+
+function compareDocument(before, after) {
+  const found = [];
+  const check = (label, was, is) => {
+    if (!isDeepStrictEqual(was, is)) found.push(`${label}: ${show(was)} → ${show(is)}`);
+  };
+
+  for (const field of ["_key", "name", "type", "folder", "img"]) {
+    check(field, before[field] ?? null, after[field] ?? null);
+  }
+  check("module flags", before.flags?.[MODULE_ID] ?? {}, after.flags?.[MODULE_ID] ?? {});
+
+  const old = before.system ?? {};
+  const now = after.system ?? {};
+  for (const key of ["value", "summary", "instructions", "unidentified"]) {
+    check(`description.${key}`, old.description?.[key] || "", now.description?.[key] || "");
+  }
+  // A changed description already reports the UUIDs written in it.
+  if (!found.some((line) => line.startsWith("description"))) {
+    check("UUIDs", citedUuids(before), citedUuids(after));
+  }
+
+  check("changes", rows(old.changes).map(toOldChange), rows(now.changes).map(toChange));
+  check("contextNotes", rows(old.contextNotes).map(toOldNote), rows(now.contextNotes).map(toNote));
+  check("scriptCalls", rows(old.scriptCalls).map(toScript), rows(now.scriptCalls).map(toScript));
+  check(
+    "classSkills",
+    skillIds(old.classSkills).map(renameSkill).sort(),
+    skillIds(now.classSkills).sort(),
+  );
+
+  const actionIds = (system) => rows(system.actions).map((row) => row._id);
+  const ownsIds = before.type === `${MODULE_ID}.technique`;
+  if (ownsIds && !isDeepStrictEqual(actionIds(old), actionIds(now))) {
+    check("action IDs", actionIds(old), actionIds(now));
+  } else {
+    check("actions", rows(old.actions).map(toAction), rows(now.actions).map(toAction));
+  }
+
+  if (before.items || after.items) found.push(...compareActorContents(before, after));
+  return found;
+}
+
+/** PF1e v12 moves an actor's skills and speeds into items; look for them there. */
+function compareActorContents(before, after) {
+  const found = [];
+  const known = new Set((before.items ?? []).map((item) => item._id));
+  const added = (after.items ?? []).filter((item) => !known.has(item._id));
+
+  const speeds = added.flatMap((item) => rows(item.system?.changes));
+  for (const [key, speed] of Object.entries(before.system?.attributes?.speed ?? {})) {
+    if (!speed?.base) continue;
+    const change = speeds.find((row) => row.target === `${key}Speed` && row.operator === "set");
+    if (Number(change?.formula) !== speed.base) {
+      found.push(`speed.${key}: ${speed.base} → ${show(change?.formula)}`);
+    }
+  }
+
+  const skills = new Map(
+    added
+      .filter((item) => item.type === "skill")
+      .map(({ system: s }) => [[s.grouping, s.identifier].filter(Boolean).join("."), s]),
+  );
+  for (const [id, skill] of Object.entries(before.system?.skills ?? {})) {
+    const rank = skills.get(renameSkill(id))?.rank;
+    if (skill?.rank && rank !== skill.rank) {
+      found.push(`skill ${id} rank: ${skill.rank} → ${show(rank)}`);
+    }
+  }
+
+  const isMovement = (item) => {
+    const changes = rows(item.system?.changes);
+    return (
+      changes.length > 0 &&
+      changes.every((row) => /^(\w+Speed|flyManeuverability)$/.test(row.target))
+    );
+  };
+  const isExpectedExtra = (item) => item.type === "skill" || isMovement(item);
+  return [
+    ...found,
+    ...compareDocuments(before.items ?? [], after.items ?? [], "", { isExpectedExtra }),
+  ];
+}
+
+/** Rows of a list or record, in the order PF1e shows them. */
+function rows(collection) {
+  return Object.values(collection ?? {}).toSorted((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+}
+
+// Only what a row does. IDs change, and PF1e leaves default values out.
+const toChange = (row) => ({
+  formula: String(row.formula ?? ""),
+  target: row.target ?? "",
+  type: row.type || "untyped",
+  operator: row.operator || "add",
+  priority: row.priority || 0,
+  flavor: row.flavor || "",
+});
+const toOldChange = (row) => toChange({ ...row, target: renameTarget(row.target) });
+const toNote = (row) => ({ text: row.text ?? "", target: row.target ?? "" });
+const toOldNote = (row) => toNote({ ...row, target: renameTarget(row.target) });
+const toScript = (row) => ({
+  name: row.name ?? "",
+  type: row.type ?? "",
+  category: row.category ?? "",
+  value: row.value ?? "",
+  hidden: row.hidden ?? false,
+});
+const toAction = (row) => ({
+  name: row.name ?? "",
+  actionType: row.actionType ?? "",
+  damage: ["parts", "critParts", "nonCritParts"].map((key) =>
+    rows(row.damage?.[key]).map((part) => ({
+      formula: part.formula ?? "",
+      types: [...(part.types ?? [])].sort(),
+    })),
+  ),
+});
+
+/** v11 stored `{ acr: true }`; v12 stores a list. */
+function skillIds(classSkills) {
+  if (Array.isArray(classSkills)) return [...classSkills];
+  return Object.keys(classSkills ?? {}).filter((id) => classSkills[id]);
+}
+
+/** Every compendium UUID in a document, without the optional document type. */
+function citedUuids(document) {
+  // Embedded items are compared on their own.
+  const text = JSON.stringify({ ...document, _stats: null, items: null });
+  return [...text.matchAll(COMPENDIUM_UUID)].map(([, pack, id]) => `${pack}.${id}`).sort();
+}
+
+function show(value) {
+  const text = JSON.stringify(value) ?? "nothing";
+  return text.length > 300 ? `${text.slice(0, 300)}…` : text;
+}
+
+function readRevision(root, revision) {
+  const git = (args, input) => execFileSync("git", args, { cwd: root, input, maxBuffer: 2 ** 30 });
+  const paths = git(["ls-tree", "-r", "-z", "--name-only", revision, "--", SOURCE_DIR])
+    .toString()
+    .split("\0")
+    .filter((path) => path.endsWith(".json"));
+
+  // One process for all files. Each answer is "<hash> blob <size>\n<content>\n".
+  const output = git(["cat-file", "--batch"], paths.map((p) => `${revision}:${p}\n`).join(""));
+  const packs = new Map();
+  let offset = 0;
+  for (const path of paths) {
+    const start = output.indexOf("\n", offset) + 1;
+    const size = Number(output.toString("utf8", offset, start).trim().split(" ").at(-1));
+    addTo(packs, path.split("/").at(-2), JSON.parse(output.toString("utf8", start, start + size)));
+    offset = start + size + 1;
+  }
+  return packs;
+}
+
+function readWorkingTree(root) {
+  const packs = new Map();
+  const source = join(root, SOURCE_DIR);
+  for (const pack of readdirSync(source)) {
+    for (const file of readdirSync(join(source, pack))) {
+      if (!file.endsWith(".json")) continue;
+      addTo(packs, pack, JSON.parse(readFileSync(join(source, pack, file), "utf8")));
+    }
+  }
+  return packs;
+}
+
+function addTo(packs, name, doc) {
+  if (!packs.has(name)) packs.set(name, []);
+  packs.get(name).push(doc);
+}
+
+function main() {
+  const revision = process.argv[2] ?? "HEAD";
+  const root = resolve(import.meta.dirname, "..");
+  const before = readRevision(root, revision);
+  const after = readWorkingTree(root);
+  let total = 0;
+  for (const pack of new Set([...before.keys(), ...after.keys()])) {
+    const found = compareCompendia(before.get(pack) ?? [], after.get(pack) ?? []);
+    total += found.length;
+    console.log(
+      `${pack}: ${before.get(pack)?.length ?? 0} → ${after.get(pack)?.length ?? 0} documents, ` +
+        `${found.length} unexpected difference(s)`,
+    );
+    for (const line of found) console.log(`  ${line}`);
+  }
+  if (total) process.exitCode = 1;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
