@@ -1,7 +1,7 @@
 import { MODULE_ID, TECHNIQUE_ITEM_TYPE } from "../core/constants.mjs";
 import { runMaintenanceMigrations } from "../data/maintenance-migration.mjs";
 import { SKILL_PACK_ID } from "../features/actor-stats/skills.mjs";
-import { planChangeTargets, planSkillMigration } from "./skills.mjs";
+import { planAthleticsReferences, planSkillMigration } from "./skills.mjs";
 import { countPending, isPending } from "./verify.mjs";
 
 export const MIGRATION_SETTING = "migrationVersion";
@@ -37,30 +37,46 @@ export async function runModuleMigrations() {
     );
   });
 
+  const documents = [];
+  const migrate = async (doc, options) => {
+    documents.push(doc, ...(doc.documentName === "Actor" ? doc.items : []));
+    await attempt(doc.name, () =>
+      doc.documentName === "Actor" ? migrateActor(doc, packSkills, options) : migrateItem(doc),
+    );
+  };
+
   // World actors first: unlinked tokens inherit their items.
-  const actors = [...game.actors];
-  for (const actor of actors) {
-    await attempt(actor.name, () => migrateActor(actor, packSkills));
-  }
-  const tokenActors = [];
+  for (const actor of game.actors) await migrate(actor);
   for (const scene of game.scenes) {
     for (const token of scene.tokens) {
       if (token.actorLink || !token.actor) continue;
-      tokenActors.push(token.actor);
-      await attempt(token.actor.name, () => migrateActor(token.actor, packSkills));
+      const inherited = new Set([...(token.baseActor?.items ?? [])].map((item) => item.id));
+      await migrate(token.actor, { inherited });
     }
   }
-  for (const item of game.items) {
-    await attempt(item.name, async () => {
-      if (hasOnlyEmptyCharges(item)) await item.update({ "system._pending": globalThis._del });
-      const update = isPending(item) ? null : changeTargetUpdate(item);
-      if (update) await item.update(update);
+  for (const item of game.items) await migrate(item);
+
+  // Like PF1e, leave locked compendiums alone, but say so.
+  const lockedPacks = [];
+  for (const pack of game.packs.values()) {
+    const { packageType, type, label } = pack.metadata;
+    if (packageType !== "world" || !["Actor", "Item"].includes(type)) continue;
+    if (pack.locked) {
+      lockedPacks.push(label);
+      continue;
+    }
+    await attempt(label, async () => {
+      for (const doc of await pack.getDocuments()) await migrate(doc);
     });
   }
+  if (lockedPacks.length) {
+    ui.notifications.warn(
+      game.i18n.format("NarutoD20.Migration.LockedPacks", { packs: lockedPacks.join(", ") }),
+      { permanent: true },
+    );
+  }
 
-  const pending = countPending(
-    [...actors, ...tokenActors].flatMap((actor) => [actor, ...actor.items]).concat([...game.items]),
-  );
+  const pending = countPending(documents);
   if (failures.length || pending.count) {
     console.warn(`${MODULE_ID} | migration incomplete`, { failures, pending: pending.names });
     ui.notifications.warn(
@@ -90,29 +106,35 @@ function hasOnlyEmptyCharges(item) {
   return Array.isArray(charges) && !charges.length && !Object.keys(rest).length;
 }
 
-async function migrateActor(actor, packSkills) {
+async function migrateItem(item) {
+  if (hasOnlyEmptyCharges(item)) await item.update({ "system._pending": globalThis._del });
+  const update = athleticsUpdate(item);
+  if (update) await item.update(update);
+}
+
+async function migrateActor(actor, packSkills, { inherited } = {}) {
   // PF1e has not converted this actor yet; its old skills would be lost.
   if (isPending(actor)) return;
 
-  const targetUpdates = [];
+  const itemUpdates = [];
   for (const item of actor.items) {
-    const update = isPending(item) ? null : changeTargetUpdate(item);
-    if (update) targetUpdates.push({ _id: item.id, ...update });
+    const update = athleticsUpdate(item);
+    if (update) itemUpdates.push({ _id: item.id, ...update });
   }
-  if (targetUpdates.length) await actor.updateEmbeddedDocuments("Item", targetUpdates);
+  if (itemUpdates.length) await actor.updateEmbeddedDocuments("Item", itemUpdates);
 
   if (!packSkills || !["character", "npc"].includes(actor.type)) return;
   const skillItems = [...actor.items]
     .filter((item) => item.type === "skill")
     .map((item) => item.toObject());
   const hasChakra = actor.flags?.[MODULE_ID]?.hasChakra ?? true;
-  const plan = planSkillMigration(skillItems, packSkills, { hasChakra });
+  const plan = planSkillMigration(skillItems, packSkills, { hasChakra, inherited });
   if (plan.update.length) await actor.updateEmbeddedDocuments("Item", plan.update);
   if (plan.create.length) await actor.createEmbeddedDocuments("Item", plan.create);
   if (plan.delete.length) await actor.deleteEmbeddedDocuments("Item", plan.delete);
 }
 
-function changeTargetUpdate(item) {
-  if (item.type === TECHNIQUE_ITEM_TYPE) return null;
-  return planChangeTargets(item.toObject().system);
+function athleticsUpdate(item) {
+  if (item.type === TECHNIQUE_ITEM_TYPE || isPending(item)) return null;
+  return planAthleticsReferences(item.toObject().system);
 }

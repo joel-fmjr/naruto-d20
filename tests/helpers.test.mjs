@@ -2792,7 +2792,7 @@ describe("mastery check breakdown", () => {
       },
       system: {
         skills: {
-          kar: { rank: 2 },
+          knowledge: { subSkills: { arcana: { rank: 2 } } },
           tai: { rank: 4 },
         },
       },
@@ -2843,7 +2843,7 @@ describe("mastery check breakdown", () => {
       },
       system: {
         skills: {
-          kar: { rank: 0 },
+          knowledge: { subSkills: { arcana: { rank: 0 } } },
           tai: { rank: 4 },
         },
       },
@@ -2947,7 +2947,7 @@ describe("mastery check breakdown", () => {
       },
       system: {
         skills: {
-          kar: { rank: 0 },
+          knowledge: { subSkills: { arcana: { rank: 0 } } },
           tai: { rank: 4 },
         },
       },

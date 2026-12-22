@@ -3,61 +3,68 @@ const ATHLETICS = "athletics";
 
 /**
  * Plan how one actor's skill items change after PF1e turned its old skills into
- * items. PF1e names skills it does not know by their raw ID and marks them
- * custom. Pure and safe to repeat.
+ * items. PF1e marks skills it does not know as custom and may name them by
+ * their raw ID. Everything else on the item came from the user and is kept.
+ * Pure and safe to repeat.
  *
  * @param {object[]} skillItems - The actor's skill item data.
  * @param {object[]} packSkills - Item data from this module's skill compendium.
- * @param {{ hasChakra: boolean }} options - Whether to add missing skills.
+ * @param {object} options
+ * @param {boolean} options.hasChakra - Whether to add missing skills.
+ * @param {Set<string>} [options.inherited] - For an unlinked token, the IDs of
+ *   items it inherits from its base actor. The token's own skill wins over them.
  * @returns {{ create: object[], update: object[], delete: string[] }}
  */
-export function planSkillMigration(skillItems, packSkills, { hasChakra }) {
+export function planSkillMigration(skillItems, packSkills, { hasChakra, inherited = new Set() }) {
   const plan = { create: [], update: [], delete: [] };
+  // Subskills are identified by "grouping.identifier", so they never match.
+  const topLevel = skillItems.filter((item) => !item.system.grouping);
 
   for (const native of packSkills) {
-    const id = native.system.identifier;
+    const { identifier: id } = native.system;
     const legacyId = id === ATHLETICS ? LEGACY_ATHLETICS : id;
-    const isLegacy = (item) => item.name === legacyId || item.system.identifier !== id;
-
-    // An unlinked token can hold its own copy next to the one it inherits.
-    const owned = skillItems.filter((item) => [id, legacyId].includes(item.system.identifier));
-    if (!owned.length) {
+    const candidates = topLevel.filter((item) => [id, legacyId].includes(item.system.identifier));
+    if (!candidates.length) {
       if (hasChakra) plan.create.push(native);
       continue;
     }
 
-    const item = owned.find((candidate) => !isLegacy(candidate)) ?? owned[0];
-    const best = owned.reduce((a, b) => ((b.system.rank ?? 0) > (a.system.rank ?? 0) ? b : a));
-    plan.delete.push(...owned.filter((other) => other !== item).map((other) => other._id));
+    const own = candidates.filter((item) => !inherited.has(item._id));
+    const [kept] = (own.length ? own : candidates).toSorted(
+      (a, b) =>
+        (b.system.rank ?? 0) - (a.system.rank ?? 0) ||
+        (b.system.identifier === id) - (a.system.identifier === id),
+    );
+    plan.delete.push(...candidates.filter((item) => item !== kept).map((item) => item._id));
 
-    if (isLegacy(item)) {
-      // The compendium's own rank is always 0: never copy it over the actor's.
-      const { ability, ...rules } = native.system;
-      const renamed = item.name === legacyId;
-      plan.update.push({
-        _id: item._id,
-        ...(renamed && { name: native.name, img: native.img }),
-        system: {
-          ...rules,
-          rank: best.system.rank ?? 0,
-          ability: item.system.ability || ability,
-          custom: false,
-        },
-      });
-    } else if (best !== item) {
-      plan.update.push({ _id: item._id, system: { rank: best.system.rank } });
-    }
+    const isLegacy = kept.system.identifier !== id;
+    if (!isLegacy && !kept.system.custom) continue;
+    plan.update.push({
+      _id: kept._id,
+      ...(kept.name === kept.system.identifier && { name: native.name }),
+      img: native.img,
+      system: {
+        custom: false,
+        ...(!kept.system.ability && { ability: native.system.ability }),
+        ...(isLegacy && {
+          identifier: id,
+          acp: native.system.acp,
+          reference: native.system.reference,
+        }),
+      },
+    });
   }
   return plan;
 }
 
 /**
- * Point changes and context notes at PF1e's Athletics.
+ * Point an item's changes, context notes, class skills and change formulas at
+ * PF1e's Athletics.
  *
  * @param {object} system - Item system data with record-shaped collections.
- * @returns {Record<string, string>|null} Flat update data, or null if unchanged.
+ * @returns {object|null} Flat update data, or null if unchanged.
  */
-export function planChangeTargets(system) {
+export function planAthleticsReferences(system) {
   const update = {};
   for (const field of ["changes", "contextNotes"]) {
     for (const [id, entry] of Object.entries(system[field] ?? {})) {
@@ -65,6 +72,15 @@ export function planChangeTargets(system) {
         update[`system.${field}.${id}.target`] = `skill.${ATHLETICS}`;
       }
     }
+  }
+  for (const [id, { formula }] of Object.entries(system.changes ?? {})) {
+    const next = String(formula ?? "").replace(/@skills\.ath\b/g, `@skills.${ATHLETICS}`);
+    if (formula && next !== String(formula)) update[`system.changes.${id}.formula`] = next;
+  }
+  if (system.classSkills?.includes(LEGACY_ATHLETICS)) {
+    update["system.classSkills"] = [
+      ...new Set(system.classSkills.map((id) => (id === LEGACY_ATHLETICS ? ATHLETICS : id))),
+    ];
   }
   return Object.keys(update).length ? update : null;
 }

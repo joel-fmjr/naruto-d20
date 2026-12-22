@@ -192,7 +192,7 @@ function normalizeStringCollection(value) {
 }
 
 function getKnowledgeArcanaSynergyBonus(actor) {
-  const ranks = Number(actor?.system?.skills?.kar?.rank ?? 0) || 0;
+  const ranks = Number(actor?.system?.skills?.knowledge?.subSkills?.arcana?.rank ?? 0) || 0;
   return ranks >= 2 ? 2 : 0;
 }
 

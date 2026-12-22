@@ -23,6 +23,7 @@
       "nin": "Ninjutsu"
     },
     "Migration": {
+      "LockedPacks": "Naruto D20: these locked compendiums were not migrated: {packs}. Actors and items taken from them keep the old discipline and Athletics skills.",
       "Incomplete": "Naruto D20: the migration did not finish. {count} document(s) still use old data. Do not play in this world yet: check the browser console (F12) and reload to try again."
     },
     "BonusTypes": {

@@ -23,6 +23,7 @@
       "nin": "Ninjutsu"
     },
     "Migration": {
+      "LockedPacks": "Naruto D20: estes compêndios trancados não foram migrados: {packs}. Atores e itens tirados deles mantêm as skills antigas de disciplina e Atletismo.",
       "Incomplete": "Naruto D20: a migração não terminou. {count} documento(s) ainda usam dados antigos. Não jogue neste mundo ainda: veja o console do navegador (F12) e recarregue para tentar de novo."
     },
     "BonusTypes": {

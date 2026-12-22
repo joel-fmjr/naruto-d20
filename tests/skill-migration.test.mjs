@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
 import { runModuleMigrations } from "../scripts/migrations/index.mjs";
-import { planChangeTargets, planSkillMigration } from "../scripts/migrations/skills.mjs";
+import { planAthleticsReferences, planSkillMigration } from "../scripts/migrations/skills.mjs";
 import { countPending } from "../scripts/migrations/verify.mjs";
 
 const packSkill = (identifier, name, ability, extra = {}) => ({
@@ -27,12 +27,22 @@ const PACK = [
   packSkill("nin", "Ninjutsu", "int"),
   packSkill("athletics", "Athletics", "str", { acp: true, reference: "Compendium.pf1.rules.X" }),
 ];
-const owned = (_id, identifier, rank = 0, extra = {}) => ({
+// What PF1e 12.1 makes of a v11 skill it does not know.
+const owned = (_id, identifier, rank = 0, { name = identifier, ...system } = {}) => ({
   _id,
-  name: extra.name ?? identifier,
+  name,
   img: "icons/svg/light.svg",
   type: "skill",
-  system: { identifier, rank, ability: extra.ability, custom: true },
+  system: {
+    identifier,
+    rank,
+    acp: false,
+    rt: false,
+    sets: ["adventure"],
+    custom: true,
+    subskills: false,
+    ...system,
+  },
 });
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
@@ -76,25 +86,65 @@ describe("planSkillMigration", () => {
     );
   });
 
-  it("merges ath into an existing athletics, keeping the higher rank", () => {
-    const items = [owned("a", "ath", 5), owned("b", "athletics", 2, { name: "Athletics" })];
-    const result = applyPlan(items, planSkillMigration(items, PACK, { hasChakra: false }));
+  it("changes only what PF1e could not know, and nothing else", () => {
+    const before = owned("a", "tai", 7, {
+      name: "Taijutsu",
+      ability: "dex",
+      acp: true,
+      rt: true,
+      sets: ["background"],
+    });
+    const pack = [packSkill("tai", "Taijutsu", "str")];
+    const [after] = applyPlan([before], planSkillMigration([before], pack, { hasChakra: true }));
+    assert.deepEqual(after, {
+      ...before,
+      img: "icons/tai.webp",
+      system: { ...before.system, custom: false },
+    });
+  });
+
+  it("leaves subskills alone, even with a discipline's ID", () => {
+    const perform = owned("p", "athletics", 2, { name: "Dance", grouping: "perform" });
+    const lore = owned("l", "nin", 1, { name: "Ninja", grouping: "lore" });
+    const items = [owned("a", "ath", 8), perform, lore];
+    const result = applyPlan(items, planSkillMigration(items, PACK, { hasChakra: true }));
     assert.deepEqual(
-      result.map((i) => [i._id, i.system.rank]),
-      [["b", 5]],
+      result.filter((i) => ["p", "l"].includes(i._id)),
+      [perform, lore],
+    );
+    assert.equal(result.find((i) => i._id === "a").system.rank, 8);
+    assert.ok(result.some((i) => i.name === "Ninjutsu" && !i.system.grouping));
+  });
+
+  it("keeps the whole skill with the higher rank when ath and athletics both exist", () => {
+    const items = [
+      owned("a", "ath", 5, { ability: "con" }),
+      owned("b", "athletics", 2, { name: "Athletics", custom: false }),
+    ];
+    const [skill, ...rest] = applyPlan(
+      items,
+      planSkillMigration(items, PACK, { hasChakra: false }),
+    );
+    assert.deepEqual(rest, []);
+    assert.deepEqual(
+      [skill._id, skill.name, skill.system.identifier, skill.system.rank, skill.system.ability],
+      ["a", "Athletics", "athletics", 5, "con"],
     );
   });
 
-  it("merges a token's own skill with the one inherited from its actor", () => {
+  it("lets a token's own skill win over the one it inherits, even at a lower rank", () => {
+    const pack = [packSkill("gnj", "Genjutsu", "cha")];
+    const base = owned("base", "gnj", 7, { name: "Genjutsu", ability: "cha", custom: false });
+    const own = owned("own", "gnj", 3, { ability: "wis" });
     for (const items of [
-      [owned("own", "gnj", 6), owned("base", "gnj", 0, { name: "Genjutsu" })],
-      [owned("base", "gnj", 0, { name: "Genjutsu" }), owned("own", "gnj", 6)],
+      [own, base],
+      [base, own],
     ]) {
-      const pack = [packSkill("gnj", "Genjutsu", "cha")];
-      const result = applyPlan(items, planSkillMigration(items, pack, { hasChakra: true }));
+      const options = { hasChakra: true, inherited: new Set(["base"]) };
+      const result = applyPlan(items, planSkillMigration(items, pack, options));
       assert.deepEqual(
-        result.map((i) => [i._id, i.name, i.system.rank]),
-        [["base", "Genjutsu", 6]],
+        result.map((i) => [i._id, i.name, i.system.rank, i.system.ability]),
+        [["own", "Genjutsu", 3, "wis"]],
       );
     }
   });
@@ -116,18 +166,18 @@ describe("planSkillMigration", () => {
 
   it("ignores other skills and names the user chose", () => {
     const items = [
-      owned("a", "acrobatics", 3, { name: "Acrobatics" }),
-      owned("b", "nin", 3, { name: "My Ninjutsu" }),
+      owned("a", "acrobatics", 3, { name: "Acrobatics", custom: false }),
+      owned("b", "nin", 3, { name: "My Ninjutsu", custom: false }),
     ];
     const plan = planSkillMigration(items, PACK, { hasChakra: false });
     assert.deepEqual(plan, { create: [], update: [], delete: [] });
   });
 });
 
-describe("planChangeTargets", () => {
+describe("planAthleticsReferences", () => {
   it("retargets ath changes and notes only", () => {
     assert.deepEqual(
-      planChangeTargets({
+      planAthleticsReferences({
         changes: { c1: { target: "skill.ath" }, c2: { target: "skill.acrobatics" } },
         contextNotes: { n1: { target: "skill.ath" } },
       }),
@@ -138,9 +188,22 @@ describe("planChangeTargets", () => {
     );
   });
 
+  it("keeps Athletics a class skill and its ranks readable in formulas", () => {
+    assert.deepEqual(
+      planAthleticsReferences({
+        classSkills: ["ath", "climb", "athletics"],
+        changes: { c1: { target: "ac", formula: "@skills.ath.rank + @skills.athx.rank" } },
+      }),
+      {
+        "system.classSkills": ["athletics", "climb"],
+        "system.changes.c1.formula": "@skills.athletics.rank + @skills.athx.rank",
+      },
+    );
+  });
+
   it("returns null when there is nothing to change", () => {
-    assert.equal(planChangeTargets({ changes: { c: { target: "ac" } } }), null);
-    assert.equal(planChangeTargets({}), null);
+    assert.equal(planAthleticsReferences({ changes: { c: { target: "ac" } } }), null);
+    assert.equal(planAthleticsReferences({}), null);
   });
 });
 
@@ -163,6 +226,7 @@ describe("runModuleMigrations", () => {
   const makeActor = (id, items = [], { fail = false, pending = null } = {}) => {
     const actor = {
       id,
+      documentName: "Actor",
       uuid: `Actor.${id}`,
       name: id,
       type: "character",
@@ -205,13 +269,18 @@ describe("runModuleMigrations", () => {
       });
     },
   });
-  const makeGame = (actors, { isActiveGM = true, scenes = [] } = {}) => ({
+  const makePack = (packageType, type, documents, locked = false) => ({
+    locked,
+    metadata: { packageType, type, label: `${type} pack` },
+    getDocuments: async () => documents,
+  });
+  const makeGame = (actors, { isActiveGM = true, scenes = [], packs = [] } = {}) => ({
     user: { isActiveGM, isGM: isActiveGM },
     actors,
     items: Object.assign([], { fromCompendium: (doc) => clone(doc) }),
     scenes,
-    packs: new Map([["naruto-d20.skills", { getDocuments: async () => PACK }]]),
-    i18n: { format: (key, data) => `${key} ${data.count}`, localize: (key) => key },
+    packs: new Map([["naruto-d20.skills", makePack("module", "Item", PACK)], ...packs]),
+    i18n: { format: (key, data) => `${key} ${data.count ?? data.packs}`, localize: (key) => key },
     settings: {
       get: (scope, key) => settings[`${scope}.${key}`],
       set: async (scope, key, value) => {
@@ -275,6 +344,7 @@ describe("runModuleMigrations", () => {
   it("clears PF1e's empty charge marker, which blocks edits to world items", async () => {
     const updates = [];
     const makeWorldItem = (name, _pending) => ({
+      documentName: "Item",
       name,
       type: "feat",
       system: { _pending, changes: {} },
@@ -352,6 +422,43 @@ describe("runModuleMigrations", () => {
     await runModuleMigrations();
     assert.equal(token.items.length, 3);
     assert.equal(base.items.length, 3);
+  });
+
+  it("lets a token keep its own skill over the inherited one", async () => {
+    const base = makeActor("base", [owned("inh", "nin", 7, { name: "Ninjutsu", custom: false })]);
+    const token = makeActor("token", [
+      owned("inh", "nin", 7, { name: "Ninjutsu", custom: false }),
+      owned("own", "nin", 3),
+    ]);
+    const scenes = [{ tokens: [{ actorLink: false, actor: token, baseActor: base }] }];
+    globalThis.game = makeGame([base], { scenes });
+    await runModuleMigrations();
+    const own = token.items.filter((i) => i.system.identifier === "nin");
+    assert.deepEqual(
+      own.map((i) => [i.id, i.system.rank]),
+      [["own", 3]],
+    );
+  });
+
+  it("migrates unlocked world compendia and names the locked ones", async () => {
+    const unlocked = makeActor("packed", [owned("s", "ath", 4)]);
+    const locked = makeActor("locked", [owned("s", "ath", 4)]);
+    const other = makeActor("other", [owned("s", "ath", 4)]);
+    const packs = [
+      ["world.a", makePack("world", "Actor", [unlocked])],
+      ["world.b", makePack("world", "Actor", [locked], true)],
+      ["world.c", makePack("world", "JournalEntry", [], true)],
+      ["someone.d", makePack("module", "Actor", [other])],
+    ];
+    globalThis.game = makeGame([], { packs });
+    await runModuleMigrations();
+    assert.ok(unlocked.items.some((i) => i.system.identifier === "athletics"));
+    for (const actor of [locked, other]) assert.equal(actor.items[0].system.identifier, "ath");
+    assert.equal(settings["naruto-d20.migrationVersion"], 1);
+    assert.deepEqual(
+      warnings.map((w) => w.message),
+      ["NarutoD20.Migration.LockedPacks Actor pack"],
+    );
   });
 
   it("does nothing for players", async () => {
