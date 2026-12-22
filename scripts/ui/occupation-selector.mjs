@@ -5,6 +5,8 @@
  * render function stays testable outside Foundry.
  */
 
+import { renameSkill } from "../data/skill-ids.mjs";
+
 function t(key, fallback, data) {
   const i18n = globalThis.game?.i18n;
   if (i18n?.localize) {
@@ -14,8 +16,7 @@ function t(key, fallback, data) {
 }
 
 function resolveSkillLabel(key, fallback) {
-  const pf1Label = globalThis.pf1?.config?.skills?.[key];
-  return typeof pf1Label === "string" ? pf1Label : fallback;
+  return globalThis.pf1?.utils?.packs?.skills?.[renameSkill(key)]?.fullName ?? fallback;
 }
 
 export function escapeHtml(value) {

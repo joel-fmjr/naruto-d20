@@ -27,7 +27,18 @@ test("fixedClassSkillKeys extracts keys", () => {
 test("mergedClassSkillKeys merges fixed + chosen without duplicates", () => {
   const occupation = { fixedClassSkills: [{ key: "tai" }] };
   const selections = { classSkillKeys: ["tai", "ste"] };
-  assert.deepEqual(mergedClassSkillKeys(occupation, selections), ["tai", "ste"]);
+  assert.deepEqual(mergedClassSkillKeys(occupation, selections), ["tai", "stealth"]);
+});
+
+test("class skills use PF1e 12's IDs, whatever IDs the occupation was written with", () => {
+  const occupation = { fixedClassSkills: [{ key: "kar" }, { key: "knowledge.arcana" }] };
+  const selections = { classSkillKeys: ["crf.alchemy", "ste", "stealth", "nin"] };
+  assert.deepEqual(mergedClassSkillKeys(occupation, selections), [
+    "knowledge.arcana",
+    "craft.alchemy",
+    "stealth",
+    "nin",
+  ]);
 });
 
 test("planOccupationApplication adds wealth and reputation bonuses additively", () => {
@@ -57,7 +68,7 @@ test("buildOccupationItemUpdate sets class skills, empty links, and grant flag",
     createdGrantIds: [],
     skippedExistingGrantNames: [],
   });
-  assert.deepEqual(update["system.classSkills"], { ste: true, nin: true });
+  assert.deepEqual(update["system.classSkills"], ["stealth", "nin"]);
   assert.deepEqual(update["system.links.supplements"], []);
   const grant = update["flags.naruto-d20.occupationGrant"];
   assert.equal(grant.applied, true);
@@ -80,7 +91,7 @@ test("buildOccupationItemUpdate records created grant ids without relying on sup
     },
   );
 
-  assert.deepEqual(update["system.classSkills"], { nin: true });
+  assert.deepEqual(update["system.classSkills"], ["nin"]);
   assert.deepEqual(update["system.links.supplements"], []);
   const grant = update["flags.naruto-d20.occupationGrant"];
   assert.deepEqual(grant.createdGrantIds, ["feat1", "tech1"]);

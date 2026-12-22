@@ -136,6 +136,14 @@ describe("using a technique", () => {
     assert.deepEqual([cards[0].whisper, cards[0].blind], [["gm"], true]);
   });
 
+  it("refuses someone who does not own the actor", async () => {
+    const { actor, item, calls } = setup({ roll: rolled(20) });
+    actor.isOwner = false;
+    await performTechnique(item, "action1");
+    assert.deepEqual([calls.rolls, calls.use, actor.updates, cards], [[], [], [], []]);
+    assert.deepEqual(warnings, ["NarutoD20.Notifications.NoPermissionUpdate"]);
+  });
+
   it("neither acts nor spends chakra when the perform check fails", async () => {
     const { actor, item, calls } = setup({ roll: rolled(12) });
     await performTechnique(item, "action1");

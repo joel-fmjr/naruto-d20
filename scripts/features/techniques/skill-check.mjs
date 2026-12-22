@@ -1,13 +1,14 @@
 import { skipRollDialog } from "../chat/d20-check.mjs";
+import { renameSkill } from "../../data/skill-ids.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 
 /**
- * Skill key (PF1e skill id, e.g. "blf") a technique rolls on use, or "" for none.
- * Configured in `system.automation.skillCheck`.
+ * Skill key (PF1e skill ID, e.g. "bluff") a technique rolls on use, or "" for none.
+ * Configured in `system.automation.skillCheck`, which may still hold a v11 ID.
  */
 export function techniqueSkillCheckKey(item) {
   const key = item?.system?.automation?.skillCheck;
-  return typeof key === "string" ? key.trim() : "";
+  return typeof key === "string" ? renameSkill(key.trim()) : "";
 }
 
 /**

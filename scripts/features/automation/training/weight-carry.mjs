@@ -3,8 +3,7 @@ import { getIgnoredTrainingWeightTotal } from "../../../data/training-weights.mj
 let _patched = false;
 
 export function registerTrainingWeightCarryPatch() {
-  const pf1Api = globalThis.pf1;
-  const ActorPF = pf1Api?.documents?.ActorPF;
+  const ActorPF = globalThis.pf1?.documents?.ActorPF;
   if (!ActorPF) {
     console.error("Naruto D20 | ActorPF not found — training weight carry patch skipped");
     return;
@@ -20,10 +19,8 @@ export function registerTrainingWeightCarryPatch() {
 
   const original = ActorPF.prototype.getCarriedWeight;
   ActorPF.prototype.getCarriedWeight = function patchedGetCarriedWeight(...args) {
-    const total = original.apply(this, args);
-    const ignoredRaw = getIgnoredTrainingWeightTotal(this);
-    const ignored = pf1Api?.utils?.convertWeight?.(ignoredRaw) ?? ignoredRaw;
-    return Math.max(0, total - ignored);
+    // Both in pounds: PF1e 12 no longer converts the carried weight here.
+    return Math.max(0, original.apply(this, args) - getIgnoredTrainingWeightTotal(this));
   };
 
   _patched = true;

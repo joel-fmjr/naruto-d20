@@ -357,7 +357,7 @@
       },
       "SkillCheck": {
         "Label": "Roll a skill check on use",
-        "Hint": "PF1e skill id rolled after the technique succeeds (e.g. blf for Bluff). Leave empty for none."
+        "Hint": "PF1e skill id rolled after the technique succeeds (e.g. bluff for Bluff). Leave empty for none."
       },
       "DispelCheck": {
         "Label": "Roll a dispel check on use (d20 + Chakra Control ranks, trained bonus up to +3, technique cap on the total)"

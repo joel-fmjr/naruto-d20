@@ -102,7 +102,8 @@ describe("training weight carry lifecycle", () => {
         },
         utils: {
           packs: {},
-          convertWeight: (value) => value,
+          // A metric world. PF1e 12 adds up carried weight in pounds and does not convert it.
+          convertWeight: (value) => value / 2,
         },
       };
 

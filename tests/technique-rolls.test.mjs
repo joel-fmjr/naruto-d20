@@ -180,8 +180,11 @@ describe("PF1e 12 rolls", () => {
   it("marks a technique's own skill check for rerolls and survives a closed dialog", async () => {
     const actor = makeActor();
     const item = { system: { automation: { skillCheck: "blf" } } };
-    actor.rollSkill = async () => ({ roll: message.rolls[0], message });
+    const skills = [];
+    actor.rollSkill = async (id) => (skills.push(id), { roll: message.rolls[0], message });
     assert.equal(await rollTechniqueSkillCheck(actor, item), message);
+    // PF1e 12 warns about v11's "blf".
+    assert.deepEqual(skills, ["bluff"]);
     assert.equal(message.flags.reroll.source, "technique-skill-check");
     actor.rollSkill = async () => undefined;
     assert.equal(await rollTechniqueSkillCheck(actor, item), null);

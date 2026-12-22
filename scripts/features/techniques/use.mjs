@@ -240,6 +240,12 @@ function validateTechniqueUse(item, actionId) {
     ui.notifications.warn(game.i18n.localize("NarutoD20.Notifications.EquipToUse"));
     return null;
   }
+  if (!actor.isOwner) {
+    ui.notifications.warn(
+      game.i18n.format("NarutoD20.Notifications.NoPermissionUpdate", { actor: actor.name }),
+    );
+    return null;
+  }
 
   if (game.settings.get(MODULE_ID, "enforceLearning") && !isTechniqueEffectivelyLearned(item)) {
     ui.notifications.warn(

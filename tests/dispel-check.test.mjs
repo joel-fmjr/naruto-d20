@@ -75,7 +75,10 @@ describe("dispel check", () => {
 
 describe("technique skill check", () => {
   it("reads the configured skill key", () => {
-    assert.equal(techniqueSkillCheckKey({ system: { automation: { skillCheck: " blf " } } }), "blf");
+    assert.equal(
+      techniqueSkillCheckKey({ system: { automation: { skillCheck: " blf " } } }),
+      "bluff",
+    );
   });
   it("is empty when unset", () => {
     assert.equal(techniqueSkillCheckKey({ system: { automation: {} } }), "");
