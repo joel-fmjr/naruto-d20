@@ -1,0 +1,174 @@
+# Migration to Foundry v14 / PF1e v12 (naruto-d20 3.0) - Design Spec
+
+**Date:** 2026-12-22
+**Status:** awaiting approval
+**Verified against:** source of Foundry 14.371 and PF1e 12.1. The module has not been run on v14 yet.
+
+## Intent
+
+PF1e v12 replaced the data shapes, skill storage and sheets this module patches. On v12 the
+module fails, often without an error. Release 3.0 makes it work again and moves it onto native
+PF1e/Foundry extension points, so later system updates break less.
+
+## Goals
+
+- Every feature of 2.5.1 works on Foundry 14.371+ and PF1e 12.1+.
+- Existing worlds upgrade without losing techniques, ranks, chakra, learning progress or buffs.
+- Replace prototype patches and V1 sheets where PF1e now has an extension point.
+
+## Non-goals
+
+- Foundry v13 / PF1e v11 support. Those users stay on 2.5.x.
+- New rules or features.
+- Rewriting the two compendium browsers (3.1). They stay on Application V1, which works until v16.
+- `naruto-d20-kaihou`. It is the next project, with its own audit and design.
+
+## Anti-goals
+
+- A world that looks migrated while some of its data is not.
+- Chakra, ranks or bonuses that silently become zero.
+
+## Decisions
+
+| # | Decision | Decided by |
+|---|---|---|
+| 1 | 3.0 supports only v14 / PF1e v12 | user |
+| 2 | Native model, sheets and skills now; browsers later | user |
+| 3 | kaihou follows as a separate project; keep our public API stable | user |
+| 4 | `ath` becomes PF1e's native `athletics` | user |
+| 5 | Everything marked *(call)* below | builder, open to correction |
+
+## Approaches considered
+
+1. **Native rewrite of model, sheets and skills (chosen).** These parts must be rewritten anyway,
+   and PF1e's base classes remove much of our code. More change in one release.
+2. **Like-for-like port, native later.** Smaller first step, but the V1 sheet and array model would
+   be ported and then thrown away.
+3. **One codebase for v11 and v12.** Rejected: needs two data models, two sheets and two pack sets.
+
+## Design
+
+### 1. Foundation
+
+- `module.json`: core minimum 14.371, verified 14; pf1 minimum 12.1. Version 3.0.0 at release.
+- Move from the deprecated `pf1*` hooks to the v12 names:
+  - `pf1.init`, `pf1.actor.prepareBaseData`, `pf1.actor.prepareDerivedData`
+  - `pf1.rollData`, `pf1.action.*`, `pf1.roll.skill.configure`
+  - `pf1.register.DamageTypes`, `pf1.register.Conditions`
+- Registration steps in `pf1.init` run in isolation *(call)*: one failure is logged by name and does
+  not stop the others.
+- Rest: add chakra recovery to the `operations` of `pf1.rest.configure`, in the same batch as
+  PF1e's own update.
+- Buff targets: PF1e 12.1 only creates `actor.changeOverrides` entries for its own targets, so ours
+  are skipped. Our `pf1.change.targets` handler creates the missing entry in PF1e's shape. Keep
+  this in one function so it can be removed if PF1e fixes it.
+
+### 2. Skills
+
+- New pack `naruto-d20.skills`, type `skill`, identifiers `ckc`, `fui`, `gnj`, `nin`, `tai`, plus a copy
+  of PF1e's `athletics` (the PF1e original lives only in its consolidated pack).
+- Register skill presets "Naruto D20" and "Naruto D20 + Background" in `pf1.config.skillPresets`.
+- Existing worlds: append our pack to the `pf1.skills` setting once; leave other choices alone.
+- `NARUTO_SKILLS` stays the canonical map for the five disciplines. `ath` leaves it.
+- Discipline ability is read from the skill item. Learn totals stay in actor flags.
+
+### 3. Technique model
+
+- `TechniqueDataModel` extends `pf1.models.item.abstract.ActionItemModel`. Keep all Naruto fields
+  and their names, including `subtype`, which is separate from PF1e's `subType`.
+- Extend `links` with `prerequisites` (with `minimumMastery`). Keep `active` as the changes toggle.
+- Override `getDescription` / `getChatData` instead of patching `ItemPF`.
+- Implement `use()` on the model. This replaces the `ItemPF.use` patch. It must not call
+  `item.use()`, which delegates back to the model.
+- Convert `actions`, `changes` and `scriptCalls` arrays to records in our own `migrateData`, before
+  calling the base class, and keep each row's `_id`. PF1e's conversion assigns new random IDs every
+  time unsaved data is loaded. Mark the data pending exactly as PF1e does.
+- `@cl` and rank data come from the `pf1.rollData` hook.
+- These remain patches, because no hook was found: DC, range, training weight, damage multiplier.
+
+### 4. Using a technique
+
+- Read roll results as `{ roll, message }`. A missing roll is a cancellation, never a total of 0.
+- Read denied use from `error`. No chakra is spent when the action is refused.
+- Order stays: check, chakra, action, buffs. Only a successful perform applies buffs.
+- `attemptLearnTechnique` / `attemptMasterTechnique` keep returning an object whose `message` is the
+  ChatMessage, because kaihou reads `result.message.id`.
+
+### 5. World migration
+
+Runs on `pf1.ready`, which fires after PF1e's own migration. Active GM only.
+
+1. **Techniques** (world items, actors, unlinked tokens, world packs). PF1e ignores module item
+   types, and its base model blocks `system` updates until pending data is saved. We save the
+   converted `system` as a full replacement. Technique action IDs must not change, so existing
+   macros and chat cards still point at the right action. Other item types get new action IDs from
+   PF1e; no code in this module stores those.
+2. **Skills.** Rename PF1e's converted items (`ckc`, `nin`...) and set icon and ability. Turn `ath`
+   into `athletics`, keeping ranks; if both exist, keep the higher rank *(call)*. Add missing
+   discipline skills to characters and NPCs that have chakra *(call)*.
+3. **Changes.** Convert `skill.ath` targets to `skill.athletics`.
+4. **Verification.** Count documents that still hold pending data, including PF1e's own. If any
+   remain, do not record our version; show the GM a permanent warning with the count and log names.
+
+The migration is safe to repeat, records its own version setting, and continues past a failing
+document. The `kaihou` copy proves the need for step 4: PF1e marked it 12.1 with 155 of 156 actors
+still in the old format. The cause is unknown and must be found on a fresh copy, before release.
+
+### 6. Compendia
+
+- Convert the seven packs of PF1e types with PF1e's own migration in a dev world, with legacy IDs
+  enabled. Convert techniques with our migration. Then unpack into `packs/_source` *(call)*.
+- Convert `skill.ath`, and fix Great Fortitude, Iron Will, Lightning Reflexes and Headstrong
+  (`sav.fort/will/ref` to `fort/will/ref`).
+- Extend `validate:compendia` to reject array-shaped `actions`/`changes`/`scriptCalls`, old skill IDs
+  and leftover `_pending`.
+- Document IDs, technique action IDs and per-pack counts must match before and after.
+
+### 7. Interface
+
+- **Chakra tab:** a `chakra` part and tab added to both the character and NPC sheet classes. Same
+  content and look as today. Hidden when `hasChakra` is false.
+- **Hero Statistics:** inserted in the Summary part on render.
+- **Synckit:** a window control on the actor sheet.
+- **Has Chakra:** in PF1e's new character settings window.
+- **Technique sheet:** extends `ActionItemSheetPF`. PF1e provides changes, script calls, notes, links
+  and actions; we add details, learning and automation. PF1e's look replaces our custom chrome.
+- **Naruto Rank / Wealth DC:** injected with plain DOM or PF1e's sidebar fields.
+- Tooltips use a template owned by the module. Missing `PF1.*` strings move to `NarutoD20.*`.
+- Our dialogs move to `DialogV2`. Tap Reserves and Synckit move to ApplicationV2.
+
+### 8. Combat and automation
+
+Port to the v12 action model: damage types as sets, area templates, `messageData`, DR/ER without
+`operator`, buffs created with record-shaped data. Rank bonuses must resolve roll data through the
+item document so `pf1.rollData` runs. Verify each automation in Foundry: weapon attacks, combos,
+charge penalty, upkeep, conditions, occupations, dispel, empower, damage transform.
+
+## Order and proof
+
+| Phase | Done when |
+|---|---|
+| 1. Foundation and skills | World loads with no module errors; a buff changes chakra max; rest restores chakra |
+| 2. Model and use | Old technique data opens with its actions; perform succeeds, fails and is refused correctly |
+| 3. Compendia | Counts and IDs match; validator passes; a dragged item has no pending data |
+| 4. Interface | Both sheets and the technique sheet work, including as a player without GM rights |
+| 5. Combat and automation | Updated `docs/manual-qa.md` passes |
+| 6. World trial | Fresh kaihou copy: 0 pending documents; ranks, chakra and technique counts match v13 |
+| 7. Docs and release | `CLAUDE.md`, `AGENTS.md`, README and the API-check references describe v12/v14 |
+
+- Conversion logic is pure and unit-tested with real 11.11 data as fixtures. The existing mocks do
+  not prove v12 behaviour, so each phase also needs a check in Foundry.
+- Work happens on a feature branch off `master`. `master` stays releasable as 2.5.x until 3.0 is
+  complete *(call)*.
+- Test only in a disposable world and in a copy of kaihou. Never open the v13 original in v14.
+
+## Risks
+
+- **PF1e 12.1 is new.** Keep workarounds isolated and named after the behaviour they cover.
+- **PF1e's migration failure in kaihou is unexplained.** If it is a PF1e bug, the world trial may
+  have to wait for a fix or for a workaround of ours.
+- **Large pack diffs.** Review by automated comparison, not by eye.
+
+## Left to the builder
+
+File layout, helper names, CSS details, and the exact template split of the technique sheet.
