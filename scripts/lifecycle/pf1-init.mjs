@@ -7,7 +7,7 @@ import {
 } from "../core/pf1-config.mjs";
 import { guardSkillCache } from "../core/pf1-workarounds.mjs";
 import { runSteps } from "../core/run-steps.mjs";
-import { registerSkillPresets } from "../features/actor-stats/skills.mjs";
+import { preselectSkillPreset, registerSkillPresets } from "../features/actor-stats/skills.mjs";
 import { installTechniqueSaveDCPatch } from "../features/techniques/save-dc.mjs";
 import { installTechniqueRollDataPatch } from "../features/techniques/rolldata.mjs";
 import { installTechniqueRangePatch } from "../features/techniques/range.mjs";
@@ -34,6 +34,8 @@ export function registerPf1InitHook() {
       trainingWeightCarry: registerTrainingWeightCarryPatch,
     });
   });
+
+  Hooks.on("renderCampaignSetup", preselectSkillPreset);
 
   Hooks.once("i18nInit", () => {
     runSteps("i18nInit", {

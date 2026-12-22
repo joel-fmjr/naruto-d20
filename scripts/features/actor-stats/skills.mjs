@@ -86,3 +86,12 @@ export function registerSkillPresets(config) {
     sets: true,
   };
 }
+
+/**
+ * `renderCampaignSetup` handler. PF1e's first-launch setup overwrites the skill
+ * setting with the preset chosen there, so offer ours as the default.
+ */
+export function preselectSkillPreset(_app, element) {
+  const select = element.querySelector('[name="optional.skills"]');
+  if (select) select.value = "naruto";
+}

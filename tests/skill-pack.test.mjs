@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 import {
   LEARN_KEYS,
   NARUTO_SKILLS,
+  preselectSkillPreset,
   registerSkillPresets,
   resolveSkillAbility,
   skillLabel,
@@ -74,6 +75,14 @@ describe("skill registration", () => {
       const labels = read(`lang/${lang}.json`).NarutoD20.SkillPresets;
       assert.deepEqual(Object.keys(labels), ["naruto", "narutoBackground"]);
     }
+  });
+
+  it("preselects our skills in PF1e's first-launch setup, which would replace them", () => {
+    const select = { value: "core" };
+    const element = { querySelector: (q) => (q === '[name="optional.skills"]' ? select : null) };
+    preselectSkillPreset(null, element);
+    assert.equal(select.value, "naruto");
+    assert.doesNotThrow(() => preselectSkillPreset(null, { querySelector: () => null }));
   });
 
   it("keeps five learn disciplines", () => {
