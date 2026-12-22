@@ -1,6 +1,7 @@
 import { MODULE_ID } from "./constants.mjs";
 
 export const moduleFlagsPath = `flags.${MODULE_ID}`;
+export const hasChakraPath = `${moduleFlagsPath}.hasChakra`;
 
 // ── Hero statistics flag paths ──────────────────────────────────────────
 export const heroStatPath = (key) => `${moduleFlagsPath}.${key}`;

@@ -3,6 +3,7 @@ import { chakraPoolTempPath, chakraReserveValuePath } from "../../core/flag-path
 import { buildTapReservesBonusParts } from "./bonus-sources.mjs";
 import { checkAndUpdateConditions } from "./conditions.mjs";
 import { buildNarutoRerollMessageData } from "../chat/rerolls.mjs";
+import { onActorSheetPart } from "../../ui/actor-sheet-parts.mjs";
 import { computeTapReservesDC } from "./tap-reserves-dc.mjs";
 
 const SEAL_LABEL = { none: "no seal", half: "half-seal", hand: "hand seal" };
@@ -182,21 +183,12 @@ export class TapReservesDialog extends Application {
   }
 }
 
-/**
- * Wire the .tap-reserve-roll click listener via renderActorSheetPF.
- * Called once during the "setup" hook in main.mjs.
- */
+/** Open the dialog from the Chakra Reserve header on the Chakra tab. */
 export function registerTapReservesListener() {
-  Hooks.on("renderActorSheetPF", (app, html) => {
-    if (!["character", "npc"].includes(app.actor.type)) return;
-    const $html = html instanceof HTMLElement ? $(html) : html;
-
-    $html
-      .find(".tap-reserve-roll")
-      .off("click")
-      .on("click", (ev) => {
-        ev.preventDefault();
-        new TapReservesDialog(app.actor).render(true);
-      });
+  onActorSheetPart("chakra", (app, $part) => {
+    $part.find(".tap-reserve-roll").on("click", (ev) => {
+      ev.preventDefault();
+      new TapReservesDialog(app.actor).render(true);
+    });
   });
 }

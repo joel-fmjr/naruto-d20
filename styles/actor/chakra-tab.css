@@ -1,9 +1,8 @@
 /* Chakra Tab */
 
+/* PF1e shows the open tab as a flex column; setting display here would show it always. */
 .tab.chakra {
   padding: 5px;
-  display: flex;
-  flex-direction: column;
   height: 100%;
   overflow: hidden;
 }
@@ -104,7 +103,31 @@
 
 .chakra .learn-check-conditional {
   font-size: 0.7em;
-  color: #4a5b6c;
+  color: var(--color-text-secondary);
   font-style: italic;
   margin-top: 2px;
+}
+
+/* NPC Lite: the window is too small for a scrolling list inside the tab, so the
+   whole tab scrolls and the list keeps only its essential columns. */
+.lite .chakra .combat-stats {
+  flex-wrap: wrap;
+}
+
+.lite .chakra .learn-check-box {
+  flex: 1 0 30%;
+}
+
+.lite .chakra .naruto-techniques,
+.lite .chakra .techniques-body {
+  flex: none;
+  overflow: visible;
+}
+
+.lite .chakra .technique-list li {
+  grid-template-columns: 1fr 30px 52px 66px;
+}
+
+.lite .chakra .technique-list :is(.spell-activation, .spell-components, .spell-school) {
+  display: none;
 }

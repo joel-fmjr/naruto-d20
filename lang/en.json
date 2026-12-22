@@ -82,6 +82,7 @@
       "Label": "Wealth DC"
     },
     "ChakraTab": {
+      "Label": "Chakra",
       "ChakraPool": "Chakra Pool",
       "ChakraReserve": "Chakra Reserve",
       "RollTapReserves": "Roll Tap Reserves",

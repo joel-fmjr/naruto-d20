@@ -1,7 +1,7 @@
 import { MODULE_ID } from "../core/constants.mjs";
 import { runSteps } from "../core/run-steps.mjs";
 import { buildPublicApi } from "../core/public-api.mjs";
-import { installChakraTabPatch, installSynckitHeaderButton } from "../ui/render-patch.mjs";
+import { registerChakraTab, registerSynckitControl } from "../ui/chakra-tab.mjs";
 import { registerLearnCheckListeners } from "../ui/learn-checks.mjs";
 import { registerLearnCardContextMenu } from "../features/techniques/learn.mjs";
 import { registerMasterCardContextMenu } from "../features/techniques/master.mjs";
@@ -35,10 +35,10 @@ export function registerSetupHook() {
     runSteps("setup", {
       // combat end -> apply delayed Low Reserve fatigue
       registerChakraConditionCombatHooks,
-      // _renderInner wrap — must run before first render
-      installChakraTabPatch,
-      // _getHeaderButtons wrap — "Sync Techniques" title-bar button
-      installSynckitHeaderButton,
+      // Chakra part and tab — must run before the first sheet render
+      registerChakraTab,
+      // "Sync Techniques" in the sheet's window controls
+      registerSynckitControl,
       // .shinobi-roll + learn-check tooltips + chakra max tooltips
       registerLearnCheckListeners,
       // learn chat card → right-click "Add Action Point"
@@ -51,7 +51,7 @@ export function registerSetupHook() {
       registerTechniqueListListeners,
       // Hero Statistics block on the Summary tab
       registerSummaryStats,
-      // Has Chakra toggle in the Settings tab
+      // Has Chakra toggle in PF1e's character settings window
       registerActorSettings,
       // Naruto Browse button on the Features tab
       registerFeatListListeners,

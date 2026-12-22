@@ -82,6 +82,7 @@
       "Label": "CD de Riqueza"
     },
     "ChakraTab": {
+      "Label": "Chakra",
       "ChakraPool": "Chakra",
       "ChakraReserve": "Reserva de Chakra",
       "RollTapReserves": "Rolar Drenar Reservas",

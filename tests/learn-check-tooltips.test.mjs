@@ -3,14 +3,16 @@ import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
 
 const hooks = {};
-const handlers = {};
 const rendered = [];
+const shown = [];
 
-globalThis.HTMLElement = class HTMLElement {};
 globalThis.Hooks = { on: (name, fn) => (hooks[name] = fn) };
 globalThis.game = {
   i18n: { localize: (key) => key, format: (key) => key },
-  tooltip: { activate: () => {}, deactivate: () => {} },
+  tooltip: {
+    activate: (element) => shown.push(element),
+    deactivate: () => (shown.length = 0),
+  },
 };
 globalThis.foundry = {
   applications: {
@@ -23,18 +25,21 @@ globalThis.foundry = {
   },
 };
 
-const html = {
-  find(selector) {
-    const chain = {
-      off: () => chain,
-      on: (event, fn) => {
-        if (event === "pointerenter") handlers[selector] = fn;
-        return chain;
-      },
-    };
-    return chain;
-  },
+globalThis.$ = (part) => part;
+/** A hover target that takes native listeners only, as the tooltips need. */
+const target = (narutoTooltip) => {
+  const element = {
+    dataset: { narutoTooltip },
+    addEventListener: (event, fn) => (element[event] = fn),
+  };
+  return element;
 };
+const targets = {
+  "[data-naruto-tooltip^='learn.']": [target("learn.nin"), target("learn.nin")],
+  "[data-naruto-tooltip='chakra.pool.max']": [target("chakra.pool.max")],
+  "[data-naruto-tooltip='chakra.reserve.max']": [target("chakra.reserve.max")],
+};
+const chakraPart = { find: (selector) => targets[selector] ?? { on: () => {} } };
 
 const actor = {
   type: "character",
@@ -49,17 +54,18 @@ const actor = {
 
 const { registerLearnCheckListeners } = await import("../scripts/ui/learn-checks.mjs");
 registerLearnCheckListeners();
-hooks.renderActorSheetPF({ actor }, html, {});
+hooks.renderActorSheetPF(
+  { actor, parts: { chakra: chakraPart } },
+  {},
+  { editable: true },
+  { parts: ["chakra"] },
+);
 
 describe("discipline and chakra max tooltips", () => {
-  for (const [selector, tooltip] of [
-    ["[data-naruto-tooltip^='learn.']", "learn.nin"],
-    ["[data-naruto-tooltip='chakra.pool.max']", "chakra.pool.max"],
-    ["[data-naruto-tooltip='chakra.reserve.max']", "chakra.reserve.max"],
-  ]) {
-    it(`renders ${tooltip} with the module's own template`, async () => {
+  for (const [element] of Object.values(targets)) {
+    it(`renders ${element.dataset.narutoTooltip} with the module's own template`, async () => {
       rendered.length = 0;
-      await handlers[selector].call({ dataset: { narutoTooltip: tooltip } });
+      await element.pointerenter();
 
       assert.equal(rendered.length, 1);
       const [{ path, data }] = rendered;
@@ -70,4 +76,25 @@ describe("discipline and chakra max tooltips", () => {
       assert.ok(data.sources.every((row) => "name" in row && "value" in row));
     });
   }
+
+  describe("while the template renders", () => {
+    const [first, second] = targets["[data-naruto-tooltip^='learn.']"];
+
+    it("stays closed when the pointer has already left", async () => {
+      shown.length = 0;
+      const opening = first.pointerenter();
+      first.pointerleave();
+      await opening;
+      assert.deepEqual(shown, []);
+    });
+
+    it("opens only for the target the pointer moved on to", async () => {
+      const opening = first.pointerenter();
+      first.pointerleave();
+      await Promise.all([opening, second.pointerenter()]);
+      assert.deepEqual(shown, [second]);
+      second.pointerleave();
+      assert.deepEqual(shown, []);
+    });
+  });
 });
