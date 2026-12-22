@@ -11,7 +11,7 @@ import {
   registerSummaryStats,
   registerActorSettings,
 } from "../features/actor-stats/summary-stats.mjs";
-import { suppressMarkedDamageBonuses } from "../features/techniques/weapon-attack.mjs";
+import { registerDamageBonusSuppression } from "../features/techniques/weapon-attack.mjs";
 import { registerFeatListListeners } from "../ui/feat-list.mjs";
 import { registerFeatGrantDeletion } from "../automation/feat-grants.mjs";
 import {
@@ -66,10 +66,7 @@ export function registerSetupHook() {
       // generic technique damage multiplication/type conversion
       registerTechniqueDamageTransforms,
       // Technique "Suppress damage bonuses": technique damage only
-      damageBonusSuppression: () =>
-        Hooks.on("pf1PreDamageRoll", (action, rollData, _parts, changes) =>
-          suppressMarkedDamageBonuses(action, changes, rollData),
-        ),
+      registerDamageBonusSuppression,
       // melee-only damage bonuses must not buff save/area technique actions
       registerMeleeDamageScope,
       // Helm Splitter Stance: weapon damage scales as one size larger

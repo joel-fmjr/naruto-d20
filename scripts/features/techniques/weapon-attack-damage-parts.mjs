@@ -51,3 +51,13 @@ export function legacyFormulaToDamageParts(formula) {
   const text = trimString(formula);
   return text ? [{ formula: text, types: [] }] : [];
 }
+
+/**
+ * The only place that builds a damage part to put on a PF1e action.
+ *
+ * PF1e 12 reads `part.parsed` on every part, so a plain `{ formula, types }`
+ * breaks the attack. Its model also needs a `types` list, even an empty one.
+ */
+export function createDamagePart({ formula, types }) {
+  return new pf1.models.action.DamagePartModel({ formula, types: typeCsvToArray(types) });
+}

@@ -3,7 +3,7 @@ import { MODULE_ID } from "../../../core/constants.mjs";
 const CHARGE_PENALTY_SOURCE_ID = `${MODULE_ID}.chargeDefensePenalty`;
 
 export function registerChargeDefensePenalty() {
-  Hooks.on("pf1PostActionUse", async (actionUse) => {
+  Hooks.on("pf1.action.finished", async (actionUse) => {
     if (!_isChargeActionUse(actionUse)) return;
 
     try {
@@ -19,12 +19,7 @@ export async function applyChargeDefensePenalty(actor) {
   if (!actor?.isOwner) return;
 
   const existing = getChargeDefensePenaltyBuff(actor);
-  const duration = {
-    value: "1",
-    units: "round",
-    end: "turnStart",
-    start: game.time.worldTime,
-  };
+  const duration = { units: "round", value: "1", end: "turnStart" };
 
   if (existing) {
     await existing.update({
@@ -32,7 +27,6 @@ export async function applyChargeDefensePenalty(actor) {
       "system.duration.value": duration.value,
       "system.duration.units": duration.units,
       "system.duration.end": duration.end,
-      "system.duration.start": duration.start,
     });
     return;
   }
@@ -48,10 +42,13 @@ export function getChargeDefensePenaltyBuff(actor) {
 }
 
 function _isChargeActionUse(actionUse) {
-  return actionUse?.actor && actionUse.action?.hasAttack && actionUse.shared?.charge === true;
+  return (
+    actionUse?.actor && actionUse.action?.hasAttack && actionUse.shared?.config?.charge === true
+  );
 }
 
 function _createChargePenaltyBuffData(duration) {
+  const changeId = foundry.utils.randomID(8);
   return {
     name: game.i18n.localize("NarutoD20.Common.Charge"),
     type: "buff",
@@ -66,17 +63,9 @@ function _createChargePenaltyBuffData(duration) {
         value: "",
         instructions: "",
       },
-      changes: [
-        {
-          _id: foundry.utils.randomID(8),
-          type: "untyped",
-          operator: "add",
-          priority: 0,
-          target: "ac",
-          formula: "-2",
-          flavor: game.i18n.localize("NarutoD20.Common.Charge"),
-        },
-      ],
+      changes: {
+        [changeId]: { _id: changeId, type: "untyped", target: "ac", formula: "-2" },
+      },
       subType: "temp",
       active: true,
       duration,

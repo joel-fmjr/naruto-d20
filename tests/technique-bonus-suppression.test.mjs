@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { describe, it } from "node:test";
+import { before, after, describe, it } from "node:test";
+
+import { DamagePartModel, damagePart, readParts } from "./support/fake-pf1-action.mjs";
 
 import {
   applyTechniqueElementDamageToActionUse,
@@ -141,17 +143,25 @@ describe("technique bonus suppression", () => {
   });
 });
 
-describe("technique weapon attack typed damage parts", () => {
-  it("appends typed normal and non-critical parts and restores them", () => {
-    const action = {
-      damage: {
-        parts: [{ formula: "1d6", types: ["bludgeoning"] }],
-        nonCritParts: [],
-      },
-    };
-    const actionUse = { shared: { action, rollData: { action }, damageBonus: [] } };
-    const cleanup = [];
+describe("technique damage parts on an action", () => {
+  let originalPf1;
+  before(() => {
+    originalPf1 = globalThis.pf1;
+    globalThis.pf1 = { models: { action: { DamagePartModel } } };
+  });
+  after(() => {
+    globalThis.pf1 = originalPf1;
+  });
 
+  const setup = (...parts) => {
+    const action = { damage: { parts, nonCritParts: [] } };
+    return { action, actionUse: { shared: { action, rollData: { action }, damageBonus: [] } } };
+  };
+  const undo = (cleanup) => cleanup.reverse().forEach((restore) => restore());
+
+  it("appends typed normal and non-critical parts and restores them", () => {
+    const { action, actionUse } = setup(damagePart("1d6", "bludgeoning"));
+    const cleanup = [];
     applyTechniqueWeaponAttackDamageParts(
       actionUse,
       {
@@ -160,83 +170,41 @@ describe("technique weapon attack typed damage parts", () => {
       },
       cleanup,
     );
-
-    assert.deepEqual(action.damage.parts, [
-      { formula: "1d6", types: ["bludgeoning"] },
-      { formula: "2", types: ["cold"] },
-    ]);
-    assert.deepEqual(action.damage.nonCritParts, [{ formula: "1d4", types: ["electric"] }]);
+    assert.deepEqual(readParts(action.damage.parts), ["1d6:bludgeoning", "2:cold"]);
+    assert.deepEqual(readParts(action.damage.nonCritParts), ["1d4:electric"]);
     assert.deepEqual(actionUse.shared.damageBonus, []);
 
-    for (const restore of cleanup.reverse()) restore();
-
-    assert.deepEqual(action.damage.parts, [{ formula: "1d6", types: ["bludgeoning"] }]);
+    undo(cleanup);
+    assert.deepEqual(readParts(action.damage.parts), ["1d6:bludgeoning"]);
     assert.deepEqual(action.damage.nonCritParts, []);
   });
 
   it("inherits the selected weapon damage type for untyped additive parts", () => {
-    const action = {
-      damage: {
-        parts: [{ formula: "1d8", types: new Set(["slashing"]) }],
-        nonCritParts: [],
-      },
-    };
-    const actionUse = { shared: { action, rollData: { action }, damageBonus: [] } };
-    const cleanup = [];
-
-    applyTechniqueWeaponAttackDamageParts(
-      actionUse,
-      {
-        damageMode: "add",
-        damageParts: [{ formula: "2d6", types: "Undefined" }],
-        nonCritDamageParts: [{ formula: "1", types: "Undefined" }],
-      },
-      cleanup,
-    );
-
-    assert.deepEqual(action.damage.parts, [
-      { formula: "1d8", types: new Set(["slashing"]) },
-      { formula: "2d6", types: ["slashing"] },
-    ]);
-    assert.deepEqual(action.damage.nonCritParts, [{ formula: "1", types: ["slashing"] }]);
-
-    for (const restore of cleanup.reverse()) restore();
-
-    assert.deepEqual(action.damage.parts, [{ formula: "1d8", types: new Set(["slashing"]) }]);
-    assert.deepEqual(action.damage.nonCritParts, []);
-  });
-});
-
-describe("delegated technique element damage", () => {
-  it("applies and restores one selected element to replaced delegated damage", () => {
-    const action = { damage: { parts: [{ formula: "2d6", types: [] }] } };
-    const actionUse = { shared: { action, rollData: { action } } };
-    const cleanup = [];
-
-    applyTechniqueElementDamageToActionUse(actionUse, ["fire"], cleanup);
-
-    assert.deepEqual(action.damage.parts, [{ formula: "2d6", types: ["fire"] }]);
-
-    for (const restore of cleanup.reverse()) restore();
-
-    assert.deepEqual(action.damage.parts, [{ formula: "2d6", types: [] }]);
+    const { action, actionUse } = setup(damagePart("1d8", "slashing"));
+    applyTechniqueWeaponAttackDamageParts(actionUse, {
+      damageMode: "add",
+      damageParts: [{ formula: "2d6", types: "Undefined" }],
+      nonCritDamageParts: [{ formula: "1", types: "Undefined" }],
+    });
+    assert.deepEqual(readParts(action.damage.parts), ["1d8:slashing", "2d6:slashing"]);
+    assert.deepEqual(readParts(action.damage.nonCritParts), ["1:slashing"]);
   });
 
-  it("splits and restores two selected elements for replaced delegated damage", () => {
-    const action = { damage: { parts: [{ formula: "2d6", types: [] }] } };
-    const actionUse = { shared: { action, rollData: { action } } };
-    const cleanup = [];
-
-    applyTechniqueElementDamageToActionUse(actionUse, ["fire", "cold"], cleanup);
-
-    assert.deepEqual(action.damage.parts, [
-      { formula: "1d6", types: ["fire"] },
-      { formula: "1d6", types: ["cold"] },
-    ]);
-
-    for (const restore of cleanup.reverse()) restore();
-
-    assert.deepEqual(action.damage.parts, [{ formula: "2d6", types: [] }]);
+  it("applies one or two selected elements and restores the parts", () => {
+    for (const [elements, expected] of [
+      [["fire"], ["2d6:fire"]],
+      [
+        ["fire", "cold"],
+        ["1d6:fire", "1d6:cold"],
+      ],
+    ]) {
+      const { action, actionUse } = setup(damagePart("2d6"));
+      const cleanup = [];
+      applyTechniqueElementDamageToActionUse(actionUse, elements, cleanup);
+      assert.deepEqual(readParts(action.damage.parts), expected);
+      undo(cleanup);
+      assert.deepEqual(readParts(action.damage.parts), ["2d6:"]);
+    }
   });
 });
 

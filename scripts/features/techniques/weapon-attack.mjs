@@ -1,5 +1,6 @@
 import { askDialog } from "../../ui/dialogs.mjs";
 import { getTechniqueCasterLevel } from "./rolldata.mjs";
+import { applyEmpowerDamage, applyTechniqueAttackAdjustments } from "./action-use-adjustments.mjs";
 import { setTechniqueSaveDCContext } from "./save-dc.mjs";
 import { getActiveElements } from "../automation/maintenance/element-damage.mjs";
 import {
@@ -8,61 +9,12 @@ import {
 } from "../automation/combat/damage-transform.mjs";
 import { applyStrengthRankCombatToDamage } from "../automation/combat/strength-rank-combat.mjs";
 import { getActorStrengthRankLevel } from "../automation/ranks/effective-level.mjs";
-import { normalizeDamagePartRows, typeCsvToArray } from "./weapon-attack-damage-parts.mjs";
-
-function deepClone(value) {
-  if (globalThis.foundry?.utils?.deepClone) return foundry.utils.deepClone(value);
-  return structuredClone(value);
-}
-
-function getTechniqueAttackAdjustments(technique) {
-  const raw = technique.system?.attackAdjustments ?? {};
-  return {
-    sizeBonus: Number(raw.sizeBonus ?? 0) || 0,
-    critConfirmBonus: String(raw.critConfirmBonus ?? "").trim(),
-  };
-}
-
-function applyTechniqueAttackAdjustments(actionUse, technique, cleanup) {
-  const { sizeBonus, critConfirmBonus } = getTechniqueAttackAdjustments(technique);
-  if (!sizeBonus && !critConfirmBonus) return;
-
-  if (critConfirmBonus) {
-    const previous = actionUse.shared.action.critConfirmBonus;
-    actionUse.shared.action.critConfirmBonus = previous
-      ? `${previous} + ${critConfirmBonus}`
-      : critConfirmBonus;
-    cleanup.push(() => {
-      if (previous) actionUse.shared.action.critConfirmBonus = previous;
-      else delete actionUse.shared.action.critConfirmBonus;
-    });
-  }
-
-  if (sizeBonus) {
-    const rollData = actionUse.shared.rollData;
-    const previousSize = rollData.size;
-    const itemSize = rollData.item?.size;
-    rollData.size = (Number(previousSize) || 0) + sizeBonus;
-    if (Number.isFinite(itemSize)) rollData.item.size = itemSize + sizeBonus;
-    cleanup.push(() => {
-      rollData.size = previousSize;
-      if (Number.isFinite(itemSize)) rollData.item.size = itemSize;
-    });
-  }
-}
-
-function applyEmpowerDamage(actionUse, empower, cleanup) {
-  if (!empower?.steps || !empower.damageFormula) return;
-
-  if (empower.damageTypes?.length) {
-    const parts = (actionUse.shared.action.damage.parts ??= []);
-    const originalLength = parts.length;
-    parts.push({ formula: empower.damageFormula, types: [...empower.damageTypes] });
-    cleanup.push(() => parts.splice(originalLength, 1));
-  } else {
-    actionUse.shared.damageBonus.push(empower.damageFormula);
-  }
-}
+import { restoreManualAttackBonuses } from "../../core/pf1-workarounds.mjs";
+import {
+  createDamagePart,
+  normalizeDamagePartRows,
+  typeCsvToArray,
+} from "./weapon-attack-damage-parts.mjs";
 
 /**
  * Pick the pf1 extraAttacks type for a technique that declares manual extra attacks.
@@ -137,87 +89,72 @@ export async function rollSelectedWeaponAttackWithTechnique({
     applyTechniqueAttackAdjustments(actionUse, technique, cleanup);
     applyEmpowerDamage(actionUse, empower, cleanup);
 
-    if (config.extraAttacks?.length) {
-      const exAtk = actionUse.shared.action.extraAttacks;
-      const originalType = exAtk?.type;
-      const originalSupportsManual = pf1.config.extraAttacks[originalType]?.manual === true;
-      exAtk.type = chooseExtraAttacksType({
-        originalType,
-        originalSupportsManual,
-        iteratives: config.iteratives,
-      });
-      const manual = (exAtk.manual ??= []);
-      const originalLength = manual.length;
-      for (const atk of config.extraAttacks) manual.push(atk);
-      cleanup.push(() => {
-        exAtk.type = originalType;
-        manual.splice(originalLength);
-      });
-    }
+    if (config.extraAttacks?.length) applyTechniqueExtraAttacks(actionUse, config, cleanup);
   };
 
   const cleanup = [];
-  Hooks.on("pf1CreateActionUse", hook);
+  Hooks.on("pf1.action.init", hook);
   try {
-    const options = {};
+    const options = { actionId: selection.action.id, skipDialog: false, event, token };
     if (config.held) options.held = config.held;
     if (config.charge) options.charge = true;
 
-    return await selection.item.use({
-      actionId: selection.action.id,
-      skipDialog: false,
-      ev: event,
-      token,
-      options,
-    });
+    return await selection.item.use(options);
   } finally {
-    Hooks.off("pf1CreateActionUse", hook);
+    Hooks.off("pf1.action.init", hook);
     for (const restore of cleanup.reverse()) restore();
   }
+}
+
+function applyTechniqueExtraAttacks(actionUse, config, cleanup) {
+  const { action } = actionUse.shared;
+  const previous = action.extraAttacks;
+  const manual = previous?.manual ?? [];
+  action.extraAttacks = {
+    ...previous,
+    type: chooseExtraAttacksType({
+      originalType: previous?.type,
+      originalSupportsManual: pf1.config.extraAttacks[previous?.type]?.manual === true,
+      iteratives: config.iteratives,
+    }),
+    manual: [...manual, ...config.extraAttacks],
+  };
+  cleanup.push(() => {
+    action.extraAttacks = previous;
+  });
+  restoreManualAttackBonuses(actionUse);
 }
 
 export function applyTechniqueWeaponAttackDamageParts(actionUse, config, cleanup = []) {
   const action = actionUse?.shared?.action;
   if (!action) return;
 
-  action.damage ??= {};
-  const normalParts = (action.damage.parts ??= []);
-  const nonCritParts = (action.damage.nonCritParts ??= []);
-  const normalOriginalLength = normalParts.length;
-  const nonCritOriginalLength = nonCritParts.length;
-
   const fallbackTypes = getPrimaryWeaponDamageTypes(action);
   const inheritTypes = config?.damageMode === "add";
-  const damageParts = inheritUntypedDamagePartTypes(
-    normalizeDamagePartRows(config?.damageParts),
-    fallbackTypes,
-    { enabled: inheritTypes },
-  );
-  const nonCritDamageParts = inheritUntypedDamagePartTypes(
-    normalizeDamagePartRows(config?.nonCritDamageParts),
-    fallbackTypes,
-    { enabled: inheritTypes },
-  );
+  const toParts = (rows) =>
+    normalizeDamagePartRows(rows).map(({ formula, types }) =>
+      createDamagePart({
+        formula,
+        types: inheritTypes && !types.length ? fallbackTypes : types,
+      }),
+    );
+  const damageParts = toParts(config?.damageParts);
+  const nonCritDamageParts = toParts(config?.nonCritDamageParts);
   if (!damageParts.length && !nonCritDamageParts.length) return;
 
-  normalParts.push(...damageParts);
-  nonCritParts.push(...nonCritDamageParts);
+  const previous = action.damage;
+  action.damage = {
+    ...previous,
+    parts: [...(previous?.parts ?? []), ...damageParts],
+    nonCritParts: [...(previous?.nonCritParts ?? []), ...nonCritDamageParts],
+  };
   cleanup.push(() => {
-    normalParts.splice(normalOriginalLength);
-    nonCritParts.splice(nonCritOriginalLength);
+    action.damage = previous;
   });
 }
 
 function getPrimaryWeaponDamageTypes(action) {
   return typeCsvToArray(action?.damage?.parts?.[0]?.types);
-}
-
-function inheritUntypedDamagePartTypes(rows, fallbackTypes, { enabled }) {
-  if (!enabled || !fallbackTypes.length) return rows.map((row) => ({ ...row }));
-  return rows.map((row) => ({
-    ...row,
-    types: row.types?.length ? [...row.types] : [...fallbackTypes],
-  }));
 }
 
 export function applyTechniqueBonusSuppressions(actionUse, suppressions = [], cleanup = []) {
@@ -249,7 +186,7 @@ function markSuppressDamageBonuses(action, cleanup) {
 
 /**
  * Empty the actor/item/enhancement damage Changes for a marked action so only the
- * technique's own damage parts (plus Strength and its Strength Rank bonus) roll. Runs on `pf1PreDamageRoll`, before PF1e folds the
+ * technique's own damage parts (plus Strength and its Strength Rank bonus) roll. Runs on `pf1.action.damage.configure`, before PF1e folds the
  * changes into the roll.
  */
 export function suppressMarkedDamageBonuses(action, changes, rollData = null) {
@@ -258,6 +195,12 @@ export function suppressMarkedDamageBonuses(action, changes, rollData = null) {
   // Strength Rank acts as a raised Strength score, so it stays with the Strength
   // modifier: re-inject it only when the technique's damage uses Strength.
   applyStrengthRankCombatToDamage(action, changes, action?.item?.actor?.changes, rollData);
+}
+
+export function registerDamageBonusSuppression() {
+  Hooks.on("pf1.action.damage.configure", (action, _options, { rollData, changes }) =>
+    suppressMarkedDamageBonuses(action, changes, rollData),
+  );
 }
 
 function suppressAbilityDamage(action, cleanup) {
@@ -318,22 +261,17 @@ export function applyTechniqueElementDamageToActionUse(actionUse, elements, clea
 }
 
 function applyTechniqueElementDamageToAction(action, elements, cleanup) {
-  action.damage ??= {};
-  const parts = (action.damage.parts ??= []);
-  if (!parts.length) return;
+  const previous = action.damage;
+  const [first, ...others] = previous?.parts ?? [];
+  if (!first) return;
 
-  const snapshot = deepClone(parts);
-  const first = parts[0];
-  if (elements.length >= 2) {
-    first.formula = "1d6";
-    first.types = [elements[0]];
-    parts.splice(1, 0, { formula: "1d6", types: [elements[1]] });
-  } else {
-    first.types = [elements[0]];
-  }
-
+  const elementParts =
+    elements.length >= 2
+      ? elements.slice(0, 2).map((type) => createDamagePart({ formula: "1d6", types: [type] }))
+      : [createDamagePart({ formula: first.formula, types: [elements[0]] })];
+  action.damage = { ...previous, parts: [...elementParts, ...others] };
   cleanup.push(() => {
-    action.damage.parts = deepClone(snapshot);
+    action.damage = previous;
   });
 }
 
@@ -349,56 +287,52 @@ function decorateActionUseChatData(actionUse, technique, techniqueAction) {
   actionUse.getMessageData.__narutoTechniqueDecorated = true;
 }
 
+/** Turn PF1e's card for the weapon into the technique's own. */
 async function applyTechniqueChatData(actionUse, technique, techniqueAction) {
-  const templateData = actionUse.shared.templateData;
+  const { templateData, messageData, rollData } = actionUse.shared;
   if (!templateData) return;
 
-  const itemChatData = await technique.getChatData({
+  const chatData = await technique.system.getChatData({
     actionId: techniqueAction.id,
     chatcard: true,
-    rollData: actionUse.shared.rollData,
+    rollData,
   });
 
-  const identified = Boolean(actionUse.shared.rollData.item?.identified ?? true);
-  templateData.actionId = techniqueAction.id;
-  templateData.name = identified
-    ? `${technique.name} (${techniqueAction.name})`
-    : technique.getName(true);
-  templateData.description = identified
-    ? itemChatData.identifiedDescription
-    : itemChatData.unidentifiedDescription;
-  templateData.actionDescription = itemChatData.actionDescription;
-  templateData.item = technique.toObject();
-  templateData.action = techniqueAction;
-  templateData.header = {
-    ...(templateData.header ?? {}),
-    image: techniqueAction.img || technique.img,
-  };
+  // An unidentified weapon stays a secret on a technique's card too.
+  const identified = templateData.identified !== false;
+  Object.assign(templateData, {
+    actionId: techniqueAction.id,
+    name: identified ? `${technique.name} (${techniqueAction.name})` : technique.getName(true),
+    description: {
+      normal: chatData.unidentifiedDescription,
+      identified: chatData.identifiedDescription,
+    },
+    summaryOnly: chatData.summaryOnly,
+    summary: chatData.summary,
+    actionDescription: techniqueAction.description,
+    footerDescription: chatData.footerDescription,
+    item: technique.toObject(),
+    action: techniqueAction,
+    header: { ...templateData.header, image: techniqueAction.img || technique.img },
+  });
 
-  const info = templateData.properties?.find((p) => p.css === "common-notes");
+  const info = templateData.properties?.find((group) => group.css === "common-notes");
   if (info) {
-    const techniqueProperties = (itemChatData.properties ?? []).map((text) => ({ text }));
-    const selectedOnly = (info.value ?? []).filter(
-      (note) => !techniqueProperties.some((p) => p.text === note.text),
-    );
-    info.value = [...techniqueProperties, ...selectedOnly];
+    const own = chatData.properties?.find((group) => group.id === "common")?.value ?? [];
+    const weaponOnly = info.value.filter((note) => !own.some(({ text }) => text === note.text));
+    info.value = [...own, ...weaponOnly];
   }
 
-  const metadata = actionUse.shared.chatData?.system;
+  const metadata = messageData?.system;
   if (metadata) {
-    metadata.item = {
-      ...(metadata.item ?? {}),
-      id: technique.id,
-      name: technique.name,
-      description: itemChatData.identifiedDescription,
-      identified,
-    };
-    metadata.action = {
-      ...(metadata.action ?? {}),
-      id: techniqueAction.id,
-      name: techniqueAction.name,
-      description: itemChatData.actionDescription,
-    };
+    metadata.item = { ...metadata.item, id: technique.id };
+    metadata.action = { ...metadata.action, id: techniqueAction.id };
+    if (!identified) {
+      metadata.item.name = technique.name;
+      metadata.item.description = chatData.identifiedDescription;
+      metadata.action.name = techniqueAction.name;
+      metadata.action.description = techniqueAction.description;
+    }
   }
 }
 
@@ -424,110 +358,64 @@ function applyTechniqueSave(actionUse, technique, techniqueAction, cleanup) {
   });
 }
 
+/**
+ * Give the weapon's action the technique's damage, ability, range and notes.
+ * PF1e keeps a few of the weapon's values apart before our hook runs, so those
+ * are replaced as well.
+ */
 function replaceActionDetails(actionUse, techniqueAction, cleanup) {
-  const selectedAction = actionUse.shared.action;
-  const selectedRollAction = actionUse.shared.rollData?.action;
-  if (!selectedAction || !selectedRollAction || !techniqueAction) return;
+  const { action, config, overrides } = actionUse.shared;
+  const rollAction = actionUse.shared.rollData?.action;
+  if (!action || !rollAction || !techniqueAction) return;
 
-  const actionSnapshot = {
-    damage: cloneDamage(selectedAction.damage),
-    ability: cloneDamageAbility(selectedAction.ability),
-    notes: cloneNotes(selectedAction.notes),
-    range: foundry.utils.deepClone(selectedAction.range ?? {}),
-    target: foundry.utils.deepClone(selectedAction.target ?? {}),
-    touch: selectedAction.touch,
-  };
-  const rollSnapshot = {
-    damage: cloneDamage(selectedRollAction.damage),
-    ability: cloneDamageAbility(selectedRollAction.ability),
-    notes: cloneNotes(selectedRollAction.notes),
-    range: foundry.utils.deepClone(selectedRollAction.range ?? {}),
-    target: foundry.utils.deepClone(selectedRollAction.target ?? {}),
-    touch: selectedRollAction.touch,
-  };
+  // The prepared action says ×1 even when nothing was set; unset means "as the weapon is held".
+  const damageMult = techniqueAction._source?.ability?.damageMult ?? null;
+  for (const target of [action, rollAction]) {
+    const { damage, ability, notes, range, target: aim, touch } = target;
+    Object.assign(target, techniqueReplacement(target, techniqueAction, damageMult));
+    cleanup.push(() =>
+      Object.assign(target, { damage, ability, notes, range, target: aim, touch }),
+    );
+  }
 
-  applyActionReplacement(selectedAction, techniqueAction);
-  applyActionReplacement(selectedRollAction, techniqueAction);
-
-  cleanup.push(() => {
-    restoreActionReplacement(selectedAction, actionSnapshot);
-    restoreActionReplacement(selectedRollAction, rollSnapshot);
-  });
+  config.touch = action.touch;
+  config.damageAbilityMultiplier = damageMult ?? undefined;
+  if (overrides?.rangeIncrement === undefined) {
+    config.rangeIncrement = 1;
+    actionUse.prepareRange();
+  }
 }
 
-function applyActionReplacement(targetAction, sourceAction) {
-  targetAction.damage ??= {};
-  targetAction.ability ??= {};
-  targetAction.notes ??= {};
-
-  targetAction.damage.parts = foundry.utils.deepClone(sourceAction.damage?.parts ?? []);
-  targetAction.damage.critParts = foundry.utils.deepClone(sourceAction.damage?.critParts ?? []);
-  targetAction.damage.nonCritParts = foundry.utils.deepClone(
-    sourceAction.damage?.nonCritParts ?? [],
-  );
-  targetAction.touch = sourceAction.touch === true;
-
-  const sourceAbility = sourceAction.ability ?? {};
-  targetAction.ability.damage = sourceAbility.damage ?? "";
-  targetAction.ability.damageMult = sourceAbility.damageMult ?? null;
-  targetAction.ability.critRange = sourceAbility.critRange ?? 20;
-  targetAction.ability.critMult = sourceAbility.critMult ?? 2;
-
-  targetAction.notes.effect = foundry.utils.deepClone(sourceAction.notes?.effect ?? []);
-  targetAction.notes.footer = foundry.utils.deepClone(sourceAction.notes?.footer ?? []);
-  targetAction.range = foundry.utils.deepClone(sourceAction.range ?? {});
-  targetAction.target = foundry.utils.deepClone(sourceAction.target ?? {});
-}
-
-function restoreActionReplacement(targetAction, snapshot) {
-  targetAction.damage ??= {};
-  targetAction.ability ??= {};
-  targetAction.notes ??= {};
-
-  targetAction.damage.parts = foundry.utils.deepClone(snapshot.damage.parts);
-  targetAction.damage.critParts = foundry.utils.deepClone(snapshot.damage.critParts);
-  targetAction.damage.nonCritParts = foundry.utils.deepClone(snapshot.damage.nonCritParts);
-  targetAction.touch = snapshot.touch;
-
-  targetAction.ability.damage = snapshot.ability.damage;
-  targetAction.ability.damageMult = snapshot.ability.damageMult;
-  targetAction.ability.critRange = snapshot.ability.critRange;
-  targetAction.ability.critMult = snapshot.ability.critMult;
-  targetAction.notes.effect = foundry.utils.deepClone(snapshot.notes.effect);
-  targetAction.notes.footer = foundry.utils.deepClone(snapshot.notes.footer);
-  targetAction.range = foundry.utils.deepClone(snapshot.range);
-  targetAction.target = foundry.utils.deepClone(snapshot.target);
-}
-
-function cloneDamage(damage) {
-  damage ??= {};
+/** New objects only, so neither the weapon's nor the technique's own data changes. */
+function techniqueReplacement(target, source, damageMult) {
+  const { deepClone } = foundry.utils;
   return {
-    parts: foundry.utils.deepClone(damage.parts ?? []),
-    critParts: foundry.utils.deepClone(damage.critParts ?? []),
-    nonCritParts: foundry.utils.deepClone(damage.nonCritParts ?? []),
-  };
-}
-
-function cloneDamageAbility(ability) {
-  ability ??= {};
-  return {
-    damage: ability.damage ?? "",
-    damageMult: ability.damageMult ?? null,
-    critRange: ability.critRange ?? 20,
-    critMult: ability.critMult ?? 2,
+    damage: {
+      ...target.damage,
+      parts: [...(source.damage?.parts ?? [])],
+      critParts: [...(source.damage?.critParts ?? [])],
+      nonCritParts: [...(source.damage?.nonCritParts ?? [])],
+    },
+    ability: {
+      ...target.ability,
+      damage: source.ability?.damage ?? "",
+      damageMult,
+      critRange: source.ability?.critRange ?? 20,
+      critMult: source.ability?.critMult ?? 2,
+    },
+    notes: {
+      ...target.notes,
+      effect: [...(source.notes?.effect ?? [])],
+      footer: [...(source.notes?.footer ?? [])],
+    },
+    range: deepClone(source.range ?? {}),
+    target: deepClone(source.target ?? {}),
+    touch: source.touch === true,
   };
 }
 
 function cloneSave(save) {
   return foundry.utils.deepClone(save ?? {});
-}
-
-function cloneNotes(notes) {
-  notes ??= {};
-  return {
-    effect: foundry.utils.deepClone(notes.effect ?? []),
-    footer: foundry.utils.deepClone(notes.footer ?? []),
-  };
 }
 
 /**

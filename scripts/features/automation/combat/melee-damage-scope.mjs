@@ -22,7 +22,7 @@ export function stripMeleeDamageFromNonMeleeTechnique(action, changes) {
 }
 
 export function registerMeleeDamageScope() {
-  Hooks.on("pf1PreDamageRoll", (action, _rollData, _parts, changes) =>
+  Hooks.on("pf1.action.damage.configure", (action, _options, { changes }) =>
     stripMeleeDamageFromNonMeleeTechnique(action, changes),
   );
 }

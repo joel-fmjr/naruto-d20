@@ -39,6 +39,11 @@ import {
   resolveEmpowerUse,
   shouldPromptEmpowerBeforePerform,
 } from "../../automation/technique-empower.mjs";
+import {
+  applyEmpowerDamage,
+  applyTechniqueAttackAdjustments,
+  getTechniqueAttackAdjustments,
+} from "./action-use-adjustments.mjs";
 import { getTechniqueCasterLevel } from "./rolldata.mjs";
 import { isDispelCheckTechnique, rollDispelCheck } from "./dispel-check.mjs";
 import { rollTechniqueSkillCheck } from "./skill-check.mjs";
@@ -50,27 +55,6 @@ import {
 
 export function canAffordTechnique(actor, item) {
   return canPayChakra(actor, item.system.chakraCost ?? 0);
-}
-
-function getTechniqueAttackAdjustments(item) {
-  const raw = item.system?.attackAdjustments ?? {};
-  return {
-    sizeBonus: Number(raw.sizeBonus ?? 0) || 0,
-    critConfirmBonus: String(raw.critConfirmBonus ?? "").trim(),
-  };
-}
-
-function applyEmpowerDamage(actionUse, empower, cleanup) {
-  if (!empower?.steps || !empower.damageFormula) return;
-
-  if (empower.damageTypes?.length) {
-    const parts = (actionUse.shared.action.damage.parts ??= []);
-    const originalLength = parts.length;
-    parts.push({ formula: empower.damageFormula, types: [...empower.damageTypes] });
-    cleanup.push(() => parts.splice(originalLength, 1));
-  } else {
-    actionUse.shared.damageBonus.push(empower.damageFormula);
-  }
 }
 
 function installTechniqueActionUseHook(item, actor, action, cleanup, empower = null) {
@@ -92,28 +76,7 @@ function installTechniqueActionUseHook(item, actor, action, cleanup, empower = n
     applyEmpowerDamage(actionUse, empower, cleanup);
     markTechniqueDamageTransform(actionUse, damageTransform, cleanup);
 
-    if (adjustments.critConfirmBonus) {
-      const previous = actionUse.shared.action.critConfirmBonus;
-      actionUse.shared.action.critConfirmBonus = previous
-        ? `${previous} + ${adjustments.critConfirmBonus}`
-        : adjustments.critConfirmBonus;
-      cleanup.push(() => {
-        if (previous) actionUse.shared.action.critConfirmBonus = previous;
-        else delete actionUse.shared.action.critConfirmBonus;
-      });
-    }
-
-    if (adjustments.sizeBonus) {
-      const rollData = actionUse.shared.rollData;
-      const previousSize = rollData.size;
-      const itemSize = rollData.item?.size;
-      rollData.size = (Number(previousSize) || 0) + adjustments.sizeBonus;
-      if (Number.isFinite(itemSize)) rollData.item.size = itemSize + adjustments.sizeBonus;
-      cleanup.push(() => {
-        rollData.size = previousSize;
-        if (Number.isFinite(itemSize)) rollData.item.size = itemSize;
-      });
-    }
+    applyTechniqueAttackAdjustments(actionUse, item, cleanup);
   };
 
   // The first hook where PF1e has built the roll data the size bonus goes into.
@@ -182,7 +145,7 @@ export async function performTechnique(item, actionId, event = null, context = {
 
   try {
     // Element stances pick their damage element(s) before the attack rolls so the
-    // pf1PreDamageRoll hook can type the damage. On entry we prompt; while the stance
+    // pf1.action.damage.configure hook can type the damage. On entry we prompt; while the stance
     // is already active we reuse the element(s) stored on the buff.
     if (currentItem.system.automation.maintenance?.element === true) {
       const active = getActiveElements(actor, currentItem);
@@ -493,7 +456,7 @@ async function useTechniqueAction(item, action, actor, event, options = {}) {
       token: options.token ?? undefined,
     });
 
-    // Charge defense penalty is applied by the global pf1PostActionUse hook
+    // Charge defense penalty is applied by the global pf1.action.finished hook
     // (registerChargeDefensePenalty), which fires for the weapon attack this
     // technique triggers internally. Applying it again here would duplicate the
     // buff due to the dedup race (the hook runs un-awaited, concurrently).

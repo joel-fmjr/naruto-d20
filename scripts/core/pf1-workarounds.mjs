@@ -53,3 +53,26 @@ export function takeTokenActorUpdates(actor, operations) {
   }
   return taken;
 }
+
+/**
+ * Keep the attack bonus of manually added extra attacks.
+ *
+ * PF1e 12.1 creates those attacks but drops the formula each one has, so a
+ * second attack at -5 rolls at full bonus. Remove once PF1e adds it itself.
+ *
+ * @param {ActionUse} actionUse - Changed so that its own attacks are complete.
+ */
+export function restoreManualAttackBonuses(actionUse) {
+  const generateAttacks = actionUse.generateAttacks;
+  actionUse.generateAttacks = function (...args) {
+    const generated = generateAttacks.apply(this, args);
+    const manual = this.shared.action.extraAttacks?.manual ?? [];
+    for (const attack of this.shared.attacks) {
+      const formula = manual[attack.manualIndex]?.formula;
+      if (!formula || attack.bonuses.some((bonus) => bonus.formula === formula)) continue;
+      attack.bonuses.push({ formula });
+      attack._resolveBonuses();
+    }
+    return generated;
+  };
+}

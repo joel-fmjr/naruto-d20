@@ -83,7 +83,7 @@ export function elementCount(item) {
 }
 
 export function registerElementDamage() {
-  Hooks.on("pf1PreDamageRoll", (action, _rollData, parts) => {
+  Hooks.on("pf1.action.damage.configure", (action, _options, { parts }) => {
     const item = action?.item;
     const maintenance = item?.system?.automation?.maintenance;
     if (!maintenance?.enabled || !maintenance.element) return;

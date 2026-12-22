@@ -31,5 +31,5 @@ export function applyEffectiveSize(actionUse) {
 }
 
 export function registerEffectiveSize() {
-  Hooks.on("pf1CreateActionUse", applyEffectiveSize);
+  Hooks.on("pf1.action.init", applyEffectiveSize);
 }
