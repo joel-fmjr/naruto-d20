@@ -11,7 +11,7 @@ export function registerInitHook() {
 
     CONFIG.Item.dataModels[TECHNIQUE_ITEM_TYPE] = TechniqueDataModel;
 
-    Items.registerSheet(MODULE_ID, TechniqueItemSheet, {
+    foundry.documents.collections.Items.registerSheet(MODULE_ID, TechniqueItemSheet, {
       types: [TECHNIQUE_ITEM_TYPE],
       makeDefault: true,
       label: "Naruto D20 Technique Sheet",
@@ -22,7 +22,6 @@ export function registerInitHook() {
       `modules/${MODULE_ID}/templates/actor/summary-stats.hbs`,
       `modules/${MODULE_ID}/templates/actor/tap-reserves-dialog.hbs`,
       `modules/${MODULE_ID}/templates/actor/tooltip.hbs`,
-      `modules/${MODULE_ID}/templates/item/technique-sheet.hbs`,
       `modules/${MODULE_ID}/templates/item/technique-header.hbs`,
       `modules/${MODULE_ID}/templates/item/rank-grant-config.hbs`,
       `modules/${MODULE_ID}/templates/item/wealth-dc-config.hbs`,

@@ -144,6 +144,13 @@ describe("TechniqueDataModel", () => {
     assert.deepEqual([...model.descriptors], ["Fire", "Hijutsu"]);
   });
 
+  it("gives PF1e's item sheet the copy of the descriptors it asks for", () => {
+    const model = makeModel({ descriptors: new Set(["Fire"]) });
+    model.prepareBaseData();
+    assert.deepEqual(model.descriptors.clone({ sheet: true }), new Set(["Fire"]));
+    assert.deepEqual(Object.keys(model.descriptors), []);
+  });
+
   it("prepares a technique that has no actions", () => {
     const model = makeModel();
     model.prepareBaseData();

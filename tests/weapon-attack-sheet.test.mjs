@@ -64,13 +64,27 @@ describe("weapon attack sheet form data (typed field)", () => {
     assert.deepEqual([...data.nonCritDamageParts[0].damage.types], ["electric"]);
   });
 
-  it("returns disabled defaults when weaponAttack is absent or disabled", () => {
+  it("returns defaults for what a disabled config does not store", () => {
     const data = buildWeaponAttackFormData(itemWithWeaponAttack({ enabled: false }));
     assert.equal(data.enabled, false);
     assert.equal(data.filter, "meleeWeapon");
     assert.equal(data.damageMode, "add");
     assert.equal(data.iteratives, true);
     assert.equal(data.extraAttacksText, "");
+    assert.deepEqual(buildWeaponAttackFormData({ system: {} }), data);
+  });
+
+  it("shows a disabled config as stored, so saving the form does not erase it", () => {
+    const data = buildWeaponAttackFormData(
+      itemWithWeaponAttack({
+        enabled: false,
+        filter: "unarmedOnly",
+        damageParts: [{ formula: "2", types: ["cold"] }],
+      }),
+    );
+    assert.equal(data.enabled, false);
+    assert.equal(data.filter, "unarmedOnly");
+    assert.equal(data.damageParts[0].formula, "2");
   });
 });
 

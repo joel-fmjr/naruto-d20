@@ -1,21 +1,26 @@
-/* Technique Sheet - action controls */
+/* What the technique sheet adds to PF1e's action list */
 
-/* Technique perform-hint inline header text */
-.pf1.sheet.item .perform-hint {
+.naruto-d20-technique-sheet .perform-hint {
+  color: var(--color-text-secondary);
   font-size: 0.75em;
-  color: #6b6050;
-  font-weight: normal;
-  margin-left: 8px;
   font-style: italic;
+  margin-left: 8px;
 }
 
-/* Use action button on action rows */
-.pf1.sheet.item .use-action {
-  cursor: pointer;
-  color: #5a4830;
+.naruto-d20-technique-sheet .weapon-attack-summary {
+  margin-left: 6px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.pf1.sheet.item .use-action.disabled {
-  pointer-events: none;
+.naruto-d20-technique-sheet .use-action.disabled {
   opacity: 0.4;
+  pointer-events: none;
+}
+
+/* PF1e leaves its edit controls on a sheet that cannot be edited. */
+.naruto-d20-technique-sheet.locked .window-content a.disabled {
+  display: none;
 }

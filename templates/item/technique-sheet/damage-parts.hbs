@@ -1,0 +1,16 @@
+{{!-- Damage rows of a weapon attack. Context: list, parts, label, hint, editable --}}
+<div class="weapon-attack-damage-parts" data-damage-list="{{list}}">
+  <h4 class="damage-header">{{localize label}}</h4>
+  <ol class="damage-parts">
+    {{#each parts as |part i|}}
+    {{> "modules/naruto-d20/templates/item/technique-sheet/damage-part.hbs" part=part list=../list index=i editable=../editable}}
+    {{/each}}
+  </ol>
+  {{#if editable}}
+  <a class="damage-control" data-action="addDamagePart">
+    <i class="fa-solid fa-plus" inert></i>
+    {{localize "NarutoD20.WeaponAttack.DamageParts.Add"}}
+  </a>
+  {{/if}}
+  <p class="hint">{{localize hint}}</p>
+</div>

@@ -47,20 +47,8 @@
       "Confirm": "Confirm",
       "ActionPlural": "Actions",
       "Charge": "Charge",
-      "ChargePlural": "Charges",
-      "DeleteAction": "Delete Action",
       "DeleteItem": "Delete Item",
-      "DuplicateAction": "Duplicate Action",
-      "EditAction": "Edit Action",
-      "EditItem": "Edit Item",
-      "Instructions": "Instructions",
-      "Links": "Links",
       "Roll": "Roll",
-      "ScriptCalls": {
-        "Create": "Create embedded script call",
-        "Name": "Script Calls"
-      },
-      "Tags": "Tags",
       "Use": "Use"
     },
     "ChakraNature": {
@@ -293,15 +281,12 @@
       "Active": "Active",
       "ActiveHint": "Changes below apply to the bearer only while this technique is Active.",
       "AddChange": "Add Change",
-      "AddTagPlaceholder": "add tag, press enter",
       "AddFlagPlaceholder": "add flag, press enter",
       "AddDictFlag": "Add Dictionary Flag",
-      "IdentifierPlaceholder": "auto-derived from name",
       "DuplicateDictKey": "A dictionary flag with that key already exists.",
       "SummaryPlaceholder": "Brief one-line description…"
     },
     "Links": {
-      "DropHint": "Drop an item document here.",
       "OnlyItems": "Only items can be linked.",
       "Prerequisites": {
         "Label": "Prerequisites",
@@ -310,14 +295,6 @@
         "Mastery": "Min. mastery",
         "MasteryHint": "Minimum mastery required for a technique (0–5). Use 0 for feats.",
         "Missing": "Cannot learn {name}. Missing prerequisites: {prerequisites}."
-      },
-      "Supplements": {
-        "Label": "Supplements",
-        "Hint": "Related items that travel alongside this technique."
-      },
-      "Children": {
-        "Label": "Children",
-        "Hint": "Items granted by this technique when learned."
       }
     },
     "Settings": {

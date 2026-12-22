@@ -544,6 +544,9 @@ export function createTechniqueDataModel() {
     prepareBaseData() {
       super.prepareBaseData();
       applyTechniqueSystemDefaults(this, { collectionType: "set" });
+      // PF1e's item sheet asks for a copy of every trait, and takes this one for its own.
+      const { descriptors } = this;
+      Object.defineProperty(descriptors, "clone", { value: () => new Set(descriptors) });
     }
 
     /** PF1e would turn our free-form descriptors into a spell descriptor trait. */

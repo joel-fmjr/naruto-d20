@@ -1,0 +1,35 @@
+{{!-- Technique sheet header: PF1e's item header with the technique's discipline, rank and complexity --}}
+<header class="sheet-header technique-header flexrow">
+  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
+
+  <img class="profile" src="{{item.img}}" data-edit="img" alt="{{item.name}}" {{#if editable}}data-action="editImage"{{/if}}>
+
+  <div class="header-details flexrow">
+    <h1 class="item-name">
+      <input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'PF1.Name'}}">
+    </h1>
+
+    {{~> "systems/pf1/templates/internal/content-source-view.hbs"}}
+
+    {{> "systems/pf1/templates/items/parts/item-summary.hbs"}}
+
+    <ul class="summary">
+      <li>
+        <select name="system.discipline" aria-label="{{localize 'NarutoD20.Technique.Type.Label'}}">
+          {{selectOptions disciplineChoices selected=system.discipline}}
+        </select>
+      </li>
+      <li>
+        <label>
+          {{localize "NarutoD20.Technique.Rank.Label"}}
+          <input class="value" type="number" name="system.rank" value="{{system.rank}}" min="1" max="15" step="1">
+        </label>
+      </li>
+      <li>
+        <select name="system.complexity" aria-label="{{localize 'NarutoD20.Technique.Complexity.Label'}}">
+          {{selectOptions complexityChoices selected=system.complexity}}
+        </select>
+      </li>
+    </ul>
+  </div>
+</header>

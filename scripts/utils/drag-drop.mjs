@@ -2,8 +2,7 @@
  * Resolve an Item document from a drag event.
  *
  * Centralizes the v12→v13 TextEditor shim and uuid → Item lookup that the
- * chakra-tab technique drop (features/techniques/list.mjs) and the technique-sheet
- * links drop (features/techniques/sheet.mjs) both need.
+ * chakra-tab technique drop (features/techniques/list.mjs) needs.
  *
  * @param {DragEvent} event       Native drag event (use event.originalEvent if jQuery-wrapped).
  * @param {object}    [opts]

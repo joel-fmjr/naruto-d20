@@ -1,0 +1,14 @@
+{{!-- One damage row. Context: list, index, part, editable --}}
+<li class="damage-part flexrow" data-index="{{index}}">
+  <input class="damage-formula formula roll" type="text" name="system.weaponAttack.{{list}}.{{index}}.formula"
+    value="{{part.formula}}" placeholder="{{localize 'NarutoD20.WeaponAttack.DamageParts.FormulaPlaceholder'}}">
+  <input type="hidden" name="system.weaponAttack.{{list}}.{{index}}.types" value="{{part.typesText}}">
+  <div class="damage-types" {{#if editable}}data-action="editDamageTypes"{{/if}}>
+    {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=part.damage}}
+  </div>
+  {{#if editable}}
+  <a class="damage-control" data-action="deleteDamagePart" data-tooltip="{{localize 'NarutoD20.Common.DeleteItem'}}">
+    <i class="fa-solid fa-trash" inert></i>
+  </a>
+  {{/if}}
+</li>

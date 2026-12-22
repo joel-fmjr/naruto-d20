@@ -1,0 +1,96 @@
+{{!-- Weapon attack settings on the Automation tab --}}
+<h3 class="form-header">{{localize "NarutoD20.WeaponAttack.Header"}}</h3>
+
+<div class="weapon-attack-config">
+  <label class="checkbox">
+    <input type="checkbox" name="system.weaponAttack.enabled" {{checked weaponAttack.enabled}}>
+    {{localize "NarutoD20.WeaponAttack.Enabled.Label"}}
+  </label>
+  <p class="hint">{{localize "NarutoD20.WeaponAttack.Enabled.Hint"}}</p>
+
+  <div class="form-group">
+    <label>{{localize "NarutoD20.WeaponAttack.Preset.Label"}}</label>
+    <div class="form-fields">
+      <select name="weaponAttack-preset">
+        {{selectOptions choices.weaponAttack.preset selected=weaponAttack.preset}}
+      </select>
+    </div>
+    <p class="hint">{{localize "NarutoD20.WeaponAttack.Preset.Hint"}}</p>
+  </div>
+
+  <section>
+    <h4>{{localize "NarutoD20.WeaponAttack.Basic.Header"}}</h4>
+    <div class="form-group">
+      <label>{{localize "NarutoD20.WeaponAttack.Filter.Label"}}</label>
+      <div class="form-fields">
+        <select name="system.weaponAttack.filter">
+          {{selectOptions choices.weaponAttack.filter selected=weaponAttack.filter}}
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "NarutoD20.WeaponAttack.DamageMode.Label"}}</label>
+      <div class="form-fields">
+        <select name="system.weaponAttack.damageMode">
+          {{selectOptions choices.weaponAttack.damageMode selected=weaponAttack.damageMode}}
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "NarutoD20.WeaponAttack.Held.Label"}}</label>
+      <div class="form-fields">
+        <select name="system.weaponAttack.held">
+          {{selectOptions choices.weaponAttack.held selected=weaponAttack.held}}
+        </select>
+      </div>
+    </div>
+    <label class="checkbox">
+      <input type="checkbox" name="system.weaponAttack.charge" {{checked weaponAttack.charge}}>
+      {{localize "NarutoD20.WeaponAttack.Charge.Label"}}
+    </label>
+  </section>
+
+  <section>
+    <h4>{{localize "NarutoD20.WeaponAttack.Modifiers.Header"}}</h4>
+    <div class="form-group">
+      <label>{{localize "NarutoD20.WeaponAttack.AttackBonus.Label"}}</label>
+      <div class="form-fields">
+        <input type="text" name="system.weaponAttack.attackBonus" value="{{weaponAttack.attackBonus}}">
+      </div>
+    </div>
+
+    {{> "modules/naruto-d20/templates/item/technique-sheet/damage-parts.hbs" list="damageParts" parts=weaponAttack.damageParts
+      label="NarutoD20.WeaponAttack.DamageParts.Label" hint="NarutoD20.WeaponAttack.DamageParts.Hint"}}
+    {{> "modules/naruto-d20/templates/item/technique-sheet/damage-parts.hbs" list="nonCritDamageParts" parts=weaponAttack.nonCritDamageParts
+      label="NarutoD20.WeaponAttack.NonCritDamageParts.Label" hint="NarutoD20.WeaponAttack.NonCritDamageParts.Hint"}}
+  </section>
+
+  <section>
+    <h4>{{localize "NarutoD20.WeaponAttack.Combo.Header"}}</h4>
+    <div class="form-group stacked">
+      <label>{{localize "NarutoD20.WeaponAttack.ExtraAttacks.Label"}}</label>
+      <textarea name="weaponAttack-extraAttacksText" rows="3">{{weaponAttack.extraAttacksText}}</textarea>
+      <p class="hint">{{localize "NarutoD20.WeaponAttack.ExtraAttacks.Hint"}}</p>
+    </div>
+    <label class="checkbox">
+      <input type="checkbox" name="system.weaponAttack.iteratives" {{checked weaponAttack.iteratives}}>
+      {{localize "NarutoD20.WeaponAttack.Iteratives.Label"}}
+    </label>
+  </section>
+
+  <section>
+    <h4>{{localize "NarutoD20.WeaponAttack.Suppression.Header"}}</h4>
+    <label class="checkbox">
+      <input type="checkbox" name="system.weaponAttack.suppressNaturalAttack" {{checked weaponAttack.suppressNaturalAttack}}>
+      {{localize "NarutoD20.WeaponAttack.SuppressNaturalAttack.Label"}}
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="system.weaponAttack.suppressAbilityDamage" {{checked weaponAttack.suppressAbilityDamage}}>
+      {{localize "NarutoD20.WeaponAttack.SuppressAbilityDamage.Label"}}
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="system.weaponAttack.suppressDamageBonuses" {{checked weaponAttack.suppressDamageBonuses}}>
+      {{localize "NarutoD20.WeaponAttack.SuppressDamageBonuses.Label"}}
+    </label>
+  </section>
+</div>

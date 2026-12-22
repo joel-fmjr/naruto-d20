@@ -4,22 +4,27 @@ import { it } from "node:test";
 
 // Foundry hides closed tabs from a low-priority CSS layer, so any `display` we
 // set on the tab element itself keeps it on screen over the open tab.
-it("no style sets display on the Chakra tab element unless it is the open tab", () => {
-  const dir = new URL("../styles/actor/", import.meta.url);
-  const css = readdirSync(dir)
-    .map((file) => readFileSync(new URL(file, dir), "utf8"))
-    .join("\n")
-    .replace(/\/\*[\s\S]*?\*\//g, "");
+for (const [folder, tab] of [
+  ["actor", /\.chakra(?![\w-])/],
+  ["item", /\.tab(?![\w-])/],
+]) {
+  it(`no style in styles/${folder} sets display on a tab unless it is the open one`, () => {
+    const dir = new URL(`../styles/${folder}/`, import.meta.url);
+    const css = readdirSync(dir)
+      .map((file) => readFileSync(new URL(file, dir), "utf8"))
+      .join("\n")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
 
-  const offenders = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-    .filter(([, , body]) => /(^|[;\s])display\s*:/.test(body))
-    .flatMap(([, selectors]) => selectors.split(",").map((selector) => selector.trim()))
-    .filter((selector) => {
-      const target = selector.split(/[\s>+~]+/).at(-1);
-      return /\.chakra(?![\w-])/.test(target) && !target.includes(".active");
-    });
-  assert.deepEqual(offenders, []);
-});
+    const offenders = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter(([, , body]) => /(^|[;\s])display\s*:/.test(body))
+      .flatMap(([, selectors]) => selectors.split(",").map((selector) => selector.trim()))
+      .filter((selector) => {
+        const target = selector.split(/[\s>+~]+/).at(-1);
+        return tab.test(target) && !target.includes(".active");
+      });
+    assert.deepEqual(offenders, []);
+  });
+}
 
 it("shows technique activation on NPC Lite, with one grid column per visible cell", () => {
   const css = readFileSync(new URL("../styles/actor/chakra-tab.css", import.meta.url), "utf8");

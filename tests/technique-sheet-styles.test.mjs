@@ -1,45 +1,32 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { describe, it } from "node:test";
+import { readdirSync, readFileSync } from "node:fs";
+import { it } from "node:test";
 
-globalThis.ItemSheet = class ItemSheet {
-  static get defaultOptions() {
-    return { classes: [] };
+const files = readdirSync("styles/item").map((file) => `styles/item/${file}`);
+
+it("scopes every technique sheet rule to the technique sheet", () => {
+  for (const file of files) {
+    const css = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const selectors = [...css.matchAll(/([^{}]+)\{/g)]
+      .flatMap(([, list]) => list.split(/,(?![^(]*\))/))
+      .map((selector) => selector.trim());
+    assert.ok(selectors.length > 0, file);
+    const unscoped = selectors.filter((s) => !s.startsWith(".naruto-d20-technique-sheet"));
+    assert.deepEqual(unscoped, [], file);
   }
-};
+});
 
-globalThis.foundry = {
-  utils: {
-    mergeObject: (base, source) => ({ ...base, ...source }),
-  },
-};
+it("takes its colours from the theme, so the sheet is readable in light and dark", () => {
+  for (const file of files) {
+    assert.doesNotMatch(readFileSync(file, "utf8"), /#[0-9a-f]{3,8}\b|rgba?\(/i, file);
+  }
+});
 
-const { createTechniqueItemSheet } = await import("../scripts/features/techniques/sheet.mjs");
-
-const techniqueSheetCss = readFileSync("styles/item/technique-sheet.css", "utf8");
-const TECHNIQUE_SHEET_CLASS = "naruto-d20-technique-sheet";
-
-describe("technique sheet style scoping", () => {
-  it("adds a stable module class to TechniqueItemSheet", () => {
-    const TechniqueItemSheet = createTechniqueItemSheet();
-
-    assert.deepEqual(TechniqueItemSheet.defaultOptions.classes, [
-      "pf1",
-      "sheet",
-      "item",
-      TECHNIQUE_SHEET_CLASS,
-    ]);
-  });
-
-  it("scopes technique sheet CSS to the stable module class", () => {
-    assert.doesNotMatch(
-      techniqueSheetCss,
-      /\.naruto-d20\.sheet\.item\.technique\s+\.weapon-attack-damage/,
-    );
-    assert.doesNotMatch(techniqueSheetCss, /\.pf1\.sheet\.item\s+\./);
-    assert.match(
-      techniqueSheetCss,
-      /\.pf1\.sheet\.item\.naruto-d20-technique-sheet\s+\.weapon-attack-damage-parts/,
-    );
-  });
+it("lists every item style in the manifest", () => {
+  const manifest = JSON.parse(readFileSync("module.json", "utf8"));
+  const styles = manifest.styles.map((style) => style.src ?? style);
+  assert.deepEqual(
+    files.filter((file) => !styles.includes(file)),
+    [],
+  );
 });

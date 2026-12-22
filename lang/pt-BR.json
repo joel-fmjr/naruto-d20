@@ -47,20 +47,8 @@
       "Confirm": "Confirmar",
       "ActionPlural": "Ações",
       "Charge": "Investida",
-      "ChargePlural": "Cargas",
-      "DeleteAction": "Deletar Ação",
       "DeleteItem": "Deletar Item",
-      "DuplicateAction": "Duplicar Ação",
-      "EditAction": "Editar Ação",
-      "EditItem": "Editar Item",
-      "Instructions": "Instruções",
-      "Links": "Ligações",
       "Roll": "Rolar",
-      "ScriptCalls": {
-        "Create": "Criar chamada de script incorporada",
-        "Name": "Chamadas de script"
-      },
-      "Tags": "Marcações",
       "Use": "Usar"
     },
     "ChakraNature": {
@@ -293,15 +281,12 @@
       "Active": "Ativo",
       "ActiveHint": "As mudanças abaixo se aplicam ao portador somente enquanto esta técnica estiver Ativa.",
       "AddChange": "Adicionar Mudança",
-      "AddTagPlaceholder": "adicionar tag, pressione enter",
       "AddFlagPlaceholder": "adicionar flag, pressione enter",
       "AddDictFlag": "Adicionar Flag de Dicionário",
-      "IdentifierPlaceholder": "derivado automaticamente do nome",
       "DuplicateDictKey": "Já existe uma flag de dicionário com essa chave.",
       "SummaryPlaceholder": "Breve descrição de uma linha…"
     },
     "Links": {
-      "DropHint": "Solte um documento de item aqui.",
       "OnlyItems": "Apenas itens podem ser vinculados.",
       "Prerequisites": {
         "Label": "Pré-requisitos",
@@ -310,14 +295,6 @@
         "Mastery": "Maestria mín.",
         "MasteryHint": "Maestria mínima exigida para uma técnica (0–5). Use 0 para talentos.",
         "Missing": "Não é possível aprender {name}. Pré-requisitos não atendidos: {prerequisites}."
-      },
-      "Supplements": {
-        "Label": "Complementos",
-        "Hint": "Itens relacionados que acompanham esta técnica."
-      },
-      "Children": {
-        "Label": "Filhos",
-        "Hint": "Itens concedidos por esta técnica ao ser aprendida."
       }
     },
     "Settings": {
