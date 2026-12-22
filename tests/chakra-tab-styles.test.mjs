@@ -20,3 +20,26 @@ it("no style sets display on the Chakra tab element unless it is the open tab", 
     });
   assert.deepEqual(offenders, []);
 });
+
+it("shows technique activation on NPC Lite, with one grid column per visible cell", () => {
+  const css = readFileSync(new URL("../styles/actor/chakra-tab.css", import.meta.url), "utf8");
+  const template = readFileSync(
+    new URL("../templates/actor/chakra-tab.hbs", import.meta.url),
+    "utf8",
+  );
+  const header = template.match(/<li class="[^"]*item-list-header[\s\S]*?<\/li>/)[0];
+  const cells = [...header.matchAll(/<div class="(?:item-detail )?([\w-]+)"/g)].map(([, c]) => c);
+  assert.equal(cells.length, 7);
+
+  const [, hiddenList] = css.match(
+    /\.lite \.chakra \.technique-list :is\(([^)]*)\)\s*\{\s*display: none;/,
+  );
+  const hidden = hiddenList.split(",").map((selector) => selector.trim().slice(1));
+  assert.ok(!hidden.includes("spell-activation"));
+
+  const [, columns] = css.match(
+    /\.lite \.chakra \.technique-list li\s*\{\s*grid-template-columns: ([^;]*);/,
+  );
+  const visible = cells.filter((cell) => !hidden.includes(cell));
+  assert.equal(columns.split(" ").length, visible.length);
+});

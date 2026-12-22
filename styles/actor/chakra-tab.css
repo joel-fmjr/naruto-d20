@@ -125,9 +125,9 @@
 }
 
 .lite .chakra .technique-list li {
-  grid-template-columns: 1fr 30px 52px 66px;
+  grid-template-columns: 1fr 24px 48px 48px 60px;
 }
 
-.lite .chakra .technique-list :is(.spell-activation, .spell-components, .spell-school) {
+.lite .chakra .technique-list :is(.spell-components, .spell-school) {
   display: none;
 }
