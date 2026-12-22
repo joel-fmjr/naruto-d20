@@ -305,32 +305,31 @@ export function registerNarutoRollContextMenu() {
   const addOptions = (_app, options) => {
     options.push(
       {
-        name: game.i18n.localize("NarutoD20.Reroll.ActionPoint"),
+        label: game.i18n.localize("NarutoD20.Reroll.ActionPoint"),
         icon: '<i class="fa-solid fa-bolt"></i>',
-        condition: (li) => canAddActionPoint(resolveMessageFromElement(li)),
-        callback: (li) => addActionPointToMessage(resolveMessageFromElement(li)),
+        visible: (li) => canAddActionPoint(resolveMessageFromElement(li)),
+        onClick: (_event, li) => addActionPointToMessage(resolveMessageFromElement(li)),
       },
       {
-        name: game.i18n.localize("NarutoD20.Reroll.KeepNew"),
+        label: game.i18n.localize("NarutoD20.Reroll.KeepNew"),
         icon: '<i class="fa-solid fa-dice"></i>',
-        condition: (li) => canAlterNarutoRoll(resolveMessageFromElement(li)),
-        callback: (li) => rerollMessage(resolveMessageFromElement(li)),
+        visible: (li) => canAlterNarutoRoll(resolveMessageFromElement(li)),
+        onClick: (_event, li) => rerollMessage(resolveMessageFromElement(li)),
       },
       {
-        name: game.i18n.localize("NarutoD20.Reroll.KeepLower"),
+        label: game.i18n.localize("NarutoD20.Reroll.KeepLower"),
         icon: '<i class="fa-solid fa-dice-one"></i>',
-        condition: (li) => canAlterNarutoRoll(resolveMessageFromElement(li)),
-        callback: (li) => rerollMessage(resolveMessageFromElement(li), { keep: "lower" }),
+        visible: (li) => canAlterNarutoRoll(resolveMessageFromElement(li)),
+        onClick: (_event, li) => rerollMessage(resolveMessageFromElement(li), { keep: "lower" }),
       },
       {
-        name: game.i18n.localize("NarutoD20.Reroll.KeepHigher"),
+        label: game.i18n.localize("NarutoD20.Reroll.KeepHigher"),
         icon: '<i class="fa-solid fa-dice-six"></i>',
-        condition: (li) => canAlterNarutoRoll(resolveMessageFromElement(li)),
-        callback: (li) => rerollMessage(resolveMessageFromElement(li), { keep: "higher" }),
+        visible: (li) => canAlterNarutoRoll(resolveMessageFromElement(li)),
+        onClick: (_event, li) => rerollMessage(resolveMessageFromElement(li), { keep: "higher" }),
       },
     );
   };
 
-  Hooks.on("getChatLogEntryContext", addOptions);
   Hooks.on("getChatMessageContextOptions", addOptions);
 }
