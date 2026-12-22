@@ -4,6 +4,7 @@ import {
   MAINTENANCE_BUFF_FLAG_PATH,
   getRankMaintenanceFlag,
 } from "../features/automation/maintenance/buffs.mjs";
+import { addToItemSheetPart } from "./item-sheet-parts.mjs";
 
 const TEMPLATE = `modules/${MODULE_ID}/templates/item/rank-grant-config.hbs`;
 
@@ -14,16 +15,13 @@ const TEMPLATE = `modules/${MODULE_ID}/templates/item/rank-grant-config.hbs`;
  * managed by the technique automation.
  */
 export function registerRankGrantConfig() {
-  Hooks.on("renderItemSheetPF", onRenderItemSheet);
+  // Only buff sheets inherit from here.
+  addToItemSheetPart(pf1.applications.item.BuffSheetPF, "details", addRankGrant);
 }
 
-async function onRenderItemSheet(app, html) {
-  const item = app.item;
-  if (item?.type !== "buff") return;
-  if (html.find(".naruto-rank-grant").length) return;
-
-  const anchor = html.find('.tab.details select[name="system.subType"]').closest(".form-group");
-  if (!anchor.length) return;
+async function addRankGrant(item, details, { editable }) {
+  const anchor = details.querySelector('select[name="system.subType"]')?.closest(".form-group");
+  if (!anchor) return;
 
   const flag = getRankMaintenanceFlag(item);
   const grantType = getRankGrantType(item);
@@ -32,7 +30,7 @@ async function onRenderItemSheet(app, html) {
     key: flag?.key ?? "",
     grantType: grantType === "paid" ? "paid" : (flag?.grantType ?? "temp"),
     isPaid: grantType === "paid",
-    editable: app.isEditable,
+    editable,
     typeOptions: {
       "": "NarutoD20.RankGrant.Type.None",
       KOUSOKU: "NarutoD20.RankGrant.Type.Speed",
@@ -45,5 +43,5 @@ async function onRenderItemSheet(app, html) {
     },
   });
 
-  anchor.after(rendered);
+  anchor.insertAdjacentHTML("afterend", rendered);
 }

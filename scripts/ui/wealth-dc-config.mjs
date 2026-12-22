@@ -1,9 +1,8 @@
 import { MODULE_ID } from "../core/constants.mjs";
 import { wealthDcPath } from "../core/flag-paths.mjs";
+import { addToItemSheetPart } from "./item-sheet-parts.mjs";
 
 const TEMPLATE = `modules/${MODULE_ID}/templates/item/wealth-dc-config.hbs`;
-
-const WEALTH_DC_ITEM_TYPES = ["weapon", "equipment", "loot", "consumable", "container", "implant"];
 
 /**
  * Inject a "Wealth DC" field into PF1e item sheets for physical/purchasable
@@ -11,24 +10,21 @@ const WEALTH_DC_ITEM_TYPES = ["weapon", "equipment", "loot", "consumable", "cont
  * gp price, just a DC to roll/compare against the actor's Wealth hero stat.
  */
 export function registerWealthDcConfig() {
-  Hooks.on("renderItemSheetPF", onRenderItemSheet);
+  // Every physical item sheet, and only those, inherits from here.
+  const { PhysicalItemSheetPF } = pf1.applications.item.abstract;
+  addToItemSheetPart(PhysicalItemSheetPF, "sidebar", addWealthDc);
 }
 
-async function onRenderItemSheet(app, html) {
-  const item = app.item;
-  if (!WEALTH_DC_ITEM_TYPES.includes(item?.type)) return;
-  if (html.find(".naruto-wealth-dc").length) return;
-
-  // Direct child, not `.find` — container.hbs has a second, unrelated <header>
-  // inside its Contents tab.
-  const anchor = html.find("section.sidebar > header").first();
-  if (!anchor.length) return;
+async function addWealthDc(item, sidebar, { editable }) {
+  // Direct child: a container's Contents tab has a <header> of its own.
+  const anchor = sidebar.querySelector(":scope > header");
+  if (!anchor) return;
 
   const rendered = await foundry.applications.handlebars.renderTemplate(TEMPLATE, {
     flagPath: wealthDcPath,
     value: foundry.utils.getProperty(item, wealthDcPath) ?? "",
-    editable: app.isEditable,
+    editable,
   });
 
-  anchor.after(rendered);
+  anchor.insertAdjacentHTML("afterend", rendered);
 }
