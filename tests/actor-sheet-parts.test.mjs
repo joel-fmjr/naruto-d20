@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
+import { createFakeSheets } from "./support/fake-actor-sheets.mjs";
 
 const hooks = {};
 globalThis.Hooks = { on: (name, fn) => (hooks[name] ??= []).push(fn) };
@@ -87,15 +88,36 @@ describe("onActorSheetPart", () => {
 
 describe("Hero Statistics", () => {
   const flags = { "naruto-d20": { actionPoints: 3 } };
-  const appWith = (summary) => ({ actor: { type: "npc", flags }, parts: { summary } });
   const blocks = (part) => part.children.filter((node) => node.html.startsWith("{"));
+  let sheet;
+  let countAtFocus;
 
-  beforeEach(() => registerSummaryStats());
+  /** Foundry's order: draw the parts, put them in the window (restoring focus), then the hook. */
+  const redraw = async (drawn, context = { editable: true }) => {
+    sheet.drawn = drawn;
+    const parts = Object.keys(drawn);
+    const result = await sheet._renderHTML(context, { parts });
+    countAtFocus = result.summary ? blocks(result.summary).length : null;
+    sheet._replaceHTML(result);
+    await render(sheet, parts, context);
+  };
+
+  beforeEach(() => {
+    const sheets = createFakeSheets();
+    globalThis.pf1 = { applications: { actor: sheets } };
+    registerSummaryStats();
+    sheet = new sheets.NPCSheetPF({ type: "npc", flags });
+  });
+
+  it("is in Summary before Foundry restores the focused field", async () => {
+    await redraw({ summary: new FakeNode("summary", { quickActions: true }) });
+    assert.equal(countAtFocus, 1);
+  });
 
   it("goes before Quick Actions, once per redraw of Summary", async () => {
-    for (const parts of [["main", "summary", "chakra"], ["summary"]]) {
+    for (const others of [{ main: "main", chakra: "chakra" }, {}]) {
       const part = new FakeNode("summary", { quickActions: true });
-      await render(appWith(part), parts);
+      await redraw({ ...others, summary: part });
       assert.equal(blocks(part).length, 1);
       assert.equal(part.children.indexOf(part.quickActions), 1);
       assert.deepEqual(blocks(part)[0].handlers, [".naruto-action-point-roll click"]);
@@ -106,20 +128,20 @@ describe("Hero Statistics", () => {
   it("goes first where there are no Quick Actions (NPC Lite)", async () => {
     const part = new FakeNode("summary");
     part.children.push(new FakeNode("health"));
-    await render(appWith(part), ["summary"]);
+    await redraw({ summary: part });
     assert.equal(part.children.indexOf(blocks(part)[0]), 0);
   });
 
   it("is not added again when another part is redrawn", async () => {
     const part = new FakeNode("summary");
-    await render(appWith(part), ["summary"]);
-    await render(appWith(part), ["chakra"]);
+    await redraw({ summary: part });
+    await redraw({ chakra: "chakra" });
     assert.equal(blocks(part).length, 1);
   });
 
   it("tells the template when the sheet is read-only", async () => {
     const part = new FakeNode("summary");
-    await render(appWith(part), ["summary"], { editable: false });
+    await redraw({ summary: part }, { editable: false });
     assert.equal(JSON.parse(blocks(part)[0].html).editable, false);
   });
 });

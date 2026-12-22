@@ -215,7 +215,7 @@
                     {{#each rows}}
                     <li class="item flexrow draggable technique-row" data-item-id="{{id}}">
                         <div class="item-name" data-action="toggleItemSummary">
-                            <div class="item-image" data-action="displayItemCard" style='background-image: url("{{img}}")'></div>
+                            <div class="item-image{{#unless @root.isOwner}} no-hover{{/unless}}" {{#if @root.isOwner}}data-action="displayItemCard"{{/if}} style='background-image: url("{{img}}")'></div>
                             <div class="technique-name-stack">
                                 <h4>{{name}}</h4>
                                 {{#unless learning.effectivelyLearned}}

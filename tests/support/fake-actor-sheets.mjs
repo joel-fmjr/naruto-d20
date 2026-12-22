@@ -26,6 +26,14 @@ export function createFakeSheets() {
       context.partId = partId;
       return context;
     }
+    /** Tests set `drawn` to the elements this render produces, by part id. */
+    async _renderHTML(_context, { parts }) {
+      return Object.fromEntries(parts.map((id) => [id, this.drawn[id]]));
+    }
+    /** Foundry restores focus in here, so only what `result` already holds can get it. */
+    _replaceHTML(result) {
+      Object.assign(this.parts, result);
+    }
   }
 
   class BaseCharacterSheetPF extends ActorSheetPF {

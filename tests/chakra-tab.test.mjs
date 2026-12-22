@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { beforeEach, describe, it } from "node:test";
 import { createFakeSheets } from "./support/fake-actor-sheets.mjs";
 
@@ -151,4 +152,21 @@ describe("Synckit window control", () => {
     assert.equal(control.visible, false);
     assert.equal(controlsFor({ actor: { type: "vehicle" }, isSafeEditable: true }).length, 1);
   });
+});
+
+// PF1e's displayCard refuses anyone who does not own the actor. Play mode and a
+// pending migration do not matter to it, so `editable` would be the wrong check.
+it("offers the chat card on a technique's icon to owners only", () => {
+  const template = readFileSync(
+    new URL("../templates/actor/chakra-tab.hbs", import.meta.url),
+    "utf8",
+  );
+  const icons = template.match(/<div class="item-image[^>]*>/g);
+  assert.equal(icons.length, 1);
+  assert.match(
+    icons[0],
+    /item-image\{\{#unless @root\.isOwner\}\} no-hover\{\{\/unless\}\}"/,
+    "PF1e's no-hover class drops the chat icon on hover",
+  );
+  assert.match(icons[0], /\{\{#if @root\.isOwner\}\}data-action="displayItemCard"\{\{\/if\}\}/);
 });

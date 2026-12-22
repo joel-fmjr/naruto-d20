@@ -1,25 +1,39 @@
 import { MODULE_ID } from "../../core/constants.mjs";
 import { actionPointsPath, hasChakraPath } from "../../core/flag-paths.mjs";
-import { onActorSheetPart } from "../../ui/actor-sheet-parts.mjs";
 
-/** Put Hero Statistics (Action Points / Reputation / Wealth) on the Summary tab. */
+/**
+ * Put Hero Statistics (Action Points / Reputation / Wealth) on the Summary tab.
+ *
+ * Added while the part is drawn, not in a render hook: Foundry gives focus back to
+ * the field being edited before that hook runs, and the field must already exist.
+ */
 export function registerSummaryStats() {
-  onActorSheetPart("summary", async (app, $summary, { editable }) => {
-    const html = await foundry.applications.handlebars.renderTemplate(
-      `modules/${MODULE_ID}/templates/actor/summary-stats.hbs`,
-      { flags: app.actor.flags, editable },
-    );
-    const $block = $(html);
-    $block.find(".naruto-action-point-roll").on("click", async (event) => {
-      event.preventDefault();
-      await rollActionPoint(app.actor);
-    });
+  // The character, NPC and NPC Lite sheets, and only they, inherit from here.
+  const proto = pf1.applications.actor.abstract.BaseCharacterSheetPF.prototype;
+  const { _renderHTML } = proto;
 
-    // NPC Lite has no Quick Actions.
-    const $quickActions = $summary.find(".quick-actions");
-    if ($quickActions.length) $block.insertBefore($quickActions);
-    else $summary.prepend($block);
+  proto._renderHTML = async function (context, options) {
+    const rendered = await _renderHTML.call(this, context, options);
+    if (rendered.summary) await addSummaryStats(this.actor, $(rendered.summary), context);
+    return rendered;
+  };
+}
+
+async function addSummaryStats(actor, $summary, { editable }) {
+  const html = await foundry.applications.handlebars.renderTemplate(
+    `modules/${MODULE_ID}/templates/actor/summary-stats.hbs`,
+    { flags: actor.flags, editable },
+  );
+  const $block = $(html);
+  $block.find(".naruto-action-point-roll").on("click", async (event) => {
+    event.preventDefault();
+    await rollActionPoint(actor);
   });
+
+  // NPC Lite has no Quick Actions.
+  const $quickActions = $summary.find(".quick-actions");
+  if ($quickActions.length) $block.insertBefore($quickActions);
+  else $summary.prepend($block);
 }
 
 /** Add the Has Chakra toggle to PF1e's character settings window, whose form saves it. */
