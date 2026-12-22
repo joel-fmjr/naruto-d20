@@ -22,6 +22,9 @@
       "tai": "Taijutsu",
       "nin": "Ninjutsu"
     },
+    "Migration": {
+      "Incomplete": "Naruto D20: a migração não terminou. {count} documento(s) ainda usam dados antigos. Não jogue neste mundo ainda: veja o console do navegador (F12) e recarregue para tentar de novo."
+    },
     "SkillPresets": {
       "naruto": "Naruto D20",
       "narutoBackground": "Naruto D20 + Perícias de Antecedente"

@@ -2,6 +2,7 @@ import { MODULE_ID, TECHNIQUE_ITEM_TYPE } from "../core/constants.mjs";
 import { createTechniqueDataModel } from "../features/techniques/model.mjs";
 import { createTechniqueItemSheet } from "../features/techniques/sheet.mjs";
 import { MAINTENANCE_MIGRATION_SETTING } from "../data/maintenance-migration.mjs";
+import { MIGRATION_SETTING } from "../migrations/index.mjs";
 
 export function registerInitHook() {
   Hooks.once("init", () => {
@@ -116,6 +117,13 @@ export function registerInitHook() {
       default: false,
       name: "NarutoD20.Settings.DeductLearningChakra.Name",
       hint: "NarutoD20.Settings.DeductLearningChakra.Hint",
+    });
+
+    game.settings.register(MODULE_ID, MIGRATION_SETTING, {
+      scope: "world",
+      config: false,
+      type: Number,
+      default: 0,
     });
 
     game.settings.register(MODULE_ID, MAINTENANCE_MIGRATION_SETTING, {

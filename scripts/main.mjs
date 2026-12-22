@@ -12,7 +12,7 @@
  *  [7] "pf1.change.targets"           → Map buff targets to flag paths (changes engine)
  *  [8] "pf1.actor.prepareDerivedData" → Compute all Shinobi statistics
  *  [9] "preCreateActor"               → Seed default flags on new actors
- * [10] Foundry "ready"                → GM-only one-time migrations
+ * [10] "pf1.ready"                    → GM-only one-time migrations, after PF1e's own
  * [11] "pf1.rest.configure"           → Add chakra recovery to PF1e's rest batch
  *      "pf1.rest"                     → Unlinked tokens; re-evaluate chakra conditions
  */

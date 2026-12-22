@@ -53,7 +53,7 @@ describe("technique range patch lifecycle", () => {
         PF1: {
           buffTargetCategories: {},
           buffTargets: {},
-          skills: {},
+          skillPresets: {},
           weaponGroups: {},
           weaponProficiencies: {},
           weaponTypes: {},

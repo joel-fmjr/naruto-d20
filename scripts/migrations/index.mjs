@@ -1,0 +1,108 @@
+import { MODULE_ID, TECHNIQUE_ITEM_TYPE } from "../core/constants.mjs";
+import { runMaintenanceMigrations } from "../data/maintenance-migration.mjs";
+import { SKILL_PACK_ID } from "../features/actor-stats/skills.mjs";
+import { planChangeTargets, planSkillMigration } from "./skills.mjs";
+import { countPending, isPending } from "./verify.mjs";
+
+export const MIGRATION_SETTING = "migrationVersion";
+export const MIGRATION_VERSION = 1;
+
+/**
+ * Bring the world up to this module's current data. Runs in `pf1.ready`, after
+ * PF1e's own migration. The version is recorded only when every document was
+ * migrated, so an incomplete run is reported and retried on the next load.
+ */
+export async function runModuleMigrations() {
+  if (!game.user.isActiveGM) return;
+  if ((Number(game.settings.get(MODULE_ID, MIGRATION_SETTING)) || 0) >= MIGRATION_VERSION) return;
+
+  const failures = [];
+  const attempt = async (label, step) => {
+    try {
+      await step();
+    } catch (err) {
+      failures.push(label);
+      console.error(`${MODULE_ID} | migration | ${label} failed:`, err);
+    }
+  };
+
+  await attempt("maintenance", runMaintenanceMigrations);
+  await attempt("skill settings", addSkillPack);
+
+  let packSkills = null;
+  await attempt("skill compendium", async () => {
+    const skills = await game.packs.get(SKILL_PACK_ID).getDocuments();
+    packSkills = skills.map((doc) =>
+      game.items.fromCompendium(doc, { clearOwnership: true, clearSort: true, clearFolder: true }),
+    );
+  });
+
+  // World actors first: unlinked tokens inherit their items.
+  const actors = [...game.actors];
+  for (const actor of actors) {
+    await attempt(actor.name, () => migrateActor(actor, packSkills));
+  }
+  const tokenActors = [];
+  for (const scene of game.scenes) {
+    for (const token of scene.tokens) {
+      if (token.actorLink || !token.actor) continue;
+      tokenActors.push(token.actor);
+      await attempt(token.actor.name, () => migrateActor(token.actor, packSkills));
+    }
+  }
+  for (const item of game.items) {
+    await attempt(item.name, async () => {
+      const update = isPending(item) ? null : changeTargetUpdate(item);
+      if (update) await item.update(update);
+    });
+  }
+
+  const pending = countPending(
+    [...actors, ...tokenActors].flatMap((actor) => [actor, ...actor.items]).concat([...game.items]),
+  );
+  if (failures.length || pending.count) {
+    console.warn(`${MODULE_ID} | migration incomplete`, { failures, pending: pending.names });
+    ui.notifications.warn(
+      game.i18n.format("NarutoD20.Migration.Incomplete", {
+        count: failures.length + pending.count,
+      }),
+      { permanent: true },
+    );
+    return;
+  }
+  await game.settings.set(MODULE_ID, MIGRATION_SETTING, MIGRATION_VERSION);
+}
+
+/** Offer our skills to new actors, leaving the GM's other choices alone. */
+async function addSkillPack() {
+  const config = game.settings.get("pf1", "skills").toObject();
+  if (config.packs.includes(SKILL_PACK_ID)) return;
+  await game.settings.set("pf1", "skills", { ...config, packs: [...config.packs, SKILL_PACK_ID] });
+}
+
+async function migrateActor(actor, packSkills) {
+  // PF1e has not converted this actor yet; its old skills would be lost.
+  if (isPending(actor)) return;
+
+  const targetUpdates = [];
+  for (const item of actor.items) {
+    const update = isPending(item) ? null : changeTargetUpdate(item);
+    if (update) targetUpdates.push({ _id: item.id, ...update });
+  }
+  if (targetUpdates.length) await actor.updateEmbeddedDocuments("Item", targetUpdates);
+
+  if (!packSkills || !["character", "npc"].includes(actor.type)) return;
+  const skillItems = [...actor.items]
+    .filter((item) => item.type === "skill")
+    .map((item) => item.toObject());
+  const hasChakra = actor.flags?.[MODULE_ID]?.hasChakra ?? true;
+  const plan = planSkillMigration(skillItems, packSkills, { hasChakra });
+  if (plan.update.length) await actor.updateEmbeddedDocuments("Item", plan.update);
+  if (plan.create.length) await actor.createEmbeddedDocuments("Item", plan.create);
+  if (plan.delete.length) await actor.deleteEmbeddedDocuments("Item", plan.delete);
+}
+
+function changeTargetUpdate(item) {
+  if (item.type === TECHNIQUE_ITEM_TYPE) return null;
+  return planChangeTargets(item.toObject().system);
+}
