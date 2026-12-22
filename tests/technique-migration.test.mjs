@@ -136,6 +136,20 @@ describe("technique migration", () => {
       assert.equal(system.value.changes.c1.target, "skill.athletics");
     });
 
+    it("moves a skill check and action formulas to athletics along", () => {
+      const item = makeItem("t", {
+        system: {
+          automation: { skillCheck: "ath" },
+          actions: { a1: { name: "@skills.athlete", damage: [{ formula: "@skills.ath.rank" }] } },
+        },
+      });
+      const { system } = planTechniqueUpdate(item);
+      assert.equal(system.value.automation.skillCheck, "athletics");
+      assert.deepEqual(system.value.actions, {
+        a1: { name: "@skills.athlete", damage: [{ formula: "@skills.athletics.rank" }] },
+      });
+    });
+
     it("leaves saved techniques and other items alone", () => {
       assert.equal(planTechniqueUpdate(makeItem("t", { pending: false })), null);
       assert.equal(planTechniqueUpdate(makeItem("f", { type: "feat" })), null);

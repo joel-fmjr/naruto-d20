@@ -63,6 +63,12 @@ export const PF1_FIELDS = Object.fromEntries(
 
 class LinkModel {}
 
+export class ForcedReplacement {
+  constructor(value) {
+    this.value = value;
+  }
+}
+
 /** What PF1e turns `descriptors` into, which our Set-based code cannot read. */
 class Trait {
   constructor(base) {
@@ -73,7 +79,8 @@ class Trait {
 /** Install the globals. Returns `{ seen, restore }`; `seen` records what PF1e's migration got. */
 export function installFakePf1() {
   const originals = {};
-  for (const key of ["foundry", "pf1", "game", "_del"]) originals[key] = globalThis[key];
+  for (const key of ["foundry", "pf1", "game", "_del", "_replace"])
+    originals[key] = globalThis[key];
   const seen = [];
 
   class ActionItemModel {
@@ -86,6 +93,11 @@ export function installFakePf1() {
       return source;
     }
     async _preCreate() {}
+    /** Like PF1e: refuses a partial edit while conversions are unsaved. */
+    async _preUpdate(changed) {
+      const pending = Object.keys(this._pending ?? {}).length > 0;
+      if (changed.system && pending && !(changed.system instanceof ForcedReplacement)) return false;
+    }
     prepareBaseData() {
       this.flags ??= { boolean: new Set(), dictionary: {} };
       this.links ??= { children: [], supplements: [] };
@@ -109,10 +121,11 @@ export function installFakePf1() {
   }
 
   globalThis._del = "DELETE";
+  globalThis._replace = (value) => new ForcedReplacement(value);
   globalThis.game = { i18n: { localize: (key) => key } };
   globalThis.foundry = {
     ...originals.foundry,
-    data: { fields },
+    data: { fields, operators: { ForcedReplacement } },
     utils: { ...originals.foundry?.utils, randomID: (length = 16) => "x".repeat(length) },
     applications: {
       handlebars: {

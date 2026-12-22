@@ -7,6 +7,7 @@
  */
 
 import { TECHNIQUE_ITEM_TYPE } from "../../core/constants.mjs";
+import { planTechniqueUpdate } from "../../migrations/techniques.mjs";
 import {
   applyTechniqueSystemDefaults,
   LEGACY_MAINTENANCE_KEYS,
@@ -521,6 +522,23 @@ export function createTechniqueDataModel() {
       if (Object.keys(this._pending ?? {}).length) {
         this.parent.updateSource({ system: { _pending: globalThis._del } });
       }
+    }
+
+    /**
+     * A technique that came inside an imported actor or scene was never created
+     * or migrated on its own. PF1e would refuse every edit to it, so the first
+     * one saves the converted data too.
+     */
+    async _preUpdate(changed, context, user) {
+      const { ForcedReplacement } = foundry.data.operators;
+      if (changed.system && !(changed.system instanceof ForcedReplacement)) {
+        if (Object.keys(this._pending ?? {}).length) {
+          const edited = this.parent.clone({}, { keepId: true });
+          edited.updateSource({ system: changed.system });
+          Object.assign(changed, planTechniqueUpdate(edited));
+        }
+      }
+      return super._preUpdate(changed, context, user);
     }
 
     prepareBaseData() {

@@ -14,5 +14,10 @@ export function planTechniqueUpdate(item) {
   for (const [path, value] of Object.entries(planAthleticsReferences(system) ?? {})) {
     foundry.utils.setProperty({ system }, path, value);
   }
+  if (system.automation?.skillCheck === "ath") system.automation.skillCheck = "athletics";
+  if (system.actions) {
+    const actions = JSON.stringify(system.actions).replace(/@skills\.ath\b/g, "@skills.athletics");
+    system.actions = JSON.parse(actions);
+  }
   return { system: globalThis._replace(system) };
 }

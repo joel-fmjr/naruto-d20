@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
 import { createTechniqueDataModel } from "../scripts/features/techniques/model.mjs";
-import { installFakePf1, PF1_FIELDS } from "./support/fake-pf1-model.mjs";
+import { ForcedReplacement, installFakePf1, PF1_FIELDS } from "./support/fake-pf1-model.mjs";
 
 const loadFixture = (name) =>
   JSON.parse(readFileSync(new URL(`./fixtures/v11/technique-${name}.json`, import.meta.url)));
@@ -91,6 +91,49 @@ describe("TechniqueDataModel", () => {
     it("leaves a technique made from current data alone", async () => {
       assert.deepEqual(await create(undefined), []);
       assert.deepEqual(await create({}), []);
+    });
+  });
+
+  // Techniques that arrive inside an imported actor or scene are never created
+  // or migrated on their own, so their conversion is saved by the first edit.
+  describe("editing", () => {
+    const makeItem = (system) => ({
+      type: "naruto-d20.technique",
+      system,
+      clone() {
+        return makeItem(structuredClone(system));
+      },
+      updateSource({ system: changes }) {
+        Object.assign(system, changes);
+      },
+      toObject: () => ({ system: structuredClone(system) }),
+    });
+    const edit = async (system, changed) => {
+      const allowed = await makeModel(system, makeItem(system))._preUpdate(changed, {}, {});
+      return { allowed: allowed ?? true, changed };
+    };
+    const actions = { a1: { name: "Use" } };
+
+    it("saves the whole converted technique along with the first edit", async () => {
+      const system = { mastery: 0, actions, _pending: { actions: true } };
+      const { allowed, changed } = await edit(system, { system: { mastery: 2 } });
+      assert.equal(allowed, true);
+      assert.ok(changed.system instanceof ForcedReplacement);
+      assert.deepEqual(changed.system.value, { mastery: 2, actions });
+      assert.equal(system.mastery, 0, "the technique itself waits for the server");
+    });
+
+    it("leaves every other update as it was", async () => {
+      const saved = await edit({ actions }, { system: { mastery: 2 } });
+      assert.deepEqual(saved, { allowed: true, changed: { system: { mastery: 2 } } });
+
+      const pending = { actions, _pending: { actions: true } };
+      const renamed = await edit(pending, { name: "New" });
+      assert.deepEqual(renamed, { allowed: true, changed: { name: "New" } });
+
+      const system = new ForcedReplacement({ mastery: 5 });
+      const replaced = await edit(pending, { system });
+      assert.equal(replaced.changed.system, system);
     });
   });
 
