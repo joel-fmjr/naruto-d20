@@ -76,6 +76,7 @@ describe("training weight carry lifecycle", () => {
           buffTargetCategories: {},
           buffTargets: {},
           skillPresets: {},
+          bonusTypes: {},
           weaponGroups: {},
           weaponProficiencies: {},
           weaponTypes: {},

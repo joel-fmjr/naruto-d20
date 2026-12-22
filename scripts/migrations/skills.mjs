@@ -13,37 +13,40 @@ const ATHLETICS = "athletics";
  */
 export function planSkillMigration(skillItems, packSkills, { hasChakra }) {
   const plan = { create: [], update: [], delete: [] };
-  const byId = new Map(skillItems.map((item) => [item.system.identifier, item]));
 
   for (const native of packSkills) {
     const id = native.system.identifier;
     const legacyId = id === ATHLETICS ? LEGACY_ATHLETICS : id;
-    const legacy = byId.get(legacyId);
-    const current = byId.get(id);
+    const isLegacy = (item) => item.name === legacyId || item.system.identifier !== id;
 
-    if (legacyId !== id && legacy && current) {
-      const rank = legacy.system.rank ?? 0;
-      if (rank > (current.system.rank ?? 0)) {
-        plan.update.push({ _id: current._id, system: { rank } });
-      }
-      plan.delete.push(legacy._id);
-      continue;
-    }
-
-    const item = current ?? legacy;
-    if (!item) {
+    // An unlinked token can hold its own copy next to the one it inherits.
+    const owned = skillItems.filter((item) => [id, legacyId].includes(item.system.identifier));
+    if (!owned.length) {
       if (hasChakra) plan.create.push(native);
       continue;
     }
 
-    const converted = item.name === legacyId;
-    if (!converted && item.system.identifier === id) continue;
-    const { ability, ...rules } = native.system;
-    plan.update.push({
-      _id: item._id,
-      ...(converted && { name: native.name, img: native.img }),
-      system: { ...rules, ability: item.system.ability || ability, custom: false },
-    });
+    const item = owned.find((candidate) => !isLegacy(candidate)) ?? owned[0];
+    const best = owned.reduce((a, b) => ((b.system.rank ?? 0) > (a.system.rank ?? 0) ? b : a));
+    plan.delete.push(...owned.filter((other) => other !== item).map((other) => other._id));
+
+    if (isLegacy(item)) {
+      // The compendium's own rank is always 0: never copy it over the actor's.
+      const { ability, ...rules } = native.system;
+      const renamed = item.name === legacyId;
+      plan.update.push({
+        _id: item._id,
+        ...(renamed && { name: native.name, img: native.img }),
+        system: {
+          ...rules,
+          rank: best.system.rank ?? 0,
+          ability: item.system.ability || ability,
+          custom: false,
+        },
+      });
+    } else if (best !== item) {
+      plan.update.push({ _id: item._id, system: { rank: best.system.rank } });
+    }
   }
   return plan;
 }

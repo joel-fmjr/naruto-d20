@@ -9,7 +9,18 @@ const packSkill = (identifier, name, ability, extra = {}) => ({
   name,
   type: "skill",
   img: `icons/${identifier}.webp`,
-  system: { identifier, ability, sets: ["adventure"], ...extra },
+  // What toObject() returns: PF1e fills in its defaults, rank included.
+  system: {
+    rank: 0,
+    identifier,
+    ability,
+    acp: false,
+    rt: false,
+    sets: ["adventure"],
+    custom: false,
+    subskills: false,
+    ...extra,
+  },
 });
 const PACK = [
   packSkill("ckc", "Chakra Control", "wis"),
@@ -72,6 +83,20 @@ describe("planSkillMigration", () => {
       result.map((i) => [i._id, i.system.rank]),
       [["b", 5]],
     );
+  });
+
+  it("merges a token's own skill with the one inherited from its actor", () => {
+    for (const items of [
+      [owned("own", "gnj", 6), owned("base", "gnj", 0, { name: "Genjutsu" })],
+      [owned("base", "gnj", 0, { name: "Genjutsu" }), owned("own", "gnj", 6)],
+    ]) {
+      const pack = [packSkill("gnj", "Genjutsu", "cha")];
+      const result = applyPlan(items, planSkillMigration(items, pack, { hasChakra: true }));
+      assert.deepEqual(
+        result.map((i) => [i._id, i.name, i.system.rank]),
+        [["base", "Genjutsu", 6]],
+      );
+    }
   });
 
   it("adds missing skills only to actors with chakra", () => {
@@ -197,11 +222,12 @@ describe("runModuleMigrations", () => {
 
   let originalError, originalWarn;
   beforeEach(() => {
-    for (const key of ["game", "ui"]) originals[key] = globalThis[key];
+    for (const key of ["game", "ui", "_del"]) originals[key] = globalThis[key];
     originalError = console.error;
     originalWarn = console.warn;
     console.error = () => {};
     console.warn = () => {};
+    globalThis._del = "DELETE";
     warnings = [];
     writes = 0;
     settings = {
@@ -244,6 +270,32 @@ describe("runModuleMigrations", () => {
     });
     assert.equal(settings["naruto-d20.migrationVersion"], 1);
     assert.deepEqual(warnings, []);
+  });
+
+  it("clears PF1e's empty charge marker, which blocks edits to world items", async () => {
+    const updates = [];
+    const makeWorldItem = (name, _pending) => ({
+      name,
+      type: "feat",
+      system: { _pending, changes: {} },
+      toObject: () => ({ system: { changes: {} } }),
+      async update(data) {
+        updates.push([name, data]);
+        this.system._pending = undefined;
+      },
+    });
+    globalThis.game = makeGame([]);
+    game.items.push(makeWorldItem("empty", { charges: [] }), makeWorldItem("clean", undefined));
+    await runModuleMigrations();
+    assert.deepEqual(updates, [["empty", { "system._pending": "DELETE" }]]);
+    assert.equal(settings["naruto-d20.migrationVersion"], 1);
+
+    settings["naruto-d20.migrationVersion"] = 0;
+    updates.length = 0;
+    game.items.push(makeWorldItem("linked", { charges: [{ uuid: ".Item.x" }] }));
+    await runModuleMigrations();
+    assert.deepEqual(updates, []);
+    assert.equal(settings["naruto-d20.migrationVersion"], 0);
   });
 
   it("does not bring back a skill deleted after the migration", async () => {

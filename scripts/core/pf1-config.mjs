@@ -40,6 +40,16 @@ export function sortBuffTargets(config, localize, lang) {
   }
 }
 
+/**
+ * Register the bonus types our feats use. PF1e 11 accepted any type; PF1e 12
+ * drops a change whose type is not listed.
+ */
+export function registerBonusTypes(config) {
+  for (const type of ["feat", "synergy", "aptitude"]) {
+    config.bonusTypes[type] = `NarutoD20.BonusTypes.${type}`;
+  }
+}
+
 export function registerWeaponConfig(config) {
   config.weaponGroups.ninWeapons = "Nin Weapons";
   for (const key of ["ninWeapons", "archaicWeapons", "exoticWeapons"]) {

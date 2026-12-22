@@ -52,6 +52,7 @@ export async function runModuleMigrations() {
   }
   for (const item of game.items) {
     await attempt(item.name, async () => {
+      if (hasOnlyEmptyCharges(item)) await item.update({ "system._pending": globalThis._del });
       const update = isPending(item) ? null : changeTargetUpdate(item);
       if (update) await item.update(update);
     });
@@ -78,6 +79,15 @@ async function addSkillPack() {
   const config = game.settings.get("pf1", "skills").toObject();
   if (config.packs.includes(SKILL_PACK_ID)) return;
   await game.settings.set("pf1", "skills", { ...config, packs: [...config.packs, SKILL_PACK_ID] });
+}
+
+/**
+ * PF1e 12.1 clears the `charges` marker on actor items only. On world items an
+ * empty one stays behind and makes PF1e refuse every later edit.
+ */
+function hasOnlyEmptyCharges(item) {
+  const { charges, ...rest } = item.system._pending ?? {};
+  return Array.isArray(charges) && !charges.length && !Object.keys(rest).length;
 }
 
 async function migrateActor(actor, packSkills) {

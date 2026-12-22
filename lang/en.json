@@ -25,6 +25,11 @@
     "Migration": {
       "Incomplete": "Naruto D20: the migration did not finish. {count} document(s) still use old data. Do not play in this world yet: check the browser console (F12) and reload to try again."
     },
+    "BonusTypes": {
+      "feat": "Feat",
+      "synergy": "Synergy",
+      "aptitude": "Aptitude"
+    },
     "SkillPresets": {
       "naruto": "Naruto D20",
       "narutoBackground": "Naruto D20 + Background Skills"

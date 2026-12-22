@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 
 import { BUFF_TARGETS } from "../scripts/core/flag-paths.mjs";
 import {
+  registerBonusTypes,
   registerBuffTargets,
   registerScriptCallCategories,
   registerWeaponConfig,
@@ -49,6 +50,21 @@ describe("PF1e v12 config registration", () => {
     assert.ok(tapReserves.sort < chakraPool.sort);
     assert.equal(chakraReserve.sort, 90000);
     assert.ok(learnCkc.sort >= 91000);
+  });
+
+  it("accepts every bonus type our feats use", () => {
+    const config = { bonusTypes: { untyped: "PF1.ModifierType.untyped" } };
+    registerBonusTypes(config);
+    assert.equal(config.bonusTypes.untyped, "PF1.ModifierType.untyped");
+    for (const lang of ["en", "pt-BR"]) {
+      const { NarutoD20 } = JSON.parse(
+        readFileSync(new URL(`../lang/${lang}.json`, import.meta.url)),
+      );
+      for (const type of ["feat", "synergy", "aptitude"]) {
+        assert.equal(config.bonusTypes[type], `NarutoD20.BonusTypes.${type}`);
+        assert.ok(NarutoD20.BonusTypes[type]);
+      }
+    }
   });
 
   it("registers weapon config in the v12 shape", () => {

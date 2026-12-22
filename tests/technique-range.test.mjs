@@ -54,6 +54,7 @@ describe("technique range patch lifecycle", () => {
           buffTargetCategories: {},
           buffTargets: {},
           skillPresets: {},
+          bonusTypes: {},
           weaponGroups: {},
           weaponProficiencies: {},
           weaponTypes: {},

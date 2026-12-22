@@ -1,4 +1,5 @@
 import {
+  registerBonusTypes,
   registerBuffTargets,
   registerScriptCallCategories,
   registerWeaponConfig,
@@ -20,6 +21,7 @@ export function registerPf1InitHook() {
     runSteps("pf1.init", {
       skillCacheGuard: () => guardSkillCache(pf1.utils.packs),
       buffTargets: () => registerBuffTargets(pf1.config),
+      bonusTypes: () => registerBonusTypes(pf1.config),
       weaponConfig: () => registerWeaponConfig(pf1.config),
       skillPresets: () => registerSkillPresets(pf1.config),
       scriptCallCategories: () => registerScriptCallCategories(pf1.registry.scriptCalls),
