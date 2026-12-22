@@ -192,7 +192,15 @@ Checked in Foundry 14.371 with PF1e 12.1.
 - **New worlds:** new characters get the six skills whether PF1e's Campaign Setup was discarded or
   saved with "core" before the module was enabled. With the module already on, that window starts
   on our preset. Chakra buffs, rest (actor and unlinked token), damage types and conditions work.
+- **After the review fixes, on another fresh copy of `kaihou`:** all 390 stored disciplines match v13
+  in rank, ability, armor check penalty, training requirement and name. Class skills match on all
+  382 items that have them, including the 6 that listed `ath`.
+- **PF1e bug found, not ours:** when an unlinked token rests, PF1e 12.1 heals its base actor instead
+  of the token. Chakra recovers on the token, as intended.
+- **First launch:** Foundry disables only modules that are not marked compatible with v14, so
+  `naruto-d20` stays on for PF1e's migration. Safe configuration turns it off and brings back the
+  actor failures.
 - **Still broken, by design:** the chakra tab, the synckit header button and the chat resistance
   pill, until their phases.
-- **For phase 2:** class items in `packs/classes` need `system.identifier`; check training weight
+- **For phase 2:** the class items in `packs/classes` need `system.identifier`, and may list `ath`; check training weight
   capacity once techniques work.
