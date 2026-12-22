@@ -192,12 +192,40 @@ describe("the module's dialogs", () => {
       assert.ok(!dialogs[0].content.includes("<i>"));
     });
 
-    it("applies no buff and spends nothing when the first choice is closed", async () => {
+    /** Close the first choice of a technique the actor owns, and record every write. */
+    async function closeFirstChoice({ activeBuff = false } = {}) {
       const actor = makeActor();
-      actor.createEmbeddedDocuments = async () => assert.fail("applied a buff");
+      actor.createEmbeddedDocuments = async () => assert.fail("created an item");
+      const owned = [addItem(actor, { ...item, system: {} })];
+      if (activeBuff) {
+        owned.push(
+          addItem(actor, {
+            id: "buff1",
+            type: "buff",
+            system: { active: true },
+            flags: { "naruto-d20": { maintenanceBuff: { sourceTechniqueId: item.id } } },
+          }),
+        );
+      }
       answerDialogs(null);
       await applyModeBuff(item, actor);
-      assert.deepEqual(actor.updates, []);
+      return {
+        deleted,
+        updates: [actor, ...owned].flatMap((document) => document.updates),
+        items: [...actor.items.keys()],
+      };
+    }
+
+    it("changes nothing when the first choice is closed", async () => {
+      assert.deepEqual(await closeFirstChoice(), { deleted: [], updates: [], items: ["tech1"] });
+    });
+
+    it("keeps an active mode buff when the first choice is closed", async () => {
+      assert.deepEqual(await closeFirstChoice({ activeBuff: true }), {
+        deleted: [],
+        updates: [],
+        items: ["tech1", "buff1"],
+      });
     });
   });
 

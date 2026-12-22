@@ -105,10 +105,8 @@ export async function applyModeBuff(item, actor, modeId = null, interval = 1) {
   if (!actor?.isOwner) return;
 
   const resolvedModeId = modeId ?? (await promptModeChoice(item, { initial: true }));
-  if (!resolvedModeId || resolvedModeId === "break") {
-    await removeMaintenanceBuff(actor, item.id);
-    return;
-  }
+  // A dismissed first choice changes nothing: the technique and any active mode buff stay.
+  if (!resolvedModeId) return;
 
   const mode = maintenanceModeById(resolvedModeId);
   if (!mode) return;
