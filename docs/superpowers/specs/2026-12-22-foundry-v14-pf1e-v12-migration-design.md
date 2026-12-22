@@ -112,7 +112,7 @@ Runs on `pf1.ready`, which fires after PF1e's own migration. Active GM only.
 
 The migration is safe to repeat, records its own version setting, and continues past a failing
 document. The `kaihou` copy proves the need for step 4: PF1e marked it 12.1 with 155 of 156 actors
-still in the old format. The cause is unknown and must be found on a fresh copy, before release.
+still in the old format (cause under Risks).
 
 ### 6. Compendia
 
@@ -165,8 +165,13 @@ charge penalty, upkeep, conditions, occupations, dispel, empower, damage transfo
 ## Risks
 
 - **PF1e 12.1 is new.** Keep workarounds isolated and named after the behaviour they cover.
-- **PF1e's migration failure in kaihou is unexplained.** If it is a PF1e bug, the world trial may
-  have to wait for a fix or for a workaround of ours.
+- **PF1e's migration failure in kaihou is a PF1e 12.1 bug (found 2026-12-22).** In worlds with
+  background skills on, PF1e's migration changes its `pf1.skills` setting, which clears the skill
+  cache (`settings.mjs:170`). `generateSkillCache` then returns its old promise without storing the
+  result (`packs.mjs:148`), so every actor fails in `_createItemFromSkill`
+  (`actor-migration.mjs:309`) and the world is still marked 12.1. `guardSkillCache` works around it
+  when this module is active on the first launch. A world already marked 12.1 needs a reload and
+  `pf1.migrations.world.migrate({ from: "11.11" })`.
 - **Large pack diffs.** Review by automated comparison, not by eye.
 
 ## Left to the builder

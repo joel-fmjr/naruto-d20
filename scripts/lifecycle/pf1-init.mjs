@@ -4,6 +4,7 @@ import {
   registerWeaponConfig,
   sortBuffTargets,
 } from "../core/pf1-config.mjs";
+import { guardSkillCache } from "../core/pf1-workarounds.mjs";
 import { runSteps } from "../core/run-steps.mjs";
 import { registerSkillPresets } from "../features/actor-stats/skills.mjs";
 import { installTechniqueSaveDCPatch } from "../features/techniques/save-dc.mjs";
@@ -17,6 +18,7 @@ import { registerTrainingWeightCarryPatch } from "../features/automation/trainin
 export function registerPf1InitHook() {
   Hooks.once("pf1.init", () => {
     runSteps("pf1.init", {
+      skillCacheGuard: () => guardSkillCache(pf1.utils.packs),
       buffTargets: () => registerBuffTargets(pf1.config),
       weaponConfig: () => registerWeaponConfig(pf1.config),
       skillPresets: () => registerSkillPresets(pf1.config),

@@ -99,6 +99,7 @@ describe("training weight carry lifecycle", () => {
           },
         },
         utils: {
+          packs: {},
           convertWeight: (value) => value,
         },
       };

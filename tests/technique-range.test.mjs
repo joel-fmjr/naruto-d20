@@ -75,6 +75,7 @@ describe("technique range patch lifecycle", () => {
       globalThis.pf1 = {
         config: globalThis.CONFIG.PF1,
         components: { ItemAction },
+        utils: { packs: {} },
         registry: {
           scriptCalls: {
             get: () => ({ itemTypes: new Set() }),
