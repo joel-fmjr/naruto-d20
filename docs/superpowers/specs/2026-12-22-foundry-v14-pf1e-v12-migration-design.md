@@ -177,3 +177,22 @@ charge penalty, upkeep, conditions, occupations, dispel, empower, damage transfo
 ## Left to the builder
 
 File layout, helper names, CSS details, and the exact template split of the technique sheet.
+
+## Phase 1 results (2026-12-22)
+
+Checked in Foundry 14.371 with PF1e 12.1.
+
+- **Copy of `kaihou` with the module on:** 156 of 156 actors migrated and nothing is pending. All
+  discipline and Athletics ranks match v13, with no duplicate skills and no missing items. Every
+  skill rank matches in 154 actors.
+- **Lost to a PF1e bug:** custom subskills whose old ID starts with an uppercase letter fail PF1e's
+  slug check and are dropped, although PF1e reports a clean migration. In `kaihou` these are
+  Kaguya Haiiro's "Ninja" (rank 1) and Ishimaru Kubo's "Profession (Ninja)" (rank 6). Recreate them
+  after the final migration, and warn about this in the release notes.
+- **New worlds:** new characters get the six skills whether PF1e's Campaign Setup was discarded or
+  saved with "core" before the module was enabled. With the module already on, that window starts
+  on our preset. Chakra buffs, rest (actor and unlinked token), damage types and conditions work.
+- **Still broken, by design:** the chakra tab, the synckit header button and the chat resistance
+  pill, until their phases.
+- **For phase 2:** class items in `packs/classes` need `system.identifier`; check training weight
+  capacity once techniques work.
