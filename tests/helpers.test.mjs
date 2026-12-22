@@ -1654,6 +1654,18 @@ describe("synckit normalization", () => {
     assert.equal(diffTechnique(technique("a", "Use"), technique("b", "Other")), false);
   });
 
+  it("ignores keys that Foundry leaves undefined and an unwritten source list", () => {
+    const action = { _id: "a", name: "Use", duration: { units: "inst" } };
+    const embedded = {
+      sources: [],
+      actions: { a: { ...action, duration: { units: "inst", value: undefined } } },
+    };
+    assert.equal(diffTechnique(embedded, { actions: { a: action } }), true);
+    const longer = { ...action, duration: { units: "inst", value: "2" } };
+    assert.equal(diffTechnique(embedded, { actions: { a: longer } }), false);
+    assert.equal(diffTechnique(embedded, { sources: [{ title: "Book" }] }), false);
+  });
+
   it("overwrites a technique without marking it as unfinished", async () => {
     const source = { rank: 2, actions: { a: { _id: "a" } }, _pending: { actions: true } };
     const updates = [];

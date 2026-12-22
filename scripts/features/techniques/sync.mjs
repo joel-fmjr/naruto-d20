@@ -98,13 +98,16 @@ function deepEqual(a, b) {
   return a === b;
 }
 
-/** Recursively drop every `_id` key — identifiers are not semantic content. */
+/**
+ * Recursively drop every `_id` key — identifiers are not semantic content — and
+ * keys without a value: PF1e v12 leaves those on actor items only.
+ */
 function stripIds(value) {
   if (Array.isArray(value)) return value.map(stripIds);
   if (value && typeof value === "object") {
     const out = {};
     for (const [k, v] of Object.entries(value)) {
-      if (k === "_id") continue;
+      if (k === "_id" || v === undefined) continue;
       out[k] = stripIds(v);
     }
     return out;
@@ -146,6 +149,7 @@ export function normalizeSystem(system) {
   convertTechniqueSource(cloned);
   const out = applyTechniqueSystemDefaults(cloned, { collectionType: "array" });
   for (const field of ["actions", "changes", "scriptCalls"]) out[field] = Object.values(out[field]);
+  out.sources ??= [];
   delete out._pending;
   delete out.tag;
   delete out.learning;
