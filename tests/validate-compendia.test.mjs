@@ -115,6 +115,13 @@ describe("validateCompendia on PF1e v12 data", () => {
     assert.ok(errors.some((message) => /supplements\[0\] missing _id/.test(message)));
   });
 
+  it("requires a category on weapons, as PF1e's default leaves everyone non-proficient", () => {
+    const weapon = (system) => errorsFor("equipments", item("weapon", system));
+    assertRejected(weapon({}), /subType/);
+    assertRejected(weapon({ subType: "misc" }), /subType/);
+    assert.deepEqual(weapon({ subType: "simple" }), []);
+  });
+
   it("requires every class to have its own tag", () => {
     const cls = (id, tag) => ({ ...item("class", { tag }), _id: id, _key: `!items!${id}` });
     assert.deepEqual(errorsFor("classes", cls("c1", "genin"), cls("c2", "chuunin")), []);

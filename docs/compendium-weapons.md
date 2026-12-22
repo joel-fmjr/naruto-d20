@@ -123,7 +123,7 @@ File naming convention: `Weapon_Name_<ItemID>.json`
 
 | Value | Meaning |
 |-------|---------|
-| omitted | Simple weapon |
+| `"simple"` | Simple weapon. Always write it: PF1e v12 reads a missing value as `"misc"`, which nobody is proficient with |
 | `"martial"` | Martial weapon |
 | `"exotic"` | Exotic weapon |
 | `"ninWeapons"` | Nin Weapon — custom type registered via `CONFIG.PF1.weaponTypes.ninWeapons`; proficiency granted when the class has `ninWeapons` in `actor.system.traits.weaponProf.standard` |

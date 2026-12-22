@@ -120,7 +120,7 @@ configured `damageType`, but is not duplicated.
 |---|---|---|
 | `add-actions.mjs` | `npm run add-actions` | Generates one entry in `system.actions` for techniques from their flat fields (range, save, damage in description, …). **Skips** any technique that already has actions (use `--force` to override, `--dry-run` to preview). |
 | `validate-compendia.mjs` | `npm run validate:compendia` | Validates the source of every pack: item types, IDs, action/change/link shape, technique rank/complexity/discipline, `weaponAttack` config and automation buff matches. It also rejects v11 data: lists where v12 has records, `_pending`, old skill IDs (`skill.per`), `sav.*` targets and classes without `system.tag`. Use `-- --strict-warnings` to fail on warnings too. |
-| `compare-compendia.mjs` | — | `node tools/compare-compendia.mjs [revision]` lists what changed in the source since a commit, apart from what the v12 conversion explains: lost documents, IDs, formulas, targets, descriptions, flags and UUIDs. Run it after any bulk change. |
+| `compare-compendia.mjs` | — | `node tools/compare-compendia.mjs [revision]` lists what changed in the source since a commit. Documents saved by the same PF1e version are compared in full, so run it after any bulk change. Across a PF1e conversion it checks only the fields listed at the top of the file. |
 
 ### Converting old data
 

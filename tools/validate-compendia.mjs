@@ -236,6 +236,9 @@ function validateSystem(packName, filename, doc) {
   if (doc.type === "class" && !isNonEmptyString(system.tag)) {
     error(packName, filename, "class is missing system.tag, so PF1e leaves it out of its lists");
   }
+  if (doc.type === "weapon" && (system.subType ?? "misc") === "misc") {
+    error(packName, filename, 'weapon needs a system.subType, such as "simple", for proficiency');
+  }
   validateLinks(packName, filename, system.links, {
     needIds: doc.type === "naruto-d20.technique",
   });

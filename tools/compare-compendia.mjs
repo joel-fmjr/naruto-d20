@@ -1,6 +1,12 @@
 /**
- * Compare the compendium source in the working tree with a previous commit and
- * list every difference that the conversion to PF1e v12 does not explain.
+ * Compare the compendium source in the working tree with a previous commit.
+ *
+ * A document saved by the same PF1e version in both is compared in full. One that
+ * PF1e has converted in between is checked only on: name, type, folder, image,
+ * module flags, descriptions, UUIDs, changes, notes, script calls, class skills,
+ * action names, types, damage and criticals, technique action IDs, weapon
+ * category, energy resistance, speeds and skill ranks. Everything else that a
+ * conversion alters has to be reviewed by other means.
  *
  * Usage:
  *   node tools/compare-compendia.mjs [revision]   (default: HEAD)
@@ -85,12 +91,27 @@ function compareDocument(before, after) {
     energyResistance(now.traits?.eres),
   );
 
+  const version = (doc) => doc._stats?.systemVersion;
+  const sameVersion = Boolean(version(before)) && version(before) === version(after);
+  if (before.type === "weapon" && !sameVersion) {
+    // v11 filled a missing category with "simple"; v12 uses "misc".
+    check("weapon category", old.subType ?? "simple", now.subType);
+  }
+
   const actionIds = (system) => rows(system.actions).map((row) => row._id);
   const ownsIds = before.type === `${MODULE_ID}.technique`;
   if (ownsIds && !isDeepStrictEqual(actionIds(old), actionIds(now))) {
     check("action IDs", actionIds(old), actionIds(now));
   } else {
     check("actions", rows(old.actions).map(toAction), rows(now.actions).map(toAction));
+  }
+
+  if (sameVersion) {
+    // Its text and rows are already reported above, in a more readable form.
+    const reported = found.map((line) => line.split(/[.:]/)[0]);
+    for (const key of new Set([...Object.keys(old), ...Object.keys(now)])) {
+      if (!reported.includes(key)) check(`system.${key}`, old[key], now[key]);
+    }
   }
 
   if (before.items || after.items) found.push(...compareActorContents(before, after));

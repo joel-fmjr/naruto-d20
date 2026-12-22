@@ -119,7 +119,7 @@
     "hp": {
       "base": 3
     },
-    "subType": "misc",
+    "subType": "simple",
     "mods": {},
     "alignments": {}
   },

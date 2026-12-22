@@ -1,3 +1,15 @@
-2026/12/22-13:15:24.223659 172a83000 Recovering log #106
-2026/12/22-13:15:24.224538 172a83000 Delete type=3 #104
-2026/12/22-13:15:24.224627 172a83000 Delete type=0 #106
+2026/12/22-13:19:31.680121 16f247000 Recovering log #110
+2026/12/22-13:19:31.680774 16f247000 Delete type=0 #110
+2026/12/22-13:19:31.680798 16f247000 Delete type=3 #109
+2026/12/22-13:19:31.682630 16fadf000 Level-0 table #114: started
+2026/12/22-13:19:31.683012 16fadf000 Level-0 table #114: 33711 bytes OK
+2026/12/22-13:19:31.683091 16fadf000 Delete type=0 #112
+2026/12/22-13:19:31.683172 16fadf000 Manual compaction at level-0 from '!folders!ArcWpnFolderD004' @ 72057594037927935 : 1 .. '!items!TrnWtWrstT8A8' @ 0 : 0; will stop at (end)
+2026/12/22-13:19:31.683187 16fadf000 Manual compaction at level-1 from '!folders!ArcWpnFolderD004' @ 72057594037927935 : 1 .. '!items!TrnWtWrstT8A8' @ 0 : 0; will stop at '!items!TrnWtWrstT8A8' @ 961 : 1
+2026/12/22-13:19:31.683194 16fadf000 Compacting 1@1 + 1@2 files
+2026/12/22-13:19:31.683603 16fadf000 Generated table #115@1: 81 keys, 33711 bytes
+2026/12/22-13:19:31.683608 16fadf000 Compacted 1@1 + 1@2 files => 33711 bytes
+2026/12/22-13:19:31.683647 16fadf000 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/22-13:19:31.683680 16fadf000 Delete type=2 #114
+2026/12/22-13:19:31.683738 16fadf000 Delete type=2 #108
+2026/12/22-13:19:31.683802 16fadf000 Manual compaction at level-1 from '!items!TrnWtWrstT8A8' @ 961 : 1 .. '!items!TrnWtWrstT8A8' @ 0 : 0; will stop at (end)

@@ -55,7 +55,7 @@ const assertReported = (after, pattern, before) => {
 };
 
 const technique = (actions, extra = {}) => ({
-  ...v11Doc(),
+  ...(Array.isArray(actions) ? v11Doc() : v12Doc()),
   type: "naruto-d20.technique",
   system: { description: {}, actions, ...extra },
 });
@@ -127,6 +127,26 @@ describe("compareCompendia", () => {
     assertReported(now({}), /actions/, old({ critMult: 3 }));
     assert.deepEqual(diff(now({ critRange: 20, critMult: 3 }), old({ critMult: 3 })), []);
     assert.deepEqual(diff(now({}), old({ critRange: 20, critMult: 2 })), []);
+  });
+
+  it("reports a weapon that lost v11's implicit simple category", () => {
+    const weapon = (doc, system) => ({ ...doc({ system }), type: "weapon" });
+    const before = weapon(v11Doc, {});
+    assertReported(weapon(v12Doc, { subType: "misc" }), /weapon category/, before);
+    assert.deepEqual(diff(weapon(v12Doc, { subType: "simple" }), before), []);
+  });
+
+  it("reports any change to data that was already in v12's format", () => {
+    const system = { rank: 3, automation: { enabled: true }, hd: 8 };
+    const before = v12Doc({ system });
+    assert.deepEqual(diff(v12Doc({ system }), before), []);
+    assertReported(v12Doc({ system: { ...system, rank: 4 } }), /system\.rank/, before);
+    assertReported(v12Doc({ system: { ...system, hd: undefined } }), /system\.hd/, before);
+    assertReported(
+      v12Doc({ system: { ...system, automation: { enabled: false } } }),
+      /system\.automation/,
+      before,
+    );
   });
 
   it("reports energy resistance text that was split up", () => {
@@ -207,8 +227,8 @@ describe("compareCompendia", () => {
   });
 
   it("allows new action IDs on other types, but not other damage", () => {
-    const before = v11Doc({ type: "weapon", system: { actions: [action("one")] } });
-    const after = (a) => v12Doc({ type: "weapon", system: { actions: { [a._id]: a } } });
+    const before = v11Doc({ type: "attack", system: { actions: [action("one")] } });
+    const after = (a) => v12Doc({ type: "attack", system: { actions: { [a._id]: a } } });
     assert.deepEqual(diff(after(action("new")), before), []);
     assertReported(after(action("new", "")), /actions/, before);
   });
@@ -223,11 +243,12 @@ describe("compareCompendia", () => {
   });
 
   describe("actors", () => {
-    const actor = (items, system = {}) => ({
-      ...v11Doc(),
+    /** Without its own skills and speeds, it is an actor PF1e has converted. */
+    const actor = (items, system) => ({
+      ...(system ? v11Doc() : v12Doc()),
       _key: "!actors!aaaaaaaaaaaaaaaa",
       type: "npc",
-      system,
+      system: system ?? {},
       items,
     });
 
