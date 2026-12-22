@@ -44,7 +44,8 @@ export function takeTokenActorUpdates(actor, operations) {
         others.push(update);
         continue;
       }
-      const { _id, ...data } = update;
+      const data = { ...update };
+      delete data._id;
       foundry.utils.mergeObject(taken, data);
     }
     if (others.length) operation.updates = others;

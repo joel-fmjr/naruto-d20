@@ -1,12 +1,7 @@
 import { MODULE_ID } from "../core/constants.mjs";
 import { runSteps } from "../core/run-steps.mjs";
 import { buildPublicApi } from "../core/public-api.mjs";
-import {
-  installChakraTabPatch,
-  installSynckitHeaderButton,
-  installTechniqueGetChatDataPatch,
-  installTechniqueGetDescriptionPatch,
-} from "../ui/render-patch.mjs";
+import { installChakraTabPatch, installSynckitHeaderButton } from "../ui/render-patch.mjs";
 import { registerLearnCheckListeners } from "../ui/learn-checks.mjs";
 import { registerLearnCardContextMenu } from "../features/techniques/learn.mjs";
 import { registerMasterCardContextMenu } from "../features/techniques/master.mjs";
@@ -45,10 +40,6 @@ export function registerSetupHook() {
       installChakraTabPatch,
       // _getHeaderButtons wrap — "Sync Techniques" title-bar button
       installSynckitHeaderButton,
-      // inject "Chakra Resistance" into item summary properties
-      installTechniqueGetChatDataPatch,
-      // prepend technique stat-block header into chat card / item summary
-      installTechniqueGetDescriptionPatch,
       // .shinobi-roll + learn-check tooltips + chakra max tooltips
       registerLearnCheckListeners,
       // learn chat card → right-click "Add Action Point"

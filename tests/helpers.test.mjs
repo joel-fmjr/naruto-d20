@@ -53,7 +53,7 @@ import {
   rankMaintenanceFromContext,
 } from "../scripts/data/maintenance-migration.mjs";
 import { elementCount } from "../scripts/features/automation/maintenance/element-damage.mjs";
-import { diffTechnique, normalizeSystem } from "../scripts/features/techniques/sync.mjs";
+import { diffTechnique, normalizeSystem, syncTechnique } from "../scripts/features/techniques/sync.mjs";
 import {
   LEARNING_MODES,
   buildLearningView,
@@ -86,6 +86,7 @@ import {
 import { BUFF_TARGETS } from "../scripts/core/flag-paths.mjs";
 import { rollHpCost } from "../scripts/data/hp-cost.mjs";
 import { applyConditionBenefits } from "../scripts/features/automation/buffs/condition-benefits.mjs";
+import { installFakePf1 } from "./support/fake-pf1-model.mjs";
 
 globalThis.Math.clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -307,42 +308,14 @@ describe("technique defaults", () => {
   // before it silently flags every learned technique as desatualizada.
   // (Bugs reintroduced by #114/#119 after #109/#117 first fixed the class.)
   it("backfills every automation.maintenance field declared in the schema", () => {
-    const leaf = class {};
-    const prevData = globalThis.foundry.data;
-    const prevAbstract = globalThis.foundry.abstract;
-    globalThis.foundry.abstract = { TypeDataModel: class {} };
-    globalThis.foundry.data = {
-      fields: {
-        SchemaField: class {
-          constructor(schema) {
-            this.fields = schema;
-          }
-        },
-        ArrayField: class {
-          constructor(element) {
-            this.element = element;
-          }
-        },
-        SetField: class {
-          constructor(element) {
-            this.element = element;
-          }
-        },
-        StringField: leaf,
-        NumberField: leaf,
-        BooleanField: leaf,
-        HTMLField: leaf,
-        ObjectField: leaf,
-      },
-    };
+    const fake = installFakePf1();
 
     let schemaKeys;
     try {
       const schema = createTechniqueDataModel().defineSchema();
       schemaKeys = Object.keys(schema.automation.fields.maintenance.fields).sort();
     } finally {
-      globalThis.foundry.data = prevData;
-      globalThis.foundry.abstract = prevAbstract;
+      fake.restore();
     }
 
     const normalizerKeys = Object.keys(
@@ -358,42 +331,14 @@ describe("technique defaults", () => {
   });
 
   it("backfills every automation.empower field declared in the schema", () => {
-    const leaf = class {};
-    const prevData = globalThis.foundry.data;
-    const prevAbstract = globalThis.foundry.abstract;
-    globalThis.foundry.abstract = { TypeDataModel: class {} };
-    globalThis.foundry.data = {
-      fields: {
-        SchemaField: class {
-          constructor(schema) {
-            this.fields = schema;
-          }
-        },
-        ArrayField: class {
-          constructor(element) {
-            this.element = element;
-          }
-        },
-        SetField: class {
-          constructor(element) {
-            this.element = element;
-          }
-        },
-        StringField: leaf,
-        NumberField: leaf,
-        BooleanField: leaf,
-        HTMLField: leaf,
-        ObjectField: leaf,
-      },
-    };
+    const fake = installFakePf1();
 
     let schemaKeys;
     try {
       const schema = createTechniqueDataModel().defineSchema();
       schemaKeys = Object.keys(schema.automation.fields.empower.fields).sort();
     } finally {
-      globalThis.foundry.data = prevData;
-      globalThis.foundry.abstract = prevAbstract;
+      fake.restore();
     }
 
     const normalizerKeys = Object.keys(applyTechniqueSystemDefaults({}).automation.empower).sort();
@@ -407,25 +352,13 @@ describe("technique defaults", () => {
   });
 
   it("declares the weaponAttack schema field with all sub-fields", () => {
-    const leaf = class {};
-    const prevData = globalThis.foundry.data;
-    const prevAbstract = globalThis.foundry.abstract;
-    globalThis.foundry.abstract = { TypeDataModel: class {} };
-    globalThis.foundry.data = {
-      fields: {
-        SchemaField: class { constructor(schema) { this.fields = schema; } },
-        ArrayField: class { constructor(element) { this.element = element; } },
-        SetField: class { constructor(element) { this.element = element; } },
-        StringField: leaf, NumberField: leaf, BooleanField: leaf, HTMLField: leaf, ObjectField: leaf,
-      },
-    };
+    const fake = installFakePf1();
     let keys;
     try {
       const schema = createTechniqueDataModel().defineSchema();
       keys = Object.keys(schema.weaponAttack.fields).sort();
     } finally {
-      globalThis.foundry.data = prevData;
-      globalThis.foundry.abstract = prevAbstract;
+      fake.restore();
     }
     assert.deepEqual(keys, [
       "attackBonus", "charge", "damageMode", "damageParts", "enabled", "extraAttacks",
@@ -434,25 +367,13 @@ describe("technique defaults", () => {
   });
 
   it("backfills every weaponAttack field declared in the schema", () => {
-    const leaf = class {};
-    const prevData = globalThis.foundry.data;
-    const prevAbstract = globalThis.foundry.abstract;
-    globalThis.foundry.abstract = { TypeDataModel: class {} };
-    globalThis.foundry.data = {
-      fields: {
-        SchemaField: class { constructor(schema) { this.fields = schema; } },
-        ArrayField: class { constructor(element) { this.element = element; } },
-        SetField: class { constructor(element) { this.element = element; } },
-        StringField: leaf, NumberField: leaf, BooleanField: leaf, HTMLField: leaf, ObjectField: leaf,
-      },
-    };
+    const fake = installFakePf1();
     let schemaKeys;
     try {
       const schema = createTechniqueDataModel().defineSchema();
       schemaKeys = Object.keys(schema.weaponAttack.fields).sort();
     } finally {
-      globalThis.foundry.data = prevData;
-      globalThis.foundry.abstract = prevAbstract;
+      fake.restore();
     }
     const normalizerKeys = Object.keys(applyTechniqueSystemDefaults({}).weaponAttack).sort();
     assert.deepEqual(
@@ -1689,6 +1610,34 @@ describe("synckit normalization", () => {
     };
 
     assert.equal(diffTechnique(embedded, source), true);
+  });
+
+  it("compares actions by content, not by the ID they are stored under", () => {
+    const technique = (id, name) => ({
+      actions: { [id]: { _id: id, name, sort: 0 } },
+      changes: { [`c${id}`]: { _id: `c${id}`, formula: "1" } },
+      _pending: id === "a" ? { actions: true } : undefined,
+    });
+    assert.equal(diffTechnique(technique("a", "Use"), technique("b", "Use")), true);
+    assert.equal(diffTechnique(technique("a", "Use"), technique("b", "Other")), false);
+  });
+
+  it("overwrites a technique without marking it as unfinished", async () => {
+    const source = { rank: 2, actions: { a: { _id: "a" } }, _pending: { actions: true } };
+    const updates = [];
+    await syncTechnique(
+      {
+        toObject: () => ({
+          system: { mastery: 4, uses: { value: 0, cost: "0", per: "day" } },
+        }),
+        update: async (data) => updates.push(data),
+      },
+      { toObject: () => ({ name: "T", img: "t.webp", system: source }) },
+    );
+    assert.deepEqual(updates[0].system.actions, { a: { _id: "a" } });
+    assert.equal(updates[0].system.mastery, 4);
+    assert.equal(updates[0].system.uses.value, 0);
+    assert.ok(!("_pending" in updates[0].system));
   });
 
   it("still detects limited-use configuration changes", () => {

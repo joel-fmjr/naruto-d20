@@ -4,8 +4,7 @@
  * Single source of truth for the auto-generated technique "stat block" rendered
  * from `templates/item/technique-header.hbs`. Used both above the description on
  * the technique item sheet (as `topDescription`) and prepended into the chat-card
- * description via the `getDescription` wrap in `render-patch.mjs` — mirroring how
- * PF1e's `ItemSpellPF.getDescription` prepends `spell-header.hbs`.
+ * description by the model's `getDescription`, as PF1e does for spells.
  */
 
 import { MODULE_ID } from "../../core/constants.mjs";

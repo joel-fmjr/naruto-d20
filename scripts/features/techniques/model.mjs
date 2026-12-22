@@ -1,17 +1,19 @@
 /**
  * Naruto D20 — Technique Data Model
  *
- * Bare TypeDataModel with a schema shaped to integrate with PF1e v11.11's
- * changes engine and sheet conventions, without inheriting PF1e's own
- * model classes (whose internals assume PF1e's full action pipeline).
- *
- * Changes integration: `changes` is a plain ArrayField; `hasChanges` returns
- * true so ItemPF#_prepareChanges constructs ItemChange instances from the
- * array automatically and populates `item.changes`.
+ * Extends PF1e's model for items with actions, which provides the description,
+ * changes, script calls, notes, links and actions. This file adds what makes an
+ * item a technique.
  */
 
-import { createActionId, isValidActionId } from "./action-ids.mjs";
-import { applyTechniqueSystemDefaults, legacyAutomationToMaintenance } from "./defaults.mjs";
+import { TECHNIQUE_ITEM_TYPE } from "../../core/constants.mjs";
+import {
+  applyTechniqueSystemDefaults,
+  LEGACY_MAINTENANCE_KEYS,
+  legacyAutomationToMaintenance,
+} from "./defaults.mjs";
+import { renderTechniqueHeader } from "./header.mjs";
+import { convertTechniqueSource } from "./source-conversion.mjs";
 import { migrateLegacyWeaponAttack } from "./weapon-attack-migrate.mjs";
 
 /** Complexity lookup — Appendix B, Table B-1. */
@@ -130,13 +132,28 @@ export function computeTechniqueDerived(system = {}) {
   };
 }
 
+/** Replace the oldest automation keys with today's maintenance block, in place. */
+function migrateLegacyAutomation(automation) {
+  if (!automation) return;
+  const maintenance = legacyAutomationToMaintenance(automation);
+  if (!maintenance) return;
+  automation.maintenance ??= maintenance;
+  for (const key of LEGACY_MAINTENANCE_KEYS) delete automation[key];
+}
+
+/** Build the model class. PF1e's base classes only exist once Foundry is starting. */
 export function createTechniqueDataModel() {
-  class TechniqueDataModel extends foundry.abstract.TypeDataModel {
+  class TechniqueDataModel extends pf1.models.item.abstract.ActionItemModel {
+    static metadata = Object.freeze({ ...super.metadata, type: TECHNIQUE_ITEM_TYPE });
+
     static defineSchema() {
       const fields = foundry.data.fields;
       const opt = { required: false };
 
-      const linkRow = () =>
+      const linkList = () =>
+        new fields.ArrayField(new fields.EmbeddedDataField(pf1.models.components.LinkModel), opt);
+
+      const prerequisiteRow = () =>
         new fields.SchemaField({
           _id: new fields.StringField({
             required: true,
@@ -165,87 +182,24 @@ export function createTechniqueDataModel() {
         });
 
       return {
-        // ── Description block ──────────────────────────────────
-        description: new fields.SchemaField(
-          {
-            value: new fields.HTMLField({ ...opt, blank: true, initial: "" }),
-            summary: new fields.StringField({ ...opt, blank: true, initial: "" }),
-            instructions: new fields.HTMLField({ ...opt, blank: true, initial: "" }),
-          },
-          opt,
-        ),
+        ...super.defineSchema({}),
+        // PF1e's limited uses. Rank mastery keeps its once-per-day free use here.
+        ...pf1.models.item.factory.resource(),
 
-        // ── Advanced tab ───────────────────────────────────────
-        tag: new fields.StringField({ ...opt, blank: true, initial: "" }),
-        tags: new fields.SetField(new fields.StringField({ blank: false, required: true }), opt),
-        flags: new fields.SchemaField(
-          {
-            boolean: new fields.ObjectField(opt),
-            dictionary: new fields.ObjectField(opt),
-          },
-          opt,
-        ),
-        showInQuickbar: new fields.BooleanField({ ...opt, initial: false }),
-        showInCombat: new fields.BooleanField({ ...opt, initial: false }),
-
-        // ── Script Calls ───────────────────────────────────────
-        // Matches ItemScriptCall schema so PF1e's ItemPF._prepareScriptCalls
-        // can populate item.scriptCalls Collection from this array.
-        scriptCalls: new fields.ArrayField(
-          new fields.SchemaField({
-            _id: new fields.StringField({
-              required: true,
-              blank: false,
-              initial: () => foundry.utils.randomID(8),
-            }),
-            name: new fields.StringField({ required: true, initial: "New Script Call" }),
-            img: new fields.StringField({ ...opt, blank: true, initial: "" }),
-            type: new fields.StringField({ required: true, blank: false, initial: "script" }),
-            value: new fields.StringField({ required: true, blank: true, initial: "" }),
-            category: new fields.StringField({ ...opt, blank: true, initial: "" }),
-            hidden: new fields.BooleanField({ ...opt, initial: false }),
-          }),
-          { ...opt, initial: [] },
-        ),
-
-        // ── Changes tab ────────────────────────────────────────
-        // Plain array of Change-shaped rows. PF1e (v11.11) reads
-        // `system.changes` directly as an array and constructs
-        // `pf1.components.ItemChange` instances in ItemPF#_prepareChanges.
+        // Whether the changes apply. PF1e has no such toggle outside buffs.
         active: new fields.BooleanField({ ...opt, initial: false }),
-        changes: new fields.ArrayField(
-          new fields.SchemaField({
-            _id: new fields.StringField({
-              required: true,
-              blank: false,
-              initial: () => foundry.utils.randomID(8),
-            }),
-            target: new fields.StringField({ ...opt, blank: true, initial: "" }),
-            operator: new fields.StringField({
-              ...opt,
-              blank: false,
-              initial: "add",
-              choices: ["add", "set"],
-            }),
-            formula: new fields.StringField({ ...opt, blank: true, initial: "0" }),
-            type: new fields.StringField({ ...opt, blank: true, initial: "untyped" }),
-            priority: new fields.NumberField({ ...opt, integer: true, initial: 0 }),
-            flavor: new fields.StringField({ ...opt, blank: true, initial: "" }),
-          }),
-          { ...opt, initial: [] },
-        ),
 
-        // ── Links tab ──────────────────────────────────────────
+        // PF1e's links plus prerequisites, which carry a minimum mastery.
         links: new fields.SchemaField(
           {
-            prerequisites: new fields.ArrayField(linkRow(), opt),
-            supplements: new fields.ArrayField(linkRow(), opt),
-            children: new fields.ArrayField(linkRow(), opt),
+            prerequisites: new fields.ArrayField(prerequisiteRow(), opt),
+            supplements: linkList(),
+            children: linkList(),
           },
           opt,
         ),
 
-        // ── Naruto-specific (unchanged) ────────────────────────
+        // ── Naruto-specific ────────────────────────────────────
         discipline: new fields.StringField({ ...opt, blank: true, initial: "Ninjutsu" }),
         subtype: new fields.StringField({ ...opt, blank: true, initial: "" }),
         descriptors: new fields.SetField(
@@ -424,24 +378,6 @@ export function createTechniqueDataModel() {
           opt,
         ),
 
-        // ObjectField rows let PF1e's ItemAction sheet persist arbitrary
-        // fields (damage, attack, save, etc.) without schema stripping.
-        actions: new fields.ArrayField(new fields.ObjectField(), { ...opt, initial: [] }),
-
-        // PF1e-compatible limited-use fields. Rank mastery uses this for the
-        // once-per-day free activation/maintenance charge restored by PF1e rest.
-        uses: new fields.SchemaField(
-          {
-            value: new fields.NumberField({ ...opt, integer: true, nullable: true, initial: null }),
-            max: new fields.NumberField({ ...opt, integer: true, nullable: true, initial: null }),
-            maxFormula: new fields.StringField({ ...opt, blank: true, initial: "" }),
-            per: new fields.StringField({ ...opt, blank: true, initial: "" }),
-            autoDeductChargesCost: new fields.StringField({ ...opt, blank: true, initial: "" }),
-            rechargeFormula: new fields.StringField({ ...opt, blank: true, initial: "" }),
-          },
-          opt,
-        ),
-
         // ── Buff Automation ────────────────────────────────────
         automation: new fields.SchemaField(
           {
@@ -559,95 +495,80 @@ export function createTechniqueDataModel() {
           },
           opt,
         ),
-
-        // ── Content Source ─────────────────────────────────────
-        // PF1e-compatible content-source array. Each entry is a
-        // freeform object with optional title, pages, edition, id,
-        // publisher, date, errata fields.
-        sources: new fields.ArrayField(new fields.ObjectField(), { ...opt, initial: [] }),
       };
     }
 
-    static migrateData(source) {
+    /** Also runs on partial updates, so it must not add keys that were not there. */
+    static migrateData(source, ...args) {
       migrateLegacyWeaponAttack(source);
-
-      const automation = source.automation ?? {};
-      const maintenance = legacyAutomationToMaintenance(automation);
-      if (maintenance && !automation.maintenance) automation.maintenance = maintenance;
-      for (const key of [
-        "stanceMode",
-        "stanceUpkeep",
-        "elementChoice",
-        "upkeepFormula",
-        "upkeepMode",
-        "upkeepWaiverStep",
-        "elementDoubleStep",
-      ]) {
-        delete automation[key];
-      }
-      source.automation = automation;
+      migrateLegacyAutomation(source.automation);
 
       // Legacy: description was a plain HTMLField string.
       if (typeof source.description === "string") {
         source.description = { value: source.description, summary: "", instructions: "" };
       }
 
-      // Migrate action id → _id (PF1e's ItemAction convention).
-      if (Array.isArray(source.actions)) {
-        for (const a of source.actions) {
-          if (!a) continue;
-          if (a.id && !a._id) {
-            a._id = a.id;
-            delete a.id;
-          }
-          if (!isValidActionId(a._id)) {
-            a._id = createActionId();
-          }
-        }
-      }
+      // Before PF1e's own conversion, which would replace every ID.
+      convertTechniqueSource(source);
+      return super.migrateData(source, ...args);
+    }
 
-      // Migrate flags.boolean from SetField array to ObjectField object.
-      if (Array.isArray(source.flags?.boolean)) {
-        const obj = {};
-        for (const k of source.flags.boolean) if (typeof k === "string") obj[k] = true;
-        source.flags.boolean = obj;
+    /** Creation saves the converted data as a whole, so nothing stays pending. */
+    async _preCreate(data, options, user) {
+      const allowed = await super._preCreate(data, options, user);
+      if (allowed === false) return false;
+      if (Object.keys(this._pending ?? {}).length) {
+        this.parent.updateSource({ system: { _pending: globalThis._del } });
       }
-
-      return super.migrateData(source);
     }
 
     prepareBaseData() {
+      super.prepareBaseData();
       applyTechniqueSystemDefaults(this, { collectionType: "set" });
-
-      if (!this.tag && this.parent?.name) {
-        try {
-          this.tag = pf1.utils.createTag(this.parent.name);
-        } catch {
-          /* pf1 not ready */
-        }
-      }
     }
 
-    /**
-     * ItemPF.isActive reads `this.system.isActive`. Returning `this.active`
-     * means our changes are only collected by the actor when the toggle
-     * on the Changes tab is on.
-     */
+    /** PF1e would turn our free-form descriptors into a spell descriptor trait. */
+    _prepareTraits() {
+      const { descriptors } = this;
+      super._prepareTraits();
+      this.descriptors = descriptors;
+    }
+
+    /** The changes only reach the actor while the technique is active. */
     get isActive() {
       return this.active === true;
     }
 
-    // PF1e's ActorSheetPF._prepareItem sets system.isActive for display state.
-    // Silently accept the write so it doesn't throw — actual toggle lives on `active`.
-    set isActive(_v) {}
+    async setActive(active, context) {
+      return this.parent.update({ "system.active": active }, context);
+    }
 
-    /**
-     * ItemPF.hasChanges reads `this.system.hasChanges`. Must be true for
-     * PF1e's ItemPF#_prepareChanges to populate `item.changes` from our
-     * `system.changes` array.
-     */
-    get hasChanges() {
+    _activeStateChange(changed) {
+      return changed.system?.active;
+    }
+
+    /** Performing a technique does not depend on its bonuses being active. */
+    get canUse() {
       return true;
+    }
+
+    /** PF1e's description with the technique's stat block as its header. */
+    async getDescription(options = {}) {
+      const body = await super.getDescription(options);
+      if (options.header === false) return body;
+      const chatcard = options.chatcard === true;
+      return (await renderTechniqueHeader(this.parent, { chatcard })) + body;
+    }
+
+    async getChatData(options) {
+      const data = await super.getChatData(options);
+      if (this.chakraResistance) {
+        const common = data.properties.find((group) => group.id === "common");
+        common?.value.push({
+          text: game.i18n.localize("NarutoD20.Technique.ChakraResistance.Label"),
+        });
+      }
+      return data;
     }
 
     static COMPLEXITY_TABLE = COMPLEXITY_TABLE;
