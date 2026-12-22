@@ -164,7 +164,8 @@ function plan(items, planItem) {
   return updates;
 }
 
-async function migrateActorSkills(actor, packSkills, { inherited } = {}) {
+/** Fix the skills PF1e created on an actor, and the items that point at Athletics. */
+export async function migrateActorSkills(actor, packSkills, { inherited } = {}) {
   const itemUpdates = plan(actor.items, athleticsUpdate);
   if (itemUpdates.length) await actor.updateEmbeddedDocuments("Item", itemUpdates);
 

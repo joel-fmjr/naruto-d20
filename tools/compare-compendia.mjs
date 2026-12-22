@@ -12,7 +12,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 
-import { renameSkill, renameTarget } from "./v11-ids.mjs";
+import { renameSkill, renameTarget } from "../scripts/dev/v11-ids.mjs";
 
 const MODULE_ID = "naruto-d20";
 const SOURCE_DIR = "packs/_source";
