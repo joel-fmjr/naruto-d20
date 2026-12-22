@@ -258,3 +258,24 @@ Checked in Foundry 14.371 with PF1e 12.1.
   the compendium and their copies do not record where they came from.
 - **For phase 5:** occupation flags still use v11 skill keys, and applying one writes `classSkills` as
   an object.
+
+## Phase 4 results (2026-12-22)
+
+Checked in Foundry 14.371 with PF1e 12.1, in a new world and in a fresh copy of `kaihou`, as GM and as
+a player without GM rights.
+
+- **Actor sheets:** all 156 sheets of the `kaihou` copy open. The 147 NPCs and 8 characters have the
+  Chakra tab with every technique listed (1,383); the vehicle does not. NPC Lite has the tab too. Loot,
+  trap and haunt sheets do not. An observer gets only the search field.
+- **As a player:** learn, train mastery, use, Tap Reserves, edit an own technique, search, filter,
+  duplicate, delete, drag from the compendium, buy with empathy and Synckit work, with no console
+  errors from the module. Editing keeps action IDs.
+- **Side by side with v13 (2.5.1):** the same character shows the same numbers and the same content.
+  Synckit moved to the window menu. The technique sheet gains PF1e's Changes tab, limited uses and notes.
+- **Look:** light and dark themes and pt-BR checked. A few labels are fixed in English, as in v13.
+- **Fixed on the way:** closing the first stance-mode choice deleted the technique. Version 2.5.1 has the
+  same bug.
+- **Still broken, for phase 5:** a technique that attacks with a real weapon fails after the dialogs: no
+  card, no chakra spent. Rank and stance buffs that grant temporary chakra fail as well.
+- **Not checked:** chakra and HP upkeep prompts as a player, changing a technique's image or content
+  source, and saving a formula typed in PF1e's change editor.
