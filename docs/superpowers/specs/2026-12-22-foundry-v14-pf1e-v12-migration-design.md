@@ -229,3 +229,32 @@ Checked in Foundry 14.371 with PF1e 12.1, on two fresh copies of `kaihou`.
 - **Until phase 4:** do not edit techniques in the old sheet. It saves actions as a list.
 - **For phase 3:** 103 of the 105 classes have no `system.tag`. PF1e derives one from the name on
   each item, but skips the class in its own class list and warns on every load.
+
+## Phase 3 results (2026-12-22)
+
+Checked in Foundry 14.371 with PF1e 12.1.
+
+- **Data:** the nine packs hold the same 2,129 documents, with the same IDs, names, formulas, targets,
+  texts, flags and links. Nothing is pending. `tools/compare-compendia.mjs` lists no difference that
+  the conversion does not explain.
+- **Restored by hand, because PF1e 12.1 loses them:** the ×3/×4 criticals of 13 weapons (it drops a
+  multiplier stored without `critRange`) and the energy resistance text of 7 swarms (it was cut up
+  into "2" and "0"; the sheet now shows the full text followed by a 0).
+- **Found by the final review:** three weapons relied on v11 filling a missing category with "simple".
+  v12 uses "misc", which nobody is proficient with. They now say "simple", and the validator requires
+  a category. Weapons on `kaihou` characters already store theirs.
+- **Gone for good:** PF1e v12 does not store a change's `flavor`. The short Japanese labels on 53 buffs
+  are lost, and roll breakdowns show the full item name.
+- **In a new world:** one item from each pack dropped on a character, and a swarm on a scene, were
+  complete and accepted edits. Class skills, the four save feats and the Athletics buffs work. The
+  console no longer shows "lacks an identifier" or "Failed data migration" for our packs.
+- **In a copy of `kaihou`:** all 525 technique links to the compendium resolve, and the tags of the
+  208 classes that have a compendium counterpart match. Synckit reported 1,366 of 1,382 techniques as
+  out of date because of empty keys; now it reports 434, all with different content.
+- **Found, not fixed:** 8 weapons already on `kaihou` characters (seven ×3, one ×4) lose their
+  multiplier when PF1e migrates the world, for the same `critRange` reason. The compendium fix does
+  not reach them. Phase 6 must restore them.
+- **Still as before:** the 16 training weights have 13-character IDs, so they cannot be edited inside
+  the compendium and their copies do not record where they came from.
+- **For phase 5:** occupation flags still use v11 skill keys, and applying one writes `classSkills` as
+  an object.
