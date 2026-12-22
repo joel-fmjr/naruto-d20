@@ -22,3 +22,33 @@ export function guardSkillCache(packs) {
     },
   });
 }
+
+/**
+ * Take a resting token's own updates out of PF1e's rest batch.
+ *
+ * PF1e 12.1 addresses them by actor ID, which for an unlinked token is its base
+ * actor, so the rest heals the wrong actor. The caller saves the returned data
+ * on the token itself. Remove once PF1e rests tokens correctly.
+ *
+ * @param {ActorPF} actor - The unlinked token's actor.
+ * @param {object[]} operations - PF1e's rest operations, changed in place.
+ * @returns {object} Merged update data without `_id`; empty if there was none.
+ */
+export function takeTokenActorUpdates(actor, operations) {
+  const taken = {};
+  for (const operation of [...operations]) {
+    if (operation.documentName !== "Actor" || operation.action !== "update") continue;
+    const others = [];
+    for (const update of operation.updates) {
+      if (update._id !== actor.id) {
+        others.push(update);
+        continue;
+      }
+      const { _id, ...data } = update;
+      foundry.utils.mergeObject(taken, data);
+    }
+    if (others.length) operation.updates = others;
+    else operations.splice(operations.indexOf(operation), 1);
+  }
+  return taken;
+}

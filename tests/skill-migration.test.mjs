@@ -223,6 +223,16 @@ describe("runModuleMigrations", () => {
   const originals = {};
   let settings, warnings, writes;
 
+  const skillSettings = (overrides = {}) => {
+    const data = {
+      packs: ["pf1.skills-core"],
+      background: false,
+      consolidated: false,
+      sets: false,
+      ...overrides,
+    };
+    return { toObject: () => clone(data) };
+  };
   const makeActor = (id, items = [], { fail = false, pending = null } = {}) => {
     const actor = {
       id,
@@ -302,15 +312,7 @@ describe("runModuleMigrations", () => {
     settings = {
       "naruto-d20.migrationVersion": 0,
       "naruto-d20.maintenanceMigrationVersion": 3,
-      "pf1.skills": {
-        packs: new Set(["pf1.skills-core"]),
-        toObject: () => ({
-          packs: ["pf1.skills-core"],
-          background: true,
-          consolidated: false,
-          sets: false,
-        }),
-      },
+      "pf1.skills": skillSettings(),
     };
     globalThis.ui = {
       notifications: { warn: (message, options) => warnings.push({ message, options }) },
@@ -333,12 +335,36 @@ describe("runModuleMigrations", () => {
     assert.equal(actor.items.length, 3);
     assert.deepEqual(settings["pf1.skills"], {
       packs: ["pf1.skills-core", "naruto-d20.skills"],
-      background: true,
+      background: false,
       consolidated: false,
       sets: false,
     });
     assert.equal(settings["naruto-d20.migrationVersion"], 1);
     assert.deepEqual(warnings, []);
+  });
+
+  it("fills the Background tab PF1e's migration leaves empty", async () => {
+    settings["pf1.skills"] = skillSettings({ background: true });
+    globalThis.game = makeGame([]);
+    await runModuleMigrations();
+    assert.deepEqual(settings["pf1.skills"], {
+      packs: ["pf1.skills-core", "pf1.skills-background", "naruto-d20.skills"],
+      background: true,
+      consolidated: false,
+      sets: true,
+    });
+  });
+
+  it("keeps the GM's skill sets choice in worlds migrated before", async () => {
+    settings["naruto-d20.migrationVersion"] = 1;
+    const chosen = skillSettings({
+      packs: ["pf1.skills-core", "naruto-d20.skills"],
+      background: true,
+    });
+    settings["pf1.skills"] = chosen;
+    globalThis.game = makeGame([]);
+    await runModuleMigrations();
+    assert.equal(settings["pf1.skills"], chosen);
   });
 
   it("clears PF1e's empty charge marker, which blocks edits to world items", async () => {

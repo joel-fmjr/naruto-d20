@@ -4,6 +4,8 @@ import { SKILL_PACK_ID } from "../features/actor-stats/skills.mjs";
 import { planAthleticsReferences, planSkillMigration } from "./skills.mjs";
 import { countPending, isPending } from "./verify.mjs";
 
+const BACKGROUND_SKILL_PACK_ID = "pf1.skills-background";
+
 export const MIGRATION_SETTING = "migrationVersion";
 export const MIGRATION_VERSION = 1;
 
@@ -14,7 +16,8 @@ export const MIGRATION_VERSION = 1;
  */
 export async function runModuleMigrations() {
   if (!game.user.isActiveGM) return;
-  if ((Number(game.settings.get(MODULE_ID, MIGRATION_SETTING)) || 0) >= MIGRATION_VERSION) return;
+  const version = Number(game.settings.get(MODULE_ID, MIGRATION_SETTING)) || 0;
+  if (version >= MIGRATION_VERSION) return;
 
   const failures = [];
   const attempt = async (label, step) => {
@@ -27,7 +30,7 @@ export async function runModuleMigrations() {
   };
 
   await attempt("maintenance", runMaintenanceMigrations);
-  await attempt("skill settings", addSkillPack);
+  if (version < 1) await attempt("skill settings", migrateSkillSettings);
 
   let packSkills = null;
   await attempt("skill compendium", async () => {
@@ -90,11 +93,23 @@ export async function runModuleMigrations() {
   await game.settings.set(MODULE_ID, MIGRATION_SETTING, MIGRATION_VERSION);
 }
 
-/** Offer our skills to new actors, leaving the GM's other choices alone. */
-async function addSkillPack() {
+/**
+ * Offer our skills to new actors, leaving the GM's other choices alone. PF1e's
+ * migration turns on background skills but not the skill sets that list them,
+ * which leaves the Background tab empty.
+ */
+async function migrateSkillSettings() {
   const config = game.settings.get("pf1", "skills").toObject();
-  if (config.packs.includes(SKILL_PACK_ID)) return;
-  await game.settings.set("pf1", "skills", { ...config, packs: [...config.packs, SKILL_PACK_ID] });
+  const packs = [
+    ...new Set([
+      ...config.packs,
+      ...(config.background ? [BACKGROUND_SKILL_PACK_ID] : []),
+      SKILL_PACK_ID,
+    ]),
+  ];
+  const sets = config.sets || config.background;
+  if (packs.length === config.packs.length && sets === config.sets) return;
+  await game.settings.set("pf1", "skills", { ...config, packs, sets });
 }
 
 /**
