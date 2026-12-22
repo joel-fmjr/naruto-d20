@@ -458,6 +458,8 @@ async function useTechniqueAction(item, action, actor, event, options = {}) {
     // Not item.use(), which leads back here through the technique model.
     const useResult = await action.use({
       skipDialog: !(action.hasAttack || action.hasDamage),
+      // PF1e's dialog has no "inherit" entry for ranged attacks and would fall on ×0.5.
+      abilityMult: action.ability?.damageMult,
       event,
       token: options.token ?? undefined,
     });

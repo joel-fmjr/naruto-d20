@@ -172,6 +172,16 @@ describe("using a technique", () => {
     }
   });
 
+  it("tells PF1e the action's own damage multiplier, which its dialog lacks for ranged attacks", async () => {
+    // Left unset, the dialog's list has no "inherit" entry and falls on its first one, ×0.5.
+    for (const damageMult of [1, 1.5]) {
+      const { item, calls } = setup({ roll: rolled(20) });
+      item.actions.get("action1").ability = { damage: "str", damageMult };
+      await performTechnique(item, "action1");
+      assert.equal(calls.use[0].abilityMult, damageMult);
+    }
+  });
+
   it("skips the perform check once the skill ranks reach the threshold", async () => {
     const { actor, item, calls } = setup();
     actor.system.skills.nin.rank = 4;
