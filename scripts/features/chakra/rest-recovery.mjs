@@ -4,7 +4,6 @@ import {
   chakraPoolTempPath,
   chakraReserveValuePath,
 } from "../../core/flag-paths.mjs";
-import { checkAndUpdateConditions } from "./conditions.mjs";
 
 /**
  * Naruto D20 — Chakra recovery on rest.
@@ -20,17 +19,17 @@ import { checkAndUpdateConditions } from "./conditions.mjs";
  *  - Chakra Depletion active: pool recovers floor(max / 4), capped at max
  *  - Chakra Depletion + longTermCare (absolute rest): recovers floor(max / 2), capped at max
  *
- * After the update, checkAndUpdateConditions re-evaluates whether the conditions
- * should be removed (e.g., if reserve was fully restored).
+ * Pure: lifecycle/rest.mjs commits the result and re-evaluates conditions.
  *
  * @param {ActorPF} actor
  * @param {ActorRestOptions} options  — { restoreHealth, restoreDailyUses, hours, longTermCare }
+ * @returns {Record<string, number>|null} Flat update data, or null when chakra does not apply.
  */
-export function onActorRest(actor, options) {
-  if (!["character", "npc"].includes(actor.type)) return;
+export function buildRestUpdate(actor, options) {
+  if (!["character", "npc"].includes(actor.type)) return null;
 
   const chakra = actor.flags?.[MODULE_ID]?.chakra;
-  if (!chakra) return;
+  if (!chakra) return null;
 
   const updates = {};
 
@@ -65,6 +64,5 @@ export function onActorRest(actor, options) {
     updates[chakraReserveValuePath] = Math.min(current + hdTotal, max);
   }
 
-  // fire-and-forget — matching the existing pattern (no top-level await in this module)
-  actor.update(updates).then(() => checkAndUpdateConditions(actor));
+  return updates;
 }

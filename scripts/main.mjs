@@ -13,7 +13,8 @@
  *  [8] "pf1.actor.prepareDerivedData" → Compute all Shinobi statistics
  *  [9] "preCreateActor"               → Seed default flags on new actors
  * [10] Foundry "ready"                → GM-only one-time migrations
- * [11] "pf1ActorRest"                 → Restore chakra pool, clear temp, recover reserve
+ * [11] "pf1.rest.configure"           → Add chakra recovery to PF1e's rest batch
+ *      "pf1.rest"                     → Unlinked tokens; re-evaluate chakra conditions
  */
 
 import { registerInitHook } from "./lifecycle/init.mjs";
