@@ -17,7 +17,7 @@
 import { MAX_MASTERY_STEP } from "../../core/constants.mjs";
 import { actionPointsPath, masteryCurrentTechniqueIdPath } from "../../core/flag-paths.mjs";
 import { skillLabel } from "../actor-stats/skills.mjs";
-import { chatVisibilityFrom } from "../chat/visibility.mjs";
+import { rollD20Check } from "../chat/d20-check.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 import { buildMasteryCheckBreakdown } from "../chakra/bonus-sources.mjs";
 import { MASTERY_SUCCESSES } from "./model.mjs";
@@ -29,6 +29,7 @@ import {
 import {
   PROGRESSION_MODES,
   applyTrainingChakraDeduction,
+  attachProgressionBlock,
   blockUnit,
   buildProgressionRollRerollData,
   canPayTrainingChakra,
@@ -39,8 +40,6 @@ import {
   postProgressionCard,
   registerProgressionRollReroll,
   renderProgressionBlock,
-  rollTotal,
-  spliceProgressionBlock,
   trainingBlocksForRoll,
   trainingChakraCost,
   trainingTimestamp,
@@ -183,6 +182,7 @@ export async function attemptMasterTechnique(item) {
     apBonus: roll.apBonus,
     rollMessage: roll.message,
   });
+  return { message: roll.message };
 }
 
 function validateMasteryActor(item) {
@@ -322,7 +322,7 @@ async function rollMasteryCheck(item, actor, learningSkill, activeState) {
   if (targetStep(item) === MAX_MASTERY_STEP) parts.push(`-2[Step 5 Mastery]`);
 
   const masteryDC = getMasteryLearnDC(item);
-  const result = await pf1.dice.d20Roll({
+  const result = await rollD20Check({
     flavor: game.i18n.format("NarutoD20.Cards.Master.Flavor", {
       name: item.name,
       step: targetStep(item),
@@ -334,7 +334,7 @@ async function rollMasteryCheck(item, actor, learningSkill, activeState) {
   });
   if (!result) return null;
 
-  const total = rollTotal(result);
+  const { total } = result.roll;
   if (!Number.isFinite(total)) {
     ui.notifications.warn(
       game.i18n.format("NarutoD20.Notifications.CouldNotReadRoll", { name: item.name }),
@@ -342,7 +342,7 @@ async function rollMasteryCheck(item, actor, learningSkill, activeState) {
     return null;
   }
 
-  return { total, apBonus, rollVisibility: chatVisibilityFrom(result), message: result };
+  return { total, apBonus, message: result.message };
 }
 
 async function resolveMasterAttempt(
@@ -377,7 +377,7 @@ async function resolveMasterAttempt(
   );
 
   if (!returnBlock && rollMessage) {
-    await rollMessage.update({ content: spliceProgressionBlock(rollMessage.content, html) });
+    await attachProgressionBlock(rollMessage, html);
     const rerollData = buildProgressionRollRerollData(item, actor, {
       skillKey,
       mode,

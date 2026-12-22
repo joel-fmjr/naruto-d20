@@ -14,6 +14,7 @@ import {
 } from "./defaults.mjs";
 import { renderTechniqueHeader } from "./header.mjs";
 import { convertTechniqueSource } from "./source-conversion.mjs";
+import { performTechnique } from "./use.mjs";
 import { migrateLegacyWeaponAttack } from "./weapon-attack-migrate.mjs";
 
 /** Complexity lookup — Appendix B, Table B-1. */
@@ -550,6 +551,19 @@ export function createTechniqueDataModel() {
     /** Performing a technique does not depend on its bonuses being active. */
     get canUse() {
       return true;
+    }
+
+    /** Every way PF1e has to use an item leads here: sheets, hotbar, token HUD and macros. */
+    async use({ actionId, event, ev, token } = {}) {
+      const item = this.parent;
+      const id = actionId || item.defaultAction?.id;
+      if (!id) {
+        ui.notifications.warn(
+          game.i18n.format("NarutoD20.Notifications.NoActionsConfigured", { name: item.name }),
+        );
+        return;
+      }
+      return performTechnique(item, id, event ?? ev ?? null, { token });
     }
 
     /** PF1e's description with the technique's stat block as its header. */

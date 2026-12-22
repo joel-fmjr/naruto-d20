@@ -1,4 +1,4 @@
-import { MODULE_ID, NATIVE_TECHNIQUE_USE_OPTION } from "../../core/constants.mjs";
+import { MODULE_ID } from "../../core/constants.mjs";
 import { DISCIPLINE_SKILL_MAP } from "../actor-stats/skills.mjs";
 import {
   applyChakraSpend,
@@ -6,6 +6,7 @@ import {
   calculateChakraSpend,
   canPayChakra,
 } from "../chakra/spend.mjs";
+import { skipRollDialog } from "../chat/d20-check.mjs";
 import { applyChatVisibility, chatVisibilityFrom } from "../chat/visibility.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 import {
@@ -114,8 +115,9 @@ function installTechniqueActionUseHook(item, actor, action, cleanup, empower = n
     }
   };
 
-  Hooks.on("pf1CreateActionUse", hook);
-  cleanup.push(() => Hooks.off("pf1CreateActionUse", hook));
+  // The first hook where PF1e has built the roll data the size bonus goes into.
+  Hooks.on("pf1.action.init", hook);
+  cleanup.push(() => Hooks.off("pf1.action.init", hook));
   return hook;
 }
 
@@ -162,6 +164,7 @@ export async function performTechnique(item, actionId, event = null, context = {
   }
 
   const perform = await resolvePerformCheck(currentItem, actor, {
+    event,
     dcBonus: empower?.performIncrease ?? 0,
     note:
       empower?.performIncrease > 0
@@ -222,7 +225,7 @@ export async function performTechnique(item, actionId, event = null, context = {
       empower,
       token: context.token ?? null,
     });
-    if (!useResult || useResult.err) return;
+    if (!useResult || useResult.error) return;
 
     let spend = null;
     if (upkeepFree) {
@@ -256,9 +259,9 @@ export async function performTechnique(item, actionId, event = null, context = {
     );
     if (!updated) return;
 
-    if (isDispelCheckTechnique(updated.item)) await rollDispelCheck(actor, updated.item);
-    await rollTechniqueSkillCheck(actor, updated.item);
-    await rollDefensivePerformCheck(actor, updated.item);
+    if (isDispelCheckTechnique(updated.item)) await rollDispelCheck(actor, updated.item, event);
+    await rollTechniqueSkillCheck(actor, updated.item, event);
+    await rollDefensivePerformCheck(actor, updated.item, event);
 
     await applyPostUseAutomation(updated.item, actor, updated.action);
   } finally {
@@ -423,7 +426,7 @@ export function effectivePerformThreshold(item, actor) {
   return Math.max(0, item.system.derived.skillThreshold - bonus);
 }
 
-async function resolvePerformCheck(item, actor, { dcBonus = 0, note = "" } = {}) {
+async function resolvePerformCheck(item, actor, { event = null, dcBonus = 0, note = "" } = {}) {
   const sys = item.system;
   const derived = sys.derived;
   const skillKey = DISCIPLINE_SKILL_MAP[sys.discipline];
@@ -453,16 +456,16 @@ async function resolvePerformCheck(item, actor, { dcBonus = 0, note = "" } = {})
     };
   }
 
-  const rollMessage = await actor.rollSkill(skillKey);
-  if (!rollMessage) return null;
-  await markNarutoRollRerollable(rollMessage, actor, "technique-perform");
+  const check = await actor.rollSkill(skillKey, { skipDialog: skipRollDialog(event) });
+  if (!check) return null;
+  await markNarutoRollRerollable(check.message, actor, "technique-perform");
 
   return {
-    succeeded: (rollMessage?.rolls?.[0]?.total ?? 0) + masteryPerform >= performDC,
+    succeeded: check.roll.total + masteryPerform >= performDC,
     performDC,
     masteryNote: dcNote,
     bypassNote: null,
-    rollVisibility: chatVisibilityFrom(rollMessage),
+    rollVisibility: chatVisibilityFrom(check.message),
   };
 }
 
@@ -496,12 +499,11 @@ async function useTechniqueAction(item, action, actor, event, options = {}) {
   const cleanup = [];
   installTechniqueActionUseHook(item, actor, action, cleanup, options.empower);
   try {
-    const useResult = await item.use({
-      [NATIVE_TECHNIQUE_USE_OPTION]: true,
-      actionId: action.id,
+    // Not item.use(), which leads back here through the technique model.
+    const useResult = await action.use({
       skipDialog: !(action.hasAttack || action.hasDamage),
-      ev: event,
-      token: options.token ?? null,
+      event,
+      token: options.token ?? undefined,
     });
 
     // Charge defense penalty is applied by the global pf1PostActionUse hook

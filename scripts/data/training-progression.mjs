@@ -46,10 +46,6 @@ export function blockUnit(count) {
   return game.i18n.localize(count === 1 ? "NarutoD20.Cards.Block" : "NarutoD20.Cards.Blocks");
 }
 
-export function rollTotal(result) {
-  return result?.rolls?.[0]?.total ?? result?.roll?.total ?? result?.total ?? null;
-}
-
 /** Attempts available for a run: 1 + ability mod + 1 per 2 ranks of the skill. */
 export function getMaxAttempts(actor, skillKey) {
   if (!actor || !skillKey) return null;
@@ -220,6 +216,19 @@ export function spliceProgressionBlock(currentContent, blockHtml) {
     "",
   );
   return `${content}${blockHtml}`;
+}
+
+/**
+ * Add the progress of a rolled attempt to its card. Foundry only draws the roll
+ * of a message without content of its own, so the roll goes in with the block.
+ */
+export async function attachProgressionBlock(message, blockHtml) {
+  let content = String(message.content ?? "");
+  if (!content.includes("<")) {
+    const rolls = await Promise.all(message.rolls.map((roll) => roll.render({ message })));
+    content = rolls.join("");
+  }
+  await message.update({ content: spliceProgressionBlock(content, blockHtml) });
 }
 
 // ── Chat card ───────────────────────────────────────────────────────────────

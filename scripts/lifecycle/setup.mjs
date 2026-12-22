@@ -7,7 +7,6 @@ import { registerLearnCardContextMenu } from "../features/techniques/learn.mjs";
 import { registerMasterCardContextMenu } from "../features/techniques/master.mjs";
 import { registerNarutoRollContextMenu } from "../features/chat/rerolls.mjs";
 import { registerTechniqueListListeners } from "../features/techniques/list.mjs";
-import { installTechniqueUseRoutingPatch } from "../features/techniques/use-routing.mjs";
 import {
   registerSummaryStats,
   registerActorSettings,
@@ -48,8 +47,6 @@ export function registerSetupHook() {
       registerMasterCardContextMenu,
       // Naruto d20 cards → AP / reroll context menu
       registerNarutoRollContextMenu,
-      // PF1e quickbar/token HUD/hotbar technique use -> performTechnique
-      installTechniqueUseRoutingPatch,
       // chakra tab: filter, drop zone, CRUD
       registerTechniqueListListeners,
       // Hero Statistics block on the Summary tab

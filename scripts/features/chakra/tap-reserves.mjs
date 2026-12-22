@@ -44,12 +44,15 @@ export class TapReservesDialog extends Application {
     const nData = this.actor.flags?.[MODULE_ID]?.chakra ?? {};
     const reserveAvailable = nData.reserve?.value ?? 0;
 
+    const messageModes = { ...CONFIG.ChatMessage.modes };
+    delete messageModes.ic; // PF1e offers no in-character rolls either
+
     return {
       reserveAvailable,
       // Pass the raw object — the template uses {{selectOptions ... localize=true}}
       // which handles localization the same way PF1's own roll-dialog.hbs does.
-      rollModes: CONFIG.Dice.rollModes,
-      currentRollMode: game.settings.get("core", "rollMode"),
+      messageModes,
+      currentMessageMode: game.settings.get("core", "messageMode"),
     };
   }
 
@@ -84,8 +87,9 @@ export class TapReservesDialog extends Application {
     const seal = html.find("[name='seal-type']:checked").val() || "none";
     const swift = html.find(".tap-swift").is(":checked");
     const sitBonus = html.find(".situational-bonus").val()?.trim() ?? "";
-    const rollMode = html.find(".roll-mode").val() || game.settings.get("core", "rollMode");
-    return { amount, seal, swift, sitBonus, rollMode };
+    const messageMode =
+      html.find(".message-mode").val() || game.settings.get("core", "messageMode");
+    return { amount, seal, swift, sitBonus, messageMode };
   }
 
   _computeDC(amount, seal, swift = false) {
@@ -99,7 +103,7 @@ export class TapReservesDialog extends Application {
   }
 
   async _onRoll(html) {
-    const { amount, seal, swift, sitBonus, rollMode } = this._readValues(html);
+    const { amount, seal, swift, sitBonus, messageMode } = this._readValues(html);
 
     // ── Validation ─────────────────────────────────────────────────
     const reserveAvailable = this.actor.flags?.[MODULE_ID]?.chakra?.reserve?.value ?? 0;
@@ -131,8 +135,8 @@ export class TapReservesDialog extends Application {
     // This is a Chakra Control *check* (ranks, class skill, ability, skill
     // changes and context notes), not a learn check. actor.rollSkill builds the
     // parts and overwrites flavor/messageData, so we patch the roll options in
-    // pf1PreActorRollSkill: Tap Reserves flavor, buff bonus and reroll flag.
-    const hookId = Hooks.on("pf1PreActorRollSkill", (actor, rollOptions, skillId) => {
+    // pf1.roll.skill.configure: Tap Reserves flavor, buff bonus and reroll flag.
+    const hookId = Hooks.on("pf1.roll.skill.configure", (actor, skillId, rollOptions) => {
       if (actor !== this.actor || skillId !== "ckc") return;
       rollOptions.flavor = flavor;
       rollOptions.parts.push(...buildTapReservesBonusParts(this.actor));
@@ -141,24 +145,22 @@ export class TapReservesDialog extends Application {
         buildNarutoRerollMessageData(this.actor, "tap-reserves"),
       );
     });
-    let chatMsg;
+    let check;
     try {
-      chatMsg = await this.actor.rollSkill("ckc", {
+      check = await this.actor.rollSkill("ckc", {
         skipDialog: true,
         bonus: sitBonus,
-        rollMode,
+        messageMode,
         dc,
       });
     } finally {
-      Hooks.off("pf1PreActorRollSkill", hookId);
+      Hooks.off("pf1.roll.skill.configure", hookId);
     }
 
-    if (!chatMsg) return; // cancelled or hook blocked
+    if (!check) return; // cancelled or hook blocked
 
     // ── Determine success from the roll total ──────────────────────
-    // chatMsg.rolls[0] is the evaluated D20RollPF instance.
-    const rollTotal = chatMsg?.rolls?.[0]?.total ?? 0;
-    const success = rollTotal >= dc;
+    const success = check.roll.total >= dc;
 
     // ── Automate on success ────────────────────────────────────────
     if (success) {

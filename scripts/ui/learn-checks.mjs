@@ -3,6 +3,7 @@ import {
   buildChakraPoolBreakdown,
   buildChakraReserveBreakdown,
 } from "../features/chakra/bonus-sources.mjs";
+import { rollD20Check } from "../features/chat/d20-check.mjs";
 import { buildNarutoRerollMessageData } from "../features/chat/rerolls.mjs";
 
 const LEARN_LABELS = {
@@ -34,7 +35,8 @@ export function registerLearnCheckListeners() {
         const breakdown = buildLearnCheckBreakdown(app.actor, key);
         if (!breakdown) return;
 
-        await pf1.dice.d20Roll({
+        await rollD20Check({
+          event: ev,
           flavor: game.i18n.format("NarutoD20.ChakraTab.LearnCheckFlavor", { label }),
           parts: breakdown.parts,
           rollData: app.actor.getRollData?.() ?? {},

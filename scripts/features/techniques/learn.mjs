@@ -4,7 +4,7 @@ import {
   epsPath,
   learningCurrentTechniqueIdPath,
 } from "../../core/flag-paths.mjs";
-import { chatVisibilityFrom } from "../chat/visibility.mjs";
+import { rollD20Check } from "../chat/d20-check.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 import { normalizeActionIds } from "./action-ids.mjs";
 import { buildLearnCheckBreakdown } from "../chakra/bonus-sources.mjs";
@@ -19,6 +19,7 @@ import {
 import {
   PROGRESSION_MODES,
   applyTrainingChakraDeduction,
+  attachProgressionBlock,
   blockUnit,
   buildProgressionRollRerollData,
   canPayTrainingChakra,
@@ -30,8 +31,6 @@ import {
   postProgressionCard,
   registerProgressionRollReroll,
   renderProgressionBlock,
-  rollTotal,
-  spliceProgressionBlock,
   trainingBlocksForRoll,
   trainingChakraCost,
   trainingTimestamp,
@@ -488,6 +487,7 @@ export async function attemptLearnTechnique(item) {
     apBonus: roll.apBonus,
     rollMessage: roll.message,
   });
+  return { message: roll.message };
 }
 
 /**
@@ -676,10 +676,10 @@ async function rollLearnCheck(item, actor, learningSkill, activeLearning) {
   if (apBonus > 0) parts.push(`${apBonus}[Action Point]`);
 
   const learnDC = Number(item.system.derived?.learnDC ?? 10) || 10;
-  // PF1e v11.11's d20Roll dialog exposes Take 10/20 together and does not
+  // PF1e's roll dialog exposes Take 10/20 together and does not
   // pass through a button override. Rules disallow Take 20; GMs must enforce
   // that table rule until we replace this with a custom dialog.
-  const result = await pf1.dice.d20Roll({
+  const result = await rollD20Check({
     flavor: game.i18n.format("NarutoD20.Cards.Learn.Flavor", { name: item.name }),
     parts,
     rollData: actor.getRollData?.() ?? {},
@@ -688,7 +688,7 @@ async function rollLearnCheck(item, actor, learningSkill, activeLearning) {
   });
   if (!result) return null;
 
-  const total = rollTotal(result);
+  const { total } = result.roll;
   if (!Number.isFinite(total)) {
     ui.notifications.warn(
       game.i18n.format("NarutoD20.Notifications.CouldNotReadRoll", { name: item.name }),
@@ -696,7 +696,7 @@ async function rollLearnCheck(item, actor, learningSkill, activeLearning) {
     return null;
   }
 
-  return { total, apBonus, rollVisibility: chatVisibilityFrom(result), message: result };
+  return { total, apBonus, message: result.message };
 }
 
 /**
@@ -744,7 +744,7 @@ async function resolveLearnAttempt(
   );
 
   if (!returnBlock && rollMessage) {
-    await rollMessage.update({ content: spliceProgressionBlock(rollMessage.content, html) });
+    await attachProgressionBlock(rollMessage, html);
     const rerollData = buildProgressionRollRerollData(item, actor, {
       skillKey,
       mode,
