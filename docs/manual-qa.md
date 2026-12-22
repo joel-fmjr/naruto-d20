@@ -176,6 +176,15 @@ deprecated", ao abrir um dos dois browsers.
     Point e de rolar de novo.
     Resultado esperado: as quatro opcoes aparecem para o dono e funcionam.
 
+16. Com o dialog de ataque de uma tecnica `weaponAttack` aberto, mude o PV do ator
+    na janela do GM e so entao ataque. Repita trocando a municao padrao no proprio
+    dialog.
+    Resultado esperado: dano, save e bonus da tecnica sao os mesmos de um uso sem
+    interrupcao.
+
+17. Use uma tecnica so a distancia com dano de Strength.
+    Resultado esperado: o dialog mostra o multiplicador x1.
+
 ## Auto-buffs
 
 1. Ative `automaticBuffs` e use uma tecnica com

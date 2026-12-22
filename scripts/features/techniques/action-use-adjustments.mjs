@@ -5,6 +5,52 @@ import { createDamagePart } from "./weapon-attack-damage-parts.mjs";
  * Each one pushes what undoes it onto `cleanup`.
  */
 
+/** Everything a technique may change on the action itself. */
+const ACTION_FIELDS = [
+  "ability",
+  "attackBonus",
+  "critConfirmBonus",
+  "damage",
+  "extraAttacks",
+  "naturalAttack",
+  "notes",
+  "range",
+  "save",
+  "target",
+  "touch",
+];
+
+/**
+ * Run `change`, which alters the action, and keep its result until cleanup.
+ *
+ * On Foundry 14 any update of the actor or of one of its items makes PF1e fill the
+ * live action again from its stored data. That may happen while the attack dialog
+ * is open, or when ammunition is spent before the card is written.
+ */
+export function keepActionChanges(action, change, cleanup) {
+  const read = () =>
+    Object.fromEntries(
+      ACTION_FIELDS.filter((key) => key in action).map((key) => [key, action[key]]),
+    );
+  const own = Object.getOwnPropertyDescriptor(action, "prepareData");
+  const prepareData = action.prepareData;
+  let rebuilt = null;
+
+  // First in, last out: by then the other steps have put back the values from before a rebuild.
+  cleanup.push(() => {
+    if (own) Object.defineProperty(action, "prepareData", own);
+    else delete action.prepareData;
+    if (rebuilt) Object.assign(action, rebuilt);
+  });
+  change();
+  const changed = read();
+  action.prepareData = function (...args) {
+    prepareData?.apply(this, args);
+    rebuilt = read();
+    Object.assign(this, changed);
+  };
+}
+
 export function getTechniqueAttackAdjustments(technique) {
   const raw = technique.system?.attackAdjustments ?? {};
   return {
@@ -24,8 +70,7 @@ export function applyTechniqueAttackAdjustments(actionUse, technique, cleanup) {
       ? `${previous} + ${critConfirmBonus}`
       : critConfirmBonus;
     cleanup.push(() => {
-      if (previous) actionUse.shared.action.critConfirmBonus = previous;
-      else delete actionUse.shared.action.critConfirmBonus;
+      actionUse.shared.action.critConfirmBonus = previous;
     });
   }
 

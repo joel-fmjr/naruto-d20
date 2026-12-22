@@ -23,14 +23,14 @@ export const readParts = (parts) =>
 
 /** An action as PF1e prepares it. `_source` keeps what the user really set. */
 export function makeAction(id, data = {}) {
-  const { ability = {}, damage = {}, ...rest } = data;
-  return {
+  const fields = ({ ability = {}, damage = {}, ...rest }) => ({
     id,
     name: id,
     hasAttack: true,
     actionType: "mwak",
     touch: false,
     attackBonus: "",
+    critConfirmBonus: "",
     range: { units: "melee", maxIncrements: 1 },
     target: {},
     notes: { effect: [], footer: [] },
@@ -49,6 +49,15 @@ export function makeAction(id, data = {}) {
     _source: { ability: { ...ability } },
     getDC: () => 10,
     ...rest,
+  });
+  return {
+    ...fields(data),
+    prepareData() {},
+    /** What any update of the actor or item does to PF1e 12's live actions, even without changes. */
+    replaceSource(changes = {}) {
+      Object.assign(this, fields({ ...data, ...changes }));
+      this.prepareData();
+    },
   };
 }
 

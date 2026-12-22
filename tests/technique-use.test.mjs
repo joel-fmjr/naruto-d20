@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
+import { makeAction, makeActionUse } from "./support/fake-pf1-action.mjs";
 import { answerDialogs, escapeHTML } from "./support/fake-applications.mjs";
 
 import {
@@ -220,6 +221,25 @@ describe("using a technique", () => {
     assert.equal(during, 5);
     assert.equal(rollData.size, 4);
     assert.deepEqual(hooks, {});
+  });
+
+  it("keeps its changes when PF1e rebuilds the action while its dialog is open", async () => {
+    const live = makeAction("action1");
+    let during;
+    const { item, actor } = setup({
+      roll: rolled(20),
+      system: { attackAdjustments: { critConfirmBonus: "2" } },
+      used: () => {
+        const actionUse = makeActionUse(live, { item, actor });
+        hooks["pf1.action.init"](actionUse);
+        live.replaceSource();
+        during = live.critConfirmBonus;
+        return actionUse;
+      },
+    });
+    await performTechnique(item, "action1");
+    assert.equal(during, "2");
+    assert.equal(live.critConfirmBonus, "");
   });
 
   describe("its dialogs", () => {

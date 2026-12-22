@@ -1,6 +1,10 @@
 import { askDialog } from "../../ui/dialogs.mjs";
 import { getTechniqueCasterLevel } from "./rolldata.mjs";
-import { applyEmpowerDamage, applyTechniqueAttackAdjustments } from "./action-use-adjustments.mjs";
+import {
+  applyEmpowerDamage,
+  applyTechniqueAttackAdjustments,
+  keepActionChanges,
+} from "./action-use-adjustments.mjs";
 import { setTechniqueSaveDCContext } from "./save-dc.mjs";
 import { getActiveElements } from "../automation/maintenance/element-damage.mjs";
 import {
@@ -69,7 +73,10 @@ export async function rollSelectedWeaponAttackWithTechnique({
     if (actionUse.action?.id !== selection.action.id) return;
 
     decorateActionUseChatData(actionUse, technique, techniqueAction);
+    keepActionChanges(actionUse.shared.action, () => applyToActionUse(actionUse), cleanup);
+  };
 
+  const applyToActionUse = (actionUse) => {
     actionUse.shared.rollData.cl = getTechniqueCasterLevel(technique, actor);
     actionUse.shared.rollData.strRankLevel = getActorStrengthRankLevel(actor);
     applyTechniqueSave(actionUse, technique, techniqueAction, cleanup);
@@ -368,8 +375,8 @@ function replaceActionDetails(actionUse, techniqueAction, cleanup) {
   const rollAction = actionUse.shared.rollData?.action;
   if (!action || !rollAction || !techniqueAction) return;
 
-  // The prepared action says ×1 even when nothing was set; unset means "as the weapon is held".
-  const damageMult = techniqueAction._source?.ability?.damageMult ?? null;
+  // A technique is not held, so PF1e prepares ×1 for it when nothing was set.
+  const damageMult = techniqueAction.ability?.damageMult ?? 1;
   for (const target of [action, rollAction]) {
     const { damage, ability, notes, range, target: aim, touch } = target;
     Object.assign(target, techniqueReplacement(target, techniqueAction, damageMult));
@@ -379,7 +386,7 @@ function replaceActionDetails(actionUse, techniqueAction, cleanup) {
   }
 
   config.touch = action.touch;
-  config.damageAbilityMultiplier = damageMult ?? undefined;
+  config.damageAbilityMultiplier = damageMult;
   if (overrides?.rangeIncrement === undefined) {
     config.rangeIncrement = 1;
     actionUse.prepareRange();

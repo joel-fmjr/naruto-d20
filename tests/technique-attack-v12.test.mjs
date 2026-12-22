@@ -230,7 +230,19 @@ describe("a technique striking with a weapon", () => {
     assert.equal(during.range.units, "touch");
     // PF1e reads both of these from the weapon before our hook runs.
     assert.equal(config.touch, true);
-    assert.equal(config.damageAbilityMultiplier, undefined);
+    // A technique is not held: without a multiplier of its own it is ×1, whatever the weapon says.
+    assert.equal(config.damageAbilityMultiplier, 1);
+    assert.equal(during.ability.damageMult, 1);
+  });
+
+  it("keeps the technique's own ability multiplier when it replaces the attack", async () => {
+    let config;
+    await strike({
+      weaponAttack: { damageMode: "replace" },
+      techniqueAction: { ability: { damageMult: 1.5 } },
+      inspect: (use) => (config = { ...use.shared.config }),
+    });
+    assert.equal(config.damageAbilityMultiplier, 1.5);
   });
 
   it("measures range increments again with the technique's range", async () => {
@@ -324,6 +336,38 @@ describe("a technique striking with a weapon", () => {
     },
     empower: { steps: 1, damageFormula: "1d6", damageTypes: ["fire"] },
   };
+
+  it("keeps its changes when PF1e rebuilds the action during the attack", async () => {
+    let changed;
+    const { before, after } = await strike({
+      ...everything,
+      inspect: (_use, action) => {
+        changed = plain(action);
+        action.replaceSource();
+        assert.deepEqual(plain(action), changed);
+        action.replaceSource();
+        assert.deepEqual(plain(action), changed);
+      },
+    });
+    assert.notDeepEqual(changed, before);
+    assert.deepEqual(after, before);
+  });
+
+  it("leaves the weapon with what was edited during the attack", async () => {
+    let during;
+    const edited = { parts: [damagePart("1d8", "slashing")] };
+    const { action } = await strike({
+      ...everything,
+      inspect: (_use, weaponAction) => {
+        weaponAction.replaceSource({ damage: edited });
+        during = readParts(weaponAction.damage.parts);
+      },
+    });
+    assert.ok(during.includes("2d6:electric"), "the technique's damage still rolls");
+    assert.deepEqual(readParts(action.damage.parts), ["1d8:slashing"]);
+    action.replaceSource();
+    assert.deepEqual(readParts(action.damage.parts), ["1d6:slashing"], "nothing is kept after");
+  });
 
   for (const [label, outcome] of [
     ["after the attack", undefined],

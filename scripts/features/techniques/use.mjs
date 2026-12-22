@@ -43,6 +43,7 @@ import {
   applyEmpowerDamage,
   applyTechniqueAttackAdjustments,
   getTechniqueAttackAdjustments,
+  keepActionChanges,
 } from "./action-use-adjustments.mjs";
 import { getTechniqueCasterLevel } from "./rolldata.mjs";
 import { isDispelCheckTechnique, rollDispelCheck } from "./dispel-check.mjs";
@@ -73,10 +74,12 @@ function installTechniqueActionUseHook(item, actor, action, cleanup, empower = n
     if (actionUse.item?.id !== item.id) return;
     if (actionUse.action?.id !== action.id) return;
 
-    applyEmpowerDamage(actionUse, empower, cleanup);
-    markTechniqueDamageTransform(actionUse, damageTransform, cleanup);
-
-    applyTechniqueAttackAdjustments(actionUse, item, cleanup);
+    const apply = () => {
+      applyEmpowerDamage(actionUse, empower, cleanup);
+      markTechniqueDamageTransform(actionUse, damageTransform, cleanup);
+      applyTechniqueAttackAdjustments(actionUse, item, cleanup);
+    };
+    keepActionChanges(actionUse.shared.action, apply, cleanup);
   };
 
   // The first hook where PF1e has built the roll data the size bonus goes into.
