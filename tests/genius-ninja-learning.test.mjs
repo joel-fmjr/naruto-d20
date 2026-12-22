@@ -7,7 +7,7 @@ globalThis.game = {
   settings: { get: () => false },
   i18n: { format: (key) => key, localize: (key) => key },
 };
-globalThis.pf1 = { config: { skills: {} } };
+globalThis.pf1 = { config: { skills: {}, bonusTypes: {} } };
 
 async function notificationFor({ rank, discipline = "Taijutsu", genius = {}, level = 5 }) {
   const messages = [];
@@ -82,7 +82,7 @@ describe("maximum learning rank change targets", () => {
       ["Tai", "tai"],
     ]) {
       const paths = [];
-      callbacks.pf1GetChangeFlat(paths, `learnRank${target}`);
+      callbacks["pf1.change.targets"](`learnRank${target}`, paths, { actor: {} });
       assert.deepEqual(paths, [`flags.naruto-d20.learn.${key}.rankBonus`]);
     }
   });

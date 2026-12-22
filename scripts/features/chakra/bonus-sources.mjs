@@ -27,12 +27,11 @@ const AFFINITY_SUBTYPE_ALIASES = {
  * Build the breakdown of a learn check for both the d20Roll parts array and
  * pf1's extended-tooltip sources list.
  *
- * Source-name discovery: pf1's changes engine populates
- * `actor.sourceInfo[flagPath]` with signed `{name, value}` entries — one per
- * change writing to that flag. We use those individual names when available
+ * Source-name discovery: `actor.getSourceDetails(flagPath)`
+ * returns one `{name, value}` entry per change writing to that flag. We use those individual names when available
  * (so the chat card / tooltip shows "Iron Will Buff" instead of a generic
- * "Buff Bonus" line). Falls back to the lump-sum `data.buffBonus` if pf1's
- * sourceInfo is empty for the path.
+ * "Buff Bonus" line). Falls back to the lump-sum `data.buffBonus` if PF1e
+ * reports no usable source for the path.
  *
  * @param {Actor}  actor
  * @param {string} key   Learn discipline key (ckc | fui | gnj | nin | tai).
@@ -130,10 +129,15 @@ export function buildTapReservesBonusParts(actor) {
   return [`${tapReservesBonus}[${label}]`];
 }
 
+/**
+ * Named, enabled sources PF1e recorded for a flag path. Returns nothing when a
+ * source is not a plain number (a "set" change), so callers show the total.
+ */
 function getChangeSources(actor, path) {
-  const info = actor.sourceInfo?.[path];
-  if (!info) return [];
-  return [...(info.positive ?? []), ...(info.negative ?? [])];
+  const sources = (actor.getSourceDetails?.(path) ?? [])
+    .filter((src) => !src.disabled)
+    .map((src) => ({ name: src.name ?? src.item?.name, value: src.value }));
+  return sources.every((src) => typeof src.value === "number") ? sources : [];
 }
 
 function resolveNinjutsuAffinityBonus(actor, key, item) {

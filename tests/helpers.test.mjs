@@ -982,7 +982,6 @@ describe("learning calculations", () => {
           },
         },
       },
-      sourceInfo: {},
       system: {
         abilities: {
           cha: { mod: 0 },
@@ -2751,7 +2750,6 @@ describe("training weight learn breakdown", () => {
           },
         },
       },
-      sourceInfo: {},
       items: [
         {
           id: "w3",
@@ -2855,7 +2853,6 @@ describe("mastery check breakdown", () => {
           },
         },
       },
-      sourceInfo: {},
       system: {
         skills: {
           kar: { rank: 2 },
@@ -2907,7 +2904,6 @@ describe("mastery check breakdown", () => {
           },
         },
       },
-      sourceInfo: {},
       system: {
         skills: {
           kar: { rank: 0 },
@@ -3012,7 +3008,6 @@ describe("mastery check breakdown", () => {
           },
         },
       },
-      sourceInfo: {},
       system: {
         skills: {
           kar: { rank: 0 },
