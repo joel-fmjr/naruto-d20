@@ -196,6 +196,55 @@ for (const [label, Base] of Object.entries(bases)) {
       });
     });
 
+    it("saves the active box, checked or not, and nothing beside it", () => {
+      for (const active of [true, false]) {
+        const item = makeItem({ system: { ...storedTechnique(), active: !active } });
+        const changes = submit(item, { "system.active": active, "system.rank": 4 });
+        assert.deepEqual(changes, { system: { active, rank: 4 } });
+        const saved = mergeObject(structuredClone(item.system._source), changes.system);
+        assert.deepEqual(saved, { ...storedTechnique(), active });
+      }
+    });
+
+    it("shows the active box at the top of PF1e's changes tab", async () => {
+      const { renderTemplate } = foundry.applications.handlebars;
+      const context = { system: { active: true } };
+      const placed = [];
+      const sheet = open();
+      sheet.drawn = { changes: { insertAdjacentHTML: (...args) => placed.push(args) } };
+      foundry.applications.handlebars.renderTemplate = async (...args) => {
+        assert.equal(args[1], context);
+        return `drawn ${args[0].split("/").at(-1)}`;
+      };
+      try {
+        assert.equal(await sheet._renderHTML(context, {}), sheet.drawn);
+        assert.deepEqual(placed, [["afterbegin", "drawn active.hbs"]]);
+        sheet.drawn = {};
+        await sheet._renderHTML(context, {});
+        assert.equal(placed.length, 1, "nothing is added when the tab is not redrawn");
+      } finally {
+        foundry.applications.handlebars.renderTemplate = renderTemplate;
+      }
+    });
+
+    it("shows the whole weapon attack summary as its tooltip", async () => {
+      const added = [];
+      const node = () => ({ dataset: {}, after: (el) => added.push(el), prepend() {} });
+      const row = { querySelector: node };
+      const sheet = open();
+      sheet.drawn = { details: { querySelector: node, querySelectorAll: () => [row] } };
+      globalThis.document = { createElement: node };
+      try {
+        const weaponAttack = { enabled: true, label: "Melee weapon, <+2>, a long summary" };
+        await sheet._renderHTML({ actionRows: { canUse: true, performHint: "", weaponAttack } });
+      } finally {
+        delete globalThis.document;
+      }
+      const summary = added.find((el) => el.className?.includes("weapon-attack-summary"));
+      assert.equal(summary.textContent, "Melee weapon, <+2>, a long summary");
+      assert.equal(summary.dataset.tooltipText, summary.textContent);
+    });
+
     it("keeps descriptors it has no box for, and their three flags in step", () => {
       const field = (name) => `technique-descriptor.${name}`;
       const boxes = { [field("Fire")]: false, [field("Kinjutsu")]: true, [field("Water")]: false };
@@ -352,7 +401,7 @@ describe("technique sheet templates", () => {
   const fieldsIn = (...files) =>
     files.flatMap((file) => [...text[file].matchAll(/\bname="([^"{]+)"/g)].map(([, n]) => n));
 
-  it("has every field of the v13 sheet that PF1e's templates do not provide", () => {
+  it("has every field that PF1e's templates do not provide", () => {
     const learning = ["progress", "successesOverride", "attemptsUsed", "failureInsight"];
     const group = (prefix, keys) => keys.map((key) => `${prefix}.${key}`);
     const expected = {
@@ -365,6 +414,7 @@ describe("technique sheet templates", () => {
         "system.chakraCost",
       ],
       "details.hbs": ["system.chakraResistance"],
+      "active.hbs": ["system.active"],
       "weapon-attack.hbs": [
         ...group("system.weaponAttack", ["enabled", "filter", "damageMode", "held", "charge"]),
         ...group("system.weaponAttack", ["attackBonus", "iteratives", "suppressNaturalAttack"]),

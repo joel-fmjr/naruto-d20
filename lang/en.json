@@ -279,7 +279,7 @@
         "Insufficient": "Insufficient chakra to perform this technique."
       },
       "Active": "Active",
-      "ActiveHint": "Changes below apply to the bearer only while this technique is Active.",
+      "ActiveHint": "The flags, changes, notes and traits below apply to the bearer only while this technique is Active.",
       "AddChange": "Add Change",
       "AddFlagPlaceholder": "add flag, press enter",
       "AddDictFlag": "Add Dictionary Flag",

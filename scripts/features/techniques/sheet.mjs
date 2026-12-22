@@ -147,6 +147,7 @@ export function createTechniqueItemSheet() {
     async _renderHTML(context, options) {
       const parts = await super._renderHTML(context, options);
       if (parts.details) addActionControls(parts.details, context.actionRows);
+      if (parts.changes) await addActiveBox(parts.changes, context);
       return parts;
     }
 
@@ -210,6 +211,15 @@ function buildPrerequisiteLinks(item, tabs) {
   };
 }
 
+/** PF1e's changes tab does not say that ours only apply while the technique is active. */
+async function addActiveBox(changes, context) {
+  const { renderTemplate } = foundry.applications.handlebars;
+  changes.insertAdjacentHTML(
+    "afterbegin",
+    await renderTemplate(`${TEMPLATES}/active.hbs`, context),
+  );
+}
+
 /** PF1e's action list has no room for these, so they join it before it is shown. */
 function addActionControls(details, { canUse, performHint, weaponAttack }) {
   const title = details.querySelector(".actions .item-list-header .item-name h3");
@@ -223,6 +233,7 @@ function addActionControls(details, { canUse, performHint, weaponAttack }) {
       const summary = document.createElement("span");
       summary.className = "tag weapon-attack-summary";
       summary.textContent = weaponAttack.label;
+      summary.dataset.tooltipText = weaponAttack.label;
       row.querySelector(".item-name h4").after(summary);
     }
     const use = document.createElement("a");
