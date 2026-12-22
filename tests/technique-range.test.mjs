@@ -5,7 +5,7 @@ import {
   calculateNarutoTechniqueRange,
   installTechniqueRangePatch,
 } from "../scripts/features/techniques/range.mjs";
-import { registerPf1PostInitHook } from "../scripts/lifecycle/pf1-post-init.mjs";
+import { registerPf1InitHook } from "../scripts/lifecycle/pf1-init.mjs";
 
 describe("Naruto technique range formulas", () => {
   it("uses Naruto d20 close medium and long formulas from caster level", () => {
@@ -77,7 +77,7 @@ describe("technique range patch lifecycle", () => {
         components: { ItemAction },
         registry: {
           scriptCalls: {
-            get: () => ({ itemTypes: [] }),
+            get: () => ({ itemTypes: new Set() }),
           },
           conditions: {
             register: () => {},
@@ -85,8 +85,8 @@ describe("technique range patch lifecycle", () => {
         },
       };
 
-      registerPf1PostInitHook();
-      callbacks.pf1PostInit();
+      registerPf1InitHook();
+      callbacks["pf1.init"]();
 
       const action = new ItemAction();
       action.item = {

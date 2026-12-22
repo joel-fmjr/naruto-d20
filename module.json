@@ -4,8 +4,8 @@
   "description": "<p>A Naruto D20 homebrew expansion for the Pathfinder 1e (PF1e) system. Adds a custom <strong>Technique</strong> item type, Chakra Pool/Reserve resources, five ninja discipline learn-check skills, elemental damage types, a Chakra sheet tab, and buff automation that plugs into PF1e's changes engine.</p>",
   "version": "2.5.1",
   "compatibility": {
-    "minimum": "11",
-    "verified": "13"
+    "minimum": "14.371",
+    "verified": "14"
   },
   "authors": [
     {
@@ -32,7 +32,7 @@
         "type": "system",
         "manifest": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/releases/permalink/latest/downloads/system.json",
         "compatibility": {
-          "minimum": "11.11"
+          "minimum": "12.1"
         }
       }
     ]

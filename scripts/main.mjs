@@ -15,7 +15,7 @@
  */
 
 import { registerInitHook } from "./lifecycle/init.mjs";
-import { registerPf1PostInitHook } from "./lifecycle/pf1-post-init.mjs";
+import { registerPf1InitHook } from "./lifecycle/pf1-init.mjs";
 import { registerActorDataHooks } from "./lifecycle/actor-data.mjs";
 import { registerSetupHook } from "./lifecycle/setup.mjs";
 import { registerActorCreateHook } from "./lifecycle/actor-create.mjs";
@@ -24,7 +24,7 @@ import { registerRestHook } from "./lifecycle/rest.mjs";
 import { registerDamageTypes } from "./data/damage-types.mjs";
 
 registerInitHook();
-registerPf1PostInitHook();
+registerPf1InitHook();
 registerActorDataHooks();
 Hooks.once("pf1RegisterDamageTypes", registerDamageTypes);
 registerSetupHook();

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { registerPf1PostInitHook } from "../scripts/lifecycle/pf1-post-init.mjs";
+import { registerPf1InitHook } from "../scripts/lifecycle/pf1-init.mjs";
 
 function learnedStrengthRankTechnique() {
   return {
@@ -89,10 +89,10 @@ describe("training weight carry lifecycle", () => {
       globalThis.pf1 = {
         config: globalThis.CONFIG.PF1,
         components: {},
-        documents: { actor: { ActorPF } },
+        documents: { ActorPF },
         registry: {
           scriptCalls: {
-            get: () => ({ itemTypes: [] }),
+            get: () => ({ itemTypes: new Set() }),
           },
           conditions: {
             register: () => {},
@@ -103,8 +103,8 @@ describe("training weight carry lifecycle", () => {
         },
       };
 
-      registerPf1PostInitHook();
-      callbacks.pf1PostInit();
+      registerPf1InitHook();
+      callbacks["pf1.init"]();
 
       const actor = new ActorPF([learnedStrengthRankTechnique(), trainingWeight()]);
 

@@ -2651,7 +2651,7 @@ describe("training weight state", () => {
         }
       }
 
-      globalThis.pf1 = { documents: { actor: { ActorPF } }, utils: {} };
+      globalThis.pf1 = { documents: { ActorPF }, utils: {} };
       registerTrainingWeightCarryPatch();
       const actor = new ActorPF([
         learned("SANDAN JOURYOKU", {

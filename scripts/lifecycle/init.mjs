@@ -10,13 +10,6 @@ export function registerInitHook() {
 
     CONFIG.Item.dataModels[TECHNIQUE_ITEM_TYPE] = TechniqueDataModel;
 
-    // Route technique items through ItemPF (not the ItemBasePF fallback) so
-    // they get item.actions, item.scriptCalls, _prepareActions(), etc.
-    if (pf1?.documents?.item?.ItemPF) {
-      CONFIG.Item.documentClasses ??= {};
-      CONFIG.Item.documentClasses[TECHNIQUE_ITEM_TYPE] = pf1.documents.item.ItemPF;
-    }
-
     Items.registerSheet(MODULE_ID, TechniqueItemSheet, {
       types: [TECHNIQUE_ITEM_TYPE],
       makeDefault: true,

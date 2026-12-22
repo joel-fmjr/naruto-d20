@@ -4,7 +4,7 @@ let _patched = false;
 
 export function registerTrainingWeightCarryPatch() {
   const pf1Api = globalThis.pf1;
-  const ActorPF = pf1Api?.documents?.actor?.ActorPF;
+  const ActorPF = pf1Api?.documents?.ActorPF;
   if (!ActorPF) {
     console.error("Naruto D20 | ActorPF not found — training weight carry patch skipped");
     return;
