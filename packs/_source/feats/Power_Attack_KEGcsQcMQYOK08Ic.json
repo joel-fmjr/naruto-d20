@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/power-attack.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096608,
+    "modifiedTime": 1797956096608,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Strength 13.</p>\n<p><b>Benefit:</b> On the character's action, before making attack rolls for a round, the character may choose to subtract a number from all melee attack rolls and add the same number to all melee damage rolls. This number may not exceed the character's base attack bonus. The penalty on attacks and bonus on damage applies until the character's next action.</p>",
-      "summary": "On the character's action, before making attack rolls for a round, the character may choose to subtract a number from…",
-      "instructions": ""
+      "summary": "On the character's action, before making attack rolls for a round, the character may choose to subtract a number from…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/weapons/swords/greatsword-crossguard-curved.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098742,
+    "modifiedTime": 1797956098742,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Quick Draw, Blinkstrike +1 class ability, Kenjutsu: Iaido (5).</p>\n<p><b>Benefit:</b> While in the Blinkstrike stance, you can sheathe a weapon as a free action, without provoking attacks of opportunity. In addition, you may spend 1 meta-Chakra charge to increase your Blinkstrike bonus by +2 for one round while making a Full Attack.\n\nCan be used three times per encounter. This bonus cannot be active at the same time as that of True Blinkstrike.</p>",
-      "summary": "While in the Blinkstrike stance, you can sheathe a weapon as a free action, without provoking attacks of opportunity.…",
-      "instructions": ""
+      "summary": "While in the Blinkstrike stance, you can sheathe a weapon as a free action, without provoking attacks of opportunity.…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

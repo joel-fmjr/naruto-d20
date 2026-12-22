@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/defensive/shield-barrier-deflect-gold.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099300,
+    "modifiedTime": 1797956099300,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gains a +1 dodge bonus to Defense against melee attacks.</p>",
-      "summary": "The character gains a +1 dodge bonus to Defense against melee attacks.",
-      "instructions": ""
+      "summary": "The character gains a +1 dodge bonus to Defense against melee attacks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

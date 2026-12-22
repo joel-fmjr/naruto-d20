@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/weapons/fist/claw-leather-brown.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097163,
+    "modifiedTime": 1797956097163,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Brawl, Improved Brawl.</p>\n<p><b>Benefit:</b> As a swift action, you can opt for your unarmed strikes to deal your choice of bludgeoning, piercing, or slashing damage. Once you make this choice, your unarmed strikes continue to deal the chosen damage type until you use another swift action to change it.</p>",
-      "summary": "As a swift action, you can opt for your unarmed strikes to deal your choice of bludgeoning, piercing, or slashing…",
-      "instructions": ""
+      "summary": "As a swift action, you can opt for your unarmed strikes to deal your choice of bludgeoning, piercing, or slashing…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/skills/social/intimidation-impressing.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098738,
+    "modifiedTime": 1797956098738,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You get a +2 bonus on Intimidate checks, and you can Intimidate as a move-equivalent action.</p>",
-      "summary": "You get a +2 bonus on Intimidate checks, and you can Intimidate as a move-equivalent action.",
-      "instructions": ""
+      "summary": "You get a +2 bonus on Intimidate checks, and you can Intimidate as a move-equivalent action."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "aAIAUGgkGicQCkiO",
+    "changes": {
+      "co7SbI10uMytec8E": {
+        "_id": "co7SbI10uMytec8E",
         "formula": "2",
-        "target": "skill.int",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.intimidate",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

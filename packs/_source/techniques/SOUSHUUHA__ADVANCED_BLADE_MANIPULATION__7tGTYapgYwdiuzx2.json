@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092822,
+    "modifiedTime": 1797956092822,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You can lift and throw a barrage of Tiny or smaller throwing weapons towards your enemies. Make a ranged attack roll at your maximum attack bonus. On hit, the weapon deals damage as though thrown by you.<br><br>You cannot apply any special feats or abilities to the attack other than weapon focus and weapon specialization.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to throw an additional weapon, up to one per 2 levels or 5 total, whichever is lower. Each weapon may target a different creature.</p>\n<p><b>Mastery:</b> The third step increases the maximum number of thrown weapons to 6. The fifth step increases it to 7.</p>\n",
+      "value": "<p>You can lift and throw a barrage of Tiny or smaller throwing weapons towards your enemies. Make a ranged attack roll at your maximum attack bonus. On hit, the weapon deals damage as though thrown by you.<br><br>You cannot apply any special feats or abilities to the attack other than weapon focus and weapon specialization.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to throw an additional weapon, up to one per 2 levels or 5 total, whichever is lower. Each weapon may target a different creature.</p>\n<p><b>Mastery:</b> The third step increases the maximum number of thrown weapons to 6. The fifth step increases it to 7.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "530d309b01302d42": {
         "_id": "530d309b01302d42",
         "name": "Use",
         "actionType": "other",
@@ -66,10 +73,11 @@
         },
         "target": {
           "value": "One creature"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "u8WqMwaq0sCQoCG8",

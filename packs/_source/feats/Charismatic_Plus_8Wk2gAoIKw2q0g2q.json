@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/social/diplomacy-handshake.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095596,
+    "modifiedTime": 1797956095596,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> At least three ranks in the Charismatic Hero class.</p>\n<p><b>Benefit:</b> Character gains two talents from the Charismatic hero's talent trees. The talents must be selected from the following list, and the character must meet all prerequisites:\n\nCharm Talent Tree: Favor or Captivate.\nFast-Talk Talent Tree: Dazzle or Taunt.\nLeadership Talent Tree: Inspiration or Greater Inspiration.</p>\n<p><b>Special:</b> This feat may be selected multiple times. Each time it is selected, a different pair of talents must be chosen than the previous times.</p>",
-      "summary": "Character gains two talents from the Charismatic hero's talent trees. The talents must be selected from the following…",
-      "instructions": ""
+      "summary": "Character gains two talents from the Charismatic hero's talent trees. The talents must be selected from the following…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

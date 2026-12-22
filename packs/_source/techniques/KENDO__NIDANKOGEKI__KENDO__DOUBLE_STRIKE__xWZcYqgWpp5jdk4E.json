@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/acrobatic.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092869,
+    "modifiedTime": 1797956092869,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>A master of Kendo arts is quick and precise enough to land consecutive blows on his foe with ease.<br><br>The user must be wielding a Kendo Stick in order to perform this technique. During a full attack, the user makes an additional attack at his highest attack bonus, minus 2 (in addition to the user's normal number of attacks).</p>\n\n<hr><p><b>Material Focus:</b> The user's held Kendo Stic k.</p>\n<p><b>Mastery:</b> At 2nd and 4th levels of mastery the user may make an additional attack at his highest attack bonus, minus 2, at the cost of 2 chakra per extra attack.</p>\n",
+      "value": "<p>A master of Kendo arts is quick and precise enough to land consecutive blows on his foe with ease.<br><br>The user must be wielding a Kendo Stick in order to perform this technique. During a full attack, the user makes an additional attack at his highest attack bonus, minus 2 (in addition to the user's normal number of attacks).</p>\n\n<hr><p><b>Material Focus:</b> The user's held Kendo Stic k.</p>\n<p><b>Mastery:</b> At 2nd and 4th levels of mastery the user may make an additional attack at his highest attack bonus, minus 2, at the cost of 2 chakra per extra attack.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "f1bbc1abc8938de2": {
         "_id": "f1bbc1abc8938de2",
         "name": "Use",
         "actionType": "mwak",
@@ -75,10 +82,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "Y6G2KygqCgmo0wgw",

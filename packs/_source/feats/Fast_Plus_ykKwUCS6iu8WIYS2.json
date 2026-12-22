@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/movement/arrow-upward-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956100303,
+    "modifiedTime": 1797956100303,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> At least three ranks in the Fast Hero class.</p>\n<p><b>Benefit:</b> Character gains two talents from the Fast hero's talent trees. The talents must be selected from the following list, and the character must meet all prerequisites:\n\nDefensive Talent Tree: Uncanny Dodge 1, Uncanny Dodge 2, Defensive Roll, or Opportunist.\nIncreased Speed Talent Tree: Improved Increased Speed or Advanced Increased Speed.</p>\n<p><b>Special:</b> This feat may be selected multiple times. Each time it is selected, a different pair of talents must be chosen than the previous times.</p>",
-      "summary": "Character gains two talents from the Fast hero's talent trees. The talents must be selected from the following list,…",
-      "instructions": ""
+      "summary": "Character gains two talents from the Fast hero's talent trees. The talents must be selected from the following list,…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092831,
+    "modifiedTime": 1797956092831,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Using this advanced Shoton technique, the user is encased in a prism of crystal. While in this state, the user is treated as having Total Cover for 1 round. The prism itself has a hardness of 25, 20 hit points and a resistance to Earth and Water 15. At the beginning of the user's next turn, a finely sharpened beam of concentrated chakra is fired from the prism as a ray attack that deals 7d8 points of fire damage that can be halved with a successful reflex save.</p>\n\n<hr><p><b>Effect:</b> Ray (see text)</p>\n<p><b>Empower:</b> The user may spend an additional 2 points of chakra to increase the damage dealt by 1d8. For every two additional hit die added in this fashion, the DC of this technique increases by 1.</p>\n",
+      "value": "<p>Using this advanced Shoton technique, the user is encased in a prism of crystal. While in this state, the user is treated as having Total Cover for 1 round. The prism itself has a hardness of 25, 20 hit points and a resistance to Earth and Water 15. At the beginning of the user's next turn, a finely sharpened beam of concentrated chakra is fired from the prism as a ray attack that deals 7d8 points of fire damage that can be halved with a successful reflex save.</p>\n\n<hr><p><b>Effect:</b> Ray (see text)</p>\n<p><b>Empower:</b> The user may spend an additional 2 points of chakra to increase the damage dealt by 1d8. For every two additional hit die added in this fashion, the DC of this technique increases by 1.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "48004e154837a7ea": {
         "_id": "48004e154837a7ea",
         "name": "Use",
         "actionType": "spellsave",
@@ -78,10 +85,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "EzjfEFMtoCTuyTDo",

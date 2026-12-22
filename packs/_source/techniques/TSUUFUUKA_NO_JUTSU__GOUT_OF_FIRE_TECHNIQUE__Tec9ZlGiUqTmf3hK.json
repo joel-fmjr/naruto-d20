@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092844,
+    "modifiedTime": 1797956092844,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You focus Chakra in your mouth, breathing out a very short stream of fire against a creature within the same square of you, or an object within 1 ft of you. A creature takes 1 fire damage per round (Reflex negates, one save per round), while objects are affected differently and receive no save:<br><br>- First Round - Combustible and easily flammable materials catch fire. Meat can be cooked 'very rare'.<br>- Second Round - Metal becomes warm and uncomfortable to touch. Meat can be cooked 'medium'.<br>- Third Round - Metal becomes hot, dealing 1 fire damage when touched. Meat can be cooked 'well done'.<br>- Fourth Round - Metal becomes searing, dealing 1d4 fire damage when touched. Meat is severely overcooked and is barely edible.<br>- Fifth Round and up - Metal can be used for crafting purposes such as smithing. Meat is carbonized and entirely inedible.<br><br>Heated metal will cool within one round. Especially well-crafted or reinforced metallic items may be able to resist being melted down (GM's discretion).</p>\n\n\n<p><b>Mastery:</b> Each step increases the maximum duration by 1 round.</p>\n<hr><p><b>Requires:</b> Takitsuke (t)</p>\n",
+      "value": "<p>You focus Chakra in your mouth, breathing out a very short stream of fire against a creature within the same square of you, or an object within 1 ft of you. A creature takes 1 fire damage per round (Reflex negates, one save per round), while objects are affected differently and receive no save:<br><br>- First Round - Combustible and easily flammable materials catch fire. Meat can be cooked 'very rare'.<br>- Second Round - Metal becomes warm and uncomfortable to touch. Meat can be cooked 'medium'.<br>- Third Round - Metal becomes hot, dealing 1 fire damage when touched. Meat can be cooked 'well done'.<br>- Fourth Round - Metal becomes searing, dealing 1d4 fire damage when touched. Meat is severely overcooked and is barely edible.<br>- Fifth Round and up - Metal can be used for crafting purposes such as smithing. Meat is carbonized and entirely inedible.<br><br>Heated metal will cool within one round. Especially well-crafted or reinforced metallic items may be able to resist being melted down (GM's discretion).</p>\n\n\n<p><b>Mastery:</b> Each step increases the maximum duration by 1 round.</p>\n<hr><p><b>Requires:</b> Takitsuke (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "af9402f5b4913376": {
         "_id": "af9402f5b4913376",
         "name": "Use",
         "actionType": "spellsave",
@@ -67,10 +74,6 @@
           "value": "0"
         },
         "area": "Line",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -84,10 +87,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -104,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -117,8 +125,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "EgMguyq8ECWM4OIA",

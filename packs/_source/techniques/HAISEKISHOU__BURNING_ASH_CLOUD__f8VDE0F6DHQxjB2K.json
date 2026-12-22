@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/slice-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092853,
+    "modifiedTime": 1797956092853,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You inhale deeply before breathing out a cloud of thick ashes and embers which grants 20% concealment and spreads to 20 ft. width next round. Each round a creature is inside the cloud (standing in it, moving through it, etc.), it must save to avoid being @Condition[blind]{blinded} for 1d4 rounds and must make a Constitution check (DC 10, +1 per consecutive check) to avoid spending the round coughing uncontrollably, unable to take any actions. Each consecutive round spent coughing after the first inflicts 1d6 damage. A gas mask or similar device grants a +2 bonus to the check.<br><br>In addition, the cloud deals 2d6 fire damage to creatures inside it the first round it exists, reduced to 1d6 the second round and no damage the third round. After three rounds, the cloud disperses. A moderate wind (11+ mph) causes the smoke to disperse in 2 rounds, while a strong wind (21+ mph) causes it to disperse in 1 round.</p>\n\n\n\n",
+      "value": "<p>You inhale deeply before breathing out a cloud of thick ashes and embers which grants 20% concealment and spreads to 20 ft. width next round. Each round a creature is inside the cloud (standing in it, moving through it, etc.), it must save to avoid being @Condition[blind]{blinded} for 1d4 rounds and must make a Constitution check (DC 10, +1 per consecutive check) to avoid spending the round coughing uncontrollably, unable to take any actions. Each consecutive round spent coughing after the first inflicts 1d6 damage. A gas mask or similar device grants a +2 bonus to the check.<br><br>In addition, the cloud deals 2d6 fire damage to creatures inside it the first round it exists, reduced to 1d6 the second round and no damage the third round. After three rounds, the cloud disperses. A moderate wind (11+ mph) causes the smoke to disperse in 2 rounds, while a strong wind (21+ mph) causes it to disperse in 1 round.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "9E5b4w8tstH6S8td": {
         "_id": "9E5b4w8tstH6S8td",
         "name": "Use",
         "actionType": "spellsave",
@@ -82,10 +89,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oC4ossC2goS8imyW",

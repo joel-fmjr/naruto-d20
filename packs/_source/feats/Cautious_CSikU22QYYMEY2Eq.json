@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/defensive/shield-barrier-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096096,
+    "modifiedTime": 1797956096096,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +2 bonus on all Demolitions checks and Disable Device checks.</p>\n<p><b>Special:</b> Remember that the Demolitions skill and the Disable Device skill can't be used untrained.</p>",
-      "summary": "The character gets a +2 bonus on all Demolitions checks and Disable Device checks.",
-      "instructions": ""
+      "summary": "The character gets a +2 bonus on all Demolitions checks and Disable Device checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "ImiEcesWkaEW6ycY",
+    "changes": {
+      "bJB1kJmvfb66VmEr": {
+        "_id": "bJB1kJmvfb66VmEr",
         "formula": "2",
-        "target": "skill.dev",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.disableDevice",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

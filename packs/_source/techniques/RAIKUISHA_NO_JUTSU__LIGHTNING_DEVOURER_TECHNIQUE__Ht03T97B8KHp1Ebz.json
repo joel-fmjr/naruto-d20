@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-eerie-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092831,
+    "modifiedTime": 1797956092831,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You use your Chakra to form a powerful electric aura around you, which crackles with energy. Each round, other creatures caught within the area during your turn suffers 8d4 electric damage. While active, you gain a +2 bonus to Reflex saves against electric effects, but suffer a -8 penalty to Hide and Move Silently checks, as well as taking a -4 penalty to saves against any Water effects.</p>\n<hr><p><b>Requires:</b> Seidenki Reiki no Jutsu (t)</p>\n",
+      "value": "<p>You use your Chakra to form a powerful electric aura around you, which crackles with energy. Each round, other creatures caught within the area during your turn suffers 8d4 electric damage. While active, you gain a +2 bonus to Reflex saves against electric effects, but suffer a -8 penalty to Hide and Move Silently checks, as well as taking a -4 penalty to saves against any Water effects.</p>\n<hr><p><b>Requires:</b> Seidenki Reiki no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "JcNuQFSSKNOQNMnH": {
         "_id": "JcNuQFSSKNOQNMnH",
         "name": "Use",
         "actionType": "spellsave",
@@ -62,10 +69,6 @@
           "units": "seeText"
         },
         "area": "5 ft Emanation, centered on you",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "5"
-        },
         "damage": {
           "parts": [
             {
@@ -79,10 +82,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "kmQEcKaeQMMkMWam",

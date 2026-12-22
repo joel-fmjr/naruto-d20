@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/light/beam-deflect-path-yellow.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098739,
+    "modifiedTime": 1797956098739,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "classFeat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Sacred Fist Stance, Buddhist Palm (Chakra), Wis 15.</p>\n<p><b>Benefit:</b> You may treat attacks with a quarterstaff, tonfa, nunchaku or kama as a sacred fist attack while in sacred fist stance. Your Buddhist Palm ability is also conferred to such weapons. You may use the weapon's base damage or your sacred fist damage, whichever is higher. (Other abilities that affect unarmed attacks will not apply)</p>",
-      "summary": "You may treat attacks with a quarterstaff, tonfa, nunchaku or kama as a sacred fist attack while in sacred fist…",
-      "instructions": ""
+      "summary": "You may treat attacks with a quarterstaff, tonfa, nunchaku or kama as a sacred fist attack while in sacred fist…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "YIwCqqseAU6OcEks",

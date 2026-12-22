@@ -1,65 +1,22 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "vwqspmDIFUi7UCjv": {
         "type": "insight",
-        "_id": "4747f83d",
-        "operator": "add",
-        "priority": 0,
+        "_id": "vwqspmDIFUi7UCjv",
         "formula": "3",
-        "target": "ac",
-        "flavor": "KENJUTSU: DACHI - TENKEN"
+        "target": "ac"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 9,
     "duration": {
       "value": "",
       "units": "perm",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "KENJUTSU: DACHI - TENKEN (SWORD ART: STANCE - HEAVENLY BLADE)",
   "img": "systems/pf1/icons/skills/weapon_15.jpg",
@@ -73,12 +30,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780348642935,
-    "modifiedTime": 1780348642935,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094621,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "a244735d00729af4",
   "sort": 0,

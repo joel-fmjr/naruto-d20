@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/combat-expertise.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092862,
+    "modifiedTime": 1797956092862,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You move to a location within range instantly, and to not provoke attacks of opportunity for moving through or out of threatened areas. While moving, you move through obstacles up to 10 ft tall or wide, and you do not trigger traps that would normally be triggered by your movement. You do not leave physical tracks, but can still be tracked by scent. If you end your movement on a surface that you cannot stand on or which cannot support you, you begin to fall.<br><br>Instant Action: You can use Hirameku as an instant action when within 10 ft of a sturdy, vertical surface (such as a wall) to shorten the length of a fall by the techniques range (maximum 100 ft), reducing fall damage. You are limited to one use per day between this technique and Hiryuusen.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to make a Hide check while being observed as you move.<br><br>The fifth step of mastery allows you to be treated as though invisible while moving, allowing you to catch a foe unaware with your first attack after moving (up to once per encounter). Speed Sight 4 or greater allows a creature to see through the invisibility.</p>\n<hr><p><b>Requires:</b> Shunpo (t) and Speed Rank 4 (a)</p>\n",
+      "value": "<p>You move to a location within range instantly, and to not provoke attacks of opportunity for moving through or out of threatened areas. While moving, you move through obstacles up to 10 ft tall or wide, and you do not trigger traps that would normally be triggered by your movement. You do not leave physical tracks, but can still be tracked by scent. If you end your movement on a surface that you cannot stand on or which cannot support you, you begin to fall.<br><br>Instant Action: You can use Hirameku as an instant action when within 10 ft of a sturdy, vertical surface (such as a wall) to shorten the length of a fall by the techniques range (maximum 100 ft), reducing fall damage. You are limited to one use per day between this technique and Hiryuusen.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to make a Hide check while being observed as you move.<br><br>The fifth step of mastery allows you to be treated as though invisible while moving, allowing you to catch a foe unaware with your first attack after moving (up to once per encounter). Speed Sight 4 or greater allows a creature to see through the invisibility.</p>\n<hr><p><b>Requires:</b> Shunpo (t) and Speed Rank 4 (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "QZ4Y7O9rzi0CMXeA": {
         "_id": "QZ4Y7O9rzi0CMXeA",
         "name": "Use",
         "actionType": "mwak",
@@ -71,10 +78,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -110,8 +118,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "MYkK0koW8q6skUQy",

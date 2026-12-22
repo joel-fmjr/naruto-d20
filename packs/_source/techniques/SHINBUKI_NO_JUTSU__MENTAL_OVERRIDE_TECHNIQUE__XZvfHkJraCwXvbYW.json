@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/horror-red-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092847,
+    "modifiedTime": 1797956092847,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You speak in a clear voice, giving the target an order that it can understand (if no common language exists, you can only convey basic instructions such as 'go there' or 'fight that person'). The subject obeys the order, and prioritizes it above all other things, completing it to the best of its ability. Other creatures can determine that its actions are being influenced with a Sense Motive check (DC 15).<br><br>An obviously self-destructive order will not be carried out, and each time you target the same creature within a 24 hour period beyond the first time, it gains a +2 cumulative bonus to its Will save to resist it. The technique automatically ends if the instructions given have been completed.</p>\n<hr><p><b>Requires:</b> Genjutsu 15 ranks, Bluff or Diplomacy 15 ranks and Zokuyuuin no Jutsu (5)</p>\n",
+      "value": "<p>You speak in a clear voice, giving the target an order that it can understand (if no common language exists, you can only convey basic instructions such as 'go there' or 'fight that person'). The subject obeys the order, and prioritizes it above all other things, completing it to the best of its ability. Other creatures can determine that its actions are being influenced with a Sense Motive check (DC 15).<br><br>An obviously self-destructive order will not be carried out, and each time you target the same creature within a 24 hour period beyond the first time, it gains a +2 cumulative bonus to its Will save to resist it. The technique automatically ends if the instructions given have been completed.</p>\n<hr><p><b>Requires:</b> Genjutsu 15 ranks, Bluff or Diplomacy 15 ranks and Zokuyuuin no Jutsu (5)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "71307a96a4b5d694": {
         "_id": "71307a96a4b5d694",
         "name": "Use",
         "actionType": "save",
@@ -73,10 +80,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "ciiY24EagaOK40aW",

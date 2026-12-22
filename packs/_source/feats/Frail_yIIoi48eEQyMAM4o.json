@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/skills/wounds/blood-cells-red.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956100301,
+    "modifiedTime": 1797956100301,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Constitution 4 or higher.</p>\n<p><b>Benefit:</b> Subtract 1 from the number of hit points you gain at each level. This flaw can reduce the number of hit points you gain to 0 (but not below).</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "Subtract 1 from the number of hit points you gain at each level. This flaw can reduce the number of hit points you…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "Subtract 1 from the number of hit points you gain at each level. This flaw can reduce the number of hit points you…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "s8RgvI5rTqxGKGlV": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "IEY8K24mOwm6mC8w"
+        "_id": "s8RgvI5rTqxGKGlV"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/great-cleave.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092819,
+    "modifiedTime": 1797956092819,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>To use this technique, the target must be of the same size category as you, and you must wield the weapon used with two hands. The technique cannot be used on a moving (or falling) target. Make a melee attack against the target, which will deal 1d4 additional slashing damage per 2 levels (up to 5d4) on hit. In addition, the target is thrown upwards 1d3 x 5 ft, losing its Dexterity bonus to Defense and becoming unable to act until it starts falling on its next turn.</p>\n<hr><p><b>Requires:</b> at least two steps of mastery in any 2 Hiten Mitsurugi Ryu techniques</p>\n",
+      "value": "<p>To use this technique, the target must be of the same size category as you, and you must wield the weapon used with two hands. The technique cannot be used on a moving (or falling) target. Make a melee attack against the target, which will deal 1d4 additional slashing damage per 2 levels (up to 5d4) on hit. In addition, the target is thrown upwards 1d3 x 5 ft, losing its Dexterity bonus to Defense and becoming unable to act until it starts falling on its next turn.</p>\n<hr><p><b>Requires:</b> at least two steps of mastery in any 2 Hiten Mitsurugi Ryu techniques</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6161dd61824ce7d3": {
         "_id": "6161dd61824ce7d3",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,11 +115,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "iEw44g26KYEWeYcE",

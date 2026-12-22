@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_05.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092856,
+    "modifiedTime": 1797956092856,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>While in this stance, any weapon attack made against a single creature (including Armed techniques) deals damage as though the weapon was one size larger. Applies only to attacks made with a melee weapon appropriately sized for you.</p>\n\n\n\n",
+      "value": "<p>While in this stance, any weapon attack made against a single creature (including Armed techniques) deals damage as though the weapon was one size larger. Applies only to attacks made with a melee weapon appropriately sized for you.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "4137666ab6764551": {
         "_id": "4137666ab6764551",
         "name": "Use",
         "actionType": "other",
@@ -60,10 +67,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -72,7 +80,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -85,8 +93,15 @@
     ],
     "automation": {
       "enabled": true,
-      "targetMode": "self"
-    }
+      "targetMode": "self",
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "6iy2kCwwaWYcUoA0",

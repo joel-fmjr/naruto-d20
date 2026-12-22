@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnBtWrL00002",
-  "_key": "!items!NnjWpnBtWrL00002",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102520,
+    "modifiedTime": 1797956102520,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Battle Wire, Long",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>As battle wire, but its range is extended to 40 ft.</p>",
-      "unidentified": ""
+      "value": "<p>As battle wire, but its range is extended to 40 ft.</p>"
     },
-    "actions": [
-      {
-        "_id": "BtWireLActRwk001",
+    "actions": {
+      "RkaziezIAptWjgg3": {
+        "_id": "RkaziezIAptWjgg3",
         "name": "Attack",
         "actionType": "rwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default"
@@ -34,7 +37,9 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 4, @size)",
-              "types": ["slashing"]
+              "types": [
+                "slashing"
+              ]
             }
           ]
         },
@@ -43,25 +48,45 @@
           "value": "10",
           "maxIncrements": 4
         },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "ranged",
-    "weaponGroups": ["ninWeapons", "thrown"],
-    "weight": { "value": 1 },
-    "price": 7,
+    "weaponGroups": [
+      "ninWeapons",
+      "thrown"
+    ],
+    "weight": {
+      "value": 1
+    },
+    "price": {
+      "base": 7,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 5,
-    "hp": { "base": 2 }
+    "hp": {
+      "base": 2
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnBtWrL00002"
 }

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/air-burst-air-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092865,
+    "modifiedTime": 1797956092865,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You release a blast of cutting wind, causing 4d6 wind damage (Reflex halves), and any creature caught in the area is pushed back 1d4 x 5 ft (Fortitude negates). You can ignore the Hand Seals component by swinging with tessen, war fan or a Huge or larger weapon. Doing so increases the Perform Requirements by 3.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 12d6.</p>\n\n",
+      "value": "<p>You release a blast of cutting wind, causing 4d6 wind damage (Reflex halves), and any creature caught in the area is pushed back 1d4 x 5 ft (Fortitude negates). You can ignore the Hand Seals component by swinging with tessen, war fan or a Huge or larger weapon. Doing so increases the Perform Requirements by 3.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 12d6.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "WwhGYVW8xxxUBTS4": {
         "_id": "WwhGYVW8xxxUBTS4",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "value": "30"
         },
         "area": "Cone",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -83,10 +86,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half, Fortitude partial"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -108,8 +116,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "u8WqMwaq0sCQoCG8",

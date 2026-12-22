@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/skills/wounds/blood-spurt-spray-red.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096603,
+    "modifiedTime": 1797956096603,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> Whenever the character fails a Strength check by 4 or more, they aggravate the old wound and are shaken for 1d4 rounds. Furthermore, they take a -2 penalty to all Fortitude and Reflex saves.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "Whenever the character fails a Strength check by 4 or more, they aggravate the old wound and are shaken for 1d4…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "Whenever the character fails a Strength check by 4 or more, they aggravate the old wound and are shaken for 1d4…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "0pP7bBzy4WcRQ9Hh": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "0mKeqG0eSO6I6kYg"
+        "_id": "0pP7bBzy4WcRQ9Hh"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

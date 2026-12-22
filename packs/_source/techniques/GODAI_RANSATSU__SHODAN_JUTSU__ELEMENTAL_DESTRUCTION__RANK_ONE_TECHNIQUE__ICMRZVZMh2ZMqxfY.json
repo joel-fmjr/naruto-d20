@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092831,
+    "modifiedTime": 1797956092831,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, but has you fire a cone of elemental energies, dealing 6d6 damage of the appropriate type. This technique has the following variants.<br><br>- Hyouseidan no Jutsu (Hyouton) [Cold]: Material Focus - At least 15 cubic ft of snow or ice nearby.<br>- Kaenhoudan no Jutsu (Katon) [Fire]<br>- Raiseidan no Jutsu (Raiton) [Electric]<br>- Shinkuudan no Jutsu (Fuuton) [Wind]<br>- Suiseidan no Jutsu (Suiton) [Water]: Material Focus - At least 250 liters of water nearby.<br>- Tsuchihoudan (Doton) [Earth]: Material Focus - At least 250 lbs of earth, stone or mud nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 16d6 (whichever is lower).</p>\n\n",
+      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, but has you fire a cone of elemental energies, dealing 6d6 damage of the appropriate type. This technique has the following variants.<br><br>- Hyouseidan no Jutsu (Hyouton) [Cold]: Material Focus - At least 15 cubic ft of snow or ice nearby.<br>- Kaenhoudan no Jutsu (Katon) [Fire]<br>- Raiseidan no Jutsu (Raiton) [Electric]<br>- Shinkuudan no Jutsu (Fuuton) [Wind]<br>- Suiseidan no Jutsu (Suiton) [Water]: Material Focus - At least 250 liters of water nearby.<br>- Tsuchihoudan (Doton) [Earth]: Material Focus - At least 250 lbs of earth, stone or mud nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 16d6 (whichever is lower).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "bIEm5rCAiK1yyFlK": {
         "_id": "bIEm5rCAiK1yyFlK",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "value": "60"
         },
         "area": "Cone",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -81,10 +84,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,14 +119,20 @@
         "maxStepsFormula": "min(@cl, 16) - 6",
         "performIncreaseEvery": 0,
         "performIncreaseAmount": 0
-      }
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
     "sources": [
       {
         "title": "NarutoD20 Redux v1.3",
         "pages": "159"
       }
-    ]
+    ],
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "auugoyGu4ewiQgm0",

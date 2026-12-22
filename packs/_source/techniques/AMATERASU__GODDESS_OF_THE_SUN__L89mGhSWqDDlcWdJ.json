@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/air-burst-air-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092834,
+    "modifiedTime": 1797956092834,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique can only be learned if selected when taking the Mangekyou Sharingan feat. Your Mangekyou Sharingan needs to be active to use this technique, but not to concentrate on it. Add your Sharingan Eye bonus to Concentration checks made to maintain this technique. You gain a +4 bonus to overcome Chakra Resistance when using this technique.<br><br>You project intense black flames through your Mangekyou Sharingan, targeting up to one creature or unattended object (within line of sight) per round. Each target suffers 2d6 fire damage, halved with a Reflex save. On a failed save, the target will catch on fire for 1 round per level, or per damage die the burst of fire dealt (whichever is lower). You cannot choose the same target more than three times per use of this technique. If a target that is caught on fire is hit again, the duration of its catching fire will be refreshed.<br><br>Creatures that catch fire due to this technique can attempt to put it out as normal, but the save DC to do so is increased to 25. For 1 minute after it is created, Amaterasu flames cannot be doused by water, unless created or manipulated by a creature with at least 18 ranks of Ninjutsu through the use of a Suiton technique.<br><br>If fired at a surface, a 5ft-square will catch on fire, dealing half the flame's damage to any creature coming into contact with it while it burns. Such fire does not spread, but burns until everything within it is consumed.<br><br>As the technique ends, you suffer 1 Mangekyou Sharingan Blindness, plus 1 for every 2 rounds you keep concentrating on this technique after the first.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 15d6. You must empower each attack with this technique separately.</p>\n<p><b>Mastery:</b> Amaterasu ignores 3 fire resistance per step.</p>\n<hr><p><b>Requires:</b> Mangekyou Sharingan(a)</p>\n",
+      "value": "<p>This technique can only be learned if selected when taking the Mangekyou Sharingan feat. Your Mangekyou Sharingan needs to be active to use this technique, but not to concentrate on it. Add your Sharingan Eye bonus to Concentration checks made to maintain this technique. You gain a +4 bonus to overcome Chakra Resistance when using this technique.<br><br>You project intense black flames through your Mangekyou Sharingan, targeting up to one creature or unattended object (within line of sight) per round. Each target suffers 2d6 fire damage, halved with a Reflex save. On a failed save, the target will catch on fire for 1 round per level, or per damage die the burst of fire dealt (whichever is lower). You cannot choose the same target more than three times per use of this technique. If a target that is caught on fire is hit again, the duration of its catching fire will be refreshed.<br><br>Creatures that catch fire due to this technique can attempt to put it out as normal, but the save DC to do so is increased to 25. For 1 minute after it is created, Amaterasu flames cannot be doused by water, unless created or manipulated by a creature with at least 18 ranks of Ninjutsu through the use of a Suiton technique.<br><br>If fired at a surface, a 5ft-square will catch on fire, dealing half the flame's damage to any creature coming into contact with it while it burns. Such fire does not spread, but burns until everything within it is consumed.<br><br>As the technique ends, you suffer 1 Mangekyou Sharingan Blindness, plus 1 for every 2 rounds you keep concentrating on this technique after the first.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 15d6. You must empower each attack with this technique separately.</p>\n<p><b>Mastery:</b> Amaterasu ignores 3 fire resistance per step.</p>\n<hr><p><b>Requires:</b> Mangekyou Sharingan(a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "2iaFPBjsjmgo9FE7": {
         "_id": "2iaFPBjsjmgo9FE7",
         "name": "Use",
         "actionType": "spellsave",
@@ -81,10 +88,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex half, Reflex partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -106,8 +114,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "iMwWYKcQMKKeSA2c",

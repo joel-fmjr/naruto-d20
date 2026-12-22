@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-royal-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092843,
+    "modifiedTime": 1797956092843,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You spit out a long stream of spider silk towards a creature, attempting to stick to it and fling it away. The target must be your size category or smaller. If hit, the target is thrown 1d6 x 5 ft in a direction of your choosing (except directly away from you), and may suffer fall damage. If the target impacts a hard object or surface, it suffers 1d4 damage per 10 ft of the knockback.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>\n",
+      "value": "<p>You spit out a long stream of spider silk towards a creature, attempting to stick to it and fling it away. The target must be your size category or smaller. If hit, the target is thrown 1d6 x 5 ft in a direction of your choosing (except directly away from you), and may suffer fall damage. If the target impacts a hard object or surface, it suffers 1d4 damage per 10 ft of the knockback.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "fbsa5eXfGwsYGZ8k": {
         "_id": "fbsa5eXfGwsYGZ8k",
         "name": "Use",
         "actionType": "rwak",
@@ -80,10 +87,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "MaA0ku20mCwSOc4g",

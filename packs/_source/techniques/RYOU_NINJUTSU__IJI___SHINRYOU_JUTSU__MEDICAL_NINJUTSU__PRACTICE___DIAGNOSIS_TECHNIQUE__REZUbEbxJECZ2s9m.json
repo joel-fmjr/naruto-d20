@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-blue-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092842,
+    "modifiedTime": 1797956092842,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You analyze the touched creature, and will immediately know if it is suffering from blindness, dazed, deafness, exhaustion, fatigue, nausea, paralysis and/or stun. In addition, you know if the target is suffering from Chakra Overload (due to Iryou Ninjutsu: Chiyu techniques), poisons or diseases and whether any of the conditions detected are temporary or permanent.<br><br>You also detect the target's current HP and Chakra compared to its maximum, rounded to quarter units (for example, it may have ½ HP left).</p>\n<hr><p><b>Requires:</b> Chakra Control 5 ranks</p>\n",
+      "value": "<p>You analyze the touched creature, and will immediately know if it is suffering from blindness, dazed, deafness, exhaustion, fatigue, nausea, paralysis and/or stun. In addition, you know if the target is suffering from Chakra Overload (due to Iryou Ninjutsu: Chiyu techniques), poisons or diseases and whether any of the conditions detected are temporary or permanent.<br><br>You also detect the target's current HP and Chakra compared to its maximum, rounded to quarter units (for example, it may have ½ HP left).</p>\n<hr><p><b>Requires:</b> Chakra Control 5 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "PvXza7RcJFkfH2gr": {
         "_id": "PvXza7RcJFkfH2gr",
         "name": "Use",
         "actionType": "save",
@@ -70,10 +77,11 @@
           "type": "will",
           "description": "Will negates",
           "harmless": true
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -82,7 +90,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,8 +103,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oAM2mKuag4QeIquO",

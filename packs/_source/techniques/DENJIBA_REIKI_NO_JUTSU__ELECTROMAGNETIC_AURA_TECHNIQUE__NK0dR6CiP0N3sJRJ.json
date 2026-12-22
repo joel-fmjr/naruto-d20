@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-blue-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092836,
+    "modifiedTime": 1797956092836,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Você foca o seu Chakra de natureza Raiton para fora do corpo, criando uma aura de eletricidade estática densa ao seu redor que atua como um escudo eletromagnético repelente. A emanação cobre todos os quadrados adjacentes a você (5 pés).</p>\n\n<p>Enquanto a técnica durar, o campo magnético resiste ativamente à passagem de metais. Qualquer ataque corpo a corpo ou à distância realizado com uma arma feita primariamente de metal (como kunais, katanas, shurikens, espadas longas, etc.) que se origine de dentro da área da aura ou que atravesse a sua aura para tentar atingi-lo sofre uma penalidade de -1 nas rolagens de ataque. Essa penalidade afeta tanto os inimigos que tentam golpeá-lo de perto, quanto a você mesmo ou aliados caso tentem realizar ataques com armas de metal de dentro da aura para fora.</p>\n\n<p>A aura é visível para aqueles que podem See Chakra e gera pequenos estalos e faíscas azuis ou douradas ao seu redor.</p>\n\n<hr><p><b>Empower:</b> Você pode gastar 2 pontos de Chakra adicionais no momento da conjuração para aumentar a repulsão magnética, aumentando a penalidade em -1 (até um máximo de penalidade de -3). O aumento no custo usando Empower não aumenta os Perform Requirements originais desta técnica.</p>\n\n",
+      "value": "<p>Você foca o seu Chakra de natureza Raiton para fora do corpo, criando uma aura de eletricidade estática densa ao seu redor que atua como um escudo eletromagnético repelente. A emanação cobre todos os quadrados adjacentes a você (5 pés).</p>\n\n<p>Enquanto a técnica durar, o campo magnético resiste ativamente à passagem de metais. Qualquer ataque corpo a corpo ou à distância realizado com uma arma feita primariamente de metal (como kunais, katanas, shurikens, espadas longas, etc.) que se origine de dentro da área da aura ou que atravesse a sua aura para tentar atingi-lo sofre uma penalidade de -1 nas rolagens de ataque. Essa penalidade afeta tanto os inimigos que tentam golpeá-lo de perto, quanto a você mesmo ou aliados caso tentem realizar ataques com armas de metal de dentro da aura para fora.</p>\n\n<p>A aura é visível para aqueles que podem See Chakra e gera pequenos estalos e faíscas azuis ou douradas ao seu redor.</p>\n\n<hr><p><b>Empower:</b> Você pode gastar 2 pontos de Chakra adicionais no momento da conjuração para aumentar a repulsão magnética, aumentando a penalidade em -1 (até um máximo de penalidade de -3). O aumento no custo usando Empower não aumenta os Perform Requirements originais desta técnica.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "5uCpLKRmwLTkjnGr": {
         "_id": "5uCpLKRmwLTkjnGr",
         "name": "Use",
         "actionType": "other",
@@ -63,13 +70,14 @@
           "value": "@cl"
         },
         "area": "5 ft. Emanation centered on you",
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,14 +86,22 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
     "showInCombat": false,
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4sSSMumaSWg4I2km",

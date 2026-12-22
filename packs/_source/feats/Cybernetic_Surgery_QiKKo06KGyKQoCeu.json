@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/tools/laboratory/burner-steel-grey.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097163,
+    "modifiedTime": 1797956097163,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Treat Injury 8 ranks, Surgery.</p>\n<p><b>Benefit:</b> The character can make a Treat Injury check (DC 20) to install or remove a cybernetic attachment. Without a Surgery kit or medical facility, take a -4 penalty. Cybernetic surgery takes 1d4 hours.\n\nIf the check fails by 5 or more, the patient suffers 1d4 Constitution damage. If the check fails by 10 or more, it is Constitution drain instead. A character who undergoes cybernetic surgery is fatigued for 24 hours, reduced by 2 hours per point above the DC (minimum 6 hours).</p>",
-      "summary": "The character can make a Treat Injury check (DC 20) to install or remove a cybernetic attachment. Without a Surgery…",
-      "instructions": ""
+      "summary": "The character can make a Treat Injury check (DC 20) to install or remove a cybernetic attachment. Without a Surgery…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

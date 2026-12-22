@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/symbols/runes-carved-stone-yellow.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098736,
+    "modifiedTime": 1797956098736,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Ninjutsu 15 ranks, Sleight of Hand 12 ranks, Genius Ninja (Genjutsu or Ninjutsu), Onehanded Seals.</p>\n<p><b>Benefit:</b> You can increase the Perform Requirements of any Fuinjutsu, Genjutsu or Ninjutsu techniques you perform by 3 to ignore their hand seals and half-seals components. Using this feat in this manner does not consume a meta-Chakra charge, though you may spend a charge to ignore the Perform Requirements increase for one technique.</p>\n<p><b>Special:</b> A technique enhanced in this way cannot be enhanced by other meta-Chakra feats.</p>",
-      "summary": "You can increase the Perform Requirements of any Fuinjutsu, Genjutsu or Ninjutsu techniques you perform by 3 to…",
-      "instructions": ""
+      "summary": "You can increase the Perform Requirements of any Fuinjutsu, Genjutsu or Ninjutsu techniques you perform by 3 to…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/protect-red-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092844,
+    "modifiedTime": 1797956092844,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user summons a hoard of adamantine sealing chains that pierce through enemies with ease.<br><br>The user may target up to one creature per 4 character levels, but may not target the same creature twice. The user makes ranged touch attacks against each target. For each successful attack, the user summons an adamantine sealing chain that pierces the targeted creature dealing 8d4 points of damage. Regardless of the success or failure of the user's touch attacks, a chain is formed for each creature he targets. They dissipate at the end of the technique. The base cost of this technique is 10, and each chain costs 2 additional points of chakra to form.</p>\n\n<hr><p><b>Requires:</b> Kongo Fusa (5), Chakra Control 14 ranks</p>\n<p><b>Empower:</b> The user may spend 1 additional point of chakra to increase the damage of a sealing chain by +1, up to 8d4+5. The user must empower each chain separately.</p>\n",
+      "value": "<p>The user summons a hoard of adamantine sealing chains that pierce through enemies with ease.<br><br>The user may target up to one creature per 4 character levels, but may not target the same creature twice. The user makes ranged touch attacks against each target. For each successful attack, the user summons an adamantine sealing chain that pierces the targeted creature dealing 8d4 points of damage. Regardless of the success or failure of the user's touch attacks, a chain is formed for each creature he targets. They dissipate at the end of the technique. The base cost of this technique is 10, and each chain costs 2 additional points of chakra to form.</p>\n\n<hr><p><b>Requires:</b> Kongo Fusa (5), Chakra Control 14 ranks</p>\n<p><b>Empower:</b> The user may spend 1 additional point of chakra to increase the damage of a sealing chain by +1, up to 8d4+5. The user must empower each chain separately.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "967d3509f64700cf": {
         "_id": "967d3509f64700cf",
         "name": "Use",
         "actionType": "rwak",
@@ -83,10 +90,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -103,7 +111,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -115,8 +123,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "sU0AUUqy0G8KMqiW",

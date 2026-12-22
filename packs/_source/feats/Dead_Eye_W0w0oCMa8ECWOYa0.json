@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/targeting/crosshair-pointed-orange.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097709,
+    "modifiedTime": 1797956097709,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Dex 13, base attack bonus +1, Point Blank Shot, Weapon Focus (any ranged weapon).</p>\n<p><b>Benefit:</b> You may add your Dexterity bonus to all damage rolls made with ranged weapons for which you have the Weapon Focus feat, so long as the target is within 30 feet.</p>\n<p><b>Special:</b> Dead Eye does not increase the damage dealt to creatures that are immune to critical hits.</p>",
-      "summary": "You may add your Dexterity bonus to all damage rolls made with ranged weapons for which you have the Weapon Focus…",
-      "instructions": ""
+      "summary": "You may add your Dexterity bonus to all damage rolls made with ranged weapons for which you have the Weapon Focus…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

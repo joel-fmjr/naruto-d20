@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/evil-eye-eerie-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092833,
+    "modifiedTime": 1797956092833,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a short-lived shadow image of yourself, distracting the opponent. You make a melee attack with a +4 attack bonus, which benefits from Kawarimi Defense 1. This technique does not provoke attack of opportunity. The target must both identify and make a successful save to negate the technique's effects, in which case you still make the attack, but do not gain any bonuses.</p>\n\n\n\n",
+      "value": "<p>You create a short-lived shadow image of yourself, distracting the opponent. You make a melee attack with a +4 attack bonus, which benefits from Kawarimi Defense 1. This technique does not provoke attack of opportunity. The target must both identify and make a successful save to negate the technique's effects, in which case you still make the attack, but do not gain any bonuses.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "eHTTY9NqIvkjbDBH": {
         "_id": "eHTTY9NqIvkjbDBH",
         "name": "Use",
         "actionType": "mwak",
@@ -76,10 +83,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -88,7 +96,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -101,7 +109,12 @@
       }
     ],
     "automation": {
-      "enabled": false
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
     },
     "weaponAttack": {
       "enabled": true,
@@ -115,8 +128,11 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
-    }
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "GCy4gYQIIguc6uIw",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092859,
+    "modifiedTime": 1797956092859,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must have a chidori or raikiri effect (or a derivative thereof) active. You channel Chakra into the effect and fire two needles of electricity, dealing 1d4+1 electric damage each. You can select a target within range for each needle, and can target the same creature multiple times. The needles automatically hit, ignoring cover and concealment (except total cover or concealment), and cannot be evaded with avoiding an attack actions.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to fire an additional needle, up to 1 per level or 10 total (whichever is lower).</p>\n<hr><p><b>Requires:</b> Chakra Control 15 ranks and Chidori (5)</p>\n",
+      "value": "<p>You must have a chidori or raikiri effect (or a derivative thereof) active. You channel Chakra into the effect and fire two needles of electricity, dealing 1d4+1 electric damage each. You can select a target within range for each needle, and can target the same creature multiple times. The needles automatically hit, ignoring cover and concealment (except total cover or concealment), and cannot be evaded with avoiding an attack actions.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to fire an additional needle, up to 1 per level or 10 total (whichever is lower).</p>\n<hr><p><b>Requires:</b> Chakra Control 15 ranks and Chidori (5)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1f539a188cacfc85": {
         "_id": "1f539a188cacfc85",
         "name": "Use",
         "actionType": "rwak",
@@ -83,10 +90,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -103,7 +111,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,8 +124,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4sSSMumaSWg4I2km",

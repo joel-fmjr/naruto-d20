@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/shadow_10.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092816,
+    "modifiedTime": 1797956092816,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The subject's mind is forced into a distinct thought pattern, allowing you to more easily anticipate its movements, granting you a +2 insight bonus to attack rolls, skill checks and Defense against the subject. This technique can only affect a single target at a time, and can be dispelled once it is detected (the subject may be able to realize it is subjected to a trick).</p>\n\n\n\n",
+      "value": "<p>The subject's mind is forced into a distinct thought pattern, allowing you to more easily anticipate its movements, granting you a +2 insight bonus to attack rolls, skill checks and Defense against the subject. This technique can only affect a single target at a time, and can be dispelled once it is detected (the subject may be able to realize it is subjected to a trick).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1N9sooCG2fRJHxmD": {
         "_id": "1N9sooCG2fRJHxmD",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "will",
           "description": "Will disbelieves"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "q6UasisqMsG6GiOS",

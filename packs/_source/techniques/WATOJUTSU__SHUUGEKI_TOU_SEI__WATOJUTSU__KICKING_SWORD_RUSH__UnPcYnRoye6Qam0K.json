@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/scorpion-style.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092845,
+    "modifiedTime": 1797956092845,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The most basic technique of Wato style, Shuugeki Tou Sei is a simple strike with blade kicked up to increase power. The user makes a single melee attack, that if hits deals an additional 1d4 damage per 2 levels of the user (maximum 5d4, not multiplied on critical hit).</p>\n\n<hr><p><b>Mastery:</b> With the third step of mastery in this technique the user can use it as a part of a charge, but doing so increases Perform DC by 5, and Chakra Cost by 1. If the technique is used this way, the user cannot convert the cost to hit points.<br><br>Material Focus -The user's watou, katana, double katana or hansori.</p>\n",
+      "value": "<p>The most basic technique of Wato style, Shuugeki Tou Sei is a simple strike with blade kicked up to increase power. The user makes a single melee attack, that if hits deals an additional 1d4 damage per 2 levels of the user (maximum 5d4, not multiplied on critical hit).</p>\n\n<hr><p><b>Mastery:</b> With the third step of mastery in this technique the user can use it as a part of a charge, but doing so increases Perform DC by 5, and Chakra Cost by 1. If the technique is used this way, the user cannot convert the cost to hit points.<br><br>Material Focus -The user's watou, katana, double katana or hansori.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "b04cd7318b5e9592": {
         "_id": "b04cd7318b5e9592",
         "name": "Use",
         "actionType": "mwak",
@@ -83,10 +90,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "iEw44g26KYEWeYcE",

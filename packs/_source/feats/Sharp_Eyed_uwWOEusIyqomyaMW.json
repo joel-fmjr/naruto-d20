@@ -4,52 +4,38 @@
   "type": "feat",
   "img": "icons/magic/perception/eye-ringed-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099901,
+    "modifiedTime": 1797956099901,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You get a +2 bonus on all Search checks and Sense Motive checks.</p>",
-      "summary": "You get a +2 bonus on all Search checks and Sense Motive checks.",
-      "instructions": ""
+      "summary": "You get a +2 bonus on all Search checks and Sense Motive checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "2qGEU0CCCcue0w8m",
+    "changes": {
+      "GhEgfxsFQ7Eq4RTh": {
+        "_id": "GhEgfxsFQ7Eq4RTh",
         "formula": "2",
-        "target": "skill.sen",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.senseMotive",
+        "type": "feat"
       },
-      {
-        "_id": "wMO2UM6CeaYyqCmc",
+      "xg8sOQbl4qCWwriP": {
+        "_id": "xg8sOQbl4qCWwriP",
         "formula": "2",
-        "target": "skill.per",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.perception",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

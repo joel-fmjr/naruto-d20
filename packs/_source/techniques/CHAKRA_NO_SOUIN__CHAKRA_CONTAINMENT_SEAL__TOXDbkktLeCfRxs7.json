@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-blue-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092844,
+    "modifiedTime": 1797956092844,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a crimson, archaic symbol that leeches Chakra from nearby creatures. It cannot be placed on a moving object, and cannot be moved once placed, though it can be placed on a creature. You must have at least 20 Chakra when creating the seal, and once it is finished you are reduced to 1 Chakra.<br><br>Creatures with 2 or more Chakra coming within the seal's area must nake a Fortitude save (DC 15) each round or have 2 Chakra absorbed by the seal. The seal will not drain from creatures with the user's Chakra Signature. The seal can hold up to 100 Chakra, and can be detected by Sense Chakra, though its location cannot be discerned that way. A creature with the Chakra Vampire bloodline can absorb Chakra from the seal.</p>\n\n\n\n",
+      "value": "<p>You create a crimson, archaic symbol that leeches Chakra from nearby creatures. It cannot be placed on a moving object, and cannot be moved once placed, though it can be placed on a creature. You must have at least 20 Chakra when creating the seal, and once it is finished you are reduced to 1 Chakra.<br><br>Creatures with 2 or more Chakra coming within the seal's area must nake a Fortitude save (DC 15) each round or have 2 Chakra absorbed by the seal. The seal will not drain from creatures with the user's Chakra Signature. The seal can hold up to 100 Chakra, and can be detected by Sense Chakra, though its location cannot be discerned that way. A creature with the Chakra Vampire bloodline can absorb Chakra from the seal.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "8d130bab6edf6510": {
         "_id": "8d130bab6edf6510",
         "name": "Use",
         "actionType": "other",
@@ -64,13 +71,14 @@
           "units": "seeText"
         },
         "area": "5 ft. Emanation",
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -79,7 +87,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -92,8 +100,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sU0AUUqy0G8KMqiW",

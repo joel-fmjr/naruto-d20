@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/perception/eye-slit-red-orange.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096608,
+    "modifiedTime": 1797956096608,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Heroic character level 6, Wis 13, Sense Chakra.</p>\n<p><b>Benefit:</b> Once per encounter, you can Sense Chakra as a swift action (unlimited out of combat). Your Sense Chakra now lasts as long as you concentrate plus 1d4+1 rounds, and you gain a +2 competence bonus to Wisdom and Spot checks made while using the ability.</p>",
-      "summary": "Once per encounter, you can Sense Chakra as a swift action (unlimited out of combat). Your Sense Chakra now lasts as…",
-      "instructions": ""
+      "summary": "Once per encounter, you can Sense Chakra as a swift action (unlimited out of combat). Your Sense Chakra now lasts as…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

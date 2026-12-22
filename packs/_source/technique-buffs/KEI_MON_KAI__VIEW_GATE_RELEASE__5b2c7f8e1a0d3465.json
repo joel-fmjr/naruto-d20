@@ -2,82 +2,35 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>You open the View Gate, gaining a +8 enhancement bonus to Strength and Dexterity and a 30 ft increase to land speed.</p><p>This buff does not automate temporary Chakra, damage taken each round, consequences when the Gate closes, later ability score penalties, or increased damage taken after closing. The Initiative and skill bonuses from To-Mon Kai do not apply.</p>",
-      "instructions": ""
+      "value": "<p>You open the View Gate, gaining a +8 enhancement bonus to Strength and Dexterity and a 30 ft increase to land speed.</p><p>This buff does not automate temporary Chakra, damage taken each round, consequences when the Gate closes, later ability score penalties, or increased damage taken after closing. The Initiative and skill bonuses from To-Mon Kai do not apply.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "bjjTWv5Okpn8gyz8": {
         "type": "enh",
-        "_id": "a0c4e6f8",
-        "operator": "add",
-        "priority": 0,
+        "_id": "bjjTWv5Okpn8gyz8",
         "formula": "8",
-        "target": "str",
-        "flavor": "KEI-MON KAI"
+        "target": "str"
       },
-      {
+      "04Mknl2K8OSeBhuV": {
         "type": "enh",
-        "_id": "b1d5f709",
-        "operator": "add",
-        "priority": 0,
+        "_id": "04Mknl2K8OSeBhuV",
         "formula": "8",
-        "target": "dex",
-        "flavor": "KEI-MON KAI"
+        "target": "dex"
       },
-      {
+      "apbVdtwksQd1c2wF": {
         "type": "untyped",
-        "_id": "c2e6081a",
-        "operator": "add",
-        "priority": 0,
+        "_id": "apbVdtwksQd1c2wF",
         "formula": "30",
-        "target": "landSpeed",
-        "flavor": "KEI-MON KAI"
+        "target": "landSpeed"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 12,
     "duration": {
       "value": "",
       "units": "round",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "KEI-MON KAI (VIEW GATE RELEASE)",
   "img": "systems/pf1/icons/spells/explosion-royal-1.jpg",
@@ -91,12 +44,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780351200000,
-    "modifiedTime": 1780351200000,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094614,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "5b2c7f8e1a0d3465",
   "sort": 0,

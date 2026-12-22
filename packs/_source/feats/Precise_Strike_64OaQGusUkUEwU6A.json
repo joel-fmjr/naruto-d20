@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095591,
+    "modifiedTime": 1797956095591,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Base attack bonus +5.</p>\n<p><b>Benefit:</b> Before making an attack on your turn, choose a single opponent and spend an action point. Until the beginning of your next turn, any attacks you make against that opponent use that opponent's touch Defense instead of the opponent's normal Defense.</p>",
-      "summary": "Before making an attack on your turn, choose a single opponent and spend an action point. Until the beginning of your…",
-      "instructions": ""
+      "summary": "Before making an attack on your turn, choose a single opponent and spend an action point. Until the beginning of your…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

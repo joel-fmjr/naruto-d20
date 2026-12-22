@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/lightning/bolt-forked-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098734,
+    "modifiedTime": 1797956100582,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +2 bonus on all Reflex saving throws.</p>",
-      "summary": "The character gets a +2 bonus on all Reflex saving throws.",
-      "instructions": ""
+      "summary": "The character gets a +2 bonus on all Reflex saving throws."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "Mk8AWSUuaYSWKqek",
+    "changes": {
+      "nRy5ZGMX0Ek5OdZJ": {
+        "_id": "nRy5ZGMX0Ek5OdZJ",
         "formula": "2",
-        "target": "sav.ref",
-        "type": "feat",
-        "operator": "add"
+        "target": "ref",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

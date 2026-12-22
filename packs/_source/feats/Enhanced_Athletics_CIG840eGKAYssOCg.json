@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/movement/feet-winged-sandals-tan.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096096,
+    "modifiedTime": 1797956096096,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Harmony.</p>\n<p><b>Benefit:</b> You may add a bonus equal to one half your level to all Balance, Climb, Jump, Swim, and Tumble checks by spending 2 chakra.</p>",
-      "summary": "You may add a bonus equal to one half your level to all Balance, Climb, Jump, Swim, and Tumble checks by spending 2…",
-      "instructions": ""
+      "summary": "You may add a bonus equal to one half your level to all Balance, Climb, Jump, Swim, and Tumble checks by spending 2…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

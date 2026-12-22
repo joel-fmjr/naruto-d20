@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_08.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092856,
+    "modifiedTime": 1797956092856,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Following normal Champuru style, the user takes from all schools of martial arts and fills in the rest as he fights his opponents, showing opponents movements that contradict their expectations while moving about erratically.<br><br>The user may choose at the beginning of his turn to modify his attacks by dexterity or strength. If he chooses to dexterity, he gains a +2 to attack and tumble checks that round and all attacks are modified as chosen. If strength is chosen, then the user gains a +2 to damage and trip checks made on that round.<br><br>No matter what choice is made, the user gains a +2 dodge bonus to defense against attacks of opportunity and must move at least 10 feet every round, if movement is halted then the stance is broken. All above modifications only apply to a user wielding a sword.</p>\n\n<hr><p><b>Requires:</b> Champuru (f), Taijutsu 5 ranks</p>\n",
+      "value": "<p>Following normal Champuru style, the user takes from all schools of martial arts and fills in the rest as he fights his opponents, showing opponents movements that contradict their expectations while moving about erratically.<br><br>The user may choose at the beginning of his turn to modify his attacks by dexterity or strength. If he chooses to dexterity, he gains a +2 to attack and tumble checks that round and all attacks are modified as chosen. If strength is chosen, then the user gains a +2 to damage and trip checks made on that round.<br><br>No matter what choice is made, the user gains a +2 dodge bonus to defense against attacks of opportunity and must move at least 10 feet every round, if movement is halted then the stance is broken. All above modifications only apply to a user wielding a sword.</p>\n\n<hr><p><b>Requires:</b> Champuru (f), Taijutsu 5 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -59,12 +66,19 @@
         "freeRounds": 5,
         "choice": "mode",
         "element": false,
-        "elementDoubleStep": 5
-      }
+        "elementDoubleStep": 5,
+        "allowStanceStacking": false,
+        "heal": "",
+        "clearConditions": ""
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "7e30d68e96d7f0cd": {
         "_id": "7e30d68e96d7f0cd",
         "name": "Use",
         "actionType": "other",
@@ -77,10 +91,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -97,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,7 +122,8 @@
         "title": "Community Compendium",
         "pages": "193"
       }
-    ]
+    ],
+    "mastery": 0
   },
   "effects": [],
   "folder": "0QyAGW0EEwSoUUa0",

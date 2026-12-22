@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/violet_07.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092834,
+    "modifiedTime": 1797956092834,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique allows you to erase your presence from the target's senses and create eight illusory replicas that attack the target from all sides. Make a melee attack against the target. If the subject failed its save, the attack gains a +10 bonus to the attack roll, Kawarimi Defense 3, and the subject loses its Dexterity bonus to Defense against the attack.<br><br>If you can use the Shiden technique (p226), you may increase the Chakra Cost by 6 and increase the Perform Requirements by 4 to allow this technique to be used from 30 ft. away, adding the same conditions and effects of Shiden to the attack.<br><br>This technique counts as a Rank 12 genjutsu technique for the purpose of identifying it.</p>\n<hr><p><b>Requires:</b> Genjutsu 15 ranks and Hasamiuchi (t)</p>\n",
+      "value": "<p>This technique allows you to erase your presence from the target's senses and create eight illusory replicas that attack the target from all sides. Make a melee attack against the target. If the subject failed its save, the attack gains a +10 bonus to the attack roll, Kawarimi Defense 3, and the subject loses its Dexterity bonus to Defense against the attack.<br><br>If you can use the Shiden technique (p226), you may increase the Chakra Cost by 6 and increase the Perform Requirements by 4 to allow this technique to be used from 30 ft. away, adding the same conditions and effects of Shiden to the attack.<br><br>This technique counts as a Rank 12 genjutsu technique for the purpose of identifying it.</p>\n<hr><p><b>Requires:</b> Genjutsu 15 ranks and Hasamiuchi (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "FPv6hkaty2FhMzHm": {
         "_id": "FPv6hkaty2FhMzHm",
         "name": "Use",
         "actionType": "save",
@@ -70,10 +77,11 @@
         "save": {
           "type": "will",
           "description": "Will disbelieves"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -103,8 +111,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "CMIuQWwkWKYiScwa",

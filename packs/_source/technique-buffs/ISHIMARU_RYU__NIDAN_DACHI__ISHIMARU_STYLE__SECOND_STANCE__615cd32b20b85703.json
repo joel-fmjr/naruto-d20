@@ -1,74 +1,28 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "0a4ztq00jMEr0H6v": {
         "type": "competence",
-        "_id": "34ec7f4e",
-        "operator": "add",
-        "priority": 0,
+        "_id": "0a4ztq00jMEr0H6v",
         "formula": "2",
-        "target": "mwdamage",
-        "flavor": "ISHIMARU RYU: NIDAN DACHI"
+        "target": "mwdamage"
       },
-      {
+      "VrzoSwkb4Gjei746": {
         "type": "competence",
-        "_id": "28133900",
-        "operator": "add",
-        "priority": 0,
+        "_id": "VrzoSwkb4Gjei746",
         "formula": "2",
-        "target": "mattack",
-        "flavor": "ISHIMARU RYU: NIDAN DACHI"
+        "target": "mattack"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 3,
     "duration": {
       "value": "",
       "units": "perm",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "ISHIMARU RYU: NIDAN DACHI (ISHIMARU STYLE: SECOND STANCE)",
   "img": "systems/pf1/icons/skills/yellow_18.jpg",
@@ -82,12 +36,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780348642934,
-    "modifiedTime": 1780348642934,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094614,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "615cd32b20b85703",
   "sort": 0,

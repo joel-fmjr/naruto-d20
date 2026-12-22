@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/sundries/books/book-embossed-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097709,
+    "modifiedTime": 1797956097709,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Int 15.</p>\n<p><b>Benefit:</b> The character gets an extra skill point per HD. If he gains another HD, he gains another skill point for each time he possesses this feat.</p>\n<p><b>Special:</b> If taken at level 1, this extra skill point is multiplied by 4 as usual. You can take this feat multiple times.</p>",
-      "summary": "The character gets an extra skill point per HD. If he gains another HD, he gains another skill point for each time he…",
-      "instructions": ""
+      "summary": "The character gets an extra skill point per HD. If he gains another HD, he gains another skill point for each time he…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

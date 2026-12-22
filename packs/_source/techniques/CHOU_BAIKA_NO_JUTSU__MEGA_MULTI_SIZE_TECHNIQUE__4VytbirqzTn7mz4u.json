@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/needles-fire-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092820,
+    "modifiedTime": 1797956092820,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is simply a more extreme version of Baika no Jutsu and functions identically to it, with the following exceptions:<br><br>You grow two sizes, and the bonuses and penalties increase to +8 Strength, -4 Dexterity, +4 Constitution, +3 natural armor bonus to Defense, -2 size penalty to Defense and attack rolls, +8 to Grapple checks and -8 to Hide checks. You occupy a 15 ft square, and the Fortitude save DC to maintain the transformation becomes 18. Size increases from techniques do not stack.<br><br>When used, you must eat three times as much food the following day or become @Condition[fatigued]{fatigued}. If used without having the Akimichi Toughness feat, you become @Condition[exhausted]{exhausted} instead.</p>\n<hr><p><b>Requires:</b> Baika no Jutsu (t)</p>\n",
+      "value": "<p>This technique is simply a more extreme version of Baika no Jutsu and functions identically to it, with the following exceptions:<br><br>You grow two sizes, and the bonuses and penalties increase to +8 Strength, -4 Dexterity, +4 Constitution, +3 natural armor bonus to Defense, -2 size penalty to Defense and attack rolls, +8 to Grapple checks and -8 to Hide checks. You occupy a 15 ft square, and the Fortitude save DC to maintain the transformation becomes 18. Size increases from techniques do not stack.<br><br>When used, you must eat three times as much food the following day or become @Condition[fatigued]{fatigued}. If used without having the Akimichi Toughness feat, you become @Condition[exhausted]{exhausted} instead.</p>\n<hr><p><b>Requires:</b> Baika no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "979ec8cd64952668": {
         "_id": "979ec8cd64952668",
         "name": "Use",
         "actionType": "other",
@@ -65,10 +72,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sMOkGcYscAAYkYyK",

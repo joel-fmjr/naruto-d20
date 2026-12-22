@@ -1,13 +1,15 @@
 {
   "_id": "ArcWpnWarFn00020",
-  "_key": "!items!ArcWpnWarFn00020",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102510,
+    "modifiedTime": 1797956102510,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "War Fan",
@@ -15,12 +17,11 @@
   "folder": "ArcWpnFolderD004",
   "system": {
     "description": {
-      "value": "<p>This weapon functions like the Tessen, but was made specifically for combat.</p>",
-      "unidentified": ""
+      "value": "<p>This weapon functions like the Tessen, but was made specifically for combat.</p>"
     },
-    "actions": [
-      {
-        "_id": "WarFnActTwak0001",
+    "actions": {
+      "oZSCibAlkt0dfCSM": {
+        "_id": "oZSCibAlkt0dfCSM",
         "name": "Throw",
         "actionType": "twak",
         "activation": {
@@ -55,11 +56,12 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       },
-      {
-        "_id": "WarFnActMwak0002",
+      "IYJDynpt4PsUpAJ3": {
+        "_id": "IYJDynpt4PsUpAJ3",
         "name": "Melee",
         "actionType": "mwak",
         "activation": {
@@ -93,10 +95,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 100000
       }
-    ],
+    },
     "subType": "exoticWeapons",
     "weaponSubtype": "1h",
     "weaponGroups": [
@@ -106,20 +109,24 @@
     "weight": {
       "value": 6
     },
-    "price": 7,
+    "price": {
+      "base": 7,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 5
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnWarFn00020"
 }

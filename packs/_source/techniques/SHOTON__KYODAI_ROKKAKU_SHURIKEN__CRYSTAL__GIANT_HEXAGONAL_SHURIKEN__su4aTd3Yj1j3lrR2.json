@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092866,
+    "modifiedTime": 1797956092866,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>A more advanced version of Shoton: Rokkaku Shuriken, this technique creates a large shuriken, which is hurled at his opponent. The user makes a ranged attack roll with the thrown weapon at his highest attack bonus for each shuriken, dealing 2d8 points of slashing damage plus the user's strength modifier on a successful hit. The shuriken created by this technique dissolve into shimmering, fragments of crystal at the end of the round.</p>\n\n<hr><p><b>Requires:</b> Shoton: Rokkaku Shuriken (3)</p>\n<p><b>Effect:</b> Creates a large-sized shuriken</p>\n",
+      "value": "<p>A more advanced version of Shoton: Rokkaku Shuriken, this technique creates a large shuriken, which is hurled at his opponent. The user makes a ranged attack roll with the thrown weapon at his highest attack bonus for each shuriken, dealing 2d8 points of slashing damage plus the user's strength modifier on a successful hit. The shuriken created by this technique dissolve into shimmering, fragments of crystal at the end of the round.</p>\n\n<hr><p><b>Requires:</b> Shoton: Rokkaku Shuriken (3)</p>\n<p><b>Effect:</b> Creates a large-sized shuriken</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6b5bbe9d92f0fcb3": {
         "_id": "6b5bbe9d92f0fcb3",
         "name": "Use",
         "actionType": "other",
@@ -70,10 +77,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "gHDRPR6OpvaUkgvD",

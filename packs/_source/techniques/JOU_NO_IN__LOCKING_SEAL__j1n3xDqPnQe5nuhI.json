@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/shielding-acid-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092857,
+    "modifiedTime": 1797956092857,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>A seal holds the closeable object shut (such as a book, a pouch, a door, etc.), preventing it from being opened by anyone.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to add a password or code to the seal. If the seal is broken without applying the code or password, the sealed object is destroyed.</p>\n\n",
+      "value": "<p>A seal holds the closeable object shut (such as a book, a pouch, a door, etc.), preventing it from being opened by anyone.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to add a password or code to the seal. If the seal is broken without applying the code or password, the sealed object is destroyed.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "U7rAfdWSCF8vY7X7": {
         "_id": "U7rAfdWSCF8vY7X7",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "AokqYc0oIi8WOuUq",

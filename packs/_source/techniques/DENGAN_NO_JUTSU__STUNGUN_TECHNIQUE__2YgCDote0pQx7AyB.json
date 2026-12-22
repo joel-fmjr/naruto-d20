@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092818,
+    "modifiedTime": 1797956092818,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You release a ray of shocking currents. If it hits, the ray deals 1d2 electric damage and forces the target to make a save against suffering 2d4 nonlethal damage. This counts as a stun effect.</p>\n<hr><p><b>Requires:</b> primary affinity (Lightning) and Raishuriken no Jutsu (2)</p>\n",
+      "value": "<p>You release a ray of shocking currents. If it hits, the ray deals 1d2 electric damage and forces the target to make a save against suffering 2d4 nonlethal damage. This counts as a stun effect.</p>\n<hr><p><b>Requires:</b> primary affinity (Lightning) and Raishuriken no Jutsu (2)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "87620d91c3f4afb9": {
         "_id": "87620d91c3f4afb9",
         "name": "Use",
         "actionType": "spellsave",
@@ -82,10 +89,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -102,7 +110,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -115,8 +123,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "E08U6c8maO8i0ec4",

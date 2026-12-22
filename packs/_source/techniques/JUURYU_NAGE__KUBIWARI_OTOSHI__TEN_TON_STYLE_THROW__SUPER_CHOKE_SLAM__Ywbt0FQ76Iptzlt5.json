@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/deflect-arrows.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092848,
+    "modifiedTime": 1797956092848,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique can only be performed if the target is your size category or smaller. You must initiate a grapple attempt as normal against the target that, if successful, deals your unarmed attack damage, as though you were one size category larger, and deals 6d6 bonus damage. You do not provoke an attack of opportunity for trying to start a grapple this way. If hit, the target is knocked @Condition[unconscious;duration=2]{unconscious} for 2 rounds, though a successful Fortitude save reduces this to being staggered and losing their Dexterity bonus to Defense for 1 round instead.<br><br>If you were already grappling the target, you only need to make a successful grapple check to perform the technique successfully.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the bonus damage by 1d6, up to 10d6 total bonus damage.</p>\n<hr><p><b>Requires:</b> Combat Throw (f) and Juuryu Nage: Nodowa Otoshi (2)</p>\n",
+      "value": "<p>This technique can only be performed if the target is your size category or smaller. You must initiate a grapple attempt as normal against the target that, if successful, deals your unarmed attack damage, as though you were one size category larger, and deals 6d6 bonus damage. You do not provoke an attack of opportunity for trying to start a grapple this way. If hit, the target is knocked @Condition[unconscious;duration=2]{unconscious} for 2 rounds, though a successful Fortitude save reduces this to being staggered and losing their Dexterity bonus to Defense for 1 round instead.<br><br>If you were already grappling the target, you only need to make a successful grapple check to perform the technique successfully.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the bonus damage by 1d6, up to 10d6 total bonus damage.</p>\n<hr><p><b>Requires:</b> Combat Throw (f) and Juuryu Nage: Nodowa Otoshi (2)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "rPGgW2cL0pieMwHh": {
         "_id": "rPGgW2cL0pieMwHh",
         "name": "Use",
         "actionType": "mwak",
@@ -76,10 +83,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -103,7 +111,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -131,11 +139,20 @@
           "types": []
         }
       ],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "kAYWU2aeEuCgyieY",

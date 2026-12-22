@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092860,
+    "modifiedTime": 1797956092860,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique uses paper as a deadly weapon, trapping a creature (or one of its limb) in a paper cocoon in order to hinder or asphyxiate it. If the target fails its saving throw, two things may happen: either the user targeted one of its limbs with the paper and the target will be Entangled as per condition of the same name, or the victim is completely covered with paper and held completely immobile and helpless as well as suffocating.<br><br>An immobilized creature cannot perform techniques requiring Mobility, Half Seals or Hand Seals, cannot move or perform any actions requiring freedom of movement. The creature can attempt to break through the hold each round by spending a full-round action making a Break check (DC 25).<br><br>A creature who is covered with paper may hold its breath for a number of rounds equal to its Constitution Score minus 1 for every break attempt or every round is does not take only move or free actions. After this period of time, it must make a Constitution check (DC 10) each round to hold its breath or begin suffocating. Each round the DC increases by 1. When a creature fails one of these checks, it begins to suffocate, falling unconscious with 0 Hit Points. In the following round it drops to -1 Hit Points and is dying. The third round after failing the check, the creatures dies of asphyxiation.<br><br>This technique cannot solidify more than one Chakrabearing object (like an exploding tag or advanced seal) among the objects it affects. If such an object hits a creature, they have a -4 Reflex save against the object, unless it is removed before it activates.</p>\n\n<hr><p><b>Requires:</b> Kami no Arashi (3), 7 ranks Craft (Visual Arts)</p>\n<p><b>Material Focus:</b> A mass of paper equal to the creature to entangle, or two size category smaller than the creature for one of its limb.</p>\n",
+      "value": "<p>This technique uses paper as a deadly weapon, trapping a creature (or one of its limb) in a paper cocoon in order to hinder or asphyxiate it. If the target fails its saving throw, two things may happen: either the user targeted one of its limbs with the paper and the target will be Entangled as per condition of the same name, or the victim is completely covered with paper and held completely immobile and helpless as well as suffocating.<br><br>An immobilized creature cannot perform techniques requiring Mobility, Half Seals or Hand Seals, cannot move or perform any actions requiring freedom of movement. The creature can attempt to break through the hold each round by spending a full-round action making a Break check (DC 25).<br><br>A creature who is covered with paper may hold its breath for a number of rounds equal to its Constitution Score minus 1 for every break attempt or every round is does not take only move or free actions. After this period of time, it must make a Constitution check (DC 10) each round to hold its breath or begin suffocating. Each round the DC increases by 1. When a creature fails one of these checks, it begins to suffocate, falling unconscious with 0 Hit Points. In the following round it drops to -1 Hit Points and is dying. The third round after failing the check, the creatures dies of asphyxiation.<br><br>This technique cannot solidify more than one Chakrabearing object (like an exploding tag or advanced seal) among the objects it affects. If such an object hits a creature, they have a -4 Reflex save against the object, unless it is removed before it activates.</p>\n\n<hr><p><b>Requires:</b> Kami no Arashi (3), 7 ranks Craft (Visual Arts)</p>\n<p><b>Material Focus:</b> A mass of paper equal to the creature to entangle, or two size category smaller than the creature for one of its limb.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1f30a0e0426fa466": {
         "_id": "1f30a0e0426fa466",
         "name": "Use",
         "actionType": "save",
@@ -72,10 +79,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "i0rnLBkIQmXIMCMu",

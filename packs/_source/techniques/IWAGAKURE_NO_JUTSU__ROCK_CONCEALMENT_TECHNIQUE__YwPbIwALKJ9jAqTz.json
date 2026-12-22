@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092848,
+    "modifiedTime": 1797956092848,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You camouflage yourself near an amount of dirt, rock or stone that can cover your size, gaining a +10 bonus to Hide checks and becoming able to Hide while being observed for as long as you remain immobile. Creatures who can See (Through) Chakra gain a +5 bonus to Spot checks against you while you hide like this.<br><br>You can partially merge with any rock or stone formation that can physically contain your body to gain DR 5/-. You must maintain direct contact to the surface you use to hide in and/or merge with. If you lose direct contact, the technique ends.</p>\n<hr><p><b>Requires:</b> Kakureimino no Jutsu (t)</p>\n",
+      "value": "<p>You camouflage yourself near an amount of dirt, rock or stone that can cover your size, gaining a +10 bonus to Hide checks and becoming able to Hide while being observed for as long as you remain immobile. Creatures who can See (Through) Chakra gain a +5 bonus to Spot checks against you while you hide like this.<br><br>You can partially merge with any rock or stone formation that can physically contain your body to gain DR 5/-. You must maintain direct contact to the surface you use to hide in and/or merge with. If you lose direct contact, the technique ends.</p>\n<hr><p><b>Requires:</b> Kakureimino no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "wAEyxcYAIDvDtJUa": {
         "_id": "wAEyxcYAIDvDtJUa",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "gyoESygouuMEMioc",

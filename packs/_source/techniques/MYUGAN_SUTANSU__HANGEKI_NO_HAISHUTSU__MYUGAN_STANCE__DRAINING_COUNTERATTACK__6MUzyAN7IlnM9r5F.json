@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-acid-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092821,
+    "modifiedTime": 1797956092821,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user must have the Shitatchi bloodline ability activated in order to perform this technique.<br><br>In this special stance, the user is only able to make a single attack action each turn. The user cannot move other than to face a different direction, take attacks of opportunity or use any abilities that would enable him to make additional attacks. In addition, he may not perform any other techniques until this stance is broken or replaced by a different stance.<br><br>The user is granted a +2 insight bonus to his defense and cannot be caught flat-footed or be flanked. Once per round, the user may drain the chakra out of any Ninjutsu or Chakra Control technique that specifically targets him and that is of equal or lower rank to his character level. In order to drain the chakra, the user must make a chakra control check (DC 10 + chakra cost of the technique). If the user succeeds the check, then he instantly drains all of the chakra out of the technique and into his body. The technique will then cease and any element within the technique will dissipate.<br><br>Next, the user must make an additional chakra control check (DC 15) to force the excess chakra out of his body or else suffer 2d4 (+1 per chakra spent on the drained technique) points of damage.</p>\n\n<hr><p><b>Requires:</b> Shitatchi (a)</p>\n",
+      "value": "<p>The user must have the Shitatchi bloodline ability activated in order to perform this technique.<br><br>In this special stance, the user is only able to make a single attack action each turn. The user cannot move other than to face a different direction, take attacks of opportunity or use any abilities that would enable him to make additional attacks. In addition, he may not perform any other techniques until this stance is broken or replaced by a different stance.<br><br>The user is granted a +2 insight bonus to his defense and cannot be caught flat-footed or be flanked. Once per round, the user may drain the chakra out of any Ninjutsu or Chakra Control technique that specifically targets him and that is of equal or lower rank to his character level. In order to drain the chakra, the user must make a chakra control check (DC 10 + chakra cost of the technique). If the user succeeds the check, then he instantly drains all of the chakra out of the technique and into his body. The technique will then cease and any element within the technique will dissipate.<br><br>Next, the user must make an additional chakra control check (DC 15) to force the excess chakra out of his body or else suffer 2d4 (+1 per chakra spent on the drained technique) points of damage.</p>\n\n<hr><p><b>Requires:</b> Shitatchi (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "5b1f0634869f3f2f": {
         "_id": "5b1f0634869f3f2f",
         "name": "Use",
         "actionType": "mwak",
@@ -69,10 +76,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -93,8 +101,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "qII8Woe2A4w6qsie",

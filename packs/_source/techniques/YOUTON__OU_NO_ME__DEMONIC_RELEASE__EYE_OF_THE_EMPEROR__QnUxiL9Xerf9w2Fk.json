@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092842,
+    "modifiedTime": 1797956092842,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique was founded on using the pain of a serious injury (the loss of an eye, or something roughly comparable) to call forth inner demonic essence. If you have never suffered similar pain or injury, you cannot use this technique (GM's discretion). You use your Chakra to amplify the power of the demonic essence exponentially, causing severe, nerve wracking pain. The target takes 4d8 negative energy damage and must make a save to avoid becoming @Condition[stunned]{stunned} for 1d4 rounds. If the damage kills a creature, their body will wither (as though mummified).</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d8, up to 1d8 per level or 12d8, whichever is lower. Each additional damage die will cause you to take 1d4 damage, and you must make a Fortitude save (DC 18) to avoid becoming @Condition[fatigued]{fatigued}. This DC increases by 2 each time you empower this technique, until you get an evening of rest (at least 8 hours).</p>\n\n",
+      "value": "<p>This technique was founded on using the pain of a serious injury (the loss of an eye, or something roughly comparable) to call forth inner demonic essence. If you have never suffered similar pain or injury, you cannot use this technique (GM's discretion). You use your Chakra to amplify the power of the demonic essence exponentially, causing severe, nerve wracking pain. The target takes 4d8 negative energy damage and must make a save to avoid becoming @Condition[stunned]{stunned} for 1d4 rounds. If the damage kills a creature, their body will wither (as though mummified).</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d8, up to 1d8 per level or 12d8, whichever is lower. Each additional damage die will cause you to take 1d4 damage, and you must make a Fortitude save (DC 18) to avoid becoming @Condition[fatigued]{fatigued}. This DC increases by 2 each time you empower this technique, until you get an evening of rest (at least 8 hours).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "16ceece56665276b": {
         "_id": "16ceece56665276b",
         "name": "Use",
         "actionType": "spellsave",
@@ -80,10 +87,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

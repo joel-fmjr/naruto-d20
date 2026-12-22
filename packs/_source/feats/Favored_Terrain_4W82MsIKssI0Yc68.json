@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/environment/wilderness/altar-hidden.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095112,
+    "modifiedTime": 1797956095112,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Survival 4 ranks.</p>\n<p><b>Benefit:</b> Choose one type of terrain (arctic, desert, forest, jungle, mountain, or swamp). When in this terrain, you gain a +3 competence bonus on Hide, Move Silently, and Survival checks, and any cover bonuses to Defense you gain are increased by +1.</p>\n<p><b>Special:</b> You may take this feat multiple times. Each time you take this feat, it applies to a different terrain.</p>",
-      "summary": "Choose one type of terrain (arctic, desert, forest, jungle, mountain, or swamp). When in this terrain, you gain a +3…",
-      "instructions": ""
+      "summary": "Choose one type of terrain (arctic, desert, forest, jungle, mountain, or swamp). When in this terrain, you gain a +3…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

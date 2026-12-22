@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/lunge.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092857,
+    "modifiedTime": 1797956092857,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Make an attack against the target, dealing 4d6 additional damage if it hits (not multiplied on critical hits). If the attack hits, you can make a single attack at each other creature adjacent to you, at a -5 penalty, which deals half as much damage as the first attack.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the additional damage by 1d6, up to 1d6 per level or 16d6 total (whichever is lower).</p>\n<hr><p><b>Requires:</b> BaB +10</p>\n",
+      "value": "<p>Make an attack against the target, dealing 4d6 additional damage if it hits (not multiplied on critical hits). If the attack hits, you can make a single attack at each other creature adjacent to you, at a -5 penalty, which deals half as much damage as the first attack.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the additional damage by 1d6, up to 1d6 per level or 16d6 total (whichever is lower).</p>\n<hr><p><b>Requires:</b> BaB +10</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "2MsJNqclU6zqUTNu": {
         "_id": "2MsJNqclU6zqUTNu",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,11 +120,20 @@
           "types": []
         }
       ],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "uIEYEkwqMmeOcKau",

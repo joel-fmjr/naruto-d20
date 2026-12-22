@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092852,
+    "modifiedTime": 1797956092852,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The curse of the snake god flows through the user's eyes and into the target. The target's blood thickens, senses dull and nerves deaden as they're afflicted with the user's poisonous chakra. The poisonous chakra deals 3d6 Doton damage to the target. If a target takes damage from this ability, then they must make a Fortitude saving throw. On a failure, the target is stunned for 1 round per 4 levels of the user.</p>\n\n<hr><p><b>Requires:</b> Petrifying Glare (a)</p>\n",
+      "value": "<p>The curse of the snake god flows through the user's eyes and into the target. The target's blood thickens, senses dull and nerves deaden as they're afflicted with the user's poisonous chakra. The poisonous chakra deals 3d6 Doton damage to the target. If a target takes damage from this ability, then they must make a Fortitude saving throw. On a failure, the target is stunned for 1 round per 4 levels of the user.</p>\n\n<hr><p><b>Requires:</b> Petrifying Glare (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -49,9 +56,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "ea178c2d5110437f": {
         "_id": "ea178c2d5110437f",
         "name": "Use",
         "actionType": "spellsave",
@@ -82,10 +89,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude Partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -106,8 +114,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "8iyB1uiBXSmWZC18",

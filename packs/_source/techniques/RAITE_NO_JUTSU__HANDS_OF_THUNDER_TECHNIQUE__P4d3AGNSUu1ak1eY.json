@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092837,
+    "modifiedTime": 1797956092837,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You charge your hands with crackling electricity, dealing 2d6 electric damage, +1 per level (up to 2d6+5 total) against the target on hit. If the target wears a lot of metal (such as metal armor), you gain a +2 bonus to the attack roll (GM's discretion).</p>\n\n\n\n",
+      "value": "<p>You charge your hands with crackling electricity, dealing 2d6 electric damage, +1 per level (up to 2d6+5 total) against the target on hit. If the target wears a lot of metal (such as metal armor), you gain a +2 bonus to the attack roll (GM's discretion).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "5587de5a33e1f5b3": {
         "_id": "5587de5a33e1f5b3",
         "name": "Use",
         "actionType": "mwak",
@@ -83,10 +90,11 @@
           "damage": "",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -123,8 +131,15 @@
       "nonCritDamageParts": []
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "E08U6c8maO8i0ec4",

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/sundries/books/book-embossed-gold-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956100297,
+    "modifiedTime": 1797956100297,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Knowledge (earth and life sciences) 6 ranks, Treat Injury 6 ranks.</p>\n<p><b>Benefit:</b> You can perform autopsies by using the Knowledge (earth and life sciences) skill (See p39). You can only perform an autopsy on subjects of the same creature type as you. For every 3 ranks in the Knowledge (earth and life sciences) skill you have beyond 6, you learn to autopsy an additional creature type. (Skill ranks gained after this feat was acquired can still add additional creature types)</p>",
-      "summary": "You can perform autopsies by using the Knowledge (earth and life sciences) skill (See p39). You can only perform an…",
-      "instructions": ""
+      "summary": "You can perform autopsies by using the Knowledge (earth and life sciences) skill (See p39). You can only perform an…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092867,
+    "modifiedTime": 1797956092867,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You imbue a shuriken with entropic, elemental energies, having it deal 1d4 additional energy damage, which is not multiplied on critical hits. Roll a 1d6 to determine the type of energy damage dealt: 1 (Cold), 2 (Earth), 3 (Electric), 4 (Fire), 5 (Water) or 6 (Wind).<br><br>This technique gains a descriptor based on the damage type gained.</p>\n\n\n\n",
+      "value": "<p>You imbue a shuriken with entropic, elemental energies, having it deal 1d4 additional energy damage, which is not multiplied on critical hits. Roll a 1d6 to determine the type of energy damage dealt: 1 (Cold), 2 (Earth), 3 (Electric), 4 (Fire), 5 (Water) or 6 (Wind).<br><br>This technique gains a descriptor based on the damage type gained.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "03e62f4956475ba0": {
         "_id": "03e62f4956475ba0",
         "name": "Use",
         "actionType": "mwak",
@@ -74,10 +81,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "CSU208goeGQok08K",

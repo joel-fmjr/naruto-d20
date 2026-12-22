@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/lunge.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092858,
+    "modifiedTime": 1797956092858,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique allows the user to make a trip attack as a ranged touch attack using the battle wire at +2 to the attack roll, the user may not be tripped if the attack fails this attack. The technique provokes an attack of opportunity, even if you are not within the opponent's range, this attack is provoked even if one is using the 3rd level of mastery for Kousen Ryu and is used as if the enemy was attacking with the battle wire and may use his Strength modifier to deal the damage.</p>\n\n<hr><p><b>Requires:</b> Kousen Ryu</p>\n<p><b>Mastery:</b> At Mastery level 1, The user may use his Dexterity instead of his Strength modifier for the Trip attack.<br><br>At Mastery level 3, The user no longer provokes an attack of opportunity when making the ranged trip attack.<br><br>At Mastery Level 5, the technique only requires a move-equivalent action.</p>\n",
+      "value": "<p>This technique allows the user to make a trip attack as a ranged touch attack using the battle wire at +2 to the attack roll, the user may not be tripped if the attack fails this attack. The technique provokes an attack of opportunity, even if you are not within the opponent's range, this attack is provoked even if one is using the 3rd level of mastery for Kousen Ryu and is used as if the enemy was attacking with the battle wire and may use his Strength modifier to deal the damage.</p>\n\n<hr><p><b>Requires:</b> Kousen Ryu</p>\n<p><b>Mastery:</b> At Mastery level 1, The user may use his Dexterity instead of his Strength modifier for the Trip attack.<br><br>At Mastery level 3, The user no longer provokes an attack of opportunity when making the ranged trip attack.<br><br>At Mastery Level 5, the technique only requires a move-equivalent action.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6c3f669eec7ab3c0": {
         "_id": "6c3f669eec7ab3c0",
         "name": "Use",
         "actionType": "mwak",
@@ -70,10 +77,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "AWgE88aYiEo2a2MY",

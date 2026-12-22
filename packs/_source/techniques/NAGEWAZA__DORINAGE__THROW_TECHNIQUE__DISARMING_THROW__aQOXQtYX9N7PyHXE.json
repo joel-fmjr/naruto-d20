@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/acrobatic.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092849,
+    "modifiedTime": 1797956092849,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>To use this technique, the target must be of a size category no larger than you, and must have made an armed melee attack against you since your last turn. You must also have both hands free. Initiate a grapple attempt against the target, which does not provoke an attack of opportunity. If successful, you throw the target into an adjacent square and knock it prone, and can make a free disarm check against the target with a +4 bonus. This check does not provoke an attack of opportunity.</p>\n\n\n<p><b>Mastery:</b> The first step allows you to use this technique even if the target has not recently attacked you.<br><br>The second step allows you to increase the perform time to a full-round action, allowing you to deal your normal unarmed attack damage on a successful grapple attempt.<br><br>The fifth step allows you to use the technique with only a single hand free, and you can throw the target up to 10 feet away (it is still left @Condition[prone]{prone}). If it collides with a solid object, it takes 1d6 fall damage, as though they had fallen 10 feet.</p>\n<hr><p><b>Requires:</b> Combat Throw (f)</p>\n",
+      "value": "<p>To use this technique, the target must be of a size category no larger than you, and must have made an armed melee attack against you since your last turn. You must also have both hands free. Initiate a grapple attempt against the target, which does not provoke an attack of opportunity. If successful, you throw the target into an adjacent square and knock it prone, and can make a free disarm check against the target with a +4 bonus. This check does not provoke an attack of opportunity.</p>\n\n\n<p><b>Mastery:</b> The first step allows you to use this technique even if the target has not recently attacked you.<br><br>The second step allows you to increase the perform time to a full-round action, allowing you to deal your normal unarmed attack damage on a successful grapple attempt.<br><br>The fifth step allows you to use the technique with only a single hand free, and you can throw the target up to 10 feet away (it is still left @Condition[prone]{prone}). If it collides with a solid object, it takes 1d6 fall damage, as though they had fallen 10 feet.</p>\n<hr><p><b>Requires:</b> Combat Throw (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "abb380c659fd0813": {
         "_id": "abb380c659fd0813",
         "name": "Use",
         "actionType": "mwak",
@@ -80,10 +87,11 @@
           "damage": "",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -100,7 +108,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oMc6oOOISUkEMAUa",

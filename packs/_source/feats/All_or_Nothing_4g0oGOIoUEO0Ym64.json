@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/melee/blade-tip-chipped-blood-red.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095113,
+    "modifiedTime": 1797956095113,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Base attack bonus +4.</p>\n<p><b>Benefit:</b> Whenever you make a full attack, you can make it an all or nothing attack. You receive an additional melee strike at your highest base attack bonus. However, you lose one full action on your next initiative turn, and suffer a -4 circumstance penalty to Defense until you are able to perform another action.</p>",
-      "summary": "Whenever you make a full attack, you can make it an all or nothing attack. You receive an additional melee strike at…",
-      "instructions": ""
+      "summary": "Whenever you make a full attack, you can make it an all or nothing attack. You receive an additional melee strike at…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

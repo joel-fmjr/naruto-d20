@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnBlwgn00003",
-  "_key": "!items!NnjWpnBlwgn00003",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102515,
+    "modifiedTime": 1797956102515,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Blowgun",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>This weapon cannot be used when you can't use your mouth, and is used to deliver certain poisons.</p>",
-      "unidentified": ""
+      "value": "<p>This weapon cannot be used when you can't use your mouth, and is used to deliver certain poisons.</p>"
     },
-    "actions": [
-      {
-        "_id": "BlwgnActRwak0001",
+    "actions": {
+      "pksKyk8noH1I0bFo": {
+        "_id": "pksKyk8noH1I0bFo",
         "name": "Attack",
         "actionType": "rwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default"
@@ -34,7 +37,9 @@
           "parts": [
             {
               "formula": "1",
-              "types": ["piercing"]
+              "types": [
+                "piercing"
+              ]
             }
           ]
         },
@@ -43,25 +48,44 @@
           "value": "10",
           "maxIncrements": 10
         },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "ranged",
-    "weaponGroups": ["ninWeapons"],
-    "weight": { "value": 0.5 },
-    "price": 3,
+    "weaponGroups": [
+      "ninWeapons"
+    ],
+    "weight": {
+      "value": 0.5
+    },
+    "price": {
+      "base": 3,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 5,
-    "hp": { "base": 2 }
+    "hp": {
+      "base": 2
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnBlwgn00003"
 }

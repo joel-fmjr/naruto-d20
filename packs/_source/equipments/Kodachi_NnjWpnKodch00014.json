@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnKodch00014",
-  "_key": "!items!NnjWpnKodch00014",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102524,
+    "modifiedTime": 1797956102524,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Kodachi",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>When fighting defensively, you gain an additional +1 bonus to Defense per Kodachi you wield.</p>",
-      "unidentified": ""
+      "value": "<p>When fighting defensively, you gain an additional +1 bonus to Defense per Kodachi you wield.</p>"
     },
-    "actions": [
-      {
-        "_id": "KodchActMwak0001",
+    "actions": {
+      "dsLNGjSLZOnUDYkG": {
+        "_id": "dsLNGjSLZOnUDYkG",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -35,30 +38,55 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["slashing"]
+              "types": [
+                "slashing"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "bladesLight"],
-    "weight": { "value": 2.5 },
-    "price": 8,
+    "weaponGroups": [
+      "ninWeapons",
+      "bladesLight"
+    ],
+    "weight": {
+      "value": 2.5
+    },
+    "price": {
+      "base": 8,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 5 }
+    "hp": {
+      "base": 5
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnKodch00014"
 }

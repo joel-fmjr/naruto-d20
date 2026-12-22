@@ -97,6 +97,53 @@ describe("compareCompendia", () => {
     assertReported(v12Doc({ system: { description: { value } } }), /description\.value/);
   });
 
+  it("accepts how Foundry cleans up HTML, but not other text changes", () => {
+    const text = (value) => ({ system: { description: { value } } });
+    const before = v11Doc(text("<p>The clan&#x27;s &amp; kin&#39;s</p>\n\n"));
+    assert.deepEqual(diff(v12Doc(text("<p>The clan's &amp; kin's</p>")), before), []);
+    assertReported(v12Doc(text("<p>The clans &amp; kin's</p>")), /description/, before);
+  });
+
+  it("accepts defaults and labels that v12 no longer stores", () => {
+    const old = {
+      changes: [{ _id: "c", formula: "1", target: "ac", type: "untyped", flavor: "SHORT NAME" }],
+      contextNotes: [],
+      scriptCalls: [{ _id: "s", name: "Run", type: "script", category: "use", value: "x()" }],
+      actions: [{ _id: "a", name: "Use", actionType: "other" }],
+    };
+    const now = {
+      changes: { n: { _id: "n", formula: "1", target: "ac", type: "untyped" } },
+      contextNotes: undefined,
+      scriptCalls: { m: { _id: "m", name: "Run", category: "use", value: "x()" } },
+      actions: { b: { _id: "b", name: "Use" } },
+    };
+    assert.deepEqual(diff(v12Doc({ system: now }), v11Doc({ system: old })), []);
+  });
+
+  it("reports a lost critical multiplier, but not unwritten defaults", () => {
+    const attack = (ability) => ({ _id: "a", name: "Attack", actionType: "mwak", ability });
+    const old = (ability) => v11Doc({ system: { actions: [attack(ability)] } });
+    const now = (ability) => v12Doc({ system: { actions: { a: attack(ability) } } });
+    assertReported(now({}), /actions/, old({ critMult: 3 }));
+    assert.deepEqual(diff(now({ critRange: 20, critMult: 3 }), old({ critMult: 3 })), []);
+    assert.deepEqual(diff(now({}), old({ critRange: 20, critMult: 2 })), []);
+  });
+
+  it("reports energy resistance text that was split up", () => {
+    const text = "Fire: min(level, 2 × HD); by hand";
+    const before = v11Doc({ system: { traits: { eres: { value: [], custom: text } } } });
+    const now = (...eres) => v12Doc({ system: { traits: { eres } } });
+    assert.deepEqual(diff(now({ formula: "0", types: [text] }), before), []);
+    assertReported(
+      now(
+        { formula: "2", types: ["Fire: min(level, × HD)"] },
+        { formula: "0", types: ["by hand"] },
+      ),
+      /energy resistance/,
+      before,
+    );
+  });
+
   it("reports a UUID that points elsewhere, wherever it is", () => {
     const links = (id) => ({
       links: { supplements: [{ uuid: `Compendium.naruto-d20.feats.${id}` }] },

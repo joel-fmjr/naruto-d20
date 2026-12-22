@@ -249,7 +249,7 @@ describe("Amatsu no Karada source data", () => {
       ),
     );
     const wa = amatsu.system.weaponAttack;
-    const action = amatsu.system.actions[0];
+    const [action] = Object.values(amatsu.system.actions);
 
     assert.equal(wa.enabled, true);
     assert.equal(wa.filter, "unarmedOnly");

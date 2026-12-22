@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/dodge.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092830,
+    "modifiedTime": 1797956092830,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user has become adept at using his shadow clones in combat maneuvers and skilled in deceiving his opponents via these clones.<br><br>When the user has at least two clones (Kage Bunshin or Tajuu Kage Bunshin) active, he may enter this tactical style allowing him to add his bonus to feints equal to his mastery level in Kage Bunshin or Tajuu Kage Bunshin respectively (+1 for competence, +2 for proficiency, +5 for Mastery). The user also adds this same bonus to checks made to avoid being detected as the origin of the clones by his opponents.<br><br>The user also adds half of that bonus (rounded up, minimum of +1) as a cover bonus to defense when at least one clone stands directly between himself and his attack.<br><br>Also, if the user takes a full round action (Knowledge Tactics check, DC 15) to organize and lead his clones in battle, they all gain a bonus equal to half your mastery level (rounded down, minimum of +0) as a competence bonus to attacks that round.</p>\n\n<hr><p><b>Requires:</b> Kage Bunshin no jutsu (1) (t), Taijutsu 7 ranks, Knowledge (Tactics) 3 ranks</p>\n<p><b>Material Focus:</b> At least two active Kage Bunshin or Tajuu Kage Bunshin</p>\n<p><b>Mastery:</b> At the third level of mastery in this stance, the user can choose to increase the chakra cost by 1 to enter this stance as a move action.<br><br>At the fifth level of mastery in this stance, the user can choose to increase the chakra cost by 2 to enter this stance as a swift action.</p>\n",
+      "value": "<p>The user has become adept at using his shadow clones in combat maneuvers and skilled in deceiving his opponents via these clones.<br><br>When the user has at least two clones (Kage Bunshin or Tajuu Kage Bunshin) active, he may enter this tactical style allowing him to add his bonus to feints equal to his mastery level in Kage Bunshin or Tajuu Kage Bunshin respectively (+1 for competence, +2 for proficiency, +5 for Mastery). The user also adds this same bonus to checks made to avoid being detected as the origin of the clones by his opponents.<br><br>The user also adds half of that bonus (rounded up, minimum of +1) as a cover bonus to defense when at least one clone stands directly between himself and his attack.<br><br>Also, if the user takes a full round action (Knowledge Tactics check, DC 15) to organize and lead his clones in battle, they all gain a bonus equal to half your mastery level (rounded down, minimum of +0) as a competence bonus to attacks that round.</p>\n\n<hr><p><b>Requires:</b> Kage Bunshin no jutsu (1) (t), Taijutsu 7 ranks, Knowledge (Tactics) 3 ranks</p>\n<p><b>Material Focus:</b> At least two active Kage Bunshin or Tajuu Kage Bunshin</p>\n<p><b>Mastery:</b> At the third level of mastery in this stance, the user can choose to increase the chakra cost by 1 to enter this stance as a move action.<br><br>At the fifth level of mastery in this stance, the user can choose to increase the chakra cost by 2 to enter this stance as a swift action.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "07897cd1df1a76ca": {
         "_id": "07897cd1df1a76ca",
         "name": "Use",
         "actionType": "mwak",
@@ -66,10 +73,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "QyK6EcaOmKW2q2ye",

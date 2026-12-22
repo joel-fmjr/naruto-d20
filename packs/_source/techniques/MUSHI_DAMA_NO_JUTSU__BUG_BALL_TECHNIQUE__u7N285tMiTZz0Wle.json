@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092867,
+    "modifiedTime": 1797956092867,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user surrounds his target with kikaichuu and swiftly sucks their chakra dry.<br><br>The target of this jutsu is immediately caught by the bugs, which are practically impossible to dodge, and takes each swarms normal chakra drain each round, plus 1, per swarm. The Target must also make a Fortitude save each round lest he be rendered stunned until the following round. A successful save means the target is nauseated instead and doesn't take the additional point of chakra drain. After he is caught, the target can attempt to make an escape artist check (DC 30) in order to escape from the Mushi Dama.</p>\n\n<hr><p><b>Requires:</b> ; Symbiote (a)</p>\n<p><b>Effect:</b> Creates and attacks with 1 Mushi Dama</p>\n<p><b>Material Focus:</b> Minimum 3 kikaichuu.</p>\n",
+      "value": "<p>The user surrounds his target with kikaichuu and swiftly sucks their chakra dry.<br><br>The target of this jutsu is immediately caught by the bugs, which are practically impossible to dodge, and takes each swarms normal chakra drain each round, plus 1, per swarm. The Target must also make a Fortitude save each round lest he be rendered stunned until the following round. A successful save means the target is nauseated instead and doesn't take the additional point of chakra drain. After he is caught, the target can attempt to make an escape artist check (DC 30) in order to escape from the Mushi Dama.</p>\n\n<hr><p><b>Requires:</b> ; Symbiote (a)</p>\n<p><b>Effect:</b> Creates and attacks with 1 Mushi Dama</p>\n<p><b>Material Focus:</b> Minimum 3 kikaichuu.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "99ab33258e90cfbe": {
         "_id": "99ab33258e90cfbe",
         "name": "Use",
         "actionType": "save",
@@ -70,10 +77,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -82,7 +90,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "iEiiWuCgYEeq6w6y",

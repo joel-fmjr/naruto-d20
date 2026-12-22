@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/air-burst-air-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092833,
+    "modifiedTime": 1797956092833,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You attempt to instantly heat the water inside a 5 ft cube or a target creature to a boiling point, having a Cost and effect based on the target. You can select 1 target per 5 levels, each of the same type, but you must pay the cost for each target you choose.<br><br>5 ft Cube (4 Chakra): You target a square to evaporate water from. If there is sufficient water (at least 3 inches), a burst of steam deals 6d6 fire damage in a 5ft wide, 10 ft high Cylinder (Reflex halves).<br><br>Creature (10 Chakra): You temporarily make the target's bodily fluids boil, dealing 6d6 fire damage to it and requiring it to make a Fortitude save to avoid 1d6 Constitution damage and becoming @Condition[fatigued]{fatigued}.</p>\n\n\n\n",
+      "value": "<p>You attempt to instantly heat the water inside a 5 ft cube or a target creature to a boiling point, having a Cost and effect based on the target. You can select 1 target per 5 levels, each of the same type, but you must pay the cost for each target you choose.<br><br>5 ft Cube (4 Chakra): You target a square to evaporate water from. If there is sufficient water (at least 3 inches), a burst of steam deals 6d6 fire damage in a 5ft wide, 10 ft high Cylinder (Reflex halves).<br><br>Creature (10 Chakra): You temporarily make the target's bodily fluids boil, dealing 6d6 fire damage to it and requiring it to make a Fortitude save to avoid 1d6 Constitution damage and becoming @Condition[fatigued]{fatigued}.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "a77e66ead59eac61": {
         "_id": "a77e66ead59eac61",
         "name": "Use",
         "actionType": "spellsave",
@@ -85,10 +92,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude or Reflex partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -97,7 +105,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -110,8 +118,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YwikOOUaU0UmMYAs",

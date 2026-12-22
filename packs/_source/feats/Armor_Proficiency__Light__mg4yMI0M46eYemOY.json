@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/armor-proficiency-light.png",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099294,
+    "modifiedTime": 1797956099294,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> When the character wears a type of armor with which the character is proficient, the character gets to add the armor's equipment bonus to his or her Defense. Also, the armor check penalty only applies to the following skills: Balance, Climb, Escape Artist, Hide, Jump, Move Silently, and Tumble.</p>",
-      "summary": "When the character wears a type of armor with which the character is proficient, the character gets to add the…",
-      "instructions": ""
+      "summary": "When the character wears a type of armor with which the character is proficient, the character gets to add the…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

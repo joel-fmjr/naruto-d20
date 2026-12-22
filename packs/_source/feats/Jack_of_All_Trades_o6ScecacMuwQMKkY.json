@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/tools/hand/awl-steel-brown.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099296,
+    "modifiedTime": 1797956099296,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Character level 8th+.</p>\n<p><b>Benefit:</b> Use any skill untrained, even those that normally require training and those that are exclusive to classes this character does not have.</p>\n<p><b>Special:</b> This character still cannot gain ranks in a skill unless they are allowed to select it.</p>",
-      "summary": "Use any skill untrained, even those that normally require training and those that are exclusive to classes this…",
-      "instructions": ""
+      "summary": "Use any skill untrained, even those that normally require training and those that are exclusive to classes this…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

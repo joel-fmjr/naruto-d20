@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnShrkn00020",
-  "_key": "!items!NnjWpnShrkn00020",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102708,
+    "modifiedTime": 1797956102708,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Shuriken",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>Shuriken is the name for any thin, bladed, throwing weapon, such as a throwing star or small throwing blades. Shuriken count as ammunition for the purpose of drawing them, crafting them or applying enhancement seals to them, as well as for what happens after they are thrown.</p>",
-      "unidentified": ""
+      "value": "<p>Shuriken is the name for any thin, bladed, throwing weapon, such as a throwing star or small throwing blades. Shuriken count as ammunition for the purpose of drawing them, crafting them or applying enhancement seals to them, as well as for what happens after they are thrown.</p>"
     },
-    "actions": [
-      {
-        "_id": "ShrkActTwak00001",
+    "actions": {
+      "rx6FoY6ir0tzRORd": {
+        "_id": "rx6FoY6ir0tzRORd",
         "name": "Throw",
         "actionType": "twak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -35,7 +38,9 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 3, @size)",
-              "types": ["piercing"]
+              "types": [
+                "piercing"
+              ]
             }
           ]
         },
@@ -44,25 +49,45 @@
           "value": "10",
           "maxIncrements": 5
         },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "thrown"],
-    "weight": { "value": 1 },
-    "price": 3,
+    "weaponGroups": [
+      "ninWeapons",
+      "thrown"
+    ],
+    "weight": {
+      "value": 1
+    },
+    "price": {
+      "base": 3,
+      "unit": "gp"
+    },
     "quantity": 5,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 5,
-    "hp": { "base": 1 }
+    "hp": {
+      "base": 1
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnShrkn00020"
 }

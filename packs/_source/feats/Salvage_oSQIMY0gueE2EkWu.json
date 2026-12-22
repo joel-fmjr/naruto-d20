@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/tools/smithing/crucible.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099299,
+    "modifiedTime": 1797956099299,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> Salvaging a destroyed vehicle, mecha, starship, robot, or cybernetic attachment takes time based on size. At the end of this time, make a Search check. If the check succeeds, you may increase your Wealth score by the indicated amount, either by selling the salvaged parts for scrap or using them to offset the cost of future building projects.</p>\n<p><b>Special:</b> A particular object can be successfully salvaged only once.</p>",
-      "summary": "Salvaging a destroyed vehicle, mecha, starship, robot, or cybernetic attachment takes time based on size. At the end…",
-      "instructions": ""
+      "summary": "Salvaging a destroyed vehicle, mecha, starship, robot, or cybernetic attachment takes time based on size. At the end…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

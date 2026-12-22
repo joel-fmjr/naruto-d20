@@ -53,7 +53,11 @@ import {
   rankMaintenanceFromContext,
 } from "../scripts/data/maintenance-migration.mjs";
 import { elementCount } from "../scripts/features/automation/maintenance/element-damage.mjs";
-import { diffTechnique, normalizeSystem, syncTechnique } from "../scripts/features/techniques/sync.mjs";
+import {
+  diffTechnique,
+  normalizeSystem,
+  syncTechnique,
+} from "../scripts/features/techniques/sync.mjs";
 import {
   LEARNING_MODES,
   buildLearningView,
@@ -147,6 +151,8 @@ function makeSourceRoot(filesByPack) {
     "occupations",
     "occupations-community",
     "skills",
+    "classes",
+    "symbiote-swarms",
   ]) {
     mkdirSync(join(sourceRoot, pack), { recursive: true });
   }
@@ -166,7 +172,7 @@ function occupationDoc(overrides = {}) {
     name: overrides.name ?? "Test Occupation",
     system: {
       subType: "trait",
-      classSkills: {},
+      classSkills: [],
       links: { supplements: [] },
       ...overrides.system,
     },
@@ -361,8 +367,19 @@ describe("technique defaults", () => {
       fake.restore();
     }
     assert.deepEqual(keys, [
-      "attackBonus", "charge", "damageMode", "damageParts", "enabled", "extraAttacks",
-      "filter", "held", "iteratives", "nonCritDamageParts", "suppressAbilityDamage", "suppressDamageBonuses", "suppressNaturalAttack",
+      "attackBonus",
+      "charge",
+      "damageMode",
+      "damageParts",
+      "enabled",
+      "extraAttacks",
+      "filter",
+      "held",
+      "iteratives",
+      "nonCritDamageParts",
+      "suppressAbilityDamage",
+      "suppressDamageBonuses",
+      "suppressNaturalAttack",
     ]);
   });
 
@@ -386,7 +403,6 @@ describe("technique defaults", () => {
 });
 
 describe("technique empower helpers", () => {
-
   it("normalizes disabled and enabled config", () => {
     assert.equal(normalizeEmpowerConfig({})?.enabled, false);
     assert.deepEqual(
@@ -417,7 +433,10 @@ describe("technique empower helpers", () => {
     assert.equal(buildEmpowerDamageFormula({ steps: 0, formulaPerStep: "1d6" }), "");
     assert.equal(buildEmpowerDamageFormula({ steps: 3, formulaPerStep: "1d6" }), "3d6[Empower]");
     assert.equal(buildEmpowerDamageFormula({ steps: 2, formulaPerStep: "1d8" }), "2d8[Empower]");
-    assert.equal(buildEmpowerDamageFormula({ steps: 2, formulaPerStep: "1d6+1" }), "2 * (1d6+1)[Empower]");
+    assert.equal(
+      buildEmpowerDamageFormula({ steps: 2, formulaPerStep: "1d6+1" }),
+      "2 * (1d6+1)[Empower]",
+    );
     assert.equal(buildEmpowerDamageFormula({ steps: 5, formulaPerStep: "1" }), "5 * (1)[Empower]");
     assert.equal(buildEmpowerDamageFormula({ steps: 3, formulaPerStep: "4" }), "3 * (4)[Empower]");
   });
@@ -760,7 +779,10 @@ describe("technique derived calculations", () => {
 describe("getTechniqueWeaponAttackConfig", () => {
   it("returns null when weaponAttack is absent or disabled", () => {
     assert.equal(getTechniqueWeaponAttackConfig({ system: {} }), null);
-    assert.equal(getTechniqueWeaponAttackConfig({ system: { weaponAttack: { enabled: false } } }), null);
+    assert.equal(
+      getTechniqueWeaponAttackConfig({ system: { weaponAttack: { enabled: false } } }),
+      null,
+    );
   });
 
   it("maps the typed field to the runtime config", () => {
@@ -775,7 +797,10 @@ describe("getTechniqueWeaponAttackConfig", () => {
           nonCritDamageParts: [{ formula: "1d4", types: ["electricity"] }],
           charge: true,
           iteratives: false,
-          extraAttacks: [{ formula: "-5", name: "Second" }, { formula: "", name: "skip" }],
+          extraAttacks: [
+            { formula: "-5", name: "Second" },
+            { formula: "", name: "skip" },
+          ],
           suppressNaturalAttack: true,
           suppressAbilityDamage: false,
         },
@@ -967,11 +992,7 @@ describe("learning calculations", () => {
         includeConditional: true,
         hachimonTonkou: true,
       }).parts,
-      [
-        "8[NarutoD20.Breakdown.CharacterLevel]",
-        "4[Str]",
-        "1[NarutoD20.Breakdown.MiscBonus]",
-      ],
+      ["8[NarutoD20.Breakdown.CharacterLevel]", "4[Str]", "1[NarutoD20.Breakdown.MiscBonus]"],
     );
     assert.equal(buildLearningView(item, null, LEARNING_MODES.STANDARD).effectivelyLearned, false);
   });
@@ -1477,6 +1498,9 @@ describe("Life Gate source data", () => {
       choice: "",
       element: false,
       elementDoubleStep: 5,
+      heal: "",
+      clearConditions: "",
+      allowStanceStacking: false,
     });
   });
 
@@ -1489,11 +1513,9 @@ describe("Life Gate source data", () => {
     );
 
     assert.ok(
-      buff.system.changes.some(
+      Object.values(buff.system.changes).some(
         (change) =>
-          change.target === "temporaryChakra" &&
-          change.operator === "add" &&
-          change.formula === "8",
+          change.target === "temporaryChakra" && !change.operator && change.formula === "8",
       ),
     );
   });
@@ -1560,18 +1582,28 @@ describe("synckit normalization", () => {
 
   it("treats a legacy-dictionary technique as up-to-date against its migrated source", () => {
     const legacyEmbedded = {
-      flags: { dictionary: { "weaponAttack.mode": "selected", "weaponAttack.filter": "unarmedOnly" } },
+      flags: {
+        dictionary: { "weaponAttack.mode": "selected", "weaponAttack.filter": "unarmedOnly" },
+      },
     };
     const migratedSource = {
       weaponAttack: {
-        enabled: true, filter: "unarmedOnly", damageMode: "add", held: "", charge: false,
-        iteratives: true, attackBonus: "", damageBonus: "", nonCritDamageBonus: "",
-        extraAttacks: [], suppressNaturalAttack: false, suppressAbilityDamage: false,
+        enabled: true,
+        filter: "unarmedOnly",
+        damageMode: "add",
+        held: "",
+        charge: false,
+        iteratives: true,
+        attackBonus: "",
+        damageBonus: "",
+        nonCritDamageBonus: "",
+        extraAttacks: [],
+        suppressNaturalAttack: false,
+        suppressAbilityDamage: false,
       },
     };
     assert.equal(diffTechnique(legacyEmbedded, migratedSource), true);
   });
-
 
   it("treats a no-op sheet open/close as up-to-date for techniques without maintenance automation", () => {
     // Opening a technique sheet submits the whole form on close: the DataModel
@@ -1831,6 +1863,8 @@ describe("source JSON validation", () => {
         ["equipments", 1],
         ["occupations", 1],
         ["occupations-community", 1],
+        ["classes", 0],
+        ["symbiote-swarms", 0],
       ],
     );
   });
@@ -2952,11 +2986,7 @@ describe("mastery check breakdown", () => {
 
     assert.deepEqual(
       buildMasteryCheckBreakdown(actor, "tai", { item: legacyRankTechnique }).parts,
-      [
-        "7[NarutoD20.Breakdown.CharacterLevel]",
-        "3[Str]",
-        "2[NarutoD20.Breakdown.TrainingWeight]",
-      ],
+      ["7[NarutoD20.Breakdown.CharacterLevel]", "3[Str]", "2[NarutoD20.Breakdown.TrainingWeight]"],
     );
   });
 });

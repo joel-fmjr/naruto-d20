@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/quick-draw.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098734,
+    "modifiedTime": 1797956098734,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Base attack bonus 1.</p>\n<p><b>Benefit:</b> The character can draw a weapon as a free action. A character with this feat may throw weapons at his or her full normal rate of attacks.</p>",
-      "summary": "The character can draw a weapon as a free action. A character with this feat may throw weapons at his or her full…",
-      "instructions": ""
+      "summary": "The character can draw a weapon as a free action. A character with this feat may throw weapons at his or her full…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

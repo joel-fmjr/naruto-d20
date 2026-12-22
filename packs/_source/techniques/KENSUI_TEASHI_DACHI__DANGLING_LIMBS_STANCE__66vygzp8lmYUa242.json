@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/blind-fight.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092821,
+    "modifiedTime": 1797956092821,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user enters this stance as a swift action that does not provoke an attack of opportunity. His arms will seemingly go limp and he will hunch over. His attacks will seem misguided and unorthodox, causing enemies to become confused by the tactic. While in this stance, the user gains a +2 to attack rolls and defense.<br><br>Any person attempting to identify the technique takes a -2 penalty to checks made to identify due to the stance's strange qualities.</p>\n\n<hr><p><b>Mastery:</b> At the 3rd and 5th stage of mastery, the user may increase the penalty from this technique by an additional -1 for an additional point of chakra to a maximum of -4.</p>\n",
+      "value": "<p>The user enters this stance as a swift action that does not provoke an attack of opportunity. His arms will seemingly go limp and he will hunch over. His attacks will seem misguided and unorthodox, causing enemies to become confused by the tactic. While in this stance, the user gains a +2 to attack rolls and defense.<br><br>Any person attempting to identify the technique takes a -2 penalty to checks made to identify due to the stance's strange qualities.</p>\n\n<hr><p><b>Mastery:</b> At the 3rd and 5th stage of mastery, the user may increase the penalty from this technique by an additional -1 for an additional point of chakra to a maximum of -4.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "91a2faddd6e70b43": {
         "_id": "91a2faddd6e70b43",
         "name": "Use",
         "actionType": "mwak",
@@ -66,10 +73,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "qII8Woe2A4w6qsie",

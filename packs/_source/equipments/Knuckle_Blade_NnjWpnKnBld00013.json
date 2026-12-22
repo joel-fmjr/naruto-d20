@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnKnBld00013",
-  "_key": "!items!NnjWpnKnBld00013",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102523,
+    "modifiedTime": 1797956102523,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Knuckle Blade",
@@ -15,24 +17,35 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>You may have your unarmed attacks deal slashing damage. You cannot use these weapons with the Brawl feat. Feats that improve unarmed attacks and those that improve attacks with the knuckle blades do not stack. Critical threat range or damage multiplier modifiers for unarmed attacks do not affect the knuckle blade.</p>",
-      "unidentified": ""
+      "value": "<p>You may have your unarmed attacks deal slashing damage. You cannot use these weapons with the Brawl feat. Feats that improve unarmed attacks and those that improve attacks with the knuckle blades do not stack. Critical threat range or damage multiplier modifiers for unarmed attacks do not affect the knuckle blade.</p>"
     },
-    "actions": [],
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "close"],
-    "weight": { "value": 0.5 },
-    "price": 3,
+    "weaponGroups": [
+      "ninWeapons",
+      "close"
+    ],
+    "weight": {
+      "value": 0.5
+    },
+    "price": {
+      "base": 3,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 3 }
+    "hp": {
+      "base": 3
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnKnBld00013"
 }

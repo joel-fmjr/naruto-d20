@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/melee/blade-tips-triple-bent-white.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098739,
+    "modifiedTime": 1797956098739,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Weapon Focus, Weapon Specialization, base attack bonus +11.</p>\n<p><b>Benefit:</b> Choose a damage type (bludgeoning, piercing or slashing) of a melee weapon for which you have the Weapon Focus and Weapon Specialization feats/abilities. When using a melee weapon that inflicts the chosen damage type, gain a +1 bonus to attack and damage rolls.</p>\n<p><b>Special:</b> You may select this feat multiple times, applying it to a different (eligible) damage type each time.</p>",
-      "summary": "Choose a damage type (bludgeoning, piercing or slashing) of a melee weapon for which you have the Weapon Focus and…",
-      "instructions": ""
+      "summary": "Choose a damage type (bludgeoning, piercing or slashing) of a melee weapon for which you have the Weapon Focus and…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

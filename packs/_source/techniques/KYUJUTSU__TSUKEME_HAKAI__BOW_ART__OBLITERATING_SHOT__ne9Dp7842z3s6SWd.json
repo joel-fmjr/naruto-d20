@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/whirlwind-attack.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092861,
+    "modifiedTime": 1797956092861,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>| Spot   |   Attack | Damage   |<br>|--------|----------|----------|<br>| ≤ 10   |       +1 | 2d6      |<br>| 15     |       +2 | 3d6      |<br>| 20     |       +2 | 4d6      |<br>| 25     |       +3 | 5d6      |<br>| 30     |       +4 | 6d6      |<br>| 35     |       +4 | 7d6      |<br>| 40     |       +5 | 8d6      |<br>| ≥ 40   |       +6 | 9d6      |<br><br>This technique is identical to Kyujutsu: Tsukeme, but the bonuses (based on the result of the Spot check) are improved, as shown in the table.</p>\n<hr><p><b>Requires:</b> Dead Aim (f), Spot 9 ranks and Kyujutsu: Tsukeme (3)</p>\n",
+      "value": "<p>| Spot   |   Attack | Damage   |<br>|--------|----------|----------|<br>| ≤ 10   |       +1 | 2d6      |<br>| 15     |       +2 | 3d6      |<br>| 20     |       +2 | 4d6      |<br>| 25     |       +3 | 5d6      |<br>| 30     |       +4 | 6d6      |<br>| 35     |       +4 | 7d6      |<br>| 40     |       +5 | 8d6      |<br>| ≥ 40   |       +6 | 9d6      |<br><br>This technique is identical to Kyujutsu: Tsukeme, but the bonuses (based on the result of the Spot check) are improved, as shown in the table.</p>\n<hr><p><b>Requires:</b> Dead Aim (f), Spot 9 ranks and Kyujutsu: Tsukeme (3)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "dded376d2eb0e2b8": {
         "_id": "dded376d2eb0e2b8",
         "name": "Use",
         "actionType": "mwak",
@@ -66,10 +73,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,11 +124,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yecyI4G0k4q2MY4a",

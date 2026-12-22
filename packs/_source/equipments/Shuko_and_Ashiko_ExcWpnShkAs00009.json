@@ -1,13 +1,15 @@
 {
   "_id": "ExcWpnShkAs00009",
-  "_key": "!items!ExcWpnShkAs00009",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102514,
+    "modifiedTime": 1797956102514,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Shuko and Ashiko",
@@ -15,10 +17,8 @@
   "folder": "ExcWpnFolderE005",
   "system": {
     "description": {
-      "value": "<p>Your unarmed attacks count as armed, deal lethal damage and gain a +1 piercing damage bonus. You can freely perform hand seals and hold objects, and gain a +2 bonus to Climb checks. Shuko and ashiko consists of two gloves and two boots, so they cannot be dual-wielded.</p>",
-      "unidentified": ""
+      "value": "<p>Your unarmed attacks count as armed, deal lethal damage and gain a +1 piercing damage bonus. You can freely perform hand seals and hold objects, and gain a +2 bonus to Climb checks. Shuko and ashiko consists of two gloves and two boots, so they cannot be dual-wielded.</p>"
     },
-    "actions": [],
     "subType": "exoticWeapons",
     "weaponSubtype": "1h",
     "weaponGroups": [
@@ -27,20 +27,24 @@
     "weight": {
       "value": 1
     },
-    "price": 7,
+    "price": {
+      "base": 7,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 2
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ExcWpnShkAs00009"
 }

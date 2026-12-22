@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_12.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092829,
+    "modifiedTime": 1797956092829,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make a charge attack with your weapon. If it hits, the attack deals double damage, and all damage becomes piercing damage. Any damage that would not be multiplied on critical hits is not doubled. This technique can be used once per encounter.</p>\n\n\n<p><b>Mastery:</b> The first, third and fifth step increase the number of uses per encounter by one each.</p>\n",
+      "value": "<p>You make a charge attack with your weapon. If it hits, the attack deals double damage, and all damage becomes piercing damage. Any damage that would not be multiplied on critical hits is not doubled. This technique can be used once per encounter.</p>\n\n\n<p><b>Mastery:</b> The first, third and fifth step increase the number of uses per encounter by one each.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1xpILY27iguYodF0": {
         "_id": "1xpILY27iguYodF0",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,7 +103,12 @@
         "multiplier": 2,
         "damageType": "piercing"
       },
-      "enabled": false
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
     },
     "sources": [
       {
@@ -115,8 +128,12 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
-    }
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "iEw44g26KYEWeYcE",

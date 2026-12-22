@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092862,
+    "modifiedTime": 1797956092862,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique creates a nearly invisible wall of chakra that can be up to 30 feet long. The wall does not directly prevent movement nor does it block attacks or objects going through it. Creatures that move through the Shouheki Kushin are stricken with an intense agony that reduces their effective Speed and Strength Ranks by 2, and causes them to suffer from a -2 penalty to attack and damage rolls, as well as a -4 penalty to Strength and Dexterity based skill checks. This effect lasts for 1d6+2<br><br>rounds. A successful Fortitude save halves the penalties, but not the duration.<br><br>The user can, at will, select targets to be immune to the Shouheki Kushin's effects.</p>\n\n<hr><p><b>Effect:</b> 30ft. wall</p>\n",
+      "value": "<p>This technique creates a nearly invisible wall of chakra that can be up to 30 feet long. The wall does not directly prevent movement nor does it block attacks or objects going through it. Creatures that move through the Shouheki Kushin are stricken with an intense agony that reduces their effective Speed and Strength Ranks by 2, and causes them to suffer from a -2 penalty to attack and damage rolls, as well as a -4 penalty to Strength and Dexterity based skill checks. This effect lasts for 1d6+2<br><br>rounds. A successful Fortitude save halves the penalties, but not the duration.<br><br>The user can, at will, select targets to be immune to the Shouheki Kushin's effects.</p>\n\n<hr><p><b>Effect:</b> 30ft. wall</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "7ab6207d4865b14d": {
         "_id": "7ab6207d4865b14d",
         "name": "Use",
         "actionType": "save",
@@ -69,13 +76,14 @@
           "type": "fort",
           "description": "Fortitude partial"
         },
-        "measureTemplate": {
-          "type": "ray",
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
           "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

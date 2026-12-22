@@ -1,6 +1,5 @@
 {
   "_id": "f3eec8c36c7ee75d",
-  "_key": "!items!f3eec8c36c7ee75d",
   "name": "Vaudevillian",
   "type": "feat",
   "system": {
@@ -12,11 +11,7 @@
       "Occupation",
       "Core"
     ],
-    "classSkills": {},
-    "changes": [],
-    "links": {
-      "supplements": []
-    }
+    "alignments": {}
   },
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "flags": {
@@ -122,5 +117,23 @@
         "manualFeatOptions": []
       }
     }
-  }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956102896,
+    "modifiedTime": 1797956102896,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!f3eec8c36c7ee75d"
 }

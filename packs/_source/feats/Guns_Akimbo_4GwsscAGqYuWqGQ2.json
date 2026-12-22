@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/weapons/guns/gun-blunderbuss-bronze.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095111,
+    "modifiedTime": 1797956095111,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Shot on the Run, Two-Weapon Fighting.</p>\n<p><b>Benefit:</b> If you have two ranged weapons, as an attack action you may make one attack with each weapon. In addition to the penalties you normally suffer for attacking with two weapons, you suffer an additional -2 penalty on each attack.</p>",
-      "summary": "If you have two ranged weapons, as an attack action you may make one attack with each weapon. In addition to the…",
-      "instructions": ""
+      "summary": "If you have two ranged weapons, as an attack action you may make one attack with each weapon. In addition to the…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

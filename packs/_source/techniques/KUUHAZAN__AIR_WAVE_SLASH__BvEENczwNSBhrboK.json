@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/air-burst-air-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092826,
+    "modifiedTime": 1797956092826,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You focus Chakra onto the edge of your weapon and swing, releasing a slashing wind. Make a single attack roll against all creatures in the area, which deals normal damage and ignores concealment.</p>\n\n\n\n",
+      "value": "<p>You focus Chakra onto the edge of your weapon and swing, releasing a slashing wind. Make a single attack roll against all creatures in the area, which deals normal damage and ignores concealment.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "YIvxqRBf9Mpna1xy": {
         "_id": "YIvxqRBf9Mpna1xy",
         "name": "Use",
         "actionType": "other",
@@ -66,13 +73,14 @@
           "value": "30"
         },
         "area": "5 ft wide Line",
-        "measureTemplate": {
-          "type": "ray",
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
           "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "QkUo4kWCgCmMoQa8",

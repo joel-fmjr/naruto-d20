@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/creatures/abilities/bear-roar-bite-brown-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099902,
+    "modifiedTime": 1797956099902,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Str 15, Windup.</p>\n<p><b>Benefit:</b> You may add 150% of your Strength bonus to all damage rolls for thrown weapons instead of the Strength bonus you would normally add. If you are using weapons in both hands, this feat applies only to weapons thrown with your primary hand.</p>",
-      "summary": "You may add 150% of your Strength bonus to all damage rolls for thrown weapons instead of the Strength bonus you…",
-      "instructions": ""
+      "summary": "You may add 150% of your Strength bonus to all damage rolls for thrown weapons instead of the Strength bonus you…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

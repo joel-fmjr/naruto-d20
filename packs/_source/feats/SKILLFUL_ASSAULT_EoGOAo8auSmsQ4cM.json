@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/melee/blade-tips-triple-steel.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096103,
+    "modifiedTime": 1797956096103,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Wis 13, Heroic character.</p>\n<p><b>Benefit:</b> At the start of your turn, you may designate one opponent. Attacks you make against that opponent suffer a -2 circumstance penalty to attack and damage rolls, but will not reduce the opponent below 0 hit points.</p>",
-      "summary": "At the start of your turn, you may designate one opponent. Attacks you make against that opponent suffer a -2…",
-      "instructions": ""
+      "summary": "At the start of your turn, you may designate one opponent. Attacks you make against that opponent suffer a -2…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

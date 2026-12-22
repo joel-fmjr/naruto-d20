@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/creatures/abilities/bull-head-horns-glowing.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956100302,
+    "modifiedTime": 1797956100302,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Con 13, Heroic character, can only be taken at 1 st level. (GM's discretion)</p>\n<p><b>Benefit:</b> You gain 5 HP and the ability to consume Akimichi Food Pills (p74) without dying. You still suffer the normal after effects of consuming the pills.</p>",
-      "summary": "You gain 5 HP and the ability to consume Akimichi Food Pills (p74) without dying. You still suffer the normal after…",
-      "instructions": ""
+      "summary": "You gain 5 HP and the ability to consume Akimichi Food Pills (p74) without dying. You still suffer the normal after…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

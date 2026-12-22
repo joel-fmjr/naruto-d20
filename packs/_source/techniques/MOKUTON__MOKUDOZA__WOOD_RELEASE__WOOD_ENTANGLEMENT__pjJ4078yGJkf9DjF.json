@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092863,
+    "modifiedTime": 1797956092863,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user of this technique is able to manipulate branches from nearby trees to ensnare a target creature. The user must physically touch the tree to activate this technique. In doing so, the branches will grapple and immobilize the targeted creature for as long as the user concentrates.<br><br>The creature is considered immobilized, and thus helpless for the duration of this technique. However, he can attempt to break the hold by performing a successful Strength check (DC 25). The target will be dazed for one round after breaking free of the entanglement. Maintaining the hold requires a Concentration check<br><br>(DC 15) each round. The user can concentrate on the technique for a number of rounds equal to 1 every 2 character levels. Each round after the first costs and additional one point of chakra. If the user takes damage while using this technique, he must make a Concentration check (DC 15 + damage dealt) to maintain the hold. If the attack would also knock the user back or prone, he instantly loses control of the technique.</p>\n\n<hr><p><b>Requires:</b> Kantoku no Jutsu (2)</p>\n<p><b>Expendable Component:</b> Expendable Component -A nearby tree with a trunk of equal size to the target being ensnared.</p>\n<p><b>Mastery:</b> At every odd level of mastery, the user can entangle an additional target within range at the cost of 5 chakra per target. The chakra cost for each round after the first also increases by 1 per round per target.</p>\n",
+      "value": "<p>The user of this technique is able to manipulate branches from nearby trees to ensnare a target creature. The user must physically touch the tree to activate this technique. In doing so, the branches will grapple and immobilize the targeted creature for as long as the user concentrates.<br><br>The creature is considered immobilized, and thus helpless for the duration of this technique. However, he can attempt to break the hold by performing a successful Strength check (DC 25). The target will be dazed for one round after breaking free of the entanglement. Maintaining the hold requires a Concentration check<br><br>(DC 15) each round. The user can concentrate on the technique for a number of rounds equal to 1 every 2 character levels. Each round after the first costs and additional one point of chakra. If the user takes damage while using this technique, he must make a Concentration check (DC 15 + damage dealt) to maintain the hold. If the attack would also knock the user back or prone, he instantly loses control of the technique.</p>\n\n<hr><p><b>Requires:</b> Kantoku no Jutsu (2)</p>\n<p><b>Expendable Component:</b> Expendable Component -A nearby tree with a trunk of equal size to the target being ensnared.</p>\n<p><b>Mastery:</b> At every odd level of mastery, the user can entangle an additional target within range at the cost of 5 chakra per target. The chakra cost for each round after the first also increases by 1 per round per target.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "af78c59b90318a74": {
         "_id": "af78c59b90318a74",
         "name": "Use",
         "actionType": "other",
@@ -68,10 +75,11 @@
         },
         "target": {
           "value": "One or more creatures. Duration: Concentration, plus 2 rounds"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -88,7 +96,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "w1JUB5HdAVI65xTK",

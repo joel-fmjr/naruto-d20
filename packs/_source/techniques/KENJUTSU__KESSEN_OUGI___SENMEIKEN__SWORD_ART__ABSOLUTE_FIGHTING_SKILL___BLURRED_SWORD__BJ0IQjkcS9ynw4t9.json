@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/shatter-defenses.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092825,
+    "modifiedTime": 1797956092825,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be under the effects of Speed Rank 2 or greater, and your weapon must be sheathed. Make a single melee attack against all creatures in the area, which deals an additional 2d4 damage, +1d4 per 4 levels (up to 6d4 total). This additional damage is not multiplied on critical hits, and you cannot apply sneak attack damage with these attacks.<br><br>After using this technique, the used weapon can be sheathed or left unsheathed (your choice).</p>\n<hr><p><b>Requires:</b> Kenjutsu: Iaido (5) and Speed Rank 2 (a)</p>\n",
+      "value": "<p>You must be under the effects of Speed Rank 2 or greater, and your weapon must be sheathed. Make a single melee attack against all creatures in the area, which deals an additional 2d4 damage, +1d4 per 4 levels (up to 6d4 total). This additional damage is not multiplied on critical hits, and you cannot apply sneak attack damage with these attacks.<br><br>After using this technique, the used weapon can be sheathed or left unsheathed (your choice).</p>\n<hr><p><b>Requires:</b> Kenjutsu: Iaido (5) and Speed Rank 2 (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "eS7fwXJXVmL4qvc6": {
         "_id": "eS7fwXJXVmL4qvc6",
         "name": "Use",
         "actionType": "mwak",
@@ -78,10 +85,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -105,7 +113,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -117,8 +125,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4iI06mcCswMk060w",

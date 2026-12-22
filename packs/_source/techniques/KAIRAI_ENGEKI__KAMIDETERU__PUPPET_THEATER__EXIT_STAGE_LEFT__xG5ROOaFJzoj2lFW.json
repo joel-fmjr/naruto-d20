@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-red-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092869,
+    "modifiedTime": 1797956092869,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique's effect is identical to Kaihoudan, except it originates from a puppet controlled by you, using it's attack bonus modified by your Intelligence modifier.<br><br>The puppet in question must be animated with 4 HD or more, and be equipped with an Elemental Cannon loaded with a Water Scroll. The attack consumes 2 charges from the scroll. The technique consumes 2 of the puppet's Chakra, and you can have the puppet pay up to 3 of the technique's cost.</p>\n<hr><p><b>Requires:</b> Ninpou: Chakra no Ito (4) and Puppetry (a)</p>\n",
+      "value": "<p>This technique's effect is identical to Kaihoudan, except it originates from a puppet controlled by you, using it's attack bonus modified by your Intelligence modifier.<br><br>The puppet in question must be animated with 4 HD or more, and be equipped with an Elemental Cannon loaded with a Water Scroll. The attack consumes 2 charges from the scroll. The technique consumes 2 of the puppet's Chakra, and you can have the puppet pay up to 3 of the technique's cost.</p>\n<hr><p><b>Requires:</b> Ninpou: Chakra no Ito (4) and Puppetry (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "YrOjtv1opH9zZQpY": {
         "_id": "YrOjtv1opH9zZQpY",
         "name": "Use",
         "actionType": "save",
@@ -67,10 +74,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "IkQqUocW0qackOiK",

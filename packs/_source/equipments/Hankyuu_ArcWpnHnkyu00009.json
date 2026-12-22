@@ -1,13 +1,15 @@
 {
   "_id": "ArcWpnHnkyu00009",
-  "_key": "!items!ArcWpnHnkyu00009",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102508,
+    "modifiedTime": 1797956102508,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Hankyuu",
@@ -15,12 +17,11 @@
   "folder": "ArcWpnFolderD004",
   "system": {
     "description": {
-      "value": "<p>Functions as a Daikyuu, but you cannot add your Strength modifier to damage.</p>",
-      "unidentified": ""
+      "value": "<p>Functions as a Daikyuu, but you cannot add your Strength modifier to damage.</p>"
     },
-    "actions": [
-      {
-        "_id": "HnkyuActRwak0001",
+    "actions": {
+      "xBpNwYTAkxUcrmJW": {
+        "_id": "xBpNwYTAkxUcrmJW",
         "name": "Attack",
         "actionType": "rwak",
         "activation": {
@@ -31,6 +32,7 @@
         },
         "ability": {
           "attack": "_default",
+          "critRange": 20,
           "critMult": 3
         },
         "damage": {
@@ -55,10 +57,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "exoticWeapons",
     "weaponSubtype": "ranged",
     "hands": 2,
@@ -69,20 +72,24 @@
     "weight": {
       "value": 2
     },
-    "price": 10,
+    "price": {
+      "base": 10,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 5,
     "hp": {
       "base": 5
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnHnkyu00009"
 }

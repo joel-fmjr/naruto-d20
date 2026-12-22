@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/horror-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092848,
+    "modifiedTime": 1797956092848,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You cast an illusion of shifting light and Chakra upon yourself, making it seem as though you move at great speed. Cannot be used in darkness or at low levels of illumination. This technique affects any creature that can see you while this technique is in effect (naturally, excluding blind creatures or those who do not rely on sight), and makes them suffer a 30% miss chance on any attack directed against you.<br><br>Creatures who can See Through Chakra ignore this miss chance, and any other creature can make a save to disbelieve the illusion when it makes an attack against you, which does not remove the miss chance but does allow the effect to be dispelled from the creature. Once dispelled from a creature, that creature remains unaffected by this technique until it is used again.</p>\n<hr><p><b>Requires:</b> Genjutsu 8 ranks and Genjutsu Adept (f)</p>\n",
+      "value": "<p>You cast an illusion of shifting light and Chakra upon yourself, making it seem as though you move at great speed. Cannot be used in darkness or at low levels of illumination. This technique affects any creature that can see you while this technique is in effect (naturally, excluding blind creatures or those who do not rely on sight), and makes them suffer a 30% miss chance on any attack directed against you.<br><br>Creatures who can See Through Chakra ignore this miss chance, and any other creature can make a save to disbelieve the illusion when it makes an attack against you, which does not remove the miss chance but does allow the effect to be dispelled from the creature. Once dispelled from a creature, that creature remains unaffected by this technique until it is used again.</p>\n<hr><p><b>Requires:</b> Genjutsu 8 ranks and Genjutsu Adept (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "IXU7RdvWcWHegv7Q": {
         "_id": "IXU7RdvWcWHegv7Q",
         "name": "Use",
         "actionType": "save",
@@ -68,10 +75,11 @@
         "save": {
           "type": "will",
           "description": "Will disbelief"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -88,7 +96,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "mowySQMeywUY64Yw",

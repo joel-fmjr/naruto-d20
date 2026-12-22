@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/heal-jade-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092835,
+    "modifiedTime": 1797956092835,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You gather your Chakra into your hands, and send it forth as a shimmering ball of energy.<br><br>Make a ray attack against the target. If it hits, the ray explodes in a burst of energy dealing 8d6 damage (half force, half sonic). It the ray misses, it will explode on the first solid surface it strikes within range (if any).</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d6, up to 1d6 per level or 13d6. Doing so increases the perform time to one round, and increases the Burst radius by 5ft for every 2 additional damage dice.</p>\n\n",
+      "value": "<p>You gather your Chakra into your hands, and send it forth as a shimmering ball of energy.<br><br>Make a ray attack against the target. If it hits, the ray explodes in a burst of energy dealing 8d6 damage (half force, half sonic). It the ray misses, it will explode on the first solid surface it strikes within range (if any).</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d6, up to 1d6 per level or 13d6. Doing so increases the perform time to one round, and increases the Burst radius by 5ft for every 2 additional damage dice.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "c8b25157b541f7a6": {
         "_id": "c8b25157b541f7a6",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "units": "long"
         },
         "area": "30 ft. Burst *",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -81,10 +84,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -106,8 +114,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "gqCeYwkOsqqkEC8I",

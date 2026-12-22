@@ -4,52 +4,38 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/animal-affinity.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095105,
+    "modifiedTime": 1797956095105,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +2 bonus on all Handle Animal checks and Ride checks.</p>\n<p><b>Special:</b> Remember that the Handle Animal skill can't be used untrained.</p>",
-      "summary": "The character gets a +2 bonus on all Handle Animal checks and Ride checks.",
-      "instructions": ""
+      "summary": "The character gets a +2 bonus on all Handle Animal checks and Ride checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "m4QQEYiwEEq4WywM",
+    "changes": {
+      "rQHkcxRU4QWg2B1K": {
+        "_id": "rQHkcxRU4QWg2B1K",
         "formula": "2",
-        "target": "skill.han",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.handleAnimal",
+        "type": "feat"
       },
-      {
-        "_id": "AQoWIaoaQOeQKwQE",
+      "RLAVil0snyo3jaKA": {
+        "_id": "RLAVil0snyo3jaKA",
         "formula": "2",
-        "target": "skill.rid",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.ride",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

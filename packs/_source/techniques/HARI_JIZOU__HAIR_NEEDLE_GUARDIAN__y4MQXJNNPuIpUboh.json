@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Your hair hardens and expands, encasing you in a protective shell granting you a +4 natural armor bonus to Defense. Any creature in your square takes 2d6 piercing damage. If a creature misses you with an unarmed attack, natural melee weapon, or a Small or smaller melee weapon, it suffers 2d6 piercing damage.<br><br>While encased, you cannot attack or perform techniques, but you can make a touch attack when you move through an occupied square to deal 2d6 piercing damage.</p>\n\n\n\n",
+      "value": "<p>Your hair hardens and expands, encasing you in a protective shell granting you a +4 natural armor bonus to Defense. Any creature in your square takes 2d6 piercing damage. If a creature misses you with an unarmed attack, natural melee weapon, or a Small or smaller melee weapon, it suffers 2d6 piercing damage.<br><br>While encased, you cannot attack or perform techniques, but you can make a touch attack when you move through an occupied square to deal 2d6 piercing damage.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "lnhGls1mizpJ4GrD": {
         "_id": "lnhGls1mizpJ4GrD",
         "name": "Use",
         "actionType": "other",
@@ -74,10 +81,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,15 @@
     ],
     "automation": {
       "enabled": true,
-      "targetMode": "self"
-    }
+      "targetMode": "self",
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-red-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092848,
+    "modifiedTime": 1797956092848,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique was designed by Tenshunreiken Zacki of the Hidden Cloud, to serve as a method of quick assassination or execution. Usage immediately surrounds your hand with a crackling, golden halo of energy. You may use this energy in two ways: Either to make an immediate touch attack (as part of the technique), or you may hold the charge for up to 1 round per level, and make a melee touch attack with it at a later time. Such an attack counts as armed, and so does not provoke attacks opportunity. Once the charge hits a creature, it dissipates.<br><br>A creature hit by the charge takes 2d6 piercing, electrical and sonic damage (each, 6d6 total), and the target must save against being @Condition[paralyzed]{paralyzed} for 1d3 rounds.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage of any one type by 1d6, up to 6d6 total damage per energy type. You cannot add more than 2 damage dice per 3 levels.</p>\n\n",
+      "value": "<p>This technique was designed by Tenshunreiken Zacki of the Hidden Cloud, to serve as a method of quick assassination or execution. Usage immediately surrounds your hand with a crackling, golden halo of energy. You may use this energy in two ways: Either to make an immediate touch attack (as part of the technique), or you may hold the charge for up to 1 round per level, and make a melee touch attack with it at a later time. Such an attack counts as armed, and so does not provoke attacks opportunity. Once the charge hits a creature, it dissipates.<br><br>A creature hit by the charge takes 2d6 piercing, electrical and sonic damage (each, 6d6 total), and the target must save against being @Condition[paralyzed]{paralyzed} for 1d3 rounds.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage of any one type by 1d6, up to 6d6 total damage per energy type. You cannot add more than 2 damage dice per 3 levels.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "85ba1cd6b8163555": {
         "_id": "85ba1cd6b8163555",
         "name": "Use",
         "actionType": "save",
@@ -72,10 +79,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "OQQGGYGcOeya6CUs",

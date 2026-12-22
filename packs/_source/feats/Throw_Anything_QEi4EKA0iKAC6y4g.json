@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/throw-anything.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097162,
+    "modifiedTime": 1797956097162,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Dex 15, base attack bonus +2.</p>\n<p><b>Benefit:</b> You can throw a melee weapon you are proficient with as if it were a ranged weapon. The range increment of weapons used in conjunction with this feat is 10 feet.</p>",
-      "summary": "You can throw a melee weapon you are proficient with as if it were a ranged weapon. The range increment of weapons…",
-      "instructions": ""
+      "summary": "You can throw a melee weapon you are proficient with as if it were a ranged weapon. The range increment of weapons…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

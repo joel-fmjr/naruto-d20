@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092827,
+    "modifiedTime": 1797956092827,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The ninja must hold a physical mirror with both of his hands after completing the hand seals. So the user aim the mirror against the target and starts to drain his soul to the mirror. His shadow twists and enters in the mirror surface.<br><br>The subject gains 1d4 temporary negative levels (see Special Abilities) (Will Negates). Negative levels stack. Assuming the subject survives, it regains lost levels after a number of hours equal to user's shinobi level (maximum 15 hours). Usually, negative levels have a chance of becoming permanent, but the negative levels from Seirei Kasumetoru no Jutsu don't last long enough to do so.</p>\n\n<hr><p><b>Requires:</b> Mirror Arts (f)</p>\n<p><b>Material Focus:</b> One Mirror.</p>\n",
+      "value": "<p>The ninja must hold a physical mirror with both of his hands after completing the hand seals. So the user aim the mirror against the target and starts to drain his soul to the mirror. His shadow twists and enters in the mirror surface.<br><br>The subject gains 1d4 temporary negative levels (see Special Abilities) (Will Negates). Negative levels stack. Assuming the subject survives, it regains lost levels after a number of hours equal to user's shinobi level (maximum 15 hours). Usually, negative levels have a chance of becoming permanent, but the negative levels from Seirei Kasumetoru no Jutsu don't last long enough to do so.</p>\n\n<hr><p><b>Requires:</b> Mirror Arts (f)</p>\n<p><b>Material Focus:</b> One Mirror.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "cf5dc03d3d6778f6": {
         "_id": "cf5dc03d3d6778f6",
         "name": "Use",
         "actionType": "save",
@@ -70,10 +77,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "xjDzmJJzhuxmMkuc",

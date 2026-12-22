@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-magenta-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092862,
+    "modifiedTime": 1797956092862,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Inspired by the bearer of the Shukaku, this ritual was designed to grant similar powers by sealing a mass of sand and iron into your body. Upon completion, you gain the Satetsu Template (p353), and your weight increases by 40 lbs. You suffer 1d2 temporary negative levels (Fortitude DC 25 negates). If you fail the save, you must make a second save after 24 hours to avoid the negative levels becoming permanent. The seals cannot be broken or removed except by you.</p>\n\n\n\n",
+      "value": "<p>Inspired by the bearer of the Shukaku, this ritual was designed to grant similar powers by sealing a mass of sand and iron into your body. Upon completion, you gain the Satetsu Template (p353), and your weight increases by 40 lbs. You suffer 1d2 temporary negative levels (Fortitude DC 25 negates). If you fail the save, you must make a second save after 24 hours to avoid the negative levels becoming permanent. The seals cannot be broken or removed except by you.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "gvSYvgjkZKgWJUdV": {
         "_id": "gvSYvgjkZKgWJUdV",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -76,7 +84,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -88,8 +96,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "IyI6SaQ4YeCUiO6A",

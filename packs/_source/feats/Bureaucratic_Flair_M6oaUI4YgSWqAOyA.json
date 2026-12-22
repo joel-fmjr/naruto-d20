@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/sundries/scrolls/scroll-bound-black-brown.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096610,
+    "modifiedTime": 1797956096610,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You gain a +2 aptitude bonus on all Diplomacy checks and a +2 aptitude bonus on all Knowledge (bureaucracy) checks.</p>",
-      "summary": "You gain a +2 aptitude bonus on all Diplomacy checks and a +2 aptitude bonus on all Knowledge (bureaucracy) checks.",
-      "instructions": ""
+      "summary": "You gain a +2 aptitude bonus on all Diplomacy checks and a +2 aptitude bonus on all Knowledge (bureaucracy) checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "UEYOAYKGiGK8YwEs",
+    "changes": {
+      "8KszygQLpVad8Axe": {
+        "_id": "8KszygQLpVad8Axe",
         "formula": "2",
-        "target": "skill.dip",
-        "type": "aptitude",
-        "operator": "add"
+        "target": "skill.diplomacy",
+        "type": "aptitude"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092847,
+    "modifiedTime": 1797956092847,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Many would argue that this technique is not an actual shadow art due to the fact that it does not involve using shadows directly. However in reality this technique shows an almost god-like mastery of control over shadow, to the point that the user no longer manipulates mere shadows but the light that makes those shadows as well! Technically the technique's name is a misnomer as the user does not literally manipulate the sun at all. Instead the user dissipates all elements of darkness from the molecules of water in the earth's lowest layer of atmosphere so that any light at all, even the smallest increment, become a source of intense light. In practice, the entire sky-line becomes a source of near-blinding light. The technique takes up a circular patch of skyline of a certain area centered on the user (and which generally extends past where the eye can see).<br><br>On the turn this technique is used anyone not wearing protective eye-wear of some form must make a DC Fortitude check or be blinded and in addition must make a Concentration check every time they attempt to use a technique or loose it do to distraction. However, far more dangerous than this is the fact that when this technique is active all shadow arts become superaffective due to the intense shadows created by the technique. All numeric affects created by shadow arts techniques increase by 50% while this technique is active.</p>\n\n<hr><p><b>Requires:</b> ; Shadow Arts</p>\n",
+      "value": "<p>Many would argue that this technique is not an actual shadow art due to the fact that it does not involve using shadows directly. However in reality this technique shows an almost god-like mastery of control over shadow, to the point that the user no longer manipulates mere shadows but the light that makes those shadows as well! Technically the technique's name is a misnomer as the user does not literally manipulate the sun at all. Instead the user dissipates all elements of darkness from the molecules of water in the earth's lowest layer of atmosphere so that any light at all, even the smallest increment, become a source of intense light. In practice, the entire sky-line becomes a source of near-blinding light. The technique takes up a circular patch of skyline of a certain area centered on the user (and which generally extends past where the eye can see).<br><br>On the turn this technique is used anyone not wearing protective eye-wear of some form must make a DC Fortitude check or be blinded and in addition must make a Concentration check every time they attempt to use a technique or loose it do to distraction. However, far more dangerous than this is the fact that when this technique is active all shadow arts become superaffective due to the intense shadows created by the technique. All numeric affects created by shadow arts techniques increase by 50% while this technique is active.</p>\n\n<hr><p><b>Requires:</b> ; Shadow Arts</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "c96094f9e3cd6821": {
         "_id": "c96094f9e3cd6821",
         "name": "Use",
         "actionType": "other",
@@ -66,10 +73,11 @@
         },
         "target": {
           "value": "User"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "2Tr4CkpdAAo4gA14",

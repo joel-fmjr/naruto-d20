@@ -1,13 +1,15 @@
 {
   "_id": "ArcWpnGrtBw00006",
-  "_key": "!items!ArcWpnGrtBw00006",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102507,
+    "modifiedTime": 1797956102507,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Greatbow",
@@ -15,12 +17,11 @@
   "folder": "ArcWpnFolderD004",
   "system": {
     "description": {
-      "value": "<p>Functions as a Daikyuu, but there is no limit to the Strength modifier you may apply to damage. The Greatbow has a Single rate of fire — it can only fire once per round.</p>",
-      "unidentified": ""
+      "value": "<p>Functions as a Daikyuu, but there is no limit to the Strength modifier you may apply to damage. The Greatbow has a Single rate of fire — it can only fire once per round.</p>"
     },
-    "actions": [
-      {
-        "_id": "GrtBwActRwak0001",
+    "actions": {
+      "4ifhwVRLXCSq1vSM": {
+        "_id": "4ifhwVRLXCSq1vSM",
         "name": "Attack",
         "actionType": "rwak",
         "activation": {
@@ -32,6 +33,7 @@
         "ability": {
           "attack": "_default",
           "damage": "str",
+          "critRange": 20,
           "critMult": 3
         },
         "damage": {
@@ -56,10 +58,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "exoticWeapons",
     "weaponSubtype": "ranged",
     "hands": 2,
@@ -70,20 +73,24 @@
     "weight": {
       "value": 10
     },
-    "price": 15,
+    "price": {
+      "base": 15,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 5,
     "hp": {
       "base": 5
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnGrtBw00006"
 }

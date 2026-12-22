@@ -1,119 +1,58 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "b4xexCaKpFULzBR9": {
         "type": "untyped",
-        "_id": "NC1KMoZO",
-        "operator": "add",
-        "priority": 0,
+        "_id": "b4xexCaKpFULzBR9",
         "formula": "-2",
-        "target": "str",
-        "flavor": "USAGIDO"
+        "target": "str"
       },
-      {
+      "3buQxIhTeBT9zPXf": {
         "type": "untyped",
-        "_id": "ccH5rjMZ",
-        "operator": "add",
-        "priority": 0,
+        "_id": "3buQxIhTeBT9zPXf",
         "formula": "-2",
-        "target": "fort",
-        "flavor": "USAGIDO"
+        "target": "fort"
       },
-      {
+      "I0lWS6cPgPpeh9ni": {
         "type": "untyped",
-        "_id": "uSBOOOVq",
-        "operator": "add",
-        "priority": 0,
+        "_id": "I0lWS6cPgPpeh9ni",
         "formula": "-2",
-        "target": "ref",
-        "flavor": "USAGIDO"
+        "target": "ref"
       },
-      {
+      "gcZqbcoEBOXmsxjv": {
         "type": "untyped",
-        "_id": "lSFYEnqs",
-        "operator": "add",
-        "priority": 0,
+        "_id": "gcZqbcoEBOXmsxjv",
         "formula": "-2",
-        "target": "ac",
-        "flavor": "USAGIDO"
+        "target": "ac"
       },
-      {
+      "e0GKsmEOe1O5swue": {
         "type": "untyped",
-        "_id": "BSbhNdAx",
-        "operator": "add",
-        "priority": 0,
+        "_id": "e0GKsmEOe1O5swue",
         "formula": "-2",
-        "target": "attack",
-        "flavor": "USAGIDO"
+        "target": "attack"
       },
-      {
+      "k3Nyge70gBXQXOwV": {
         "type": "untyped",
-        "_id": "eE2UwqiV",
-        "operator": "add",
-        "priority": 0,
+        "_id": "k3Nyge70gBXQXOwV",
         "formula": "-2",
-        "target": "wdamage",
-        "flavor": "USAGIDO"
+        "target": "wdamage"
       },
-      {
+      "xR33i1j0Y6cGGwyX": {
         "type": "untyped",
-        "_id": "KAatelbH",
-        "operator": "add",
-        "priority": 0,
+        "_id": "xR33i1j0Y6cGGwyX",
         "formula": "-10",
-        "target": "chakraPool",
-        "flavor": "USAGIDO"
+        "target": "chakraPool"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 7,
     "duration": {
       "value": "",
       "units": "day",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "USAGIDO (WAY OF THE RABBIT)",
   "img": "systems/pf1/icons/spells/runes-blue-3.jpg",
@@ -127,12 +66,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780120000010,
-    "modifiedTime": 1780120000010,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094620,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "XTuS8nQTI2YNgEtH",
   "sort": 0,

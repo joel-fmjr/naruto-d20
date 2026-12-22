@@ -4,52 +4,38 @@
   "type": "feat",
   "img": "icons/sundries/books/book-embossed-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095103,
+    "modifiedTime": 1797956095103,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Can only be taken as a first level heroic character. Relevant ability score 13+.</p>\n<p><b>Benefit:</b> When learning Fuinjutsu techniques, you can learn techniques of a Rank 1 higher than normal, and you gain a +2 bonus to Learn checks. You count as 5 years older when meeting requirements or determining your age category (max age 15). In addition, your Reputation in your home village is increased by 2.</p>\n<p><b>Special:</b> You can select this feat more than once. Choose a different technique type every time you do. The age reductions do not stack. (Optional: Your GM may decide to have Genius Ninja apply to all technique types)</p>",
-      "summary": "Learn Fuinjutsu techniques one Rank higher than normal and gain a +2 bonus to Fuinjutsu Learn checks.",
-      "instructions": ""
+      "summary": "Learn Fuinjutsu techniques one Rank higher than normal and gain a +2 bonus to Fuinjutsu Learn checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "2c1ccf92b7fff02e",
+    "changes": {
+      "aIBCb1MaLUSSzXmE": {
+        "_id": "aIBCb1MaLUSSzXmE",
         "formula": "2",
         "target": "learnFui",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "c64b49f614312236",
+      "mLjiIQtjk0rpMEL5": {
+        "_id": "mLjiIQtjk0rpMEL5",
         "formula": "1",
         "target": "learnRankFui",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

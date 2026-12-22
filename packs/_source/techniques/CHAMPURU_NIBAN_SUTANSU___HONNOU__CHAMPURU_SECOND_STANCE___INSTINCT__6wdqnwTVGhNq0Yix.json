@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_04.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092822,
+    "modifiedTime": 1797956092822,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>In this stance, the user takes the Champuru style to an additional level by incorporating his pure instincts to maximize the effectiveness of his choices in attacks.<br><br>All attacks in this stance are modified by dexterity. While in this form the user gains a +2 to attack and tumble checks and a +2 dodge bonus to defense against attacks of opportunity. Also, his ability to overpower an enemy is intact, as he also gains a +2 to damage and trip checks. He must still move at least 10 feet every round, if movement is halted then the stance is broken. All above modifications only apply to a user wielding a sword.</p>\n\n<hr><p><b>Requires:</b> Champuru (f), Taijutsu Adept (f), Taijutsu 9 ranks, Tumble 9 ranks</p>\n<p><b>Mastery:</b> The third step in mastery of this technique allows the user to feint as a movement action.</p>\n",
+      "value": "<p>In this stance, the user takes the Champuru style to an additional level by incorporating his pure instincts to maximize the effectiveness of his choices in attacks.<br><br>All attacks in this stance are modified by dexterity. While in this form the user gains a +2 to attack and tumble checks and a +2 dodge bonus to defense against attacks of opportunity. Also, his ability to overpower an enemy is intact, as he also gains a +2 to damage and trip checks. He must still move at least 10 feet every round, if movement is halted then the stance is broken. All above modifications only apply to a user wielding a sword.</p>\n\n<hr><p><b>Requires:</b> Champuru (f), Taijutsu Adept (f), Taijutsu 9 ranks, Tumble 9 ranks</p>\n<p><b>Mastery:</b> The third step in mastery of this technique allows the user to feint as a movement action.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "abaccc9b916c8d2d": {
         "_id": "abaccc9b916c8d2d",
         "name": "Use",
         "actionType": "other",
@@ -60,10 +67,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -87,21 +95,26 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
     "showInCombat": false,
     "automation": {
       "enabled": true,
-      "targetMode": "self"
+      "targetMode": "self",
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
     "sources": [
       {
         "title": "Community Compendium",
         "pages": "193"
       }
-    ]
+    ],
+    "mastery": 0
   },
   "effects": [],
   "folder": "QyK6EcaOmKW2q2ye",

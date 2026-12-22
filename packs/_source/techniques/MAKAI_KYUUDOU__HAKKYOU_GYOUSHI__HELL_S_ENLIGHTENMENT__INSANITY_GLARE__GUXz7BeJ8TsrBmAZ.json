@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/horror-eerie-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092830,
+    "modifiedTime": 1797956092830,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This dangerous technique was forbidden due to its ability to drive people insane by repeated use. It allows you to send terrifying images from 'hell' with little more than a look. Any creature that meets your gaze is @Condition[panicked]{panicked} for 2d6+1 rounds and suffers 1d4 temporary Wisdom damage (a Will save negates both). If a creature succeeds at their save, they are @Condition[shaken]{shaken} for 1d4 rounds instead.</p>\n\n\n\n",
+      "value": "<p>This dangerous technique was forbidden due to its ability to drive people insane by repeated use. It allows you to send terrifying images from 'hell' with little more than a look. Any creature that meets your gaze is @Condition[panicked]{panicked} for 2d6+1 rounds and suffers 1d4 temporary Wisdom damage (a Will save negates both). If a creature succeeds at their save, they are @Condition[shaken]{shaken} for 1d4 rounds instead.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "pNjaYg6G462vAnyi": {
         "_id": "pNjaYg6G462vAnyi",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -76,7 +84,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -88,8 +96,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "q6UasisqMsG6GiOS",

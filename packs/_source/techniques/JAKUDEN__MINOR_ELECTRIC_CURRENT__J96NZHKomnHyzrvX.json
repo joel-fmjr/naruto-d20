@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092832,
+    "modifiedTime": 1797956092832,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a minor electric current in your Chakra pathways which can be focused, adding 1d4 electric damage to unarmed attacks or attacks with melee weapons, as long as there is a direct path of metal from where you touch the weapon to its striking surface (a sword, for example, would generally not be affected since you only hold it by its wood or leather grip).<br><br>You can also make unarmed touch attacks that deal 1d4 electric damage (not modified by Strength), but cannot score a critical hit. The technique remains active until you've made one attack per 2 levels (maximum 8 attacks). While active, you also receive a +1 bonus to Fortitude and Reflex saves against electric effects and techniques.</p>\n\n\n\n",
+      "value": "<p>You create a minor electric current in your Chakra pathways which can be focused, adding 1d4 electric damage to unarmed attacks or attacks with melee weapons, as long as there is a direct path of metal from where you touch the weapon to its striking surface (a sword, for example, would generally not be affected since you only hold it by its wood or leather grip).<br><br>You can also make unarmed touch attacks that deal 1d4 electric damage (not modified by Strength), but cannot score a critical hit. The technique remains active until you've made one attack per 2 levels (maximum 8 attacks). While active, you also receive a +1 bonus to Fortitude and Reflex saves against electric effects and techniques.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "pGOrTus7gFOX7yGu": {
         "_id": "pGOrTus7gFOX7yGu",
         "name": "Use",
         "actionType": "other",
@@ -74,10 +81,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "E08U6c8maO8i0ec4",

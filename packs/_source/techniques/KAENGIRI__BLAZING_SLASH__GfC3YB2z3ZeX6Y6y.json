@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092830,
+    "modifiedTime": 1797956092830,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You fire a ray of flames at your target, dealing 1d6 fire damage. If you hold a weapon with a Homura Dama effect active on it, you can instead discharge the effect to deal damage equal to the Homura Dama's. The effect is discharged even if the attack misses.</p>\n\n\n<p><b>Mastery:</b> The third step increases the range to Long.</p>\n<hr><p><b>Requires:</b> Homura Dama (t)</p>\n",
+      "value": "<p>You fire a ray of flames at your target, dealing 1d6 fire damage. If you hold a weapon with a Homura Dama effect active on it, you can instead discharge the effect to deal damage equal to the Homura Dama's. The effect is discharged even if the attack misses.</p>\n\n\n<p><b>Mastery:</b> The third step increases the range to Long.</p>\n<hr><p><b>Requires:</b> Homura Dama (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "9c6f0ce4b4b73706": {
         "_id": "9c6f0ce4b4b73706",
         "name": "Use",
         "actionType": "rwak",
@@ -79,10 +86,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yKkqcaYEokuqMOqs",

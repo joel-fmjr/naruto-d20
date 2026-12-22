@@ -1,70 +1,27 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "Yk9cjUqBF4ESf8ou": {
         "type": "untyped",
-        "_id": "nT4kq8Lx",
-        "operator": "add",
-        "priority": 0,
+        "_id": "Yk9cjUqBF4ESf8ou",
         "formula": "1",
-        "target": "nac",
-        "flavor": "TOUJUN NO JUTSU"
+        "target": "nac"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [
-      {
+    "contextNotes": {
+      "6PFaREsh3ZS5WTLw": {
         "text": "+1 deflection bonus to Defense against the next melee or ranged attack aimed at you.",
         "target": "ac"
       }
-    ],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
     },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
-    "level": 0,
     "duration": {
       "value": "",
       "units": "minute",
-      "end": "turnEnd",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnEnd"
+    }
   },
   "name": "TOUJUN NO JUTSU (EARTH SHIELD TECHNIQUE)",
   "img": "systems/pf1/icons/spells/wind-red-3.jpg",
@@ -80,12 +37,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1779167284107,
-    "modifiedTime": 1780187594892,
-    "lastModifiedBy": "mIZLV3aRVXSMGsYi"
+    "modifiedTime": 1797956094610,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "1sGJHwO7KW0F1CPn",
   "sort": 0,

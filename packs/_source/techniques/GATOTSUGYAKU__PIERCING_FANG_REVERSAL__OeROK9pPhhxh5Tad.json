@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/improved-disarm.png",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092837,
+    "modifiedTime": 1797956092837,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Only usable after you miss with a charge attack made for Gatotsu: Isshiki or Gatotsu: Nishiki, you salvage the situation and make a normal melee attack with your weapon at your highest attack bonus -5. This technique can be used once per encounter.</p>\n\n\n<p><b>Mastery:</b> The second and fourth step increase the number of uses per encounter by one each.</p>\n<hr><p><b>Requires:</b> Gatotsu: Isshiki (2) and Gatotsu: Nishiki (2)</p>\n",
+      "value": "<p>Only usable after you miss with a charge attack made for Gatotsu: Isshiki or Gatotsu: Nishiki, you salvage the situation and make a normal melee attack with your weapon at your highest attack bonus -5. This technique can be used once per encounter.</p>\n\n\n<p><b>Mastery:</b> The second and fourth step increase the number of uses per encounter by one each.</p>\n<hr><p><b>Requires:</b> Gatotsu: Isshiki (2) and Gatotsu: Nishiki (2)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "stw6EmcS1RM7TuC2": {
         "_id": "stw6EmcS1RM7TuC2",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -122,11 +130,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Y6G2KygqCgmo0wgw",

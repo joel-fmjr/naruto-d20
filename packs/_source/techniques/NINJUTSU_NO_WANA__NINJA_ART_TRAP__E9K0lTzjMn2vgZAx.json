@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-royal-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092828,
+    "modifiedTime": 1797956092828,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This ancient technique is used to infuse an advanced seal with a ninjutsu technique, setting it to unleash at a later time. You choose a technique of Rank 7 or lower as part of performing this technique, infusing it into an advanced seal. Such a technique must be able to target other creatures (i.e. not a target of 'You').<br><br>If the technique's perform time is longer than one minute, this technique's perform time becomes equal to the technique's. This technique's Cost is increased by the chosen technique's Cost, and any components the technique requires (other than Material Focus or Expendable Components) are also required for this technique.<br><br>After being infused, the seal is set as a trap that can be found with a Search DC of 10 + your Sleight of Hand modifier. The trap cannot be disarmed (other than by you dismissing it or its duration expiring), and will trigger when a creature first moves through the area.<br><br>When triggered, the technique contained in the seal is fired off at the target, as though performed by you, though its save DC is decreased by 2. If the technique has an area of effect, it must be determined when the trap is set. If the technique requires a Material Focus or Expendable Components, they must be nearby for the trap to go off.</p>\n\n\n\n",
+      "value": "<p>This ancient technique is used to infuse an advanced seal with a ninjutsu technique, setting it to unleash at a later time. You choose a technique of Rank 7 or lower as part of performing this technique, infusing it into an advanced seal. Such a technique must be able to target other creatures (i.e. not a target of 'You').<br><br>If the technique's perform time is longer than one minute, this technique's perform time becomes equal to the technique's. This technique's Cost is increased by the chosen technique's Cost, and any components the technique requires (other than Material Focus or Expendable Components) are also required for this technique.<br><br>After being infused, the seal is set as a trap that can be found with a Search DC of 10 + your Sleight of Hand modifier. The trap cannot be disarmed (other than by you dismissing it or its duration expiring), and will trigger when a creature first moves through the area.<br><br>When triggered, the technique contained in the seal is fired off at the target, as though performed by you, though its save DC is decreased by 2. If the technique has an area of effect, it must be determined when the trap is set. If the technique requires a Material Focus or Expendable Components, they must be nearby for the trap to go off.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e8626557d6c0cec6": {
         "_id": "e8626557d6c0cec6",
         "name": "Use",
         "actionType": "other",
@@ -69,13 +76,14 @@
           "value": "10"
         },
         "area": "5 ft Emanation",
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Eq008S2egO0Kuw0M",

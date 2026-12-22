@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/skills/wounds/anatomy-organ-brain-pink-red.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099291,
+    "modifiedTime": 1797956099291,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> Whenever you fail a skill or ability check by 5 or more, you have an absence epileptic seizure and are stunned for one round.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "Whenever you fail a skill or ability check by 5 or more, you have an absence epileptic seizure and are stunned for…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "Whenever you fail a skill or ability check by 5 or more, you have an absence epileptic seizure and are stunned for…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "DbXWapwFJr5K1qv1": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "W8qKOMe0QeCmse8I"
+        "_id": "DbXWapwFJr5K1qv1"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

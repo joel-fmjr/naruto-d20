@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092836,
+    "modifiedTime": 1797956092836,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This low-level Ninjutsu is used by Kuiarasu clan members to absorb the remaining energy from a dead body and to \"feed\" from its soul to calm their hunger. Every round this technique is maintained the user gains 1 Soul Unit. The amount of time before a corpse can no longer be used is based on the time of death, once a body dies the corpse can be used within 12 hours time before it cannot provide Soul Units. For every hit dice the creature possessed the time is increased by another hour. The user is able to harvest a number of Soul Units equal to the number of hit dice the creature had.</p>\n\n<hr><p><b>Material Focus:</b> A corpse of a sentient creature.</p>\n",
+      "value": "<p>This low-level Ninjutsu is used by Kuiarasu clan members to absorb the remaining energy from a dead body and to \"feed\" from its soul to calm their hunger. Every round this technique is maintained the user gains 1 Soul Unit. The amount of time before a corpse can no longer be used is based on the time of death, once a body dies the corpse can be used within 12 hours time before it cannot provide Soul Units. For every hit dice the creature possessed the time is increased by another hour. The user is able to harvest a number of Soul Units equal to the number of hit dice the creature had.</p>\n\n<hr><p><b>Material Focus:</b> A corpse of a sentient creature.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "bd6da001ffb8ea21": {
         "_id": "bd6da001ffb8ea21",
         "name": "Use",
         "actionType": "mwak",
@@ -77,10 +84,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -89,7 +97,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -101,8 +109,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "CSU208goeGQok08K",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/link-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092862,
+    "modifiedTime": 1797956092862,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You scribe a tattoo-like seal onto your body using your blood as ink. Once complete, the seal starts draining your Chakra until it has absorbed 100 Chakra. You control the rate of absorption, and the seal cannot reduce you below 0 Chakra. Once full, you can activate the seal as a swift action to gain a +2 bonus to attack and damage rolls, Defense, saving throws and skill checks, as well as increasing your current and maximum Chakra by 5. The bonuses last for 10 minutes, after which the seal fades and you become @Condition[fatigued]{fatigued}.</p>\n\n\n\n",
+      "value": "<p>You scribe a tattoo-like seal onto your body using your blood as ink. Once complete, the seal starts draining your Chakra until it has absorbed 100 Chakra. You control the rate of absorption, and the seal cannot reduce you below 0 Chakra. Once full, you can activate the seal as a swift action to gain a +2 bonus to attack and damage rolls, Defense, saving throws and skill checks, as well as increasing your current and maximum Chakra by 5. The bonuses last for 10 minutes, after which the seal fades and you become @Condition[fatigued]{fatigued}.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1de3a89af8e17844": {
         "_id": "1de3a89af8e17844",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -76,7 +84,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -88,8 +96,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "2cgCEGCA88ay4Ses",

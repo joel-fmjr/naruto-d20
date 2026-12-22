@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-acid-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092830,
+    "modifiedTime": 1797956092830,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You focus Chakra through your body or through a held weapon, firing off swirling rays of condensed air. Each 'flash' is a ray attack that will deal 1d4 force da-mage on hit. In addition, each hit will throw the target back 5 ft (Fortitude negates). In addition, targets hit must make a Fortitude save for each ray to avoid being @Condition[stunned;duration=1]{stunned} for 1 round by the pain (non-cumulative). You can make up to 1 ray attack per 2 levels.</p>\n<hr><p><b>Requires:</b> Seishou Bakuha (t)</p>\n",
+      "value": "<p>You focus Chakra through your body or through a held weapon, firing off swirling rays of condensed air. Each 'flash' is a ray attack that will deal 1d4 force da-mage on hit. In addition, each hit will throw the target back 5 ft (Fortitude negates). In addition, targets hit must make a Fortitude save for each ray to avoid being @Condition[stunned;duration=1]{stunned} for 1 round by the pain (non-cumulative). You can make up to 1 ray attack per 2 levels.</p>\n<hr><p><b>Requires:</b> Seishou Bakuha (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "BPRcOD961n2rF328": {
         "_id": "BPRcOD961n2rF328",
         "name": "Use",
         "actionType": "mwak",
@@ -73,10 +80,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -117,11 +125,19 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oMc6oOOISUkEMAUa",

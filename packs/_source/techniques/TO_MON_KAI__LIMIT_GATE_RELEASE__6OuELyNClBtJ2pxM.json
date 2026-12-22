@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-magenta-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092821,
+    "modifiedTime": 1797956092821,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>As Shou-Mon Kai, except as above, and you open the Limit Gate, improving the bonuses to +8 Strength and Dexterity, and +30 ft land speed. Your Chakra Signature increases by two steps and can no longer be suppressed. The temporary Chakra gained increases to 16.<br><br>The damage you take increases to 6 damage per round. The save DC increases to 25, and you become @Condition[exhausted]{exhausted} until 30 minutes after the encounter ends on a failed save instead. The penalty to ability scores increases to -4.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.<br><br>The fifth step reduces damage taken to 5 per round, and reduced the penalty to ability scores after use to -2.</p>\n<hr><p><b>Requires:</b> Shou-mon Kai (t)</p>\n",
+      "value": "<p>As Shou-Mon Kai, except as above, and you open the Limit Gate, improving the bonuses to +8 Strength and Dexterity, and +30 ft land speed. Your Chakra Signature increases by two steps and can no longer be suppressed. The temporary Chakra gained increases to 16.<br><br>The damage you take increases to 6 damage per round. The save DC increases to 25, and you become @Condition[exhausted]{exhausted} until 30 minutes after the encounter ends on a failed save instead. The penalty to ability scores increases to -4.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.<br><br>The fifth step reduces damage taken to 5 per round, and reduced the penalty to ability scores after use to -2.</p>\n<hr><p><b>Requires:</b> Shou-mon Kai (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "a8f0de2e285b2cf3": {
         "_id": "a8f0de2e285b2cf3",
         "name": "Use",
         "actionType": "other",
@@ -61,10 +68,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -91,7 +99,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "240"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "KYIMckaq6CE0WCos",

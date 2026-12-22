@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/melee/blade-tips-double-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097155,
+    "modifiedTime": 1797956097155,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Taijutsu and Tumble 4 ranks.</p>\n<p><b>Benefit:</b> You can learn Champuru techniques without penalties to your learn check. In addition, the character is able to trip opponents with any medium weapon and does not provoke attacks of opportunity when tripping while unarmed.</p>",
-      "summary": "You can learn Champuru techniques without penalties to your learn check. In addition, the character is able to trip…",
-      "instructions": ""
+      "summary": "You can learn Champuru techniques without penalties to your learn check. In addition, the character is able to trip…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

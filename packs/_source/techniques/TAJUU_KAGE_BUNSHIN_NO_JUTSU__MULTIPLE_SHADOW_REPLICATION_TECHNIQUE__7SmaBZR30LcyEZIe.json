@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092822,
+    "modifiedTime": 1797956092822,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This forbidden technique is a variant of Kage Bunshin, trading quality for quantity. Unless otherwise noted, the clones are identical to shadow clones created by Kage Bunshin.<br><br>You suffer 1d3 damage for each mass shadow clone when created, which cannot be mitigated in any way.<br><br>Control: Mass shadow clones disappear if they move more than half a mile from their creator.<br><br>Statistics: Mass shadow clones apply the following:<br><br>- Their maximum HP equals  1 /6 your character level.<br>- They take a -8 penalty to attack rolls<br>- They take a -10 penalty to Defense<br>- They take a -4 penalty to saving throws<br><br>Combat: Mass shadow clones cannot make more than one attack per round.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra per clone to create additional clones. Each clone created deals damage to you, as noted in the technique description. You cannot control more than 3 mass shadow clones per character level at the same time.</p>\n<p><b>Mastery:</b> The fifth step increases the maximum number of mass shadow clones you can control to 4 per character level.</p>\n<hr><p><b>Requires:</b> Kage Bunshin no Jutsu (t)</p>\n",
+      "value": "<p>This forbidden technique is a variant of Kage Bunshin, trading quality for quantity. Unless otherwise noted, the clones are identical to shadow clones created by Kage Bunshin.<br><br>You suffer 1d3 damage for each mass shadow clone when created, which cannot be mitigated in any way.<br><br>Control: Mass shadow clones disappear if they move more than half a mile from their creator.<br><br>Statistics: Mass shadow clones apply the following:<br><br>- Their maximum HP equals  1 /6 your character level.<br>- They take a -8 penalty to attack rolls<br>- They take a -10 penalty to Defense<br>- They take a -4 penalty to saving throws<br><br>Combat: Mass shadow clones cannot make more than one attack per round.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra per clone to create additional clones. Each clone created deals damage to you, as noted in the technique description. You cannot control more than 3 mass shadow clones per character level at the same time.</p>\n<p><b>Mastery:</b> The fifth step increases the maximum number of mass shadow clones you can control to 4 per character level.</p>\n<hr><p><b>Requires:</b> Kage Bunshin no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "HvOz5zxvzJjsyCym": {
         "_id": "HvOz5zxvzJjsyCym",
         "name": "Use",
         "actionType": "other",
@@ -74,10 +81,11 @@
               "types": []
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -106,8 +114,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sMOkGcYscAAYkYyK",

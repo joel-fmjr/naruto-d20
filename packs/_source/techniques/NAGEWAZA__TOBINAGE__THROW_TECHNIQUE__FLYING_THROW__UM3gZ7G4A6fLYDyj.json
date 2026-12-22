@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_05.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092844,
+    "modifiedTime": 1797956092844,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>To use this technique, the target must be of a size category no larger than you, and must have missed with an armed melee attack against you since your last turn. You must also have both hands free. Initiate a grapple attempt against the target, which does not provoke an attack of opportunity. If successful, you throw the target 10 ft in any direction, other than directly behind you. The creature is also knocked @Condition[prone]{prone} upon landing (Reflex negates).<br><br>If it collides with a solid object, it takes 1d6 fall damage, as though they had fallen 10 feet.</p>\n\n\n<p><b>Mastery:</b> The second and fourth steps each increase the distance you can throw the target by 5 ft, which also increases the effective fall damage by 1d6 / 10 ft per step.<br><br>The second step also allows you to use this technique as a full-round action. If you do, you deal normal unarmed attack damage on a successful grapple attempt.<br><br>The fifth step allows you to use this technique against a target that did not attack or miss you recently, and requires you only have a single hand free.</p>\n<hr><p><b>Requires:</b> Combat Throw (f)</p>\n",
+      "value": "<p>To use this technique, the target must be of a size category no larger than you, and must have missed with an armed melee attack against you since your last turn. You must also have both hands free. Initiate a grapple attempt against the target, which does not provoke an attack of opportunity. If successful, you throw the target 10 ft in any direction, other than directly behind you. The creature is also knocked @Condition[prone]{prone} upon landing (Reflex negates).<br><br>If it collides with a solid object, it takes 1d6 fall damage, as though they had fallen 10 feet.</p>\n\n\n<p><b>Mastery:</b> The second and fourth steps each increase the distance you can throw the target by 5 ft, which also increases the effective fall damage by 1d6 / 10 ft per step.<br><br>The second step also allows you to use this technique as a full-round action. If you do, you deal normal unarmed attack damage on a successful grapple attempt.<br><br>The fifth step allows you to use this technique against a target that did not attack or miss you recently, and requires you only have a single hand free.</p>\n<hr><p><b>Requires:</b> Combat Throw (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "7FXNtoCnQq5P9kVi": {
         "_id": "7FXNtoCnQq5P9kVi",
         "name": "Use",
         "actionType": "mwak",
@@ -84,10 +91,11 @@
           "damage": "",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -104,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,8 +124,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oMc6oOOISUkEMAUa",

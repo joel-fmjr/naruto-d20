@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092825,
+    "modifiedTime": 1797956092825,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The Fire breath weapon can be formed into a Line 30 ft. long, 5 feet high, and 5 feet wide or into a Cone 15 ft. long. The character's breath weapon is able to affect a larger area as he progresses. The distance increases by 5 ft. per 2 HD of the Keeper beyond 4. The attack deals 3d6 damage to each creature in the cone or the first creature hit in a line attack and deals fire damage up to 11d6.</p>\n\n<hr><p><b>Requires:</b> Advanced Bloodline Flame Keeper (f)</p>\n<p><b>Empower:</b> The user may spend 1 point of chakra to increase the damage by 1 die, maximum 1 die per level</p>\n",
+      "value": "<p>The Fire breath weapon can be formed into a Line 30 ft. long, 5 feet high, and 5 feet wide or into a Cone 15 ft. long. The character's breath weapon is able to affect a larger area as he progresses. The distance increases by 5 ft. per 2 HD of the Keeper beyond 4. The attack deals 3d6 damage to each creature in the cone or the first creature hit in a line attack and deals fire damage up to 11d6.</p>\n\n<hr><p><b>Requires:</b> Advanced Bloodline Flame Keeper (f)</p>\n<p><b>Empower:</b> The user may spend 1 point of chakra to increase the damage by 1 die, maximum 1 die per level</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e87816f1fb6625ba": {
         "_id": "e87816f1fb6625ba",
         "name": "Use",
         "actionType": "spellsave",
@@ -78,10 +85,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "yKkqcaYEokuqMOqs",

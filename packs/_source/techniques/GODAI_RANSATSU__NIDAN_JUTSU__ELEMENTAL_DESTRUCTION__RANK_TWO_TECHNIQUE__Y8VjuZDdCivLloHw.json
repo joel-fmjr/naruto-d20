@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092847,
+    "modifiedTime": 1797956092847,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, except you launch a series of powerful missiles against up to 5 separate creatures or objects within the area, dealing 8d6 damage. This technique has the following variants, each of which requires you have learned at least 4 techniques of its subtype.<br><br>- Doryuuga Sougakari (Doton) [Earth]: Material Focus - At least 50 lbs of earth, stone or mud nearby.<br>- Fuurensetsu no Jutsu (Fuuton) [Wind]<br>- Karyuuga no Jutsu (Katon) [Fire]<br>- Raitsume no Jutsu (Raiton) [Electric]<br>- Shinhyoukodan no Jutsu (Hyouton) [Cold]: Material Focus - At least 50 cubic ft of snow or ice nearby.<br>- Suiryuuga Sougakari (Suiton) [Water]: Material Focus - At least 50 liters of water nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 20d6 (whichever is lower).</p>\n<p><b>Mastery:</b> Each step increases the number of possible targets by 1. The first, third and fifth step increase the radius by 5 ft each.</p>\n",
+      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, except you launch a series of powerful missiles against up to 5 separate creatures or objects within the area, dealing 8d6 damage. This technique has the following variants, each of which requires you have learned at least 4 techniques of its subtype.<br><br>- Doryuuga Sougakari (Doton) [Earth]: Material Focus - At least 50 lbs of earth, stone or mud nearby.<br>- Fuurensetsu no Jutsu (Fuuton) [Wind]<br>- Karyuuga no Jutsu (Katon) [Fire]<br>- Raitsume no Jutsu (Raiton) [Electric]<br>- Shinhyoukodan no Jutsu (Hyouton) [Cold]: Material Focus - At least 50 cubic ft of snow or ice nearby.<br>- Suiryuuga Sougakari (Suiton) [Water]: Material Focus - At least 50 liters of water nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 20d6 (whichever is lower).</p>\n<p><b>Mastery:</b> Each step increases the number of possible targets by 1. The first, third and fifth step increase the radius by 5 ft each.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "3c28345e2d6623a6": {
         "_id": "3c28345e2d6623a6",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "medium"
         },
         "area": "15 ft. Burst *",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "15"
-        },
         "damage": {
           "parts": [
             {
@@ -80,10 +83,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "15"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "KeYcKYYSsqyI4SyM",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092838,
+    "modifiedTime": 1797956092838,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This secret technique is considered highly forbidden and immoral, and lets you control one or more dead bodies with your Chakra. A corpse so controlled cannot run, charge or make sounds, has the undead creature type (with its associated qualities and immunities), and has 1 HD per 3 levels (maximum 5), with average HP. It has the same Strength and Dexterity score it had before it died (up to 16 each), and can carry up to 40 lbs per HD it has. Its movement speed is 30 ft, which is unaffected by how much weight it may be carrying or whether it changes size category. It is a Chakra-created construct.<br><br>A corpse can be controlled as long as it remains within range of you and within line of sight. They follow your command, moving and attacking as you direct, though they cannot attack anyone or anything you cannot see. The corpses do not make attacks of opportunity and cannot take any action requiring sentience or independent thought.<br><br>You can control up to 1 corpse per 7 levels.</p>\n\n\n<p><b>Mastery:</b> The fifth step increases the maximum HD of the corpses by 1.</p>\n",
+      "value": "<p>This secret technique is considered highly forbidden and immoral, and lets you control one or more dead bodies with your Chakra. A corpse so controlled cannot run, charge or make sounds, has the undead creature type (with its associated qualities and immunities), and has 1 HD per 3 levels (maximum 5), with average HP. It has the same Strength and Dexterity score it had before it died (up to 16 each), and can carry up to 40 lbs per HD it has. Its movement speed is 30 ft, which is unaffected by how much weight it may be carrying or whether it changes size category. It is a Chakra-created construct.<br><br>A corpse can be controlled as long as it remains within range of you and within line of sight. They follow your command, moving and attacking as you direct, though they cannot attack anyone or anything you cannot see. The corpses do not make attacks of opportunity and cannot take any action requiring sentience or independent thought.<br><br>You can control up to 1 corpse per 7 levels.</p>\n\n\n<p><b>Mastery:</b> The fifth step increases the maximum HD of the corpses by 1.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "UH9eQCUcRbOBsjLx": {
         "_id": "UH9eQCUcRbOBsjLx",
         "name": "Use",
         "actionType": "other",
@@ -68,10 +75,11 @@
         },
         "target": {
           "value": "One creature"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -80,7 +88,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -92,8 +100,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "2Uk0gAYssUkEE6Co",

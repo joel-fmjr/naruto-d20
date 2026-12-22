@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnNnchk00019",
-  "_key": "!items!NnjWpnNnchk00019",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102525,
+    "modifiedTime": 1797956102525,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Nunchaku",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>Two wooden sticks connected by a short chain or cord, favored by ninjas for their concealability and speed.</p>",
-      "unidentified": ""
+      "value": "<p>Two wooden sticks connected by a short chain or cord, favored by ninjas for their concealability and speed.</p>"
     },
-    "actions": [
-      {
-        "_id": "NnchkActMwak0001",
+    "actions": {
+      "OR9IO0OE098hhWXf": {
+        "_id": "OR9IO0OE098hhWXf",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -35,30 +38,56 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["bludgeoning"]
+              "types": [
+                "bludgeoning"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "close", "flails"],
-    "weight": { "value": 2 },
-    "price": 3,
+    "weaponGroups": [
+      "ninWeapons",
+      "close",
+      "flails"
+    ],
+    "weight": {
+      "value": 2
+    },
+    "price": {
+      "base": 3,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 5,
-    "hp": { "base": 5 }
+    "hp": {
+      "base": 5
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnNnchk00019"
 }

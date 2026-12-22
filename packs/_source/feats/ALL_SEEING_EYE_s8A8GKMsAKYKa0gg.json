@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/perception/eye-ringed-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099894,
+    "modifiedTime": 1797956099894,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Advanced Bloodline (Byakugan), Byakugan Sight, Byakugan +3, Keen Sight +4.</p>\n<p><b>Benefit:</b> Up to three times per day, while Byakugan is active, you can spend a swift action to gain Blindsense with a range up to 30 feet for 1 round. The Blindsense is lost if you become blinded.</p>",
-      "summary": "Up to three times per day, while Byakugan is active, you can spend a swift action to gain Blindsense with a range up…",
-      "instructions": ""
+      "summary": "Up to three times per day, while Byakugan is active, you can spend a swift action to gain Blindsense with a range up…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

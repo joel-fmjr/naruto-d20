@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/acrobatic-step.png",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092834,
+    "modifiedTime": 1797956092834,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Make a single attack with your held weapon. If the attack hits, it deals normal damage, and the target is @Condition[stunned;duration=1]{stunned} for 1 round (Fortitude negates). A Samurai with at least 2 class levels may substitute this technique for a normal attack when they make a Full Attack (using the same attack bonus as the substituted attack), but only if they chose the Soujutsu path. If you substitute the technique this way, it cannot be empowered and the Perform Requirements are automatically met.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the save DC by 1, up to +1 per 2 levels or +5.</p>\n\n",
+      "value": "<p>Make a single attack with your held weapon. If the attack hits, it deals normal damage, and the target is @Condition[stunned;duration=1]{stunned} for 1 round (Fortitude negates). A Samurai with at least 2 class levels may substitute this technique for a normal attack when they make a Full Attack (using the same attack bonus as the substituted attack), but only if they chose the Soujutsu path. If you substitute the technique this way, it cannot be empowered and the Perform Requirements are automatically met.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the save DC by 1, up to +1 per 2 levels or +5.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6ea54f66d2d18545": {
         "_id": "6ea54f66d2d18545",
         "name": "Use",
         "actionType": "mwak",
@@ -76,10 +83,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -88,7 +96,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,11 +119,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oMc6oOOISUkEMAUa",

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/targeting/crosshair-bars-yellow.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096606,
+    "modifiedTime": 1797956096606,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Ninjutsu 9 ranks.</p>\n<p><b>Benefit:</b> You do not take a -8 penalty to learn checks or take double the time when learning Spacetime techniques.</p>",
-      "summary": "You do not take a -8 penalty to learn checks or take double the time when learning Spacetime techniques.",
-      "instructions": ""
+      "summary": "You do not take a -8 penalty to learn checks or take double the time when learning Spacetime techniques."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/scorpion-style.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092852,
+    "modifiedTime": 1797956092852,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This basic Kendo-style attack targets the throat in order to deal a stunning blow that can cause great pain to the foe.<br><br>The user must be wielding a Kendo Stick in order to perform this technique. The user makes an attack roll at a -2 penalty specifically targeting the throat. The attack deals normal weapon damage and causes the target to become stunned for 1 round.</p>\n\n<hr><p><b>Material Focus:</b> The user's hel d Kendo Stick.</p>\n<p><b>Mastery:</b> At fifth level of mastery, the target becomes stunned for 1d4+1 rounds (instead of 1).</p>\n",
+      "value": "<p>This basic Kendo-style attack targets the throat in order to deal a stunning blow that can cause great pain to the foe.<br><br>The user must be wielding a Kendo Stick in order to perform this technique. The user makes an attack roll at a -2 penalty specifically targeting the throat. The attack deals normal weapon damage and causes the target to become stunned for 1 round.</p>\n\n<hr><p><b>Material Focus:</b> The user's hel d Kendo Stick.</p>\n<p><b>Mastery:</b> At fifth level of mastery, the target becomes stunned for 1d4+1 rounds (instead of 1).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "9150de069b210dcf": {
         "_id": "9150de069b210dcf",
         "name": "Use",
         "actionType": "mwak",
@@ -68,10 +75,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -80,7 +88,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -92,8 +100,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "iEw44g26KYEWeYcE",

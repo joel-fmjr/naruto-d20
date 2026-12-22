@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/dodge.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092861,
+    "modifiedTime": 1797956092861,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This stance is the culmination of quickdrawing technique, designed to allow you to to perform a series of quick and powerful strikes that break through an opponent's guard.<br><br>While in this stance, if your weapon is sheathed before you make a Full Attack, you draw it on the first attack, dealing an additional die of weapon damage with that attack and gaining Kawarimi Defense 1 to all attacks made. You can return the weapon to its sheath as a free action when you finish the Full Attack.<br><br>To benefit from this stance, you must wield a single weapon with both hands.</p>\n<hr><p><b>Requires:</b> Kenjutsu: Ougi - Iaido (5) and BaB +6</p>\n",
+      "value": "<p>This stance is the culmination of quickdrawing technique, designed to allow you to to perform a series of quick and powerful strikes that break through an opponent's guard.<br><br>While in this stance, if your weapon is sheathed before you make a Full Attack, you draw it on the first attack, dealing an additional die of weapon damage with that attack and gaining Kawarimi Defense 1 to all attacks made. You can return the weapon to its sheath as a free action when you finish the Full Attack.<br><br>To benefit from this stance, you must wield a single weapon with both hands.</p>\n<hr><p><b>Requires:</b> Kenjutsu: Ougi - Iaido (5) and BaB +6</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e00bfd7ca2e5a44e": {
         "_id": "e00bfd7ca2e5a44e",
         "name": "Use",
         "actionType": "mwak",
@@ -66,10 +73,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "M4as2WAu02A8CogM",

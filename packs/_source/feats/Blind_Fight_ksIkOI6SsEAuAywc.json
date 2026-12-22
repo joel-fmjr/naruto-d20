@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/blind-fight.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099292,
+    "modifiedTime": 1797956099292,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> In melee combat, every time the character misses because of concealment, the character can reroll the miss chance roll one time to see if the character actually hits.\n\nThe character takes only half the usual penalty to speed for being unable to see. Darkness and poor visibility in general reduces the character's speed to three-quarters of normal.</p>",
-      "summary": "In melee combat, every time the character misses because of concealment, the character can reroll the miss chance…",
-      "instructions": ""
+      "summary": "In melee combat, every time the character misses because of concealment, the character can reroll the miss chance…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

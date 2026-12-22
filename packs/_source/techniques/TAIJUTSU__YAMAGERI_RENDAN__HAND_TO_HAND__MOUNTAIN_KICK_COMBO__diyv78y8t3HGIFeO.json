@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/power-attack.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092852,
+    "modifiedTime": 1797956092852,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You strike with a powerful blow to the head, following it up with a potent finisher. Make an unarmed attack that functions as Taijutsu: Yama-uchi. If the attack hits and the target fails its save, you may make a second attack at a -5 penalty, which functions as Todome.</p>\n<hr><p><b>Requires:</b> Base Attack Bonus +6, Todome (2) and Taijutsu: Yama-uchi (1)</p>\n",
+      "value": "<p>You strike with a powerful blow to the head, following it up with a potent finisher. Make an unarmed attack that functions as Taijutsu: Yama-uchi. If the attack hits and the target fails its save, you may make a second attack at a -5 penalty, which functions as Todome.</p>\n<hr><p><b>Requires:</b> Base Attack Bonus +6, Todome (2) and Taijutsu: Yama-uchi (1)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": true,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "uYkoUL0VqUi1aVoJ": {
         "_id": "uYkoUL0VqUi1aVoJ",
         "name": "Use",
         "actionType": "mwak",
@@ -77,10 +84,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -104,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -127,11 +135,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "iEw44g26KYEWeYcE",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/combat-reflexes.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092827,
+    "modifiedTime": 1797956092827,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>A Kendo master can surprise a foe with an unexpectedly powerful blow.<br><br>The user must be wielding a Kendo Stick in order to perform this technique. The user makes an attack roll at his highest attack bonus that deals normal weapon damage plus 1d6 damage per 4 levels (maximum +4d6). If the user performs this technique as a charge attack, the damage is doubled. However, the user will become dazed and take a -4 penalty to his defense for 1 round afterward.</p>\n\n<hr><p><b>Material Focus:</b> The user's held Kendo Stick.</p>\n",
+      "value": "<p>A Kendo master can surprise a foe with an unexpectedly powerful blow.<br><br>The user must be wielding a Kendo Stick in order to perform this technique. The user makes an attack roll at his highest attack bonus that deals normal weapon damage plus 1d6 damage per 4 levels (maximum +4d6). If the user performs this technique as a charge attack, the damage is doubled. However, the user will become dazed and take a -4 penalty to his defense for 1 round afterward.</p>\n\n<hr><p><b>Material Focus:</b> The user's held Kendo Stick.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "a12db6293ed0cdcf": {
         "_id": "a12db6293ed0cdcf",
         "name": "Use",
         "actionType": "mwak",
@@ -83,10 +90,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "a2sUkKESAyk2K6mG",

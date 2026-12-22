@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092850,
+    "modifiedTime": 1797956092850,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user fires a blast of his blood towards the enemy. If cast as an attack action, the jutsu fires one bullet towards an enemy. This jutsu can be used as a full-attack action to fire as many bullets as the user would normally be able to attack with a full-attack. Each bullet requires a ranged attack roll to hit and deals 2d6 damage. The bullets count as the user's Blood Weapon for all purposes. When a bullet hits the target, you may have it dissipate and reform in your body, returning the Con, but you may not do this if the bullet misses.</p>\n\n<hr><p><b>Requires:</b> Blood Mage (f), Blood Training (a)</p>\n",
+      "value": "<p>The user fires a blast of his blood towards the enemy. If cast as an attack action, the jutsu fires one bullet towards an enemy. This jutsu can be used as a full-attack action to fire as many bullets as the user would normally be able to attack with a full-attack. Each bullet requires a ranged attack roll to hit and deals 2d6 damage. The bullets count as the user's Blood Weapon for all purposes. When a bullet hits the target, you may have it dissipate and reform in your body, returning the Con, but you may not do this if the bullet misses.</p>\n\n<hr><p><b>Requires:</b> Blood Mage (f), Blood Training (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "cd3d8652058e3a73": {
         "_id": "cd3d8652058e3a73",
         "name": "Use",
         "actionType": "rwak",
@@ -82,10 +89,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -102,7 +110,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -114,8 +122,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "QkUo4kWCgCmMoQa8",

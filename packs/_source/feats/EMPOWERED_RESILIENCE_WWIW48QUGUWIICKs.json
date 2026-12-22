@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/defensive/barrier-shield-dome-deflect-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097710,
+    "modifiedTime": 1797956097710,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Chakra Control 6 ranks, Chakra Pool 16.</p>\n<p><b>Benefit:</b> You may spend an instant action and 1 point of Chakra to gain a +4 resistance bonus to all saves until your next turn. Must be declared before rolling a save.</p>",
-      "summary": "You may spend an instant action and 1 point of Chakra to gain a +4 resistance bonus to all saves until your next…",
-      "instructions": ""
+      "summary": "You may spend an instant action and 1 point of Chakra to gain a +4 resistance bonus to all saves until your next…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

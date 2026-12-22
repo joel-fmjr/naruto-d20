@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092863,
+    "modifiedTime": 1797956092863,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This ancient technique originated in the Hidden Village of Steel, and allows you to use a large amount of Chakra to alter the composition of your skin and flesh, turning them into a metallic substance which, while granting various bonuses, also makes you count as a metal construct in addition to your normal type for the purpose of which kinds of techniques or effects can affect you.<br><br>You gain DR 15/Epic and become immune to critical hits, disease, electricity, poison, blindness, ability score damage, deafness, massive damage and nonlethal damage, as well as stun effects from a physical source. In addition, you take only half damage from earth, fire and wind effects or attacks.<br><br>You gain a +6 enhancement bonus to Strength, but take a -6 pealty to Dexterity (minimum 1 Dexterity). Your speed is reduced by half, you suffer a -2 Speed Rank penalty, a 50% arcane spell failure chance and a 8 armor check penalty. You suffer a -8 penalty to perform techniques requiring half or hand seals, and cannot drink or play wind instruments.<br><br>Your unarmed attacks become Slam attacks, dealing damage as that a Construct of your size would deal. This automatically makes these attacks count as armed.<br><br>Your weight increases tenfold, you automatically sink in fluids, and you suffer a -15 penalty to the Perform Requirements when performing techniques used to walk on or stick to surfaces (like Kinobori or Tadayou).<br><br>You suffer 3d6 damage and become @Condition[fatigued]{fatigued} for 1 hour after using this technique.</p>\n\n\n\n",
+      "value": "<p>This ancient technique originated in the Hidden Village of Steel, and allows you to use a large amount of Chakra to alter the composition of your skin and flesh, turning them into a metallic substance which, while granting various bonuses, also makes you count as a metal construct in addition to your normal type for the purpose of which kinds of techniques or effects can affect you.<br><br>You gain DR 15/Epic and become immune to critical hits, disease, electricity, poison, blindness, ability score damage, deafness, massive damage and nonlethal damage, as well as stun effects from a physical source. In addition, you take only half damage from earth, fire and wind effects or attacks.<br><br>You gain a +6 enhancement bonus to Strength, but take a -6 pealty to Dexterity (minimum 1 Dexterity). Your speed is reduced by half, you suffer a -2 Speed Rank penalty, a 50% arcane spell failure chance and a 8 armor check penalty. You suffer a -8 penalty to perform techniques requiring half or hand seals, and cannot drink or play wind instruments.<br><br>Your unarmed attacks become Slam attacks, dealing damage as that a Construct of your size would deal. This automatically makes these attacks count as armed.<br><br>Your weight increases tenfold, you automatically sink in fluids, and you suffer a -15 penalty to the Perform Requirements when performing techniques used to walk on or stick to surfaces (like Kinobori or Tadayou).<br><br>You suffer 3d6 damage and become @Condition[fatigued]{fatigued} for 1 hour after using this technique.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "LWOpfMZqinXrhuqP": {
         "_id": "LWOpfMZqinXrhuqP",
         "name": "Use",
         "actionType": "other",
@@ -74,10 +81,11 @@
               "types": []
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "UuaoIuq0wgwMOwq0",

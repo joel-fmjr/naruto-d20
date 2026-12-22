@@ -3,108 +3,53 @@
   "name": "SPEED RANK GRANT",
   "system": {
     "description": {
-      "value": "<p>Template for rank-granting abilities (e.g. the <strong>HIRAISHIN</strong> bloodline). Duplicate this buff onto the actor, rename it to the granting ability, and set its <strong>Level</strong> to the granted rank.</p><p><strong>Grant Mode</strong> (Details tab):</p><ul><li><em>Temporary Ranks</em> — full benefits, no chakra cost, does <strong>not</strong> stack with other ranks (the highest applies).</li><li><em>Rank Bonus</em> — stacks on top of your active rank (e.g. <strong>Order of Fujin</strong>), capped at Rank 10.</li></ul>",
-      "instructions": ""
+      "value": "<p>Template for rank-granting abilities (e.g. the <strong>HIRAISHIN</strong> bloodline). Duplicate this buff onto the actor, rename it to the granting ability, and set its <strong>Level</strong> to the granted rank.</p><p><strong>Grant Mode</strong> (Details tab):</p><ul><li><em>Temporary Ranks</em> — full benefits, no chakra cost, does <strong>not</strong> stack with other ranks (the highest applies).</li><li><em>Rank Bonus</em> — stacks on top of your active rank (e.g. <strong>Order of Fujin</strong>), capped at Rank 10.</li></ul>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "Rp4ManIhy0o0g1CL": {
         "type": "untyped",
-        "_id": "B5YddrZI",
-        "operator": "add",
-        "priority": 0,
-        "target": "skill.ath",
-        "formula": "@item.speedRank.jump",
-        "flavor": "SPEED RANK GRANT"
+        "_id": "Rp4ManIhy0o0g1CL",
+        "target": "skill.athletics",
+        "formula": "@item.speedRank.jump"
       },
-      {
+      "ywMEiIbWKNYiJeTu": {
         "type": "dodge",
-        "_id": "JfNd3IDk",
-        "operator": "add",
-        "priority": 0,
+        "_id": "ywMEiIbWKNYiJeTu",
         "target": "ac",
-        "formula": "@item.speedRank.dodge",
-        "flavor": "SPEED RANK GRANT"
+        "formula": "@item.speedRank.dodge"
       },
-      {
+      "KhV1rAcpJxVDpqft": {
         "type": "untyped",
-        "_id": "vkK43M8p",
-        "operator": "add",
-        "priority": 0,
+        "_id": "KhV1rAcpJxVDpqft",
         "target": "speedRankAttack",
-        "formula": "@item.speedRank.attack",
-        "flavor": "SPEED RANK GRANT"
+        "formula": "@item.speedRank.attack"
       },
-      {
+      "YHRUQd82sPaRMJ6O": {
         "type": "untyped",
-        "_id": "PDR8lbWh",
-        "operator": "add",
-        "priority": 0,
+        "_id": "YHRUQd82sPaRMJ6O",
         "target": "allSpeeds",
-        "formula": "@item.speedRank.speed",
-        "flavor": "SPEED RANK GRANT"
+        "formula": "@item.speedRank.speed"
       },
-      {
+      "cR6WWjB0VgGaY2Ft": {
         "type": "untyped",
-        "operator": "add",
-        "priority": 0,
-        "target": "skill.ste",
+        "target": "skill.stealth",
         "formula": "@item.speedRank.hide",
-        "_id": "RjMHVqgN",
-        "flavor": "SPEED RANK GRANT"
+        "_id": "cR6WWjB0VgGaY2Ft"
       },
-      {
+      "sf0IrTVn1ooQtX5I": {
         "type": "untyped",
-        "operator": "add",
-        "priority": 0,
         "target": "ref",
         "formula": "@item.speedRank.dodge",
-        "_id": "17OhbWVn",
-        "flavor": "SPEED RANK GRANT"
+        "_id": "sf0IrTVn1ooQtX5I"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "perm",
-    "active": false,
     "level": 1,
     "duration": {
       "value": "",
       "units": "",
-      "end": "turnStart",
-      "start": 0
+      "end": "turnStart"
     },
-    "conditions": [],
-    "hideFromToken": false,
     "showInQuickbar": true
   },
   "img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
@@ -121,12 +66,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1781052135695,
-    "modifiedTime": 1781052135695,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094756,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "ownership": {
     "default": 0

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092832,
+    "modifiedTime": 1797956092832,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This wood element technique has the user create a small dragon made out of wood and quickly dispose of his enemies. Albeit having a small range, this is a very effective technique to use against a group. Any creature caught in the area of effect suffer 10d6 points of damage from the dragon's bite, damage which can be halved with a successful reflex save.</p>\n\n<hr><p><b>Requires:</b> Kantoku no Jutsu (2)</p>\n<p><b>Material Focus:</b> A tree or other source of wood within the technique's range.</p>\n<p><b>Empower:</b> The user can spend 1 additional point of chakra to increase the damage by +1, up to 10d6+5.</p>\n",
+      "value": "<p>This wood element technique has the user create a small dragon made out of wood and quickly dispose of his enemies. Albeit having a small range, this is a very effective technique to use against a group. Any creature caught in the area of effect suffer 10d6 points of damage from the dragon's bite, damage which can be halved with a successful reflex save.</p>\n\n<hr><p><b>Requires:</b> Kantoku no Jutsu (2)</p>\n<p><b>Material Focus:</b> A tree or other source of wood within the technique's range.</p>\n<p><b>Empower:</b> The user can spend 1 additional point of chakra to increase the damage by +1, up to 10d6+5.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -49,9 +56,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "b105199c819b1c94": {
         "_id": "b105199c819b1c94",
         "name": "Use",
         "actionType": "rwak",
@@ -82,10 +89,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -102,7 +110,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -114,8 +122,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "ygS0IIqYkoSMwW6U",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/needles-fire-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092831,
+    "modifiedTime": 1797956092831,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You cure the target of temporary blindness or deafness (choose one). Once per day, you can use this technique to reduce a target's penalties to attack rolls, saves and skill checks suffered by mangekyou blindness by 2.</p>\n<hr><p><b>Requires:</b> Chakra Control 13 ranks</p>\n",
+      "value": "<p>You cure the target of temporary blindness or deafness (choose one). Once per day, you can use this technique to reduce a target's penalties to attack rolls, saves and skill checks suffered by mangekyou blindness by 2.</p>\n<hr><p><b>Requires:</b> Chakra Control 13 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "MH9DbVZepZ2LCsyE": {
         "_id": "MH9DbVZepZ2LCsyE",
         "name": "Use",
         "actionType": "save",
@@ -69,10 +76,11 @@
           "type": "fort",
           "description": "Fortitude negates",
           "harmless": true
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "kGcoWEQ2ui4keYY6",

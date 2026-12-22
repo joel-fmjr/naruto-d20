@@ -1,65 +1,22 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "PXVVH2x6lg1pYEF0": {
         "type": "competence",
-        "_id": "HngeDs001",
-        "operator": "add",
-        "priority": 0,
+        "_id": "PXVVH2x6lg1pYEF0",
         "formula": "@attributes.hd.total",
-        "target": "skill.dis",
-        "flavor": "HENGE NO JUTSU"
+        "target": "skill.disguise"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 1,
     "duration": {
       "value": "",
       "units": "minute",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "HENGE NO JUTSU (TRANSFORMATION TECHNIQUE)",
   "img": "systems/pf1/icons/spells/rip-sky-2.jpg",
@@ -73,12 +30,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780187594853,
-    "modifiedTime": 1780187594853,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094617,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "A5Q90MRFbD3QW101",
   "sort": 0,

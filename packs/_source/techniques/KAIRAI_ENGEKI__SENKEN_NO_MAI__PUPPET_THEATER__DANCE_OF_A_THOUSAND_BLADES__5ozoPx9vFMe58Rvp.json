@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092820,
+    "modifiedTime": 1797956092820,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must control 2 puppets with the Wire components, and all squares adjacent to the target must be unoccupied in order for you to use this technique. Each puppet will draw the other's Wire, running it between them and move around the target in a flurry of razor-sharp attacks. Both puppets will make an attack using the Wire as a weapon, including a bonus for flanking. Each attack deals 3d6 slashing damage and has a critical of 20, x2. The target must save or be @Condition[dazed;duration=1]{dazed} for 1 round, even if both attacks miss.<br><br>The puppets will end up in two squares adjacent to the target, so that they are flanking them.</p>\n<hr><p><b>Requires:</b> Ninpou: Chakra no Ito (4) and Puppetry (a)</p>\n",
+      "value": "<p>You must control 2 puppets with the Wire components, and all squares adjacent to the target must be unoccupied in order for you to use this technique. Each puppet will draw the other's Wire, running it between them and move around the target in a flurry of razor-sharp attacks. Both puppets will make an attack using the Wire as a weapon, including a bonus for flanking. Each attack deals 3d6 slashing damage and has a critical of 20, x2. The target must save or be @Condition[dazed;duration=1]{dazed} for 1 round, even if both attacks miss.<br><br>The puppets will end up in two squares adjacent to the target, so that they are flanking them.</p>\n<hr><p><b>Requires:</b> Ninpou: Chakra no Ito (4) and Puppetry (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "18e4474f902d85e9": {
         "_id": "18e4474f902d85e9",
         "name": "Use",
         "actionType": "spellsave",
@@ -75,10 +82,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "IkQqUocW0qackOiK",

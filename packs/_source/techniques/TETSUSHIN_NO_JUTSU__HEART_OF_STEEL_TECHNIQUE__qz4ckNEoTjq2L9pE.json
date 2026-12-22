@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092864,
+    "modifiedTime": 1797956092864,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique was created in the Hidden Village of Steel, and is a particularly useful wartime skill that allows you to quickly create weaponry. You shape metal, allowing you to create simple, standard quality weapons. You make a Craft (Mechanical) check to craft the weapon(s), and halve the time required to do so. The weapons cannot be mastercrafted after being created.</p>\n\n\n\n",
+      "value": "<p>This technique was created in the Hidden Village of Steel, and is a particularly useful wartime skill that allows you to quickly create weaponry. You shape metal, allowing you to create simple, standard quality weapons. You make a Craft (Mechanical) check to craft the weapon(s), and halve the time required to do so. The weapons cannot be mastercrafted after being created.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "14P0h6sirRbKwYkp": {
         "_id": "14P0h6sirRbKwYkp",
         "name": "Use",
         "actionType": "mwak",
@@ -75,10 +82,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

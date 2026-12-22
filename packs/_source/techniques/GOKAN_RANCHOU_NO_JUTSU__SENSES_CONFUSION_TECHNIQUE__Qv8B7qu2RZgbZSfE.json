@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092842,
+    "modifiedTime": 1797956092842,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You send Chakra into the area around you, forming a concealing barrier. Any creature outside the area trying to See (Through) Chakra or Sense Chakra against anything inside the area is unable to detect anything with those senses.<br><br>Original author's note: Taken directly from the fanfiction Foxhound, though its name was changed from Hikenshutsu Ryouiki.</p>\n\n\n\n",
+      "value": "<p>You send Chakra into the area around you, forming a concealing barrier. Any creature outside the area trying to See (Through) Chakra or Sense Chakra against anything inside the area is unable to detect anything with those senses.<br><br>Original author's note: Taken directly from the fanfiction Foxhound, though its name was changed from Hikenshutsu Ryouiki.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "LZbdnyV3BiOlpKQA": {
         "_id": "LZbdnyV3BiOlpKQA",
         "name": "Use",
         "actionType": "other",
@@ -63,13 +70,14 @@
           "units": "close"
         },
         "area": "20 ft. Emanation (S)",
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "20"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "iEiiWuCgYEeq6w6y",

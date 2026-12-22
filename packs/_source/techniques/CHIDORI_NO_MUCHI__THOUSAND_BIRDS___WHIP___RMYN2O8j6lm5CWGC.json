@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/air-burst-air-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092842,
+    "modifiedTime": 1797956092842,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Using considerable amounts of manipulation ability, the user extends 1 currently active Chidori or Raikiri effect into a whip creating a whole new world of possibilities. The whip does 1d6 electric damage per 2 points of chakra spent, also dealing an additional d4 of sonic damage per two electric die.<br><br>The user can use the weapon as a normal whip, with which he is automatically proficient in, except that the whip has the range nearly of a close range jutsu (maximum of 40 ft.). The whip uses a ranged touch attack to deliver its concussive blows. Also, those attempting to disarm metal weapons with the whip receive an additional +2 bonus to the disarm.<br><br>Also, the user has the option of once per round, at the expense of 1 point of chakra which cannot be converted, channeling paralyzing energy through the whip, provoking a fortitude save lest the target be paralyzed for one round. This must be declared before attacking.<br><br>Also, the user cannot have more than 1 electric die per 3 levels.</p>\n\n<hr><p><b>Requires:</b> Chidori (5), two other Chidori Jutsu, Ninjutsu 12 ranks, Chakra Control 12 ranks</p>\n<p><b>Mastery:</b> At the first level, the user receives a +1 competence bonus to attack rolls with the Chidori no Muchi.<br><br>At the third level, the user's stun effect increases its duration to d3 rounds.<br><br>At the fifth and final level of mastery, the user can take an attack of opportunity normally with the whip within half of its range (maximum of 20 feet). The user is still limited to his normal number of attack of opportunities per round.</p>\n",
+      "value": "<p>Using considerable amounts of manipulation ability, the user extends 1 currently active Chidori or Raikiri effect into a whip creating a whole new world of possibilities. The whip does 1d6 electric damage per 2 points of chakra spent, also dealing an additional d4 of sonic damage per two electric die.<br><br>The user can use the weapon as a normal whip, with which he is automatically proficient in, except that the whip has the range nearly of a close range jutsu (maximum of 40 ft.). The whip uses a ranged touch attack to deliver its concussive blows. Also, those attempting to disarm metal weapons with the whip receive an additional +2 bonus to the disarm.<br><br>Also, the user has the option of once per round, at the expense of 1 point of chakra which cannot be converted, channeling paralyzing energy through the whip, provoking a fortitude save lest the target be paralyzed for one round. This must be declared before attacking.<br><br>Also, the user cannot have more than 1 electric die per 3 levels.</p>\n\n<hr><p><b>Requires:</b> Chidori (5), two other Chidori Jutsu, Ninjutsu 12 ranks, Chakra Control 12 ranks</p>\n<p><b>Mastery:</b> At the first level, the user receives a +1 competence bonus to attack rolls with the Chidori no Muchi.<br><br>At the third level, the user's stun effect increases its duration to d3 rounds.<br><br>At the fifth and final level of mastery, the user can take an attack of opportunity normally with the whip within half of its range (maximum of 20 feet). The user is still limited to his normal number of attack of opportunities per round.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "92b0e70caa18d473": {
         "_id": "92b0e70caa18d473",
         "name": "Use",
         "actionType": "spellsave",
@@ -82,10 +89,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -102,7 +110,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -114,8 +122,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "oWqc4WYc204Ye2EQ",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Creatures caught in the area take 3d6 bludgeoning damage, increased to 5d6 if the creature occupies more than one square within the area. Objects and structures take twice as much damage. If an affected creature is of Medium size or smaller, it is knocked up 1d6 x 5 ft and will be @Condition[prone]{prone} when they land. A Large or larger creature will simply fall @Condition[prone]{prone}. A second Reflex save will negate this effect.</p>\n\n\n\n",
+      "value": "<p>Creatures caught in the area take 3d6 bludgeoning damage, increased to 5d6 if the creature occupies more than one square within the area. Objects and structures take twice as much damage. If an affected creature is of Medium size or smaller, it is knocked up 1d6 x 5 ft and will be @Condition[prone]{prone} when they land. A Large or larger creature will simply fall @Condition[prone]{prone}. A second Reflex save will negate this effect.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "myNte5cuFx3drmPf": {
         "_id": "myNte5cuFx3drmPf",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "medium"
         },
         "area": "50 ft long, 5 ft wide Line (S)",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "5"
-        },
         "damage": {
           "parts": [
             {
@@ -82,10 +85,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -106,8 +114,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "ysA04wWAyAwaoIyK",

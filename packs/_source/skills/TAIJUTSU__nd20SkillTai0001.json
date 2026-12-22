@@ -1,6 +1,5 @@
 {
   "_id": "nd20SkillTai0001",
-  "_key": "!items!nd20SkillTai0001",
   "name": "Taijutsu",
   "type": "skill",
   "img": "icons/skills/melee/unarmed-punch-fist.webp",
@@ -15,5 +14,7 @@
     "coreVersion": "14.371",
     "systemId": "pf1",
     "systemVersion": "12.1"
-  }
+  },
+  "effects": [],
+  "_key": "!items!nd20SkillTai0001"
 }

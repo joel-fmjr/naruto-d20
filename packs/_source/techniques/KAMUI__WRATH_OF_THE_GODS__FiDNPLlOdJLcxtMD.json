@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092829,
+    "modifiedTime": 1797956092829,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique can only be learned if selected when you took the Mangekyou Sharingan feat. You gain a +4 bonus to checks made to overcome any Chakra Resistance with this technique.<br><br>One of the most powerful techniques of the Mangekyou Sharingan, this technique is virtually unknown, except to those who have used it. Kamui creates a singularity leading to a separate dimension. You must have your Sharingan ability active, and cannot use this technique when blinded or if both eyes are covered or otherwise not usable. If one of your eyes is not usable, or if you are dazzled, the technique deals only half damage.<br><br>The target suffers 2d4 damage per level (up to 40d4), though a successful save reduces the damage to 2d6, +1 per level (up to 2d6+20). If the target is killed by this damage, its body disappears from this world. After this technique is used, you suffer 1 point of Mangekyou Sharingan Blindness.</p>\n<hr><p><b>Requires:</b> Mangekyou Sharingan (a)</p>\n",
+      "value": "<p>This technique can only be learned if selected when you took the Mangekyou Sharingan feat. You gain a +4 bonus to checks made to overcome any Chakra Resistance with this technique.<br><br>One of the most powerful techniques of the Mangekyou Sharingan, this technique is virtually unknown, except to those who have used it. Kamui creates a singularity leading to a separate dimension. You must have your Sharingan ability active, and cannot use this technique when blinded or if both eyes are covered or otherwise not usable. If one of your eyes is not usable, or if you are dazzled, the technique deals only half damage.<br><br>The target suffers 2d4 damage per level (up to 40d4), though a successful save reduces the damage to 2d6, +1 per level (up to 2d6+20). If the target is killed by this damage, its body disappears from this world. After this technique is used, you suffer 1 point of Mangekyou Sharingan Blindness.</p>\n<hr><p><b>Requires:</b> Mangekyou Sharingan (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "3514a5ec9a497886": {
         "_id": "3514a5ec9a497886",
         "name": "Use",
         "actionType": "spellsave",
@@ -78,10 +85,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -103,8 +111,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0SCYq4q0c20wmIAe",

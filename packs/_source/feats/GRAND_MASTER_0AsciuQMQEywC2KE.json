@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/symbols/cog-shield-white-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095102,
+    "modifiedTime": 1797956095102,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> 4 ranks in one of Chakra Control, Fuinjutsu, Genjutsu, Ninjutsu or Taijutsu.</p>\n<p><b>Benefit:</b> You gain a +6 bonus to learn checks when attempting to master techniques.</p>",
-      "summary": "You gain a +6 bonus to learn checks when attempting to master techniques.",
-      "instructions": ""
+      "summary": "You gain a +6 bonus to learn checks when attempting to master techniques."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

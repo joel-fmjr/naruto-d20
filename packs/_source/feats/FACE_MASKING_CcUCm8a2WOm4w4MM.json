@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/symbols/mask-metal-silver-white.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096097,
+    "modifiedTime": 1797956096097,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Disguise 2 ranks, heroic character, can only be taken at first level.</p>\n<p><b>Benefit:</b> You gain a +2 bonus to disguise checks to assume the identity of a specific person. This feat is required to learn Kao Utsushi no Jutsu (p283).</p>",
-      "summary": "You gain a +2 bonus to disguise checks to assume the identity of a specific person. This feat is required to learn…",
-      "instructions": ""
+      "summary": "You gain a +2 bonus to disguise checks to assume the identity of a specific person. This feat is required to learn…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

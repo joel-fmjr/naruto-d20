@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/defensive/shield-barrier-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097163,
+    "modifiedTime": 1797956097163,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Intelligence 18, Dexterity 16.</p>\n<p><b>Benefit:</b> Add half your Intelligence modifier (rounded down) to your Defense.</p>",
-      "summary": "Add half your Intelligence modifier (rounded down) to your Defense.",
-      "instructions": ""
+      "summary": "Add half your Intelligence modifier (rounded down) to your Defense."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

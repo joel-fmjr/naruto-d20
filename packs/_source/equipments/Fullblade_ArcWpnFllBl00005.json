@@ -1,13 +1,15 @@
 {
   "_id": "ArcWpnFllBl00005",
-  "_key": "!items!ArcWpnFllBl00005",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102507,
+    "modifiedTime": 1797956102507,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Fullblade",
@@ -15,12 +17,11 @@
   "folder": "ArcWpnFolderD004",
   "system": {
     "description": {
-      "value": "<p>This enormous sword can be wielded as a two-handed weapon despite its size, incurring the normal −2 penalty due to its improper size unless you have the Exotic Weapon Proficiency feat for it, without which you are not considered proficient with the fullblade for any abilities, feats or techniques. The Monkey Grip feat does not allow you to wield this weapon one-handed.</p>",
-      "unidentified": ""
+      "value": "<p>This enormous sword can be wielded as a two-handed weapon despite its size, incurring the normal −2 penalty due to its improper size unless you have the Exotic Weapon Proficiency feat for it, without which you are not considered proficient with the fullblade for any abilities, feats or techniques. The Monkey Grip feat does not allow you to wield this weapon one-handed.</p>"
     },
-    "actions": [
-      {
-        "_id": "FllBlActMwak0001",
+    "actions": {
+      "2C3HGVgFZKyaUA1h": {
+        "_id": "2C3HGVgFZKyaUA1h",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
@@ -55,10 +56,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "exoticWeapons",
     "weaponSubtype": "2h",
     "hands": 2,
@@ -69,20 +71,24 @@
     "weight": {
       "value": 23
     },
-    "price": 14,
+    "price": {
+      "base": 14,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 10
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnFllBl00005"
 }

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092836,
+    "modifiedTime": 1797956092836,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You transform the air in your lungs, increasing its volume and turning it poisonous before breathing it out as a 15ft wide, 10 ft. high Spread of poison gas. The following round, the gas spreads to a 20 x 20 ft. Spread, and the third round it becomes a 30 x 30 ft. Spread. After 5 rounds, the gas disperses. A moderate wind (11+ mph) will disperse it in 3 rounds, and a strong wind (21+ mph) disperses it in a single round.<br><br>The cloud functions as an inhaled poison with 1d6 Constitution damage as both its primary and secondary damage, and a save DC equal to this technique's.</p>\n\n\n\n",
+      "value": "<p>You transform the air in your lungs, increasing its volume and turning it poisonous before breathing it out as a 15ft wide, 10 ft. high Spread of poison gas. The following round, the gas spreads to a 20 x 20 ft. Spread, and the third round it becomes a 30 x 30 ft. Spread. After 5 rounds, the gas disperses. A moderate wind (11+ mph) will disperse it in 3 rounds, and a strong wind (21+ mph) disperses it in a single round.<br><br>The cloud functions as an inhaled poison with 1d6 Constitution damage as both its primary and secondary damage, and a save DC equal to this technique's.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "LuhjR1LaqScj17MY": {
         "_id": "LuhjR1LaqScj17MY",
         "name": "Use",
         "actionType": "spellsave",
@@ -77,13 +84,14 @@
           "type": "fort",
           "description": "Fortitude negates"
         },
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "15"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

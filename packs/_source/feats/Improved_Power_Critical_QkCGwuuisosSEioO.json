@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/melee/blade-tip-chipped-blood-red.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097164,
+    "modifiedTime": 1797956097164,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Base attack bonus +10, proficiency with weapon.</p>\n<p><b>Benefit:</b> You may spend an action point before making an attack with a weapon with which you are proficient. If the attack hits, it automatically threatens a critical hit (regardless of whether the attack roll falls within the weapon's actual threat range). You must roll to confirm the critical hit, as normal. This is a supernatural ability.</p>",
-      "summary": "You may spend an action point before making an attack with a weapon with which you are proficient. If the attack…",
-      "instructions": ""
+      "summary": "You may spend an action point before making an attack with a weapon with which you are proficient. If the attack…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

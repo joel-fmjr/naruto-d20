@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/shadow_02.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092857,
+    "modifiedTime": 1797956092857,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You enhance your melee attacks by making gaze attacks against your melee opponents. Each time you make a melee attack, the target must save or be denied its Dexterity bonus to Defense against the attack, as the target 'forgets' you moved, feeling as though the attack was made instantly.<br><br>While this technique is active, attacks cannot apply more sneak attack dice than your Charisma modifier (up to 3). Each time you attack while using this technique, you suffer 1 point of mangekyou blindness (if applicable).<br><br>Avoiding an Attack (1/day): Minimum DC 26. If you succeed, you make a 5 ft step and an illusory clone is left in your place to be struck, which disappears almost immediately.<br><br>Using this technique to avoid an attack costs 6 Chakra, and can be done against a source with a CR of up to 15. Chakra Resistance will not apply when using this technique to avoid an attack.</p>\n\n\n<p><b>Mastery:</b> Each step increases the number of times per day you can use this technique to avoid an attack by one.<br><br>The first and third steps increase the maximum CR you can defend against by 5 each.</p>\n",
+      "value": "<p>You enhance your melee attacks by making gaze attacks against your melee opponents. Each time you make a melee attack, the target must save or be denied its Dexterity bonus to Defense against the attack, as the target 'forgets' you moved, feeling as though the attack was made instantly.<br><br>While this technique is active, attacks cannot apply more sneak attack dice than your Charisma modifier (up to 3). Each time you attack while using this technique, you suffer 1 point of mangekyou blindness (if applicable).<br><br>Avoiding an Attack (1/day): Minimum DC 26. If you succeed, you make a 5 ft step and an illusory clone is left in your place to be struck, which disappears almost immediately.<br><br>Using this technique to avoid an attack costs 6 Chakra, and can be done against a source with a CR of up to 15. Chakra Resistance will not apply when using this technique to avoid an attack.</p>\n\n\n<p><b>Mastery:</b> Each step increases the number of times per day you can use this technique to avoid an attack by one.<br><br>The first and third steps increase the maximum CR you can defend against by 5 each.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "469a564e8ad67978": {
         "_id": "469a564e8ad67978",
         "name": "Use",
         "actionType": "save",
@@ -67,10 +74,11 @@
         "save": {
           "type": "will",
           "description": "Will partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -79,7 +87,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -92,8 +100,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "wOUSQOoYiSMuG6yS",

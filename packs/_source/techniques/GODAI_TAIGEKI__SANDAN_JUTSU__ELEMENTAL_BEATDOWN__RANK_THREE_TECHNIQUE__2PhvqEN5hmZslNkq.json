@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092818,
+    "modifiedTime": 1797956092818,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, except you launch an orb of elemental force, dealing 4d6 damage. This technique has the following variants:<br><br>- Denshindou no Jutsu (Raiton) [Electric]: Can be empowered up to 12d6.<br>- Dorodan no Jutsu (Doton) [Earth]: Can be empowered up to 10d6. Material Focus - At least 75 lbs of earth, stone or mud nearby.<br>- Gehidama no Jutsu (Katon) [Fire]: Can be empowered up to 12d6.<br>- Gufuudan no Jutsu (Fuuton) [Wind]: Can be empowered up to 12d6.<br>- Hyourindan no Jutsu (Hyouton) [Cold]: Can be empowered up to 10d6. Material Focus - At least 15 cubic ft of snow or ice nearby.<br>- Mizudan no Jutsu (Suiton) [Water]: Can be empowered up to 10d6. Material Focus - At least 75 litres of water nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or the maximum indicated per variant (whichever is lower).</p>\n\n",
+      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, except you launch an orb of elemental force, dealing 4d6 damage. This technique has the following variants:<br><br>- Denshindou no Jutsu (Raiton) [Electric]: Can be empowered up to 12d6.<br>- Dorodan no Jutsu (Doton) [Earth]: Can be empowered up to 10d6. Material Focus - At least 75 lbs of earth, stone or mud nearby.<br>- Gehidama no Jutsu (Katon) [Fire]: Can be empowered up to 12d6.<br>- Gufuudan no Jutsu (Fuuton) [Wind]: Can be empowered up to 12d6.<br>- Hyourindan no Jutsu (Hyouton) [Cold]: Can be empowered up to 10d6. Material Focus - At least 15 cubic ft of snow or ice nearby.<br>- Mizudan no Jutsu (Suiton) [Water]: Can be empowered up to 10d6. Material Focus - At least 75 litres of water nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or the maximum indicated per variant (whichever is lower).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "4JJFJ6jizH7F0Nvp": {
         "_id": "4JJFJ6jizH7F0Nvp",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "medium"
         },
         "area": "10 ft. Burst",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "10"
-        },
         "damage": {
           "parts": [
             {
@@ -80,10 +83,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "10"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Ss6sEWui4m2KO0ag",

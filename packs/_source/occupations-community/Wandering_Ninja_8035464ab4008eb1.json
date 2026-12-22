@@ -1,22 +1,17 @@
 {
   "_id": "8035464ab4008eb1",
-  "_key": "!items!8035464ab4008eb1",
   "name": "Wandering Ninja",
   "type": "feat",
   "system": {
     "subType": "trait",
     "description": {
-      "value": "<p>You don&#x27;t belong to any ninja village, even having shinobi skills as keen as any shinobi from the major villages. You probably live as a wandering mercenary.</p><p><b>Source:</b> Mechanics/Character_Options/Occupations/Community Compendium/Wandering Ninja.md</p><p><b>Category:</b> Community Compendium</p><p><b>Prerequisite:</b> Age 10+</p><p><b>Class Skills:</b> Select 3 from Balance, Bluff, Climb, Chakra Control, Genjutsu, Hide, Intimidate, Knowledge (ninja lore), Listen, Ninjutsu, Profession, Repair, Sleight of Hand, Survival, Taijutsu.</p><p><b>Feat:</b> Select one from Advanced Bloodline, Combat Martial Arts, Dodge, Genjutsu Adept, Genin, Genius Ninja, Nin Weapons Proficiency, Ninjutsu Adept, Precise Shot, Taijutsu Adept.</p><p><b>Wealth Bonus Increase:</b> +1</p>"
+      "value": "<p>You don't belong to any ninja village, even having shinobi skills as keen as any shinobi from the major villages. You probably live as a wandering mercenary.</p><p><b>Source:</b> Mechanics/Character_Options/Occupations/Community Compendium/Wandering Ninja.md</p><p><b>Category:</b> Community Compendium</p><p><b>Prerequisite:</b> Age 10+</p><p><b>Class Skills:</b> Select 3 from Balance, Bluff, Climb, Chakra Control, Genjutsu, Hide, Intimidate, Knowledge (ninja lore), Listen, Ninjutsu, Profession, Repair, Sleight of Hand, Survival, Taijutsu.</p><p><b>Feat:</b> Select one from Advanced Bloodline, Combat Martial Arts, Dodge, Genjutsu Adept, Genin, Genius Ninja, Nin Weapons Proficiency, Ninjutsu Adept, Precise Shot, Taijutsu Adept.</p><p><b>Wealth Bonus Increase:</b> +1</p>"
     },
     "tags": [
       "Occupation",
       "Community Compendium"
     ],
-    "classSkills": {},
-    "changes": [],
-    "links": {
-      "supplements": []
-    }
+    "alignments": {}
   },
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "flags": {
@@ -124,5 +119,23 @@
         "manualFeatOptions": []
       }
     }
-  }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956102979,
+    "modifiedTime": 1797956102979,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!8035464ab4008eb1"
 }

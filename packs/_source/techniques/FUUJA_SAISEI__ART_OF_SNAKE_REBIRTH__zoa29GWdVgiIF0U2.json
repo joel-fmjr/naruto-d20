@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092872,
+    "modifiedTime": 1797956092872,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You shed your damaged body like a snake shedding its skin, and emerge unscathed. You are cured of all poisons and diseases, and are healed 10 HP per level. This technique also removes being @Condition[blind;remove]{blinded}, @Condition[dazzled;remove]{dazzled}, @Condition[deaf;remove]{deafened}, @Condition[exhausted;remove]{exhausted}, @Condition[fatigued;remove]{fatigued}, @Condition[nauseated;remove]{nauseated}, @Condition[paralyzed;remove]{paralyzed}, @Condition[sickened;remove]{sickened} and @Condition[stunned;remove]{stunned}.<br><br>If you are unable to act normally, you can still activate this technique, though doing so requires a Concentration (DC 20) or Chakra Control check (DC 45). The cost of this technique is half of your maximum Chakra Pool.<br><br>XP - 5,000 XP.</p>\n<hr><p><b>Requires:</b> Blood Pact (Snake) (f)</p>\n",
+      "value": "<p>You shed your damaged body like a snake shedding its skin, and emerge unscathed. You are cured of all poisons and diseases, and are healed 10 HP per level. This technique also removes being @Condition[blind;remove]{blinded}, @Condition[dazzled;remove]{dazzled}, @Condition[deaf;remove]{deafened}, @Condition[exhausted;remove]{exhausted}, @Condition[fatigued;remove]{fatigued}, @Condition[nauseated;remove]{nauseated}, @Condition[paralyzed;remove]{paralyzed}, @Condition[sickened;remove]{sickened} and @Condition[stunned;remove]{stunned}.<br><br>If you are unable to act normally, you can still activate this technique, though doing so requires a Concentration (DC 20) or Chakra Control check (DC 45). The cost of this technique is half of your maximum Chakra Pool.<br><br>XP - 5,000 XP.</p>\n<hr><p><b>Requires:</b> Blood Pact (Snake) (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "WNlTqRRg7qLELJwH": {
         "_id": "WNlTqRRg7qLELJwH",
         "name": "Use",
         "actionType": "other",
@@ -63,10 +70,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,8 +103,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0SCYq4q0c20wmIAe",

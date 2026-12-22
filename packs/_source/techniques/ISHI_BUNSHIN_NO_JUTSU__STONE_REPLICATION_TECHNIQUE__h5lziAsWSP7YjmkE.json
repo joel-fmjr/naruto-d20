@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092855,
+    "modifiedTime": 1797956092855,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This forbidden creates a single earth clone made from earth and rock, appearing from a material source range.<br><br>Appearance: An earth clone weighs six times as much as you (including equipment).<br><br>Control: Earth clones cannot swim (nor can they drown). If there is a direct path of solid earth between you, the clone can communicate its experiences with you by thought as well, though it still cannot form sentient thoughts by itself (for example, if you are both touching the floor or walls within the same cave).<br><br>Statistics: An earth clone applies the following:<br><br>- Its maximum HP equals your character level<br>- It has hardness 4<br>- It has earth resistance 15<br><br>Earth clones count as one size larger when grappling or using or defending against bull rush, disarm and trip attempts.<br><br>Earth clones suffer a -2 penalty to attack rolls and skill checks when moved further than 100 feet from the source of earth that created them.<br><br>Equipment: Earth clone equipment has hardness 3 and half of its normal hit points.<br><br>Combat: Earth clones can make up to three attacks with a Full Attack, and can use techniques you know, up to Rank 4. Any clones it would create are considered created by you, with the same limits.</p>\n\n\n<p><b>Mastery:</b> The fifth step improves the clone's hardness to 6, and lets the clone count as an additional size larger when grappling or using or defending against bull rush, disarm and trip attempts.<br><br>In addition, the clone gains a slam attack dealing lethal damage as though one size larger than it is (if you are a Medium humanoid, it deals 1d4 base damage).</p>\n",
+      "value": "<p>This forbidden creates a single earth clone made from earth and rock, appearing from a material source range.<br><br>Appearance: An earth clone weighs six times as much as you (including equipment).<br><br>Control: Earth clones cannot swim (nor can they drown). If there is a direct path of solid earth between you, the clone can communicate its experiences with you by thought as well, though it still cannot form sentient thoughts by itself (for example, if you are both touching the floor or walls within the same cave).<br><br>Statistics: An earth clone applies the following:<br><br>- Its maximum HP equals your character level<br>- It has hardness 4<br>- It has earth resistance 15<br><br>Earth clones count as one size larger when grappling or using or defending against bull rush, disarm and trip attempts.<br><br>Earth clones suffer a -2 penalty to attack rolls and skill checks when moved further than 100 feet from the source of earth that created them.<br><br>Equipment: Earth clone equipment has hardness 3 and half of its normal hit points.<br><br>Combat: Earth clones can make up to three attacks with a Full Attack, and can use techniques you know, up to Rank 4. Any clones it would create are considered created by you, with the same limits.</p>\n\n\n<p><b>Mastery:</b> The fifth step improves the clone's hardness to 6, and lets the clone count as an additional size larger when grappling or using or defending against bull rush, disarm and trip attempts.<br><br>In addition, the clone gains a slam attack dealing lethal damage as though one size larger than it is (if you are a Medium humanoid, it deals 1d4 base damage).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "ifKEWnIEi7yDiSro": {
         "_id": "ifKEWnIEi7yDiSro",
         "name": "Use",
         "actionType": "other",
@@ -75,10 +82,11 @@
               "types": []
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Gaq8EmcAaAwAMw8c",

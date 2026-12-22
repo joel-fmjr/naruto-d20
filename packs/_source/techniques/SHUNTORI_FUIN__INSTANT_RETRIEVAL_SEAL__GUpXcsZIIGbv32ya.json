@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/link-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092830,
+    "modifiedTime": 1797956092830,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a retrieval seal, which is bound to one or more objects that are present when creating it. As an attack action that provokes attacks of opportunity, any creature can touch the seal and summon each of its bound object(s) to an adjacent square. Soulbound objects (such as weapons with a Soulbound enhancement seal) cannot be summoned unless the one summoning it is bound to it, or if the creature it is bound to is either dead or hasn't touched it for at least one year. Sentient and held items can make a Will save to resist beind summoned.<br><br>The seal can be bound to one Huge, two Large, four Medium or eight Small or smaller sized objects.</p>\n\n\n\n",
+      "value": "<p>You create a retrieval seal, which is bound to one or more objects that are present when creating it. As an attack action that provokes attacks of opportunity, any creature can touch the seal and summon each of its bound object(s) to an adjacent square. Soulbound objects (such as weapons with a Soulbound enhancement seal) cannot be summoned unless the one summoning it is bound to it, or if the creature it is bound to is either dead or hasn't touched it for at least one year. Sentient and held items can make a Will save to resist beind summoned.<br><br>The seal can be bound to one Huge, two Large, four Medium or eight Small or smaller sized objects.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "2NloE2m1bhfBTWfq": {
         "_id": "2NloE2m1bhfBTWfq",
         "name": "Use",
         "actionType": "save",
@@ -66,10 +73,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sU0AUUqy0G8KMqiW",

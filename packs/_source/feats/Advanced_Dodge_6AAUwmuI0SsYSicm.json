@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095591,
+    "modifiedTime": 1797956095591,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Dodge, Improved Dodge, Dex 17.</p>\n<p><b>Benefit:</b> You may apply the effects of the Dodge feat to a number of targets equal to your Dexterity modifier +1 (minimum of 2). You may also apply the effects twice (stacking) to a given target. Doing so counts as applying Dodge's effects to two different targets. You may not apply the effects of Dodge to a single target more than twice. This feat replaces the Improved Dodge feat.</p>",
-      "summary": "You may apply the effects of the Dodge feat to a number of targets equal to your Dexterity modifier +1 (minimum of…",
-      "instructions": ""
+      "summary": "You may apply the effects of the Dodge feat to a number of targets equal to your Dexterity modifier +1 (minimum of…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/improved-initiative.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098733,
+    "modifiedTime": 1797956098733,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +4 circumstance bonus on initiative checks.</p>",
-      "summary": "The character gets a +4 circumstance bonus on initiative checks.",
-      "instructions": ""
+      "summary": "The character gets a +4 circumstance bonus on initiative checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "GA2KwmEoA46AESUi",
+    "changes": {
+      "VLjZ9t6Rb47Eb3Zd": {
+        "_id": "VLjZ9t6Rb47Eb3Zd",
         "formula": "4",
         "target": "init",
-        "type": "circumstance",
-        "operator": "add"
+        "type": "circumstance"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

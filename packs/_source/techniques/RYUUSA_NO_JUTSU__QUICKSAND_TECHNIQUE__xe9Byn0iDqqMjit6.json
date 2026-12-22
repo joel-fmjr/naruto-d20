@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique must be used on soft ground, and creates an area of quicksand.<br><br>A character approaching the patch of quicksand at a walking pace can make a Survival check (DC 18) to detect it before it steps in.<br><br>A running or charging character does not receive such a check, and if it passes through, it will be carried 1d2 x 5 ft into the quicksand before coming to a stop.<br><br>A character caught in quicksand must make a Swim check (DC 10) every round to prevent itself from sinking, or it can attempt a DC 15 Swim check to move 5 ft in any non-vertical direction of their choice. Characters who fail a Swim check sink below the surface, and will have to hold their breath and/or start drowning. A successful Swim check (DC 15, +1 per round spent sunk below the surface) allows you to resurface.<br><br>A character outside the quicksand may use a pole of some sort (a spear shaft, a sturdy branch) or a length of rope to pull a creature out, as long as that item can reach the target. The rescuer makes a Strength check (DC 15) as a full-round action. The trapped creature must make a Strength check (DC 10) to hold on to the pole or rope. If they fail, they must make a Swim check (DC 15) to avoid sinking (as above). If both Strength checks succeeded, the trapped creature is pulled 5 ft towards the rescuer.</p>\n\n\n\n",
+      "value": "<p>This technique must be used on soft ground, and creates an area of quicksand.<br><br>A character approaching the patch of quicksand at a walking pace can make a Survival check (DC 18) to detect it before it steps in.<br><br>A running or charging character does not receive such a check, and if it passes through, it will be carried 1d2 x 5 ft into the quicksand before coming to a stop.<br><br>A character caught in quicksand must make a Swim check (DC 10) every round to prevent itself from sinking, or it can attempt a DC 15 Swim check to move 5 ft in any non-vertical direction of their choice. Characters who fail a Swim check sink below the surface, and will have to hold their breath and/or start drowning. A successful Swim check (DC 15, +1 per round spent sunk below the surface) allows you to resurface.<br><br>A character outside the quicksand may use a pole of some sort (a spear shaft, a sturdy branch) or a length of rope to pull a creature out, as long as that item can reach the target. The rescuer makes a Strength check (DC 15) as a full-round action. The trapped creature must make a Strength check (DC 10) to hold on to the pole or rope. If they fail, they must make a Swim check (DC 15) to avoid sinking (as above). If both Strength checks succeeded, the trapped creature is pulled 5 ft towards the rescuer.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "cb1719577a0dbe80": {
         "_id": "cb1719577a0dbe80",
         "name": "Use",
         "actionType": "other",
@@ -63,13 +70,14 @@
           "units": "close"
         },
         "area": "20 ft Emanation (S)",
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "20"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "m8SwiwcAKa0gkEOK",

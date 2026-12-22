@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/needles-fire-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092848,
+    "modifiedTime": 1797956092848,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique summons the target, which must be bonded to you by the Fuinjutsu: Ninjou Kan technique. If the target is @Condition[grappled]{grappled}, pinned or otherwise physically restrained in a way that makes them unable to move normally (thus, being paralyzed does not prevent them from being summoned, as it is not physically restraining them).<br><br>The target appears in a square adjacent to you, and must then make a Fortitude save (DC 13) to avoid becoming @Condition[dazed;duration=1]{dazed} for 1 round.</p>\n<hr><p><b>Requires:</b> Chakra Control and Ninjutsu 12 ranks and Kuchiyose no Jutsu (t)</p>\n",
+      "value": "<p>This technique summons the target, which must be bonded to you by the Fuinjutsu: Ninjou Kan technique. If the target is @Condition[grappled]{grappled}, pinned or otherwise physically restrained in a way that makes them unable to move normally (thus, being paralyzed does not prevent them from being summoned, as it is not physically restraining them).<br><br>The target appears in a square adjacent to you, and must then make a Fortitude save (DC 13) to avoid becoming @Condition[dazed;duration=1]{dazed} for 1 round.</p>\n<hr><p><b>Requires:</b> Chakra Control and Ninjutsu 12 ranks and Kuchiyose no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6KUhWIpHGa8tjzKY": {
         "_id": "6KUhWIpHGa8tjzKY",
         "name": "Use",
         "actionType": "save",
@@ -72,10 +79,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "wm8EqYC4G8Igc2SA",

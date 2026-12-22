@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fog-blue-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092850,
+    "modifiedTime": 1797956092850,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This improved version of the Fifth Dance is the Dancer's strongest technique, used to decimate enemies. This technique can only be used while the user is in the Meimu no Kamae stance. Much like the previous technique, the dancer appears in front of all subjects in the affected area, the dance steps quicken until each make a contact with the targets, that to them seems real. Each target in the area takes 4d6 damage, which can be halved with a successful will save. All enemies in range that are farther than 30 ft. receive a +2 bonus to this save. The user of this technique is considered to be moving at 2 speed ranks higher than actually.</p>\n\n<hr><p><b>Requires:</b> Taijutsu 15 ranks; Meimu no Kamae(t)</p>\n<p><b>Material Focus:</b> To accurately perform this technique, the user needs specially made clothes, usually equipped with whistles or bells that cause the illusion. These clothes usually have a Cost DC of 10.</p>\n<p><b>Mastery:</b> At the third step of mastery, for 4 chakra, the user can increase the damage by 1d6.<br><br>At the fifth step of mastery, for every 4 chakra, the user can increase the damage by 1d6 to a max of 2d6.</p>\n",
+      "value": "<p>This improved version of the Fifth Dance is the Dancer's strongest technique, used to decimate enemies. This technique can only be used while the user is in the Meimu no Kamae stance. Much like the previous technique, the dancer appears in front of all subjects in the affected area, the dance steps quicken until each make a contact with the targets, that to them seems real. Each target in the area takes 4d6 damage, which can be halved with a successful will save. All enemies in range that are farther than 30 ft. receive a +2 bonus to this save. The user of this technique is considered to be moving at 2 speed ranks higher than actually.</p>\n\n<hr><p><b>Requires:</b> Taijutsu 15 ranks; Meimu no Kamae(t)</p>\n<p><b>Material Focus:</b> To accurately perform this technique, the user needs specially made clothes, usually equipped with whistles or bells that cause the illusion. These clothes usually have a Cost DC of 10.</p>\n<p><b>Mastery:</b> At the third step of mastery, for 4 chakra, the user can increase the damage by 1d6.<br><br>At the fifth step of mastery, for every 4 chakra, the user can increase the damage by 1d6 to a max of 2d6.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "fcf784b08ec0dec6": {
         "_id": "fcf784b08ec0dec6",
         "name": "Use",
         "actionType": "spellsave",
@@ -75,10 +82,11 @@
         "save": {
           "type": "will",
           "description": "Will Half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "skYQsmuCsIOiQEeG",

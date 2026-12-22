@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/slice-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092853,
+    "modifiedTime": 1797956092853,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make a ranged touch attack, which binds the target to a nearby object or suface, immobilizing it as iron wires wrap tightly around them. Though flying targets relying on wings will fall, they will be held at maximum range unless you decide to let them go. A bound creature also suffers a -4 penalty to Defense while it is bound.<br><br>The target remains that way as long as you keep the wire used in your hand and concentrate, though they can make an Escape Artist check (DC 30) or a Strength check (DC 25) to break free. As an attack action while holding a creature in Kousen Shibari no Jutsu, you can pull on the wires to deal 1d4+1 slashing damage to the target as the wires cut into their flesh (an opposed Strength check can negate this damage).</p>\n\n\n\n",
+      "value": "<p>You make a ranged touch attack, which binds the target to a nearby object or suface, immobilizing it as iron wires wrap tightly around them. Though flying targets relying on wings will fall, they will be held at maximum range unless you decide to let them go. A bound creature also suffers a -4 penalty to Defense while it is bound.<br><br>The target remains that way as long as you keep the wire used in your hand and concentrate, though they can make an Escape Artist check (DC 30) or a Strength check (DC 25) to break free. As an attack action while holding a creature in Kousen Shibari no Jutsu, you can pull on the wires to deal 1d4+1 slashing damage to the target as the wires cut into their flesh (an opposed Strength check can negate this damage).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "RPNKMWhpbgx1q85m": {
         "_id": "RPNKMWhpbgx1q85m",
         "name": "Use",
         "actionType": "other",
@@ -75,10 +82,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

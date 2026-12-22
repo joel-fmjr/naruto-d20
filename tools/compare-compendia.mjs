@@ -59,7 +59,11 @@ function compareDocument(before, after) {
   const old = before.system ?? {};
   const now = after.system ?? {};
   for (const key of ["value", "summary", "instructions", "unidentified"]) {
-    check(`description.${key}`, old.description?.[key] || "", now.description?.[key] || "");
+    check(
+      `description.${key}`,
+      cleanHtml(old.description?.[key]),
+      cleanHtml(now.description?.[key]),
+    );
   }
   // A changed description already reports the UUIDs written in it.
   if (!found.some((line) => line.startsWith("description"))) {
@@ -73,6 +77,12 @@ function compareDocument(before, after) {
     "classSkills",
     skillIds(old.classSkills).map(renameSkill).sort(),
     skillIds(now.classSkills).sort(),
+  );
+
+  check(
+    "energy resistance",
+    energyResistance(old.traits?.eres),
+    energyResistance(now.traits?.eres),
   );
 
   const actionIds = (system) => rows(system.actions).map((row) => row._id);
@@ -133,28 +143,51 @@ function rows(collection) {
   return Object.values(collection ?? {}).toSorted((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
 }
 
-// Only what a row does. IDs change, and PF1e leaves default values out.
+/** Foundry trims HTML on save, writes apostrophes as they are and escapes a lone `<`. */
+function cleanHtml(html) {
+  return (html ?? "")
+    .replace(/&#(?:39|x27);/gi, "'")
+    .replaceAll("&lt;", "<")
+    .trim();
+}
+
+/** v11 kept free text; v12 has a list, where text without an amount gets a zero. */
+function energyResistance(eres) {
+  if (!eres) return [];
+  if (!Array.isArray(eres)) return [...(eres.value ?? []), eres.custom].filter(Boolean);
+  return eres.map(({ formula, types }) => {
+    const text = (types ?? []).join(", ");
+    return formula === "0" ? text : { formula, text };
+  });
+}
+
+// Only what a row does. IDs change, PF1e leaves default values out, and v12
+// never stores a change's `flavor`.
 const toChange = (row) => ({
   formula: String(row.formula ?? ""),
   target: row.target ?? "",
   type: row.type || "untyped",
   operator: row.operator || "add",
   priority: row.priority || 0,
-  flavor: row.flavor || "",
 });
 const toOldChange = (row) => toChange({ ...row, target: renameTarget(row.target) });
 const toNote = (row) => ({ text: row.text ?? "", target: row.target ?? "" });
 const toOldNote = (row) => toNote({ ...row, target: renameTarget(row.target) });
 const toScript = (row) => ({
   name: row.name ?? "",
-  type: row.type ?? "",
+  type: row.type || "script",
   category: row.category ?? "",
   value: row.value ?? "",
   hidden: row.hidden ?? false,
 });
+const ATTACK_TYPES = new Set(["mwak", "rwak", "twak"]);
 const toAction = (row) => ({
   name: row.name ?? "",
-  actionType: row.actionType ?? "",
+  actionType: row.actionType || "other",
+  // Both versions fall back to 20/×2.
+  critical: ATTACK_TYPES.has(row.actionType)
+    ? `${row.ability?.critRange ?? 20}/${row.ability?.critMult ?? 2}`
+    : null,
   damage: ["parts", "critParts", "nonCritParts"].map((key) =>
     rows(row.damage?.[key]).map((part) => ({
       formula: part.formula ?? "",

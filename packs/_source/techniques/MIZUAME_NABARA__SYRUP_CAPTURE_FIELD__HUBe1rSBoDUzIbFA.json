@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092831,
+    "modifiedTime": 1797956092831,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You spit out a large quantity of sticky liquid that covers the area. Creatures within the area cannot run or charge, and move at half their speed during their turn. They also suffer a -2 penalty to Defense and Reflex saves. Characters that use the Tadayou technique before moving through the area remain unaffected</p>\n\n\n<p><b>Mastery:</b> The third step allows you to increase the Cost to 6 and increase the area to a 15 ft square.<br><br>The fifth step allows you to increase the Cost to 8 and increase the area to a 20 ft square.</p>\n<hr><p><b>Requires:</b> Yutsuba no Jutsu (t)</p>\n",
+      "value": "<p>You spit out a large quantity of sticky liquid that covers the area. Creatures within the area cannot run or charge, and move at half their speed during their turn. They also suffer a -2 penalty to Defense and Reflex saves. Characters that use the Tadayou technique before moving through the area remain unaffected</p>\n\n\n<p><b>Mastery:</b> The third step allows you to increase the Cost to 6 and increase the area to a 15 ft square.<br><br>The fifth step allows you to increase the Cost to 8 and increase the area to a 20 ft square.</p>\n<hr><p><b>Requires:</b> Yutsuba no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "HA7g1R3Fo9u6KUom": {
         "_id": "HA7g1R3Fo9u6KUom",
         "name": "Use",
         "actionType": "save",
@@ -70,13 +77,14 @@
           "type": "ref",
           "description": "Reflex negates"
         },
-        "measureTemplate": {
-          "type": "rect",
+        "sort": 0,
+        "areaTemplate": {
+          "type": "rectangle",
           "size": "10"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YKs46qw0QmoMSkac",

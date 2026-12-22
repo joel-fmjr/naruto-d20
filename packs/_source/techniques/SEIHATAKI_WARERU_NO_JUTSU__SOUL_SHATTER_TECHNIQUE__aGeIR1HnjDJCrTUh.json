@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092849,
+    "modifiedTime": 1797956092849,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>After stealing half from the target essence, his shadow does not exist anymore until regains his levels. To use Seihataki Wareru no Jutsu the user must \"steal\" half of target's Hit Dices (levels) inside the same mirror, so forces his own chakra toward the object. The overflow breaks the mirror, and so the target soul does. This technique instantly delivers 10 points of damage per shinobi level. The target must try a Will saving throw die, even if the Will save is successful, the subject takes 3d6 points of damage but regains all the lost levels.</p>\n\n<hr><p><b>Requires:</b> Mirror Arts (f), Seirei Kasumetoru no Jutsu(t)</p>\n<p><b>Effect:</b> One creature affected by Seirei Kasumetoru no Jutsu</p>\n<p><b>Expendable Component:</b> Expendable Components -One Mirror.</p>\n<p><b>Empower:</b> The user may spend 1 point of chakra to increase the damage by 1 die, up to 7d6.</p>\n<p><b>Mastery:</b> The fourth step of mastery in this technique can kill the target or just let him fall unconscious, up to user's choice.</p>\n",
+      "value": "<p>After stealing half from the target essence, his shadow does not exist anymore until regains his levels. To use Seihataki Wareru no Jutsu the user must \"steal\" half of target's Hit Dices (levels) inside the same mirror, so forces his own chakra toward the object. The overflow breaks the mirror, and so the target soul does. This technique instantly delivers 10 points of damage per shinobi level. The target must try a Will saving throw die, even if the Will save is successful, the subject takes 3d6 points of damage but regains all the lost levels.</p>\n\n<hr><p><b>Requires:</b> Mirror Arts (f), Seirei Kasumetoru no Jutsu(t)</p>\n<p><b>Effect:</b> One creature affected by Seirei Kasumetoru no Jutsu</p>\n<p><b>Expendable Component:</b> Expendable Components -One Mirror.</p>\n<p><b>Empower:</b> The user may spend 1 point of chakra to increase the damage by 1 die, up to 7d6.</p>\n<p><b>Mastery:</b> The fourth step of mastery in this technique can kill the target or just let him fall unconscious, up to user's choice.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "5391203569536488": {
         "_id": "5391203569536488",
         "name": "Use",
         "actionType": "spellsave",
@@ -72,10 +79,11 @@
         "save": {
           "type": "will",
           "description": "Will"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,8 +119,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "3kIBDErVHiChzwqJ",

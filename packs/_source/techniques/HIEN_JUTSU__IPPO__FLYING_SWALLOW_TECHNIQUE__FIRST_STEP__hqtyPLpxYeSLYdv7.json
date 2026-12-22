@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-red-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092856,
+    "modifiedTime": 1797956092856,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You channel a focused stream of wind Chakra into your held weapon(s). The Chakra extends the cutting edge of the blade(s), granting you a +1 bonus to attack rolls with them against creatures that cannot See (Through) Chakra and your attacks with these weapons count as Chakra enhanced. The technique immediately ends for any weapon that leaves your grip.</p>\n<hr><p><b>Requires:</b> primary affinity (Wind)</p>\n",
+      "value": "<p>You channel a focused stream of wind Chakra into your held weapon(s). The Chakra extends the cutting edge of the blade(s), granting you a +1 bonus to attack rolls with them against creatures that cannot See (Through) Chakra and your attacks with these weapons count as Chakra enhanced. The technique immediately ends for any weapon that leaves your grip.</p>\n<hr><p><b>Requires:</b> primary affinity (Wind)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "9227da54d59cd333": {
         "_id": "9227da54d59cd333",
         "name": "Use",
         "actionType": "mwak",
@@ -75,10 +82,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0GCs6ew28oe8SoCQ",

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/social/diplomacy-handshake-yellow.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098224,
+    "modifiedTime": 1797956098224,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You receive a +3 bonus to Diplomacy and Bluff checks made to influence NPCs who would normally be attracted to your gender.</p>",
-      "summary": "You receive a +3 bonus to Diplomacy and Bluff checks made to influence NPCs who would normally be attracted to your…",
-      "instructions": ""
+      "summary": "You receive a +3 bonus to Diplomacy and Bluff checks made to influence NPCs who would normally be attracted to your…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

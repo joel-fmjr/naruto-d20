@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092825,
+    "modifiedTime": 1797956092825,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You sheathe your hand in offensive Chakra, touching the target to drain it of its energies. If hit, the target is drained of 1d6 Chakra, and you gain temporary HP equal to the amount drained.</p>\n\n<hr><p><b>Empower:</b> Spend 1 additional Chakra to increase the Chakra drain by 1 (maximum +1 per 3 levels, up to +5).</p>\n\n",
+      "value": "<p>You sheathe your hand in offensive Chakra, touching the target to drain it of its energies. If hit, the target is drained of 1d6 Chakra, and you gain temporary HP equal to the amount drained.</p>\n\n<hr><p><b>Empower:</b> Spend 1 additional Chakra to increase the Chakra drain by 1 (maximum +1 per 3 levels, up to +5).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "rP4FMnhUmOP3zsvt": {
         "_id": "rP4FMnhUmOP3zsvt",
         "name": "Use",
         "actionType": "save",
@@ -68,10 +75,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -80,7 +88,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -93,8 +101,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sMOkGcYscAAYkYyK",

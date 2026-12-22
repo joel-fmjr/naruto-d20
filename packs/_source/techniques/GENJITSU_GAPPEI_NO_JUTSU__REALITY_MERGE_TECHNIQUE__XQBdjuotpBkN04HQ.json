@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092847,
+    "modifiedTime": 1797956092847,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>When the shinobi completes the hand seal, he shows the mirror ahead and starts to sucking everything in the area inside to this. A whirlwind drags everything in the area, disintegrating anything. Every creature in area takes 7d6 without any energy resistance (reflex half), unattended objects can try a Fortitude check to halve the damage. The jutsu disintegrates only part of any very large object or structure in area. The jutsu affects even objects constructed entirely of chakra. If this damage reduces the creature or object to 0 or fewer hit points, it is entirely disintegrated. After the usage, the mirror is broken.</p>\n\n<hr><p><b>Requires:</b> Mirror Arts (f), Retrieval Expert (f)</p>\n<p><b>Material Focus:</b> One Mirror</p>\n<p><b>Empower:</b> The user may spend 1 point of chakra to increase the damage by 1 die, up to 1d6 per level or 25d6.</p>\n<p><b>Mastery:</b> Every step of mastery in this technique increases the number of times the mirror can use this technique until break, up to 6 at the fifth step. Any technique that repair an object, restore the mirror resistance at full.</p>\n",
+      "value": "<p>When the shinobi completes the hand seal, he shows the mirror ahead and starts to sucking everything in the area inside to this. A whirlwind drags everything in the area, disintegrating anything. Every creature in area takes 7d6 without any energy resistance (reflex half), unattended objects can try a Fortitude check to halve the damage. The jutsu disintegrates only part of any very large object or structure in area. The jutsu affects even objects constructed entirely of chakra. If this damage reduces the creature or object to 0 or fewer hit points, it is entirely disintegrated. After the usage, the mirror is broken.</p>\n\n<hr><p><b>Requires:</b> Mirror Arts (f), Retrieval Expert (f)</p>\n<p><b>Material Focus:</b> One Mirror</p>\n<p><b>Empower:</b> The user may spend 1 point of chakra to increase the damage by 1 die, up to 1d6 per level or 25d6.</p>\n<p><b>Mastery:</b> Every step of mastery in this technique increases the number of times the mirror can use this technique until break, up to 6 at the fifth step. Any technique that repair an object, restore the mirror resistance at full.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "5fa033e67554af22": {
         "_id": "5fa033e67554af22",
         "name": "Use",
         "actionType": "save",
@@ -65,17 +72,18 @@
           "units": "seeText"
         },
         "area": "Cone-shaped burst",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "save": {
           "type": "ref",
           "description": "Reflex half or Fortitude partial"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,8 +119,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "xjDzmJJzhuxmMkuc",

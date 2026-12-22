@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092817,
+    "modifiedTime": 1797956092817,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create one hakutou, a glowing white cross-shaped dagger that weighs nothing and deals 1d4 piercing damage, as well as 3d4 holy damage that is not multiplied on critical hits. The weapon is considered to be a dagger, and benefits from modifiers you may have to such a weapon.<br><br>If it hits an evil creature, a hakutou creates a brilliant glow for a moment. If it hits a non-evil creature, it deals no damage. In either case, once it hits, it disintegrates.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to create an additional hakutou (up to 1 per 3 levels or 5 total, whichever is lower).</p>\n<hr><p><b>Requires:</b> Concentration 4 ranks</p>\n",
+      "value": "<p>You create one hakutou, a glowing white cross-shaped dagger that weighs nothing and deals 1d4 piercing damage, as well as 3d4 holy damage that is not multiplied on critical hits. The weapon is considered to be a dagger, and benefits from modifiers you may have to such a weapon.<br><br>If it hits an evil creature, a hakutou creates a brilliant glow for a moment. If it hits a non-evil creature, it deals no damage. In either case, once it hits, it disintegrates.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to create an additional hakutou (up to 1 per 3 levels or 5 total, whichever is lower).</p>\n<hr><p><b>Requires:</b> Concentration 4 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "vL55KBLWe8FhMICW": {
         "_id": "vL55KBLWe8FhMICW",
         "name": "Use",
         "actionType": "other",
@@ -79,10 +86,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -91,7 +99,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "MaA0ku20mCwSOc4g",

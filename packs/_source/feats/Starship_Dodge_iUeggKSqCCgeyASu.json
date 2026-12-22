@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098741,
+    "modifiedTime": 1797956098741,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Dexterity 13, Pilot 6 ranks, Starship Operation (of the appropriate type).</p>\n<p><b>Benefit:</b> When piloting a starship of a type with which you are proficient, you apply a +1 dodge bonus to your ship's Defense against attacks from one enemy starship you designate during your action. You can select a new enemy ship on any action.</p>",
-      "summary": "When piloting a starship of a type with which you are proficient, you apply a +1 dodge bonus to your ship's Defense…",
-      "instructions": ""
+      "summary": "When piloting a starship of a type with which you are proficient, you apply a +1 dodge bonus to your ship's Defense…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

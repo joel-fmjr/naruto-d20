@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-red-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092868,
+    "modifiedTime": 1797956092868,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You focus Chakra into your salivary glands, producing a large amount of saliva and hardening it to a mud-like consistency which you spit at the target, making a ranged attack roll which deals 1d4 water damage on hit. Alternatively, you can target small fires such as torches or candles, and extinguish them if you hit.<br><br>If you know the Toushou technique, you may perform both Toushou and this technique in quick succession as a Full-round action. Doing so has the standard effects of Toushou, and changes the damage of this technique to 1d4+2 (half cold, half water), cannot put out small fires, but may break fragile objects.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to fire an additional sphere (up to 1 sphere per 2 levels total). Each sphere can affect the same target, or a different one.</p>\n\n",
+      "value": "<p>You focus Chakra into your salivary glands, producing a large amount of saliva and hardening it to a mud-like consistency which you spit at the target, making a ranged attack roll which deals 1d4 water damage on hit. Alternatively, you can target small fires such as torches or candles, and extinguish them if you hit.<br><br>If you know the Toushou technique, you may perform both Toushou and this technique in quick succession as a Full-round action. Doing so has the standard effects of Toushou, and changes the damage of this technique to 1d4+2 (half cold, half water), cannot put out small fires, but may break fragile objects.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to fire an additional sphere (up to 1 sphere per 2 levels total). Each sphere can affect the same target, or a different one.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "gGxc5julGzaWYSH6": {
         "_id": "gGxc5julGzaWYSH6",
         "name": "Use",
         "actionType": "rwak",
@@ -82,10 +89,11 @@
           "critRange": 20,
           "critMult": 2,
           "damage": ""
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "saE8aKeScamikyOK",

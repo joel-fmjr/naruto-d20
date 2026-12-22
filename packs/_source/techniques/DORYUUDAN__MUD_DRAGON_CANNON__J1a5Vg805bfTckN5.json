@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092832,
+    "modifiedTime": 1797956092832,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You focus Chakra into a mud river you've created with Doryuu Taiga no Jutsu and whose starting point is within range. A dragon-shaped head emerges from the mud and starts shooting mud balls at creatures caught inside the mud river. Each round, the dragon fires one mud ball per 3 levels, divided as you choose among creatures caught in the mud river (a creature can be targeted more than once). Each mud ball deals 1d6 earth damage, avoided with a Reflex save.<br><br>If you use a Fire technique which affects the dragon head, its projectiles will deal an additional 1d4 Fire damage for 1d4+1 rounds as it burns.<br><br>Ends once its duration expires, or if the Doryuu Taiga no Jutsu hosting it expires.</p>\n<hr><p><b>Requires:</b> Doryuu Taiga no Jutsu (t)</p>\n",
+      "value": "<p>You focus Chakra into a mud river you've created with Doryuu Taiga no Jutsu and whose starting point is within range. A dragon-shaped head emerges from the mud and starts shooting mud balls at creatures caught inside the mud river. Each round, the dragon fires one mud ball per 3 levels, divided as you choose among creatures caught in the mud river (a creature can be targeted more than once). Each mud ball deals 1d6 earth damage, avoided with a Reflex save.<br><br>If you use a Fire technique which affects the dragon head, its projectiles will deal an additional 1d4 Fire damage for 1d4+1 rounds as it burns.<br><br>Ends once its duration expires, or if the Doryuu Taiga no Jutsu hosting it expires.</p>\n<hr><p><b>Requires:</b> Doryuu Taiga no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "JT74CiouTiLt8ICx": {
         "_id": "JT74CiouTiLt8ICx",
         "name": "Use",
         "actionType": "spellsave",
@@ -84,10 +91,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -104,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -117,8 +125,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Gaq8EmcAaAwAMw8c",

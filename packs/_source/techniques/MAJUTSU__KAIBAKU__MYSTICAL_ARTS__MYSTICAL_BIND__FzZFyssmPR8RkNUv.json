@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wild-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092829,
+    "modifiedTime": 1797956092829,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This ancient technique was one of the first forms of Chakra manipulation evercreated. You weave nine intricate symbols in the air with the index and middle finger of one hand, imbuing them with Chakra and then directing them towards your target(s). Subjects have an effective Strength and Dexterity score of 3 and suffer a -10 penalty to Perform techniques that require hand or half seals (unless they can perform them without those components). The subjects cannot run or charge, move at half speed, and cannot make more than one attack of opportunity per round.<br><br>This technique can only be dispelled by a character with 10 or more ranks in the Concentration skill.<br><br>If you are unable to see, there is a 20% chance you fail to perform the technique, and you suffer a -4 penalty to Perform when your main hand is not free.</p>\n<hr><p><b>Requires:</b> Concentration 10 ranks</p>\n",
+      "value": "<p>This ancient technique was one of the first forms of Chakra manipulation evercreated. You weave nine intricate symbols in the air with the index and middle finger of one hand, imbuing them with Chakra and then directing them towards your target(s). Subjects have an effective Strength and Dexterity score of 3 and suffer a -10 penalty to Perform techniques that require hand or half seals (unless they can perform them without those components). The subjects cannot run or charge, move at half speed, and cannot make more than one attack of opportunity per round.<br><br>This technique can only be dispelled by a character with 10 or more ranks in the Concentration skill.<br><br>If you are unable to see, there is a 20% chance you fail to perform the technique, and you suffer a -4 penalty to Perform when your main hand is not free.</p>\n<hr><p><b>Requires:</b> Concentration 10 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "dbb5c75b70b29ed6": {
         "_id": "dbb5c75b70b29ed6",
         "name": "Use",
         "actionType": "save",
@@ -75,10 +82,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "wu4caUwywOMkQEOA",

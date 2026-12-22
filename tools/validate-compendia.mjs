@@ -14,6 +14,7 @@ import { existsSync, readFileSync, readdirSync } from "fs";
 import { dirname, join, relative, resolve } from "path";
 import { fileURLToPath } from "url";
 import { expandOccupationFeatOptions } from "../scripts/data/item-grants.mjs";
+import { renameSkill, SKILL_RENAMES, TARGET_RENAMES } from "../scripts/dev/v11-ids.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(__dirname, "..");
@@ -29,7 +30,12 @@ const PACKS = [
   { name: "equipments", dir: "equipments", type: null },
   { name: "occupations", dir: "occupations", type: "feat" },
   { name: "occupations-community", dir: "occupations-community", type: "feat" },
+  { name: "classes", dir: "classes", type: "class" },
+  { name: "symbiote-swarms", dir: "symbiote-swarms", type: "npc" },
 ];
+
+/** Fields that PF1e v12 stores as records keyed by row ID. */
+const RECORD_FIELDS = ["actions", "changes", "contextNotes", "scriptCalls"];
 
 const DISCIPLINES = new Set([
   "Chakra Control",
@@ -188,17 +194,106 @@ function validateCommon({ doc, filename, packName, expectedType }) {
   if (!isNonEmptyString(doc.name)) error(packName, filename, "missing non-empty name");
   if (!isPlainObject(doc.system)) error(packName, filename, "missing system object");
 
-  if (isNonEmptyString(doc._id) && doc._key !== undefined && doc._key !== `!items!${doc._id}`) {
+  const collection = Array.isArray(doc.items) ? "actors" : "items";
+  if (
+    isNonEmptyString(doc._id) &&
+    doc._key !== undefined &&
+    doc._key !== `!${collection}!${doc._id}`
+  ) {
     warn(packName, filename, `_key "${doc._key}" does not match _id "${doc._id}"`);
   }
 
-  validateActions(packName, filename, doc.system?.actions, {
+  validateSystem(packName, filename, doc);
+  for (const item of doc.items ?? []) {
+    const from = issues.length;
+    validateSystem(packName, filename, item);
+    for (const issue of issues.slice(from)) issue.message = `${item.name}: ${issue.message}`;
+  }
+}
+
+/** Checks that apply to any item, also inside an actor, and to actors themselves. */
+function validateSystem(packName, filename, doc) {
+  const system = doc.system ?? {};
+  if (Object.keys(system._pending ?? {}).length) {
+    error(packName, filename, "system._pending holds an unsaved conversion");
+  }
+  for (const field of RECORD_FIELDS) {
+    if (system[field] !== undefined && !isPlainObject(system[field])) {
+      error(packName, filename, `system.${field} must be a record, as in PF1e v12`);
+    }
+  }
+
+  validateActions(packName, filename, system.actions, {
     technique: doc.type === "naruto-d20.technique",
-    range: doc.system?.range,
-    suppressedAbilityDamage: doc.system?.weaponAttack?.suppressAbilityDamage ?? false,
+    range: system.range,
+    suppressedAbilityDamage: system.weaponAttack?.suppressAbilityDamage ?? false,
   });
-  validateChanges(packName, filename, doc.system?.changes);
-  validateLinks(packName, filename, doc.system?.links);
+  validateChanges(packName, filename, system.changes);
+  for (const [id, note] of recordEntries(system.contextNotes)) {
+    validateTarget(packName, filename, `system.contextNotes.${id}`, note?.target);
+  }
+  validateClassSkills(packName, filename, system.classSkills);
+  if (doc.type === "class" && !isNonEmptyString(system.tag)) {
+    error(packName, filename, "class is missing system.tag, so PF1e leaves it out of its lists");
+  }
+  validateLinks(packName, filename, system.links, {
+    needIds: doc.type === "naruto-d20.technique",
+  });
+}
+
+/** Rows of a record. Lists are already reported by validateSystem. */
+function recordEntries(record) {
+  return isPlainObject(record) ? Object.entries(record) : [];
+}
+
+function validateRow(packName, filename, prefix, id, row) {
+  if (!isPlainObject(row)) {
+    error(packName, filename, `${prefix} must be an object`);
+    return false;
+  }
+  if (row._id !== undefined && row._id !== id) {
+    error(packName, filename, `${prefix} has another _id "${row._id}"`);
+  }
+  return true;
+}
+
+function validateTarget(packName, filename, prefix, target) {
+  if (!isNonEmptyString(target)) return;
+  const skill = target.startsWith("skill.") ? target.slice("skill.".length) : null;
+  if (TARGET_RENAMES[target]) {
+    error(packName, filename, `${prefix} uses "${target}", use "${TARGET_RENAMES[target]}"`);
+  } else if (skill && renameSkill(skill) !== skill) {
+    error(packName, filename, `${prefix} uses "${target}", use "skill.${renameSkill(skill)}"`);
+  }
+}
+
+function validateFormulaSkills(packName, filename, prefix, formula) {
+  for (const [path, id] of String(formula ?? "").matchAll(/@skills?\.(\w+)/g)) {
+    if (SKILL_RENAMES[id]) error(packName, filename, `${prefix} formula uses old skill "${path}"`);
+  }
+}
+
+function validateClassSkills(packName, filename, classSkills) {
+  if (classSkills === undefined) return;
+  if (!Array.isArray(classSkills)) {
+    error(packName, filename, "system.classSkills must be a list of skill IDs");
+    return;
+  }
+  const old = classSkills.filter((id) => renameSkill(id) !== id);
+  if (old.length) error(packName, filename, `system.classSkills has old IDs: ${old.join(", ")}`);
+}
+
+function validateUniqueClassTags(packName, docs) {
+  const tags = new Map();
+  for (const { doc, filename } of docs) {
+    const tag = doc.system?.tag;
+    if (doc.type !== "class" || !isNonEmptyString(tag)) continue;
+    if (tags.has(tag)) {
+      error(packName, filename, `system.tag "${tag}" is also used by ${tags.get(tag)}`);
+    } else {
+      tags.set(tag, filename);
+    }
+  }
 }
 
 function validateUniqueIds(packName, docs) {
@@ -220,31 +315,13 @@ function validateActions(
   actions,
   { technique = false, range, suppressedAbilityDamage = false } = {},
 ) {
-  if (actions === undefined) return;
-  if (!Array.isArray(actions)) {
-    error(packName, filename, "system.actions must be an array");
-    return;
-  }
-
-  const seen = new Set();
-  actions.forEach((action, index) => {
-    const prefix = `system.actions[${index}]`;
-    if (!isPlainObject(action)) {
-      error(packName, filename, `${prefix} must be an object`);
-      return;
-    }
-
-    if (action.id && !action._id) error(packName, filename, `${prefix} uses legacy id without _id`);
-    if (!isNonEmptyString(action._id)) error(packName, filename, `${prefix} missing _id`);
-    else if (!ACTION_ID_RE.test(action._id))
-      error(packName, filename, `${prefix} has invalid _id "${action._id}"`);
-    else if (seen.has(action._id))
-      error(packName, filename, `${prefix} duplicates action _id "${action._id}"`);
-    else seen.add(action._id);
-
+  for (const [id, action] of recordEntries(actions)) {
+    const prefix = `system.actions.${id}`;
+    if (!validateRow(packName, filename, prefix, id, action)) continue;
+    if (!ACTION_ID_RE.test(id)) error(packName, filename, `invalid action ID "${id}"`);
     if (technique)
       validateTechniqueAction(packName, filename, prefix, action, range, suppressedAbilityDamage);
-  });
+  }
 }
 
 function isMeleeTouchRange(range) {
@@ -312,29 +389,17 @@ function hasActionDamage(action) {
 }
 
 function validateChanges(packName, filename, changes) {
-  if (changes === undefined) return;
-  if (!Array.isArray(changes)) {
-    error(packName, filename, "system.changes must be an array");
-    return;
-  }
-
-  const seen = new Set();
-  changes.forEach((change, index) => {
-    const prefix = `system.changes[${index}]`;
-    if (!isPlainObject(change)) {
-      error(packName, filename, `${prefix} must be an object`);
-      return;
-    }
-    if (!isNonEmptyString(change._id)) error(packName, filename, `${prefix} missing _id`);
-    else if (seen.has(change._id))
-      error(packName, filename, `${prefix} duplicates change _id "${change._id}"`);
-    else seen.add(change._id);
+  for (const [id, change] of recordEntries(changes)) {
+    const prefix = `system.changes.${id}`;
+    if (!validateRow(packName, filename, prefix, id, change)) continue;
     if (!isNonEmptyString(change.target)) warn(packName, filename, `${prefix} missing target`);
-    if (!isNonEmptyString(change.operator)) warn(packName, filename, `${prefix} missing operator`);
-  });
+    validateTarget(packName, filename, prefix, change.target);
+    validateFormulaSkills(packName, filename, prefix, change.formula);
+  }
 }
 
-function validateLinks(packName, filename, links) {
+/** Only techniques give their links an ID; PF1e v12 stores none. */
+function validateLinks(packName, filename, links, { needIds }) {
   if (links === undefined) return;
   if (!isPlainObject(links)) {
     error(packName, filename, "system.links must be an object");
@@ -354,7 +419,9 @@ function validateLinks(packName, filename, links) {
         error(packName, filename, `${prefix} must be an object`);
         return;
       }
-      if (!isNonEmptyString(link._id)) error(packName, filename, `${prefix} missing _id`);
+      if (needIds && !isNonEmptyString(link._id)) {
+        error(packName, filename, `${prefix} missing _id`);
+      }
       if (!isNonEmptyString(link.uuid)) error(packName, filename, `${prefix} missing uuid`);
     });
   }
@@ -501,7 +568,6 @@ function validateEmpower(packName, filename, empower, hasComponent) {
 function validateFeat({ doc, filename, packName }) {
   const subType = doc.system?.subType;
   if (!isNonEmptyString(subType)) warn(packName, filename, "system.subType is empty");
-  if (doc.system?.actions !== undefined) validateActions(packName, filename, doc.system.actions);
 }
 
 function validateBuff({ doc, filename, packName }) {
@@ -715,7 +781,7 @@ function printSummary() {
     const docs = docsByPack.get(name) ?? [];
     const folders = foldersByPack.get(name) ?? [];
     console.log(
-      `${name}: ${docs.length} item document(s) scanned, ${folders.length} folder document(s) skipped`,
+      `${name}: ${docs.length} document(s) scanned, ${folders.length} folder document(s) skipped`,
     );
   }
   console.log(`Errors: ${errors.length}`);
@@ -737,6 +803,7 @@ export function validateCompendia({
   for (const pack of PACKS) {
     const docs = readPack(pack);
     validateUniqueIds(pack.name, docs);
+    validateUniqueClassTags(pack.name, docs);
     for (const ctx of docs) {
       validateCommon(ctx);
       if (pack.name === "techniques") validateTechnique(ctx);

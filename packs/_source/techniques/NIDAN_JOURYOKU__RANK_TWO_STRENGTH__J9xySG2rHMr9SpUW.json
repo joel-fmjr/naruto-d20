@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/great-fortitude.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092832,
+    "modifiedTime": 1797956092832,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>As Shodan Jouryoku. You gain the Strength Rank 2 extraordinary ability. Mastery in this technique applies to Strength Rank 2 instead.</p>\n<hr><p><b>Requires:</b> Strength Rank 1 (a) and Taijutsu 7 ranks</p>\n",
+      "value": "<p>As Shodan Jouryoku. You gain the Strength Rank 2 extraordinary ability. Mastery in this technique applies to Strength Rank 2 instead.</p>\n<hr><p><b>Requires:</b> Strength Rank 1 (a) and Taijutsu 7 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "l2yDp7vrCwIHX7Am": {
         "_id": "l2yDp7vrCwIHX7Am",
         "name": "Use",
         "actionType": "other",
@@ -53,15 +60,16 @@
           "type": "free",
           "unchained": {
             "type": "action",
-            "cost": 0
+            "cost": 1
           }
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -78,18 +86,17 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
     "showInCombat": false,
     "uses": {
       "value": 1,
-      "max": 1,
       "maxFormula": "1",
       "per": "day",
-      "autoDeductChargesCost": "0",
-      "rechargeFormula": ""
+      "rechargeFormula": "",
+      "cost": "0"
     },
     "sources": [
       {
@@ -111,9 +118,19 @@
         "freeRounds": 5,
         "choice": "",
         "element": false,
-        "elementDoubleStep": 5
-      }
-    }
+        "elementDoubleStep": 5,
+        "allowStanceStacking": false,
+        "heal": "",
+        "clearConditions": ""
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "qEuMC8EwW8yOSCUq",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/shadow_05.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092842,
+    "modifiedTime": 1797956092842,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This improved version of the Third Dance is much more powerful, completely ruining some lesser minds. This technique can only be used while the user is in the Meimu no Kamae stance. Instead of targeting and tensing the target's body, this technique makes the target hallucinate, his worst fears come to life in ways even the target's didn't think possible, making every step torture (i.e. A fear is amplified, so a fear of spiders would have the target on a web with millions of spiders on his body biting him, and a larger spider about to kill him).<br><br>All targets must make a will save every turn the user dances or it's fear will continue to increase. It is unable to move on a turn it fails it's save, and will slowly climb in fear ranks until it leaves the 45 ft. area.<br><br>1st failed save - Shaken<br><br>2nd failed save - Dazed<br><br>3rd failed save - Frightened<br><br>4th failed save - Panicked<br><br>5th failed save - Unconscious (lasts 1 round after the dance stops)<br><br>While performing this dance, the user counts as if being one Speed Rank higher than it currently is, as its moves becomes extremely difficult to interpret (up to a max of Rank 5).</p>\n\n<hr><p><b>Requires:</b> Taijutsu 8 ranks; Meimu no Kamae(t)</p>\n<p><b>Material Focus:</b> To accurately perform this technique, the user needs specially made clothes, usually equipped with whistles or bells that cause the illusion. These clothes usually have a Cost DC of 10.</p>\n",
+      "value": "<p>This improved version of the Third Dance is much more powerful, completely ruining some lesser minds. This technique can only be used while the user is in the Meimu no Kamae stance. Instead of targeting and tensing the target's body, this technique makes the target hallucinate, his worst fears come to life in ways even the target's didn't think possible, making every step torture (i.e. A fear is amplified, so a fear of spiders would have the target on a web with millions of spiders on his body biting him, and a larger spider about to kill him).<br><br>All targets must make a will save every turn the user dances or it's fear will continue to increase. It is unable to move on a turn it fails it's save, and will slowly climb in fear ranks until it leaves the 45 ft. area.<br><br>1st failed save - Shaken<br><br>2nd failed save - Dazed<br><br>3rd failed save - Frightened<br><br>4th failed save - Panicked<br><br>5th failed save - Unconscious (lasts 1 round after the dance stops)<br><br>While performing this dance, the user counts as if being one Speed Rank higher than it currently is, as its moves becomes extremely difficult to interpret (up to a max of Rank 5).</p>\n\n<hr><p><b>Requires:</b> Taijutsu 8 ranks; Meimu no Kamae(t)</p>\n<p><b>Material Focus:</b> To accurately perform this technique, the user needs specially made clothes, usually equipped with whistles or bells that cause the illusion. These clothes usually have a Cost DC of 10.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "c39278408e3d2009": {
         "_id": "c39278408e3d2009",
         "name": "Use",
         "actionType": "save",
@@ -67,10 +74,11 @@
         "save": {
           "type": "will",
           "description": "Will Partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "MQuwAEI0eG0Q6Esw",

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/combat-reflexes.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095105,
+    "modifiedTime": 1797956095105,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The maximum number of Attacks of Opportunity the character may make each round is equal to the character's Dexterity modifier + 1. The character can still only make one attack of opportunity on a single opponent. With this feat, the character may also make attacks of opportunity when flat-footed.</p>\n<p><b>Special:</b> The Combat Reflexes feat doesn't allow a Fast Hero with the opportunist talent to use that talent more than once per round.</p>",
-      "summary": "The maximum number of Attacks of Opportunity the character may make each round is equal to the character's Dexterity…",
-      "instructions": ""
+      "summary": "The maximum number of Attacks of Opportunity the character may make each round is equal to the character's Dexterity…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/evil-eye-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092855,
+    "modifiedTime": 1797956092855,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a powerful illusion that makes subjects believe an earthquake is happening, causing them to be knocked down and see the surrounding creatures, structures and ground shake, fall and tear apart, making them unable to move or attack. Further effects depend on the terrain:<br><br>Subterranean Area (cave, tunnel, etc.): Subjects see the roof collapse, causing 8d6 nonlethal damage (Reflex DC 15 halves) and pinning it beneath rubble (see below). Affects all creatures inside the subterranean area, and possibly some outside but very nearby (GMs discretion).<br><br>Vertical Earthen Surface (cliff, rock face, etc.): Subjects see the cliff break up into a landslide, travelling as far horizontally as the surface's height, along its entire width. Creatures caught take 8d6 nonlethal damage (Reflex DC 15 halves) and are @Condition[pinned]{pinned} beneath rubble (see below).<br><br>Open Ground: Subjects see fissures open all over the ground, and have a 25% chance to be caught in one (Reflex DC 20 negates). When the technique ends, the fissures snap shut, causing subjects caught in them to be crushed and suffer 10d6 nonlethal damage.<br><br>Pinned Beneath Rubble: A creature that is pinned beneath rubble takes an extra 4d6 nonlethal damage. When used, the technique does not affect you.</p>\n\n\n\n",
+      "value": "<p>You create a powerful illusion that makes subjects believe an earthquake is happening, causing them to be knocked down and see the surrounding creatures, structures and ground shake, fall and tear apart, making them unable to move or attack. Further effects depend on the terrain:<br><br>Subterranean Area (cave, tunnel, etc.): Subjects see the roof collapse, causing 8d6 nonlethal damage (Reflex DC 15 halves) and pinning it beneath rubble (see below). Affects all creatures inside the subterranean area, and possibly some outside but very nearby (GMs discretion).<br><br>Vertical Earthen Surface (cliff, rock face, etc.): Subjects see the cliff break up into a landslide, travelling as far horizontally as the surface's height, along its entire width. Creatures caught take 8d6 nonlethal damage (Reflex DC 15 halves) and are @Condition[pinned]{pinned} beneath rubble (see below).<br><br>Open Ground: Subjects see fissures open all over the ground, and have a 25% chance to be caught in one (Reflex DC 20 negates). When the technique ends, the fissures snap shut, causing subjects caught in them to be crushed and suffer 10d6 nonlethal damage.<br><br>Pinned Beneath Rubble: A creature that is pinned beneath rubble takes an extra 4d6 nonlethal damage. When used, the technique does not affect you.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6e0a782bb82fe3fc": {
         "_id": "6e0a782bb82fe3fc",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "units": "long"
         },
         "area": "80 ft. Spread (S)",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "80"
-        },
         "damage": {
           "parts": [
             {
@@ -89,10 +92,15 @@
         "save": {
           "type": "will",
           "description": "Will negates"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "80"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -101,7 +109,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -114,8 +122,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "wu4caUwywOMkQEOA",

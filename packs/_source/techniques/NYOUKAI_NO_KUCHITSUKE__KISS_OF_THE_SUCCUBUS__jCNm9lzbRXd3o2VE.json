@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/needles-fire-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092857,
+    "modifiedTime": 1797956092857,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The target must be a creature you are grappling with and have pinned. Make a Grapple check against the target. If successful, the target can make a Reflex save (DC 20) to avoid being 'kissed' by you. If it does not, you may use the Chakra Vampire ability to drain 1d6 Chakra, though the target can make a Fortitude save (DC 15) to resist, having you drain only 1 Chakra if successful. Cannot be used two rounds in a row.</p>\n\n\n<p><b>Mastery:</b> The fifth step increases the Chakra drain to 1d8 on a successful kiss.</p>\n<hr><p><b>Requires:</b> Chakra Vampire (a)</p>\n",
+      "value": "<p>The target must be a creature you are grappling with and have pinned. Make a Grapple check against the target. If successful, the target can make a Reflex save (DC 20) to avoid being 'kissed' by you. If it does not, you may use the Chakra Vampire ability to drain 1d6 Chakra, though the target can make a Fortitude save (DC 15) to resist, having you drain only 1 Chakra if successful. Cannot be used two rounds in a row.</p>\n\n\n<p><b>Mastery:</b> The fifth step increases the Chakra drain to 1d8 on a successful kiss.</p>\n<hr><p><b>Requires:</b> Chakra Vampire (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e4a061b2a29d301b": {
         "_id": "e4a061b2a29d301b",
         "name": "Use",
         "actionType": "other",
@@ -68,10 +75,11 @@
         },
         "target": {
           "value": "One living creature *"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -80,7 +88,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -93,8 +101,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "m8SwiwcAKa0gkEOK",

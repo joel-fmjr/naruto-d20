@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092827,
+    "modifiedTime": 1797956092827,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You shroud yourself with a thick layer of hot air and flames, gaining a +2 deflection bonus to Defense, DR 2/- and +4 to all saves against fire effects, and if such effects allow for a save to take half damage, you take no damage on a successful save instead. If a creature attacks you with a natural or unarmed melee attack, it suffers 1d4 fire damage (CR applies).</p>\n\n\n\n",
+      "value": "<p>You shroud yourself with a thick layer of hot air and flames, gaining a +2 deflection bonus to Defense, DR 2/- and +4 to all saves against fire effects, and if such effects allow for a save to take half damage, you take no damage on a successful save instead. If a creature attacks you with a natural or unarmed melee attack, it suffers 1d4 fire damage (CR applies).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1dBpF2UGRoCOxK0G": {
         "_id": "1dBpF2UGRoCOxK0G",
         "name": "Use",
         "actionType": "other",
@@ -75,10 +82,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oC4ossC2goS8imyW",

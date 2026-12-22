@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/symbols/runes-carved-stone-red.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098223,
+    "modifiedTime": 1797956098223,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> True Red Eyes, Intimidate 15 ranks, Strong Mind, Strong Body +2.</p>\n<p><b>Benefit:</b> As a swift action up to twice a day, you can spend a meta-chakra charge to gain a +2 bonus to your Red Eyes and Strong Mind, Strong Body abilities, a 10 foot increase to your Swiftness ability and gain the ability to Sense Chakra as a free action each round without requiring concentration. While active, a glowing red cross appears on your back, and your eye turns blood red, with a white pupil.\n\nLasts 2 rounds.</p>",
-      "summary": "As a swift action up to twice a day, you can spend a meta-chakra charge to gain a +2 bonus to your Red Eyes and…",
-      "instructions": ""
+      "summary": "As a swift action up to twice a day, you can spend a meta-chakra charge to gain a +2 bonus to your Red Eyes and…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

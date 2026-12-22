@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092848,
+    "modifiedTime": 1797956092848,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You breathe a cone of deadly flame, which deals 5d6 fire damage.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 14d6.</p>\n<p><b>Mastery:</b> The third step allows you to add the Shapeable (S) effect to the technique's area.</p>\n",
+      "value": "<p>You breathe a cone of deadly flame, which deals 5d6 fire damage.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 14d6.</p>\n<p><b>Mastery:</b> The third step allows you to add the Shapeable (S) effect to the technique's area.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "spMFo9TyfR1fnQen": {
         "_id": "spMFo9TyfR1fnQen",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "value": "50"
         },
         "area": "Cone",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -83,10 +86,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -115,14 +123,20 @@
         "maxStepsFormula": "min(@cl, 14) - 5",
         "performIncreaseEvery": 0,
         "performIncreaseAmount": 0
-      }
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
     "sources": [
       {
         "title": "NarutoD20 Redux v1.3",
         "pages": "177"
       }
-    ]
+    ],
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4iwUu60SKyioiU4W",

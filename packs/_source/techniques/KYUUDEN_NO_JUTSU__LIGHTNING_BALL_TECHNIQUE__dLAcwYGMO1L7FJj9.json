@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-red-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092852,
+    "modifiedTime": 1797956092852,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You throw a sphere of volatile, electric energy at the area, which explodes to deal 3d10 electric damage.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d10 (up to 6d10).</p>\n<hr><p><b>Requires:</b> Raishuriken no Jutsu (t)</p>\n",
+      "value": "<p>You throw a sphere of volatile, electric energy at the area, which explodes to deal 3d10 electric damage.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d10 (up to 6d10).</p>\n<hr><p><b>Requires:</b> Raishuriken no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "azAAyF6Z1u1ZiKFR": {
         "_id": "azAAyF6Z1u1ZiKFR",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "medium"
         },
         "area": "20 ft Spread",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "20"
-        },
         "damage": {
           "parts": [
             {
@@ -82,10 +85,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -102,7 +110,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -115,8 +123,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oWqc4WYc204Ye2EQ",

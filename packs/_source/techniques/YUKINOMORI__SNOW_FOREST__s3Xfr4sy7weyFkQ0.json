@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-blue-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092865,
+    "modifiedTime": 1797956092865,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique can only be used in areas covered in ice and snow, and causes a sea of snowy/icy trees to rise up around you. The trees are Medium to Huge size, resembling a forest of a few decades old. The trees do not have foliage, but otherwise act like trees, and will impose movement penalties like a normal forest would. The trees, while made of snow or ice, are not especially slippery.<br><br>You can dismiss the forest partly or entirely, as precise as a single tree (or any number of specific trees) at a time.</p>\n\n\n\n",
+      "value": "<p>This technique can only be used in areas covered in ice and snow, and causes a sea of snowy/icy trees to rise up around you. The trees are Medium to Huge size, resembling a forest of a few decades old. The trees do not have foliage, but otherwise act like trees, and will impose movement penalties like a normal forest would. The trees, while made of snow or ice, are not especially slippery.<br><br>You can dismiss the forest partly or entirely, as precise as a single tree (or any number of specific trees) at a time.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "F3o1tBUawUdkrZzB": {
         "_id": "F3o1tBUawUdkrZzB",
         "name": "Use",
         "actionType": "other",
@@ -67,13 +74,14 @@
           "units": "personal"
         },
         "area": "10 ft circle *",
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "10"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -82,7 +90,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "WmE80mI06MCQQ4oC",

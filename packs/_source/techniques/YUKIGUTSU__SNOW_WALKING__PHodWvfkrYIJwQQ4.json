@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/link-blue-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092838,
+    "modifiedTime": 1797956092838,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>A basic traversal and Chakra Control technique in the category of Kinobori or Tadayou, this basic skill lets you walk on snow or ice without hindrance.<br><br>When walking on snow or ice, you suffer no movement penalties and need not make Tumble checks to move across a slippery surface of ice. You still leave tracks in the snow. When used in conjunction with Kinobori, you can even walk up ice-covered surfaces. Should the Koori Tanjou no Jutsu technique be used, you do not need to make a Balance check to remain standing on the surface it creates.</p>\n\n\n\n",
+      "value": "<p>A basic traversal and Chakra Control technique in the category of Kinobori or Tadayou, this basic skill lets you walk on snow or ice without hindrance.<br><br>When walking on snow or ice, you suffer no movement penalties and need not make Tumble checks to move across a slippery surface of ice. You still leave tracks in the snow. When used in conjunction with Kinobori, you can even walk up ice-covered surfaces. Should the Koori Tanjou no Jutsu technique be used, you do not need to make a Balance check to remain standing on the surface it creates.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "AQluZkCZRuUb2351": {
         "_id": "AQluZkCZRuUb2351",
         "name": "Use",
         "actionType": "other",
@@ -62,10 +69,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -74,7 +82,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -86,8 +94,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "U0wWKici0A0IWCYs",

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/wounds/blood-drip-droplet-red.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097158,
+    "modifiedTime": 1797956097158,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Can only be taken at the 1st level, Advanced Bloodline.</p>\n<p><b>Benefit:</b> Upon selecting this feat, the potency of the chosen bloodline is decreased by one category. For example, a Major bloodline becomes an Intermediate bloodline for the sake of determining the number of levels that must be taken to advance the bloodline.</p>",
-      "summary": "Upon selecting this feat, the potency of the chosen bloodline is decreased by one category. For example, a Major…",
-      "instructions": ""
+      "summary": "Upon selecting this feat, the potency of the chosen bloodline is decreased by one category. For example, a Major…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

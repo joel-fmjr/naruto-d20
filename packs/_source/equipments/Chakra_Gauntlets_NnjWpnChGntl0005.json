@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnChGntl0005",
-  "_key": "!items!NnjWpnChGntl0005",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102520,
+    "modifiedTime": 1797956102520,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Chakra Gauntlets",
@@ -15,24 +17,35 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>These heavy, metal-plated gloves allow you to deal lethal damage with unarmed attacks, but cannot be worn with knuckles, knuckle blades, shuko and ashiko or similar weapons. You suffer a −2 penalty to meet the Perform Requirements of techniques with the Half Seals or Hand Seals Component.</p>",
-      "unidentified": ""
+      "value": "<p>These heavy, metal-plated gloves allow you to deal lethal damage with unarmed attacks, but cannot be worn with knuckles, knuckle blades, shuko and ashiko or similar weapons. You suffer a −2 penalty to meet the Perform Requirements of techniques with the Half Seals or Hand Seals Component.</p>"
     },
-    "actions": [],
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "close"],
-    "weight": { "value": 2 },
-    "price": 9,
+    "weaponGroups": [
+      "ninWeapons",
+      "close"
+    ],
+    "weight": {
+      "value": 2
+    },
+    "price": {
+      "base": 9,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 5 }
+    "hp": {
+      "base": 5
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnChGntl0005"
 }

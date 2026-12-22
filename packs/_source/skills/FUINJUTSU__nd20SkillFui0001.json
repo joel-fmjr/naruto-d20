@@ -1,6 +1,5 @@
 {
   "_id": "nd20SkillFui0001",
-  "_key": "!items!nd20SkillFui0001",
   "name": "Fuinjutsu",
   "type": "skill",
   "img": "icons/skills/trades/academics-scribe-quill-gray.webp",
@@ -15,5 +14,7 @@
     "coreVersion": "14.371",
     "systemId": "pf1",
     "systemVersion": "12.1"
-  }
+  },
+  "effects": [],
+  "_key": "!items!nd20SkillFui0001"
 }

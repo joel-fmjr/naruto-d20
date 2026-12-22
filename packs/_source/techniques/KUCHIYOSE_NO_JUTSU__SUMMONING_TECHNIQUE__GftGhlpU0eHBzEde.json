@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092830,
+    "modifiedTime": 1797956092830,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique summons a single creature, which appears at a location within range and will start acting on your next turn. If the summoned creature has an Intelligence score of 4 or lower, it cannot follow any complicated orders, though it can always be ordered to attack a specific enemy, to not attack at all, or to perform some basic action. If the summoned creature cannot speak, a Sense Motive check (DC 20) can decipher the creature's body language if it is trying to communicate something. This check can only be made by you.<br><br>If the creature you intend to summon refuses to be summoned, nothing happens, and no Chakra is paid.<br><br>This technique's duration and Chakra cost, as well as the statistics of the summoned creature, are covered in Chapter 12.</p>\n<hr><p><b>Requires:</b> Blood Pact (any) (f)</p>\n",
+      "value": "<p>This technique summons a single creature, which appears at a location within range and will start acting on your next turn. If the summoned creature has an Intelligence score of 4 or lower, it cannot follow any complicated orders, though it can always be ordered to attack a specific enemy, to not attack at all, or to perform some basic action. If the summoned creature cannot speak, a Sense Motive check (DC 20) can decipher the creature's body language if it is trying to communicate something. This check can only be made by you.<br><br>If the creature you intend to summon refuses to be summoned, nothing happens, and no Chakra is paid.<br><br>This technique's duration and Chakra cost, as well as the statistics of the summoned creature, are covered in Chapter 12.</p>\n<hr><p><b>Requires:</b> Blood Pact (any) (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "74bd9c19e6a19444": {
         "_id": "74bd9c19e6a19444",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "close"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -76,7 +84,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -88,8 +96,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "wm8EqYC4G8Igc2SA",

@@ -1,26 +1,25 @@
 {
   "_id": "ArcWpnShtsw00017",
-  "_key": "!items!ArcWpnShtsw00017",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102510,
+    "modifiedTime": 1797956102510,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Shortsword",
   "img": "systems/pf1/icons/items/weapons/sword-short.PNG",
   "folder": "ArcWpnFolderD004",
   "system": {
-    "description": {
-      "value": "",
-      "unidentified": ""
-    },
-    "actions": [
-      {
-        "_id": "ShtswActMwak0001",
+    "description": {},
+    "actions": {
+      "8mwipN8k2X50VsOg": {
+        "_id": "8mwipN8k2X50VsOg",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
@@ -55,10 +54,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "archaicWeapons",
     "weaponSubtype": "1h",
     "weaponGroups": [
@@ -67,20 +67,24 @@
     "weight": {
       "value": 2
     },
-    "price": 5,
+    "price": {
+      "base": 5,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 5
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnShtsw00017"
 }

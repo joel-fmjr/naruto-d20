@@ -1,26 +1,25 @@
 {
   "_id": "ArcWpnKanbo00010",
-  "_key": "!items!ArcWpnKanbo00010",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102508,
+    "modifiedTime": 1797956102508,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Kanabo",
   "img": "systems/pf1/icons/items/weapons/greatclub.png",
   "folder": "ArcWpnFolderD004",
   "system": {
-    "description": {
-      "value": "",
-      "unidentified": ""
-    },
-    "actions": [
-      {
-        "_id": "KanboActMwak0001",
+    "description": {},
+    "actions": {
+      "Cyfj4tN1F4LHlrEm": {
+        "_id": "Cyfj4tN1F4LHlrEm",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
@@ -32,6 +31,7 @@
         "ability": {
           "attack": "_default",
           "damage": "str",
+          "critRange": 20,
           "critMult": 3
         },
         "damage": {
@@ -55,10 +55,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "archaicWeapons",
     "weaponSubtype": "2h",
     "hands": 2,
@@ -69,20 +70,24 @@
     "weight": {
       "value": 7
     },
-    "price": 10,
+    "price": {
+      "base": 10,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 10
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnKanbo00010"
 }

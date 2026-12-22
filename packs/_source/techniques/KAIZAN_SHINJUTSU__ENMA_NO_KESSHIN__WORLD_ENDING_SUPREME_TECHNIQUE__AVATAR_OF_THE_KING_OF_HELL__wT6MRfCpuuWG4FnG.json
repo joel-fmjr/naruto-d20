@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fog-blue-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092869,
+    "modifiedTime": 1797956092869,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You cast an illusion upon yourself, making yourself appear slightly taller, gain crimson eyes and making your flesh seem deathly pale. Your aura becomes a visible, fiery and chaotic red and the ground beneath you seems to shake with an unearthly power. Your voice becomes booming and deep. Enemies within 50 ft of you become @Condition[shaken]{shaken} for 2d6 rounds, ordinaries become @Condition[panicked]{panicked} instead. If a creature leaves and re-enters the aura, it must make a new save. Allies within 50 ft of you instead gain a +1 morale bonus to attack rolls and saves. Enemies that correctly identify the technique or were warned about its effects gain a +8 bonus to saves to resist it.</p>\n\n\n\n",
+      "value": "<p>You cast an illusion upon yourself, making yourself appear slightly taller, gain crimson eyes and making your flesh seem deathly pale. Your aura becomes a visible, fiery and chaotic red and the ground beneath you seems to shake with an unearthly power. Your voice becomes booming and deep. Enemies within 50 ft of you become @Condition[shaken]{shaken} for 2d6 rounds, ordinaries become @Condition[panicked]{panicked} instead. If a creature leaves and re-enters the aura, it must make a new save. Allies within 50 ft of you instead gain a +1 morale bonus to attack rolls and saves. Enemies that correctly identify the technique or were warned about its effects gain a +8 bonus to saves to resist it.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "D2hv0a54dxHYGsqy": {
         "_id": "D2hv0a54dxHYGsqy",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YUCMOICkgUQI40qc",

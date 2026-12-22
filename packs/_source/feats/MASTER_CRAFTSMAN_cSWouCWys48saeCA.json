@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/master-craftsman.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098222,
+    "modifiedTime": 1797956098222,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Any item creation feat.</p>\n<p><b>Benefit:</b> Reduce the required time to craft items by 25%. This does not affect the brew time for shinobi drugs, and crafting enhancement seals or sealed objects cannot take less than 4 hours.</p>",
-      "summary": "Reduce the required time to craft items by 25%. This does not affect the brew time for shinobi drugs, and crafting…",
-      "instructions": ""
+      "summary": "Reduce the required time to craft items by 25%. This does not affect the brew time for shinobi drugs, and crafting…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

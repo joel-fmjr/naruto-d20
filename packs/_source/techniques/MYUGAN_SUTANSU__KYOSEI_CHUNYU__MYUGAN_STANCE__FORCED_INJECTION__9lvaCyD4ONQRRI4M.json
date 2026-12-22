@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_16.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092824,
+    "modifiedTime": 1797956092824,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user must have the Shitatchi bloodline ability activated in order to perform this technique.<br><br>The user quickly shifts into a Dao Shi stance and makes an unarmed attack that deals normal damage. Simultaneously, he imbues his chakra into an isolated body part causing it to overflow and explode due to the chakra overload. At this level of the technique, the user can only cause this chakra explosion in smaller body parts. If this maneuver is successful, the user imbues 1d4 (+1 per 4 levels) points of his own chakra into the target's isolated chakra points causing 1d4 damage per chakra imbued. The chakra cost of this technique is 1 + 1 per point of imbued chakra.</p>\n\n<hr><p><b>Requires:</b> Shitatchi (a)</p>\n",
+      "value": "<p>The user must have the Shitatchi bloodline ability activated in order to perform this technique.<br><br>The user quickly shifts into a Dao Shi stance and makes an unarmed attack that deals normal damage. Simultaneously, he imbues his chakra into an isolated body part causing it to overflow and explode due to the chakra overload. At this level of the technique, the user can only cause this chakra explosion in smaller body parts. If this maneuver is successful, the user imbues 1d4 (+1 per 4 levels) points of his own chakra into the target's isolated chakra points causing 1d4 damage per chakra imbued. The chakra cost of this technique is 1 + 1 per point of imbued chakra.</p>\n\n<hr><p><b>Requires:</b> Shitatchi (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "56f0877da72d365f": {
         "_id": "56f0877da72d365f",
         "name": "Use",
         "actionType": "mwak",
@@ -87,10 +94,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,8 +119,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "Y6G2KygqCgmo0wgw",

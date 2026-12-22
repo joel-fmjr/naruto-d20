@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092825,
+    "modifiedTime": 1797956092825,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user spits out a series of dripping, super-heated balls of lava, which merge with pieces of earth from the terrain around them. These balls lift from the ground and surround the user, waiting to be directed.<br><br>Using their chakra, the user creates one or more spheres of lava. These spheres can then be thrown as a ranged touch attack, dealing 1d6 points of hybrid earth/fire damage. The spheres follow and surround the user, but do not hinder any attacks.</p>\n\n<hr><p><b>Material Focus:</b> 1 lb. of earth, sand, rock, or mud per projectile.</p>\n",
+      "value": "<p>The user spits out a series of dripping, super-heated balls of lava, which merge with pieces of earth from the terrain around them. These balls lift from the ground and surround the user, waiting to be directed.<br><br>Using their chakra, the user creates one or more spheres of lava. These spheres can then be thrown as a ranged touch attack, dealing 1d6 points of hybrid earth/fire damage. The spheres follow and surround the user, but do not hinder any attacks.</p>\n\n<hr><p><b>Material Focus:</b> 1 lb. of earth, sand, rock, or mud per projectile.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "fcc37bbe9b833000": {
         "_id": "fcc37bbe9b833000",
         "name": "Use",
         "actionType": "other",
@@ -69,10 +76,11 @@
         },
         "target": {
           "value": "(see text)"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -93,8 +101,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "tEFKw7m9cQS4T9KT",

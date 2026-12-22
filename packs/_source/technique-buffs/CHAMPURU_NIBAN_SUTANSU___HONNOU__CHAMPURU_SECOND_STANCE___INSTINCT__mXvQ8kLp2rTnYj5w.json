@@ -2,87 +2,40 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>Champuru Second Stance — <b>Instinct</b>. All attacks modified by Dexterity; +2 to attack rolls, Acrobatics (tumble) checks, damage, and trip checks this round. Only while wielding a sword.</p>",
-      "instructions": ""
+      "value": "<p>Champuru Second Stance — <b>Instinct</b>. All attacks modified by Dexterity; +2 to attack rolls, Acrobatics (tumble) checks, damage, and trip checks this round. Only while wielding a sword.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "1HACLdVIrP1m9UCz": {
         "type": "untyped",
-        "_id": "nibanatk",
-        "operator": "add",
-        "priority": 0,
+        "_id": "1HACLdVIrP1m9UCz",
         "target": "attack",
-        "formula": "2",
-        "flavor": "CHAMPURU NIBAN SUTANSU - HONNOU"
+        "formula": "2"
       },
-      {
+      "K8awWHfRxJBUCUOg": {
         "type": "untyped",
-        "_id": "nibanacr",
-        "operator": "add",
-        "priority": 0,
-        "target": "skill.acr",
-        "formula": "2",
-        "flavor": "CHAMPURU NIBAN SUTANSU - HONNOU"
+        "_id": "K8awWHfRxJBUCUOg",
+        "target": "skill.acrobatics",
+        "formula": "2"
       },
-      {
+      "ML1FoHq6kYdhk16D": {
         "type": "untyped",
-        "_id": "nibandmg",
-        "operator": "add",
-        "priority": 0,
+        "_id": "ML1FoHq6kYdhk16D",
         "target": "mdamage",
-        "formula": "2",
-        "flavor": "CHAMPURU NIBAN SUTANSU - HONNOU"
+        "formula": "2"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [
-      {
+    "contextNotes": {
+      "tHSTFuAaLFCOSdbK": {
         "text": "+2 dodge bonus to AC against attacks of opportunity (move at least 10 ft this round or the stance breaks).",
         "target": "ac"
       }
-    ],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
     },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
-    "level": 0,
     "duration": {
       "value": "",
       "units": "perm",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "CHAMPURU NIBAN SUTANSU - HONNOU (CHAMPURU SECOND STANCE - INSTINCT)",
   "img": "systems/pf1/icons/skills/weapon_08.jpg",
@@ -96,12 +49,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780120000011,
-    "modifiedTime": 1780120000011,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094711,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "mXvQ8kLp2rTnYj5w",
   "sort": 0,

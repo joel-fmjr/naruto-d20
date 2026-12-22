@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/slice-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092869,
+    "modifiedTime": 1797956092869,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Make a single attack against the target, which gains a +4 bonus to its critical threat range. If the attack hits, it deals normal damage which ignores all hardness and<br><br>DR, and knocks the target back a number of feet equal to the damage dealt. If the target collides with a solid object during its knockback, it suffers damage as though it had fallen 20 feet (2d6).<br><br>A Samurai with at least 10 class levels may substitute this technique for a normal attack when they make a Full Attack (using the same attack bonus as the substituted attack), but only if they chose the Tsuijutsu path, and only once per round. If you substitute the technique this way, the Perform Requirements are automatically met.<br><br>This technique can be used once per day.</p>\n\n\n<p><b>Mastery:</b> The second and fourth steps each allow you to use this technique an additional time per day.</p>\n<hr><p><b>Requires:</b> Supreme Path (Tsuijutsu) (a)</p>\n",
+      "value": "<p>Make a single attack against the target, which gains a +4 bonus to its critical threat range. If the attack hits, it deals normal damage which ignores all hardness and<br><br>DR, and knocks the target back a number of feet equal to the damage dealt. If the target collides with a solid object during its knockback, it suffers damage as though it had fallen 20 feet (2d6).<br><br>A Samurai with at least 10 class levels may substitute this technique for a normal attack when they make a Full Attack (using the same attack bonus as the substituted attack), but only if they chose the Tsuijutsu path, and only once per round. If you substitute the technique this way, the Perform Requirements are automatically met.<br><br>This technique can be used once per day.</p>\n\n\n<p><b>Mastery:</b> The second and fourth steps each allow you to use this technique an additional time per day.</p>\n<hr><p><b>Requires:</b> Supreme Path (Tsuijutsu) (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "s69F5MmRPT7k4Bdl": {
         "_id": "s69F5MmRPT7k4Bdl",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,11 +115,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yecyI4G0k4q2MY4a",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/combat-casting.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092838,
+    "modifiedTime": 1797956092838,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be wearing the cloak at all times while performing this training, and must be suffering from heavy encumbrance due to its weight. The weight, combined with many simple exercises, grants a +4 increase to your maximum Chakra Pool, a +1 inherent bonus to your Strength score, and increases your maximum carrying capacity by 50 lbs, also increasing your light, medium and heavy load capacity by the same amount.<br><br>In addition, you gain a +1 bonus to Strength and Constitution checks, and the penalty to attack rolls induced by encumbrance is reduced by 1, or 2 for heavy encumbrance.</p>\n\n\n\n",
+      "value": "<p>You must be wearing the cloak at all times while performing this training, and must be suffering from heavy encumbrance due to its weight. The weight, combined with many simple exercises, grants a +4 increase to your maximum Chakra Pool, a +1 inherent bonus to your Strength score, and increases your maximum carrying capacity by 50 lbs, also increasing your light, medium and heavy load capacity by the same amount.<br><br>In addition, you gain a +1 bonus to Strength and Constitution checks, and the penalty to attack rolls induced by encumbrance is reduced by 1, or 2 for heavy encumbrance.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "Eja8pXf4J8I3BRAR": {
         "_id": "Eja8pXf4J8I3BRAR",
         "name": "Use",
         "actionType": "other",
@@ -58,10 +65,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -70,7 +78,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -82,8 +90,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "eeygAqUWsyimSYKq",

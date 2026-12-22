@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/shadow_08.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092851,
+    "modifiedTime": 1797956092851,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a lingering effect within the minds of all creatures in the area, which has no immediate effect. For one round per level after using the technique, you can concentrate for a move action to: change the color of items in a 1 ft. cube, create a small object, or change the temperature, flavor or texture of 1 lb. of non-living material (such as food). Such changes cannot be too radical (i.e. changing black to white, making water taste like a rich stew, etc.). These changes will remain in effect until the technique ends.<br><br>These effects are, in fact, illusory, and only change the perception of creatures affected by this technique. It cannot disrupt concentration or deal damage. Items created look crude and simple, and will immediately fade if touched or disturbed. Any creature sensing Chakra will sense chakra activity as if this technique was being used each time you make a change.<br><br>This technique can be dispelled.</p>\n\n\n\n",
+      "value": "<p>You create a lingering effect within the minds of all creatures in the area, which has no immediate effect. For one round per level after using the technique, you can concentrate for a move action to: change the color of items in a 1 ft. cube, create a small object, or change the temperature, flavor or texture of 1 lb. of non-living material (such as food). Such changes cannot be too radical (i.e. changing black to white, making water taste like a rich stew, etc.). These changes will remain in effect until the technique ends.<br><br>These effects are, in fact, illusory, and only change the perception of creatures affected by this technique. It cannot disrupt concentration or deal damage. Items created look crude and simple, and will immediately fade if touched or disturbed. Any creature sensing Chakra will sense chakra activity as if this technique was being used each time you make a change.<br><br>This technique can be dispelled.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "NszyEJOaqoL22Aez": {
         "_id": "NszyEJOaqoL22Aez",
         "name": "Use",
         "actionType": "save",
@@ -69,10 +76,11 @@
         "save": {
           "type": "will",
           "description": "Will disbelieves"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -91,7 +99,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "137"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "qigCeSq8kIqOkMuE",

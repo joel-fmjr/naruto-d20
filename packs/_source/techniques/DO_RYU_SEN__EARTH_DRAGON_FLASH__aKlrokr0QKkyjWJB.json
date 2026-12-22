@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/combat-expertise.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092849,
+    "modifiedTime": 1797956092849,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be standing on a firm or hard earthen surface to use this technique (such as rock or stone). You slam your weapon into the ground, sending out a burst of debris that deals 1d4 earth damage per 2 levels (maximum 4d4) to the creature in the area that is closest to you.</p>\n\n\n<p><b>Mastery:</b> The first step increases the range to 40 ft. The fifth step allows you to increase the Perform Requirements by 5 to make the technique 'safe': It will not reduce a creature below 0 HP. However, doing so also incurs a -1 penalty to damage per damage die.</p>\n<hr><p><b>Requires:</b> BaB +2</p>\n",
+      "value": "<p>You must be standing on a firm or hard earthen surface to use this technique (such as rock or stone). You slam your weapon into the ground, sending out a burst of debris that deals 1d4 earth damage per 2 levels (maximum 4d4) to the creature in the area that is closest to you.</p>\n\n\n<p><b>Mastery:</b> The first step increases the range to 40 ft. The fifth step allows you to increase the Perform Requirements by 5 to make the technique 'safe': It will not reduce a creature below 0 HP. However, doing so also incurs a -1 penalty to damage per damage die.</p>\n<hr><p><b>Requires:</b> BaB +2</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "POgR00ZAcRlMTZob": {
         "_id": "POgR00ZAcRlMTZob",
         "name": "Use",
         "actionType": "mwak",
@@ -67,10 +74,6 @@
           "value": "30"
         },
         "area": "5 ft wide Line *",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "5"
-        },
         "damage": {
           "parts": [
             {
@@ -90,10 +93,15 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -102,7 +110,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -114,8 +122,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oMc6oOOISUkEMAUa",

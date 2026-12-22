@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092859,
+    "modifiedTime": 1797956092859,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You focus and empower your bones, sending them through the ground to rip through the area, dealing 6d12 piercing damage. The area remains littered with giant bone spikes, as if a thick forest of trees, which you can merge and move through (as per Mokuton: Kiugoku no Jutsu, but only allowing movement through the bone spikes). The bones are 10 to 15 feet tall, and count as though they were Large trees. Once dismissed or the duration expires, the bones wither and crumble. This technique can be used while underground and within 5 ft of the surface.</p>\n<hr><p><b>Requires:</b> Bone Weapon (a)</p>\n",
+      "value": "<p>You focus and empower your bones, sending them through the ground to rip through the area, dealing 6d12 piercing damage. The area remains littered with giant bone spikes, as if a thick forest of trees, which you can merge and move through (as per Mokuton: Kiugoku no Jutsu, but only allowing movement through the bone spikes). The bones are 10 to 15 feet tall, and count as though they were Large trees. Once dismissed or the duration expires, the bones wither and crumble. This technique can be used while underground and within 5 ft of the surface.</p>\n<hr><p><b>Requires:</b> Bone Weapon (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e01411024eebebea": {
         "_id": "e01411024eebebea",
         "name": "Use",
         "actionType": "spellsave",
@@ -63,10 +70,6 @@
           "value": "@cl"
         },
         "area": "20 ft Burst centered on you, or a 30 ft long, 10 ft wide Line (S)",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "20"
-        },
         "damage": {
           "parts": [
             {
@@ -80,10 +83,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "UmEe4Gue0mQ0m4ue",

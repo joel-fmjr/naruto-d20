@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/shielding-acid-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092865,
+    "modifiedTime": 1797956092865,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You carve fiery runes into yourself, which becomes dormant until activated. While dormant, the runes increase your land speed by 5 ft.<br><br>The seal's activation and bonuses are identical to those of Ketsuyoujutsu: Kaisoku, and once activated it also disappears much like Kaisoku. This techniques takes up one seal slot, and you deal yourself 3 damage when performing it. Only one Fiendish Celerity or Fiendish Potence (see next technique) seal can be applied on you at the same time. This technique cannot be used more than once every 24 hours.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra and deal yourself 1 additional damage to increase the bonus on activation by +1 (up to +12 total).</p>\n<hr><p><b>Requires:</b> Blood Mage (f), Path of the Fiendfire (f), Ketsuyoujutsu: Kaisoku (t) and Ignis Vitae subtype</p>\n",
+      "value": "<p>You carve fiery runes into yourself, which becomes dormant until activated. While dormant, the runes increase your land speed by 5 ft.<br><br>The seal's activation and bonuses are identical to those of Ketsuyoujutsu: Kaisoku, and once activated it also disappears much like Kaisoku. This techniques takes up one seal slot, and you deal yourself 3 damage when performing it. Only one Fiendish Celerity or Fiendish Potence (see next technique) seal can be applied on you at the same time. This technique cannot be used more than once every 24 hours.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra and deal yourself 1 additional damage to increase the bonus on activation by +1 (up to +12 total).</p>\n<hr><p><b>Requires:</b> Blood Mage (f), Path of the Fiendfire (f), Ketsuyoujutsu: Kaisoku (t) and Ignis Vitae subtype</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "YitQhuPjmkuTLGrR": {
         "_id": "YitQhuPjmkuTLGrR",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -110,8 +118,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "aI6iWiayq6CkkSsU",

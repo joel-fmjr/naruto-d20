@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092833,
+    "modifiedTime": 1797956092833,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>One of the most dangerous techniques in the Shoton style, Suishō Rō no Jutsu has the potential to instantly kill any creature unfortunate enough to be caught inside. After performing this technique successfully, the target must succeed on a Reflex Save or become completely entrapped in crystal. The crystal prison has no hardness and 20 hit points. If the prison is destroyed by an outside source or the duration expires, the target must make a Fortitude save or be immediately reduced to -10 hit points, their remains completely disintegrated. On a successful save, the target only takes 5d6 points of slashing damage from the crystal shards. At any time during the duration of this technique, the user can decide to prematurely destroy the prison and force the target to make the appropriate save. Enough damage from a technique or ability with the sonic descriptor to destroy the prison negates the need to make a save as the prison shatters harmlessly. However, the target of the prison is subject to the damage from the attack normally.</p>\n",
+      "value": "<p>One of the most dangerous techniques in the Shoton style, Suishō Rō no Jutsu has the potential to instantly kill any creature unfortunate enough to be caught inside. After performing this technique successfully, the target must succeed on a Reflex Save or become completely entrapped in crystal. The crystal prison has no hardness and 20 hit points. If the prison is destroyed by an outside source or the duration expires, the target must make a Fortitude save or be immediately reduced to -10 hit points, their remains completely disintegrated. On a successful save, the target only takes 5d6 points of slashing damage from the crystal shards. At any time during the duration of this technique, the user can decide to prematurely destroy the prison and force the target to make the appropriate save. Enough damage from a technique or ability with the sonic descriptor to destroy the prison negates the need to make a save as the prison shatters harmlessly. However, the target of the prison is subject to the damage from the attack normally.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "5087ccd5446a0524": {
         "_id": "5087ccd5446a0524",
         "name": "Use",
         "actionType": "spellsave",
@@ -80,10 +87,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex Negate, Fortitude Half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "ux8RU7l6MHKyoBhi",

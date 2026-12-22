@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092846,
+    "modifiedTime": 1797956092846,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The target must have no more than 4 HD and an Intelligence score of 2 or lower for this technique to work. You take control of the creature's mind, and can make one very simple mental command each round, which the subject follows to its best ability. Suicidal or selfdestructive commands are not followed.</p>\n\n\n<p><b>Mastery:</b> The first and fifth step increase the number of HD the animal may have by 1 each.</p>\n",
+      "value": "<p>The target must have no more than 4 HD and an Intelligence score of 2 or lower for this technique to work. You take control of the creature's mind, and can make one very simple mental command each round, which the subject follows to its best ability. Suicidal or selfdestructive commands are not followed.</p>\n\n\n<p><b>Mastery:</b> The first and fifth step increase the number of HD the animal may have by 1 each.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "s5qUNjlas0Rq2HMw": {
         "_id": "s5qUNjlas0Rq2HMw",
         "name": "Use",
         "actionType": "save",
@@ -69,10 +76,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "MaA0ku20mCwSOc4g",

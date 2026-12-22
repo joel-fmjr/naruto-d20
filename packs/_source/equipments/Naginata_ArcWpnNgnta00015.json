@@ -1,13 +1,15 @@
 {
   "_id": "ArcWpnNgnta00015",
-  "_key": "!items!ArcWpnNgnta00015",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102509,
+    "modifiedTime": 1797956102509,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Naginata",
@@ -15,12 +17,11 @@
   "folder": "ArcWpnFolderD004",
   "system": {
     "description": {
-      "value": "<p>This is a reach weapon, allowing you to attack foes 10 feet away, but not those adjacent to you.</p>",
-      "unidentified": ""
+      "value": "<p>This is a reach weapon, allowing you to attack foes 10 feet away, but not those adjacent to you.</p>"
     },
-    "actions": [
-      {
-        "_id": "NgntaActMwak0001",
+    "actions": {
+      "B3VzcadssQymMD1H": {
+        "_id": "B3VzcadssQymMD1H",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
@@ -32,6 +33,7 @@
         "ability": {
           "attack": "_default",
           "damage": "str",
+          "critRange": 20,
           "critMult": 3
         },
         "damage": {
@@ -55,37 +57,42 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "exoticWeapons",
     "weaponSubtype": "2h",
     "hands": 2,
     "held": "2h",
-    "properties": {
-      "reach": true
-    },
+    "properties": [
+      "reach"
+    ],
     "weaponGroups": [
       "spears"
     ],
     "weight": {
       "value": 12
     },
-    "price": 14,
+    "price": {
+      "base": 14,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 10
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnNgnta00015"
 }

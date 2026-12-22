@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092844,
+    "modifiedTime": 1797956092844,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>With this technique, the user draws energy from the souls he previously absorbed and uses it to attack an objective. The energy takes the form of a ghostly skull and strikes the objective without a chance of missing its target. When the energy hits said target, it explodes dealing 2d10 points of damage to everything in a 5 ft. radius, half of it being sonic and half force damage. Other creatures caught in the area of effect must make a Reflex save for half damage. The target must be a human being.</p>\n\n<hr><p><b>Expendable Component:</b> Expendable Component -1 Soul Unit.</p>\n",
+      "value": "<p>With this technique, the user draws energy from the souls he previously absorbed and uses it to attack an objective. The energy takes the form of a ghostly skull and strikes the objective without a chance of missing its target. When the energy hits said target, it explodes dealing 2d10 points of damage to everything in a 5 ft. radius, half of it being sonic and half force damage. Other creatures caught in the area of effect must make a Reflex save for half damage. The target must be a human being.</p>\n\n<hr><p><b>Expendable Component:</b> Expendable Component -1 Soul Unit.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "5d0899e5b5a06853": {
         "_id": "5d0899e5b5a06853",
         "name": "Use",
         "actionType": "rwak",
@@ -83,10 +90,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "IkQqUocW0qackOiK",

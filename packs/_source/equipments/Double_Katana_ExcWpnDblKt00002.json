@@ -1,13 +1,15 @@
 {
   "_id": "ExcWpnDblKt00002",
-  "_key": "!items!ExcWpnDblKt00002",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102512,
+    "modifiedTime": 1797956102512,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Double Katana",
@@ -15,12 +17,11 @@
   "folder": "ExcWpnFolderE005",
   "system": {
     "description": {
-      "value": "<p>A hilt with two blades, which leaves grievous wounds. The DC of Treat Injury checks to restore HP to a creature wounded by this weapon is increased by 5 for one day after being hit.</p>",
-      "unidentified": ""
+      "value": "<p>A hilt with two blades, which leaves grievous wounds. The DC of Treat Injury checks to restore HP to a creature wounded by this weapon is increased by 5 for one day after being hit.</p>"
     },
-    "actions": [
-      {
-        "_id": "DblKtActMwak0001",
+    "actions": {
+      "HnNc3vlEz0KReMzf": {
+        "_id": "HnNc3vlEz0KReMzf",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
@@ -55,10 +56,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "exoticWeapons",
     "weaponSubtype": "2h",
     "hands": 2,
@@ -69,20 +71,24 @@
     "weight": {
       "value": 9
     },
-    "price": 14,
+    "price": {
+      "base": 14,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 10
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ExcWpnDblKt00002"
 }

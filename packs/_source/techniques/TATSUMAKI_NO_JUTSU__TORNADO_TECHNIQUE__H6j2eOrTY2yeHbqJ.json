@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092830,
+    "modifiedTime": 1797956092830,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This extremely powerful and dangerous technique allows you to greatly amplify the speed and direction of winds in a small area, creating a tornado. The tornado will form over 1d4+1 rounds, after which it takes full effect and lasts for 1 minute. Once complete, each round the tornado has a 50% chance to move 250 ft in a random direction.  Though the tornado's 'funnel' (the direct barrier of winds that touches the ground) only has a 30 ft radius, the tornado's howling winds still affect the entire area.<br><br>All flames are extinguished in the area, and ranged attacks of any kind become impossible. The howling winds make Listen checks impossible as well. Mediumsized and smaller creatures within the area are sucked into the funnel (Fortitude DC 30 negates). Large creatures are blown away, Huge creatures are knocked down and creatures larger than that are checked.Flying creatures count as one size category smaller to determine how they are affected.<br><br>Creatures who come into contact with the funnel are picked up and will fly around uncontrollably inside the tornado for 1d10 rounds (or until the tornado ends), taking 6d6 wind damage each round. Creatures picked up by the tornado also move upwards 40 ft each round. Once a picked up creature exits the tornado, it may suffer fall damage as normal, and will travel 2d6 x 10 ft in a random direction as it is forcefully thrown out.<br><br>The tornado uproots trees, destroys buildings and causes comparable kinds of destruction within the area of the technique.<br><br>Blown Away - The creature is knocked back 1d6 x 10ft and takes 1d6 damage per 10 ft, and ends up @Condition[prone]{prone}. Flying creatures are thrown back 2d6 x 10 ft and take 2d6 damage (total).<br><br>Knocked Down - The creature is knocked @Condition[prone]{prone}. Flying creatures are instead thrown back 1d6 x 10ft.<br><br>Checked - The creature is unable to move towards the tornado, or directly into the winds. Flying creatures are instead thrown back 1d6 x 5ft.</p>\n\n\n\n",
+      "value": "<p>This extremely powerful and dangerous technique allows you to greatly amplify the speed and direction of winds in a small area, creating a tornado. The tornado will form over 1d4+1 rounds, after which it takes full effect and lasts for 1 minute. Once complete, each round the tornado has a 50% chance to move 250 ft in a random direction.  Though the tornado's 'funnel' (the direct barrier of winds that touches the ground) only has a 30 ft radius, the tornado's howling winds still affect the entire area.<br><br>All flames are extinguished in the area, and ranged attacks of any kind become impossible. The howling winds make Listen checks impossible as well. Mediumsized and smaller creatures within the area are sucked into the funnel (Fortitude DC 30 negates). Large creatures are blown away, Huge creatures are knocked down and creatures larger than that are checked.Flying creatures count as one size category smaller to determine how they are affected.<br><br>Creatures who come into contact with the funnel are picked up and will fly around uncontrollably inside the tornado for 1d10 rounds (or until the tornado ends), taking 6d6 wind damage each round. Creatures picked up by the tornado also move upwards 40 ft each round. Once a picked up creature exits the tornado, it may suffer fall damage as normal, and will travel 2d6 x 10 ft in a random direction as it is forcefully thrown out.<br><br>The tornado uproots trees, destroys buildings and causes comparable kinds of destruction within the area of the technique.<br><br>Blown Away - The creature is knocked back 1d6 x 10ft and takes 1d6 damage per 10 ft, and ends up @Condition[prone]{prone}. Flying creatures are thrown back 2d6 x 10 ft and take 2d6 damage (total).<br><br>Knocked Down - The creature is knocked @Condition[prone]{prone}. Flying creatures are instead thrown back 1d6 x 10ft.<br><br>Checked - The creature is unable to move towards the tornado, or directly into the winds. Flying creatures are instead thrown back 1d6 x 5ft.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "b3214ecff6d572c2": {
         "_id": "b3214ecff6d572c2",
         "name": "Use",
         "actionType": "rwak",
@@ -90,10 +97,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -102,7 +110,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -114,8 +122,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YiWw06CoyAoGYsEE",

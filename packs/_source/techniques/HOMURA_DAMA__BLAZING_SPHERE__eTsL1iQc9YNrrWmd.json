@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092853,
+    "modifiedTime": 1797956092853,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You focus your Chakra into the tip of a held melee weapon, igniting a roaring flame to enhance your next strike. Your next attack with the weapon will deal 2d6 additional fire damage (not multiplied on critical hits). Should the attack score a critical hit, it deals another 1d6 bonus fire damage. If the attack is evaded but still strikes an object (e.g. if the attack would have hit, but the opponent used Kawarimi no Jutsu or something similar to evade it), the bonus damage is still dealt, ending the enhancement to the weapon.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d6 (maximum 5d6 total).</p>\n\n",
+      "value": "<p>You focus your Chakra into the tip of a held melee weapon, igniting a roaring flame to enhance your next strike. Your next attack with the weapon will deal 2d6 additional fire damage (not multiplied on critical hits). Should the attack score a critical hit, it deals another 1d6 bonus fire damage. If the attack is evaded but still strikes an object (e.g. if the attack would have hit, but the opponent used Kawarimi no Jutsu or something similar to evade it), the bonus damage is still dealt, ending the enhancement to the weapon.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d6 (maximum 5d6 total).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "097ea8cfbc4b4014": {
         "_id": "097ea8cfbc4b4014",
         "name": "Use",
         "actionType": "other",
@@ -66,10 +73,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -91,8 +99,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yKkqcaYEokuqMOqs",

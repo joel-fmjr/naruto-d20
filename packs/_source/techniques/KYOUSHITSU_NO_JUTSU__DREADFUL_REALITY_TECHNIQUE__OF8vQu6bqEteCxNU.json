@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/shadow_02.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092837,
+    "modifiedTime": 1797956092837,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique was forbidden and sealed due to its utterly inhumane effects, which are meant to shut down all the target's senses over time. The subject is @Condition[blind]{blinded} and deafened. It loses all sense of taste and texture, cannot smell, and loses its sense of touch (including its sense of pain), so it can't tell if it's standing, sitting, falling, whether it has been damaged, etc. The subject is unable to sense Chakra, and must make a Will save each round to avoid becoming unable to act.<br><br>Even though the subject is @Condition[blind]{blinded}, it is still subject to gaze attacks (since the blindness is merely an illusion). The subject further suffers a -4 penalty to Massive Damage saves.<br><br>This technique can be dispelled, but counts as a Rank 12 technique for those attempting to do so.</p>\n<hr><p><b>Requires:</b> Genjutsu 15 ranks</p>\n",
+      "value": "<p>This technique was forbidden and sealed due to its utterly inhumane effects, which are meant to shut down all the target's senses over time. The subject is @Condition[blind]{blinded} and deafened. It loses all sense of taste and texture, cannot smell, and loses its sense of touch (including its sense of pain), so it can't tell if it's standing, sitting, falling, whether it has been damaged, etc. The subject is unable to sense Chakra, and must make a Will save each round to avoid becoming unable to act.<br><br>Even though the subject is @Condition[blind]{blinded}, it is still subject to gaze attacks (since the blindness is merely an illusion). The subject further suffers a -4 penalty to Massive Damage saves.<br><br>This technique can be dispelled, but counts as a Rank 12 technique for those attempting to do so.</p>\n<hr><p><b>Requires:</b> Genjutsu 15 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "3e930deaf310d085": {
         "_id": "3e930deaf310d085",
         "name": "Use",
         "actionType": "save",
@@ -75,10 +82,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "uKs46YyEMMKsSwue",

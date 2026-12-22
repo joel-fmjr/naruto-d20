@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/persuasive.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092826,
+    "modifiedTime": 1797956092826,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You gain the Strength Rank 3 extraordinary ability. While learning this technique, you take 1d6 damage per level each day, which heals after 8 hours of rest.</p>\n<hr><p><b>Requires:</b> Demonic subtype, Strength Rank 2 and Vile Technique (f)</p>\n",
+      "value": "<p>You gain the Strength Rank 3 extraordinary ability. While learning this technique, you take 1d6 damage per level each day, which heals after 8 hours of rest.</p>\n<hr><p><b>Requires:</b> Demonic subtype, Strength Rank 2 and Vile Technique (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "cr5XRy78G4ZKO9YF": {
         "_id": "cr5XRy78G4ZKO9YF",
         "name": "Use",
         "actionType": "other",
@@ -70,10 +77,11 @@
               "types": []
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -97,7 +105,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -109,8 +117,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "WO2Y0YgqiKOesaeI",

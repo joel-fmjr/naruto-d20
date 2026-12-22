@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fog-magenta-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092863,
+    "modifiedTime": 1797956092863,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique attempts to compel the target to go to sleep. On hit, the subject immediately becomes groggy and suffers a -2 penalty to attack and damage rolls, skill checks and saves. The next round, this penalty improves to -4. On the round after that, the target becomes @Condition[unconscious]{unconscious} for the duration of the technique.<br><br>If, at any time while affected, the subject takes damage equal to its Constitution score or greater in a single round, it receives an additional save to free itself of the effect.<br><br>This technique can be dispelled, and creatures with 8 or more HD gain a +2 bonus to saves made against it.</p>\n\n\n\n",
+      "value": "<p>This technique attempts to compel the target to go to sleep. On hit, the subject immediately becomes groggy and suffers a -2 penalty to attack and damage rolls, skill checks and saves. The next round, this penalty improves to -4. On the round after that, the target becomes @Condition[unconscious]{unconscious} for the duration of the technique.<br><br>If, at any time while affected, the subject takes damage equal to its Constitution score or greater in a single round, it receives an additional save to free itself of the effect.<br><br>This technique can be dispelled, and creatures with 8 or more HD gain a +2 bonus to saves made against it.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "5efa855f23adf208": {
         "_id": "5efa855f23adf208",
         "name": "Use",
         "actionType": "save",
@@ -72,10 +79,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0cssaAuwiwUkSKUi",

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/symbols/mask-yellow-orange.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099292,
+    "modifiedTime": 1797956099292,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Character level 6th, Dexterity 12, Move Silently 10 ranks, Hide 10 ranks, Stealthy.</p>\n<p><b>Benefit:</b> You suffer no penalty for moving at your base speed when making Move Silently skill checks. In addition, you suffer only a -10 penalty for running or charging when making Move Silently skill checks.</p>",
-      "summary": "You suffer no penalty for moving at your base speed when making Move Silently skill checks. In addition, you suffer…",
-      "instructions": ""
+      "summary": "You suffer no penalty for moving at your base speed when making Move Silently skill checks. In addition, you suffer…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

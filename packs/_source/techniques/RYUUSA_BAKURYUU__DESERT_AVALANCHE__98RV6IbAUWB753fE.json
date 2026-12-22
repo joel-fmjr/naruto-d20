@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092823,
+    "modifiedTime": 1797956092823,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You conduct a mass of sand into a wave 40ft wide and 10ft tall, which moves out from you in a line at a speed of 45 feet per round while you concentrate and the wave remains in range. Any Large or smaller creature hit by the wave must save or be pushed back 1d6 x 5 feet. Huge or larger creatures are unaffected.<br><br>Creatures of Medium size and smaller must make an additional Fortitude save to avoid being buried far enough to be affected by the Sabaku Taiso technique. Creatures so buried can escape by making two Escape Artist checks (DC 22) as a full-round action or by simply moving out if they have a burrow speed.</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a)</p>\n",
+      "value": "<p>You conduct a mass of sand into a wave 40ft wide and 10ft tall, which moves out from you in a line at a speed of 45 feet per round while you concentrate and the wave remains in range. Any Large or smaller creature hit by the wave must save or be pushed back 1d6 x 5 feet. Huge or larger creatures are unaffected.<br><br>Creatures of Medium size and smaller must make an additional Fortitude save to avoid being buried far enough to be affected by the Sabaku Taiso technique. Creatures so buried can escape by making two Escape Artist checks (DC 22) as a full-round action or by simply moving out if they have a burrow speed.</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "d809a59b2508580c": {
         "_id": "d809a59b2508580c",
         "name": "Use",
         "actionType": "save",
@@ -67,10 +74,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -79,7 +87,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -91,8 +99,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "AIqKkAkSIamMMYYc",

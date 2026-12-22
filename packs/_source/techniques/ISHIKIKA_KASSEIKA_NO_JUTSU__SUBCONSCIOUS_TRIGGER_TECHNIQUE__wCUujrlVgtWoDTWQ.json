@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/evil-eye-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092868,
+    "modifiedTime": 1797956092868,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You insert a trigger into the target's mind, causing it to perform a specific action when the trigger is met. The target is unaware of this trigger, and the condition must be a simple one (such as someone speaking a certain code word or phrase). When the subject's trigger is activated, it will perform a simple action that is not harmful to itself (such as speaking a short phrase), without being aware of it, unless someone later reminds them of it.</p>\n<hr><p><b>Requires:</b> Genjutsu 9 ranks</p>\n",
+      "value": "<p>You insert a trigger into the target's mind, causing it to perform a specific action when the trigger is met. The target is unaware of this trigger, and the condition must be a simple one (such as someone speaking a certain code word or phrase). When the subject's trigger is activated, it will perform a simple action that is not harmful to itself (such as speaking a short phrase), without being aware of it, unless someone later reminds them of it.</p>\n<hr><p><b>Requires:</b> Genjutsu 9 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "226agdj6qY9f44ST": {
         "_id": "226agdj6qY9f44ST",
         "name": "Use",
         "actionType": "save",
@@ -72,10 +79,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yqg40qQaqgKugOQY",

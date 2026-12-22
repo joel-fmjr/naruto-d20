@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/vital-strike.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092826,
+    "modifiedTime": 1797956092826,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make a melee attack with your held weapon, which deals an additional 2d6 damage (not multiplied on critical hits). If hit, the target must make a save to avoid losing its Dexterity bonus to Defense for 1 round. Damage dealt by this technique is piercing damage.</p>\n<p>If the target was falling (uncontrollably), it takes additional d6 damage.</p>\n<hr><p><b>Requires:</b> Gatotsu: Isshiki (3) and Gatotsu: Nishiki (t)</p>\n",
+      "value": "<p>You make a melee attack with your held weapon, which deals an additional 2d6 damage (not multiplied on critical hits). If hit, the target must make a save to avoid losing its Dexterity bonus to Defense for 1 round. Damage dealt by this technique is piercing damage.</p>\n<p>If the target was falling (uncontrollably), it takes additional d6 damage.</p>\n<hr><p><b>Requires:</b> Gatotsu: Isshiki (3) and Gatotsu: Nishiki (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "j9y78Kbz8A9v8rNa": {
         "_id": "j9y78Kbz8A9v8rNa",
         "name": "Use",
         "actionType": "mwak",
@@ -76,10 +83,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -103,7 +111,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -114,7 +122,12 @@
         "multiplier": 1,
         "damageType": "piercing"
       },
-      "enabled": false
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
     },
     "sources": [
       {
@@ -139,8 +152,12 @@
           "formula": "2d6[Sanshiki]",
           "types": []
         }
-      ]
-    }
+      ],
+      "suppressDamageBonuses": false
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Oya4aCKe8kKAMKoa",

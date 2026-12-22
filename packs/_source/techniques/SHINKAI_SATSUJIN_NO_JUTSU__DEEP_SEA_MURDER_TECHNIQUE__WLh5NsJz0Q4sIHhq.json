@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/violet_01.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092846,
+    "modifiedTime": 1797956092846,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The target sees itself surrounded by clear water, and is able to hold its breath and act normally. If the target failed its save, the water turns dark, making the subject unaware of any creatures around it and causing it to start making Constitution checks to avoid drowning (D20 Modern, p213). If the subject falls unconscious, its HP drops by 1 each round until it dies. While drowning, the subject cannot speak.<br><br>If the technique ends or is dispelled before the subject dies, any HP lost because of this technique is instantly restored. This technique can be dispelled.</p>\n\n\n\n",
+      "value": "<p>The target sees itself surrounded by clear water, and is able to hold its breath and act normally. If the target failed its save, the water turns dark, making the subject unaware of any creatures around it and causing it to start making Constitution checks to avoid drowning (D20 Modern, p213). If the subject falls unconscious, its HP drops by 1 each round until it dies. While drowning, the subject cannot speak.<br><br>If the technique ends or is dispelled before the subject dies, any HP lost because of this technique is instantly restored. This technique can be dispelled.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1iY7qj5LD4ukbSCl": {
         "_id": "1iY7qj5LD4ukbSCl",
         "name": "Use",
         "actionType": "save",
@@ -72,10 +79,11 @@
         "save": {
           "type": "will",
           "description": "Will partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "I628UK8y2UEG2cEC",

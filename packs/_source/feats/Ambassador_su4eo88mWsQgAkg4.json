@@ -4,52 +4,38 @@
   "type": "feat",
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099897,
+    "modifiedTime": 1797956099897,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You gain a +2 competence bonus to all Diplomacy and Sense Motive checks.</p>",
-      "summary": "You gain a +2 competence bonus to all Diplomacy and Sense Motive checks.",
-      "instructions": ""
+      "summary": "You gain a +2 competence bonus to all Diplomacy and Sense Motive checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "Ocu4kuSKGQCmQCEY",
+    "changes": {
+      "AelXJayfB2YET15H": {
+        "_id": "AelXJayfB2YET15H",
         "formula": "2",
-        "target": "skill.sen",
-        "type": "competence",
-        "operator": "add"
+        "target": "skill.senseMotive",
+        "type": "competence"
       },
-      {
-        "_id": "CaqOmGIQiWIwg2OK",
+      "pXtKLhWH2jmHL42U": {
+        "_id": "pXtKLhWH2jmHL42U",
         "formula": "2",
-        "target": "skill.dip",
-        "type": "competence",
-        "operator": "add"
+        "target": "skill.diplomacy",
+        "type": "competence"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

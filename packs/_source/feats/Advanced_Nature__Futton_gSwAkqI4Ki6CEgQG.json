@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/water/steam-clouds-purple.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098738,
+    "modifiedTime": 1797956098738,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Primary elemental affinity Fire or Water, can only be taken at 1st level.</p>\n<p><b>Benefit:</b> You gain an elemental affinity to Boil as well as Fire or Water (whichever you didn't select as your primary elemental affinity). Your Boil affinity may replace your primary elemental affinity, which is then downgraded to a normal affinity. You do not gain a new nature until level 21 via level progression. This release has the descriptor of Boil.</p>",
-      "summary": "You gain an elemental affinity to Boil as well as Fire or Water (whichever you didn't select as your primary…",
-      "instructions": ""
+      "summary": "You gain an elemental affinity to Boil as well as Fire or Water (whichever you didn't select as your primary…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

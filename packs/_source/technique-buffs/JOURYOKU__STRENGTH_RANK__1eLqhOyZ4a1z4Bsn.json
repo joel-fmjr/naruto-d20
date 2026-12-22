@@ -3,99 +3,47 @@
   "name": "JOURYOKU (STRENGTH RANK)",
   "system": {
     "description": {
-      "value": "<table><caption>Table 1-6: Strength Ranks</caption><thead><tr><th>Strength Rank</th><th>Combat</th><th>Actions</th><th>Carry</th><th>Ignore Hardness</th><th>Damage Reduction</th><th>Cost</th></tr></thead><tbody><tr><td>1</td><td>+1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1 / 5 rounds</td></tr><tr><td>2</td><td>+1</td><td>+2</td><td>x1.5</td><td>2</td><td>-</td><td>2 / 5 rounds</td></tr><tr><td>3</td><td>+2</td><td>+4</td><td>x2</td><td>4</td><td>-</td><td>3 / 5 rounds</td></tr><tr><td>4</td><td>+2</td><td>+6</td><td>x2</td><td>6</td><td>-</td><td>4 / 5 rounds</td></tr><tr><td>5</td><td>+3</td><td>+8</td><td>x2.5</td><td>8</td><td>-</td><td>1 / round</td></tr><tr><td>6</td><td>+4</td><td>+10</td><td>x2.5</td><td>8</td><td>2</td><td>3 / 2 rounds</td></tr><tr><td>7</td><td>+4</td><td>+10</td><td>x3</td><td>8</td><td>3</td><td>2 / round</td></tr><tr><td>8</td><td>+5</td><td>+11</td><td>x3</td><td>8</td><td>5</td><td>5 / 2 rounds</td></tr><tr><td>9</td><td>+5</td><td>+11</td><td>x3.5</td><td>8</td><td>6</td><td>3 / round</td></tr><tr><td>10</td><td>+6</td><td>+12</td><td>x4</td><td>10</td><td>8</td><td>5 / round</td></tr></tbody></table><p>In addition to the benefits as shown below, Strength Ranks permanently increase your carrying capacity as though your Strength were increased by 1 per Strength Rank you have obtained.</p><p><strong>Combat:</strong> You roll attack and weapon damage as though your Strength modifier was increased by this amount.</p><p><strong>Actions:</strong> This bonus applies to Climb, Jump, and Swim checks, as well as Disarm, Trip, Grapple, Bull Rush and Overrun checks. It also applies to Strength checks.</p><p><strong>Ignore Hardness:</strong> You may ignore an object's hardness if its hardness is equal to or lower than this number.</p><p><strong>DR:</strong> You gain this Damage Reduction, which can be overcome by Dark Iron.</p>",
-      "instructions": ""
+      "value": "<table><caption>Table 1-6: Strength Ranks</caption><thead><tr><th>Strength Rank</th><th>Combat</th><th>Actions</th><th>Carry</th><th>Ignore Hardness</th><th>Damage Reduction</th><th>Cost</th></tr></thead><tbody><tr><td>1</td><td>+1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1 / 5 rounds</td></tr><tr><td>2</td><td>+1</td><td>+2</td><td>x1.5</td><td>2</td><td>-</td><td>2 / 5 rounds</td></tr><tr><td>3</td><td>+2</td><td>+4</td><td>x2</td><td>4</td><td>-</td><td>3 / 5 rounds</td></tr><tr><td>4</td><td>+2</td><td>+6</td><td>x2</td><td>6</td><td>-</td><td>4 / 5 rounds</td></tr><tr><td>5</td><td>+3</td><td>+8</td><td>x2.5</td><td>8</td><td>-</td><td>1 / round</td></tr><tr><td>6</td><td>+4</td><td>+10</td><td>x2.5</td><td>8</td><td>2</td><td>3 / 2 rounds</td></tr><tr><td>7</td><td>+4</td><td>+10</td><td>x3</td><td>8</td><td>3</td><td>2 / round</td></tr><tr><td>8</td><td>+5</td><td>+11</td><td>x3</td><td>8</td><td>5</td><td>5 / 2 rounds</td></tr><tr><td>9</td><td>+5</td><td>+11</td><td>x3.5</td><td>8</td><td>6</td><td>3 / round</td></tr><tr><td>10</td><td>+6</td><td>+12</td><td>x4</td><td>10</td><td>8</td><td>5 / round</td></tr></tbody></table><p>In addition to the benefits as shown below, Strength Ranks permanently increase your carrying capacity as though your Strength were increased by 1 per Strength Rank you have obtained.</p><p><strong>Combat:</strong> You roll attack and weapon damage as though your Strength modifier was increased by this amount.</p><p><strong>Actions:</strong> This bonus applies to Climb, Jump, and Swim checks, as well as Disarm, Trip, Grapple, Bull Rush and Overrun checks. It also applies to Strength checks.</p><p><strong>Ignore Hardness:</strong> You may ignore an object's hardness if its hardness is equal to or lower than this number.</p><p><strong>DR:</strong> You gain this Damage Reduction, which can be overcome by Dark Iron.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "PQIWEZMDiuDNjFD1": {
         "type": "untyped",
-        "_id": "YKdSsITe",
-        "operator": "add",
-        "priority": 0,
+        "_id": "PQIWEZMDiuDNjFD1",
         "target": "strRankCombat",
-        "formula": "@item.strRank.combat",
-        "flavor": "JOURYOKU"
+        "formula": "@item.strRank.combat"
       },
-      {
+      "GrMPTS1rtOQgqdwu": {
         "type": "untyped",
-        "operator": "add",
-        "priority": 0,
         "target": "strChecks",
         "formula": "@item.strRank.actions",
-        "_id": "Tset2222",
-        "flavor": "JOURYOKU"
+        "_id": "GrMPTS1rtOQgqdwu"
       },
-      {
+      "odsQZ4jtarjNa7sn": {
         "type": "untyped",
-        "_id": "Sn9K4o9C",
-        "operator": "add",
-        "priority": 0,
+        "_id": "odsQZ4jtarjNa7sn",
         "formula": "@item.strRank.carryMult",
-        "target": "carryMult",
-        "flavor": "JOURYOKU"
+        "target": "carryMult"
       },
-      {
+      "424khj9CEsKXxlWj": {
         "type": "untyped",
-        "_id": "vgeKDbL4",
-        "operator": "add",
-        "priority": 0,
+        "_id": "424khj9CEsKXxlWj",
         "formula": "@item.strRank.actions",
-        "target": "cmb",
-        "flavor": "JOURYOKU"
+        "target": "cmb"
       },
-      {
+      "yXgUs8VYTNxnPj0g": {
         "type": "untyped",
-        "_id": "GpOlyjHo",
-        "operator": "add",
-        "priority": 0,
-        "target": "skill.ath",
-        "formula": "@item.strRank.actions",
-        "flavor": "JOURYOKU"
+        "_id": "yXgUs8VYTNxnPj0g",
+        "target": "skill.athletics",
+        "formula": "@item.strRank.actions"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 2,
     "duration": {
       "value": "",
       "units": "",
-      "end": "turnStart",
-      "start": 24651075
+      "end": "turnStart"
     },
-    "conditions": [],
-    "hideFromToken": false,
     "showInQuickbar": true
   },
   "img": "systems/pf1/icons/spells/haste-fire-3.jpg",
@@ -109,12 +57,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780546396809,
-    "modifiedTime": 1781015079659,
-    "lastModifiedBy": "vTUJ4X3yMMGO4o4P"
+    "modifiedTime": 1797956094755,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "ownership": {
     "default": 0,

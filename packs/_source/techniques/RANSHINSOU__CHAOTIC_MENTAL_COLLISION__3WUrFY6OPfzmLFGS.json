@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/heal-jade-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092819,
+    "modifiedTime": 1797956092819,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>If hit, the subject becomes @Condition[paralyzed]{paralyzed} for the duration of this technique. Each round, the subject can make an Intelligence check (DC 15) to take either a move or attack action normally, or take its full turn as normal if it beat the DC by 5 or more. Two consecutive successful checks will end the effect. Creatures without a discernible anatomy (such as oozes) and those immune to sneak attacks or critical hits are immune to this effect.</p>\n\n\n\n",
+      "value": "<p>If hit, the subject becomes @Condition[paralyzed]{paralyzed} for the duration of this technique. Each round, the subject can make an Intelligence check (DC 15) to take either a move or attack action normally, or take its full turn as normal if it beat the DC by 5 or more. Two consecutive successful checks will end the effect. Creatures without a discernible anatomy (such as oozes) and those immune to sneak attacks or critical hits are immune to this effect.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "KYExKrGYBlRZ2C3Q": {
         "_id": "KYExKrGYBlRZ2C3Q",
         "name": "Use",
         "actionType": "save",
@@ -69,10 +76,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0cuQ6WY4gQaAWQos",

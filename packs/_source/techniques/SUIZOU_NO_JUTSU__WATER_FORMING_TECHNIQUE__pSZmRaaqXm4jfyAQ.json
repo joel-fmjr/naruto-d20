@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/needles-fire-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092862,
+    "modifiedTime": 1797956092862,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You spit out 10 Litres of water per level. The water is pure and drinkable, and can be used as any normal water could, but it lasts for only 3 rounds (As such, drinking it will not quench your thirst). If used as a swift action, increase the Perform Requirements by 8 and the Cost by 2.<br><br>Using this technique in a hot and dry environment (like a desert) causes you to take 2d6 damage.<br><br>This technique can be used once per day.</p>\n\n\n<p><b>Mastery:</b> The second and fourth step each allow you to use this technique an additional time per day.</p>\n",
+      "value": "<p>You spit out 10 Litres of water per level. The water is pure and drinkable, and can be used as any normal water could, but it lasts for only 3 rounds (As such, drinking it will not quench your thirst). If used as a swift action, increase the Perform Requirements by 8 and the Cost by 2.<br><br>Using this technique in a hot and dry environment (like a desert) causes you to take 2d6 damage.<br><br>This technique can be used once per day.</p>\n\n\n<p><b>Mastery:</b> The second and fourth step each allow you to use this technique an additional time per day.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "yIh2Nnf7tYjglkbv": {
         "_id": "yIh2Nnf7tYjglkbv",
         "name": "Use",
         "actionType": "other",
@@ -72,10 +79,11 @@
               "types": []
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YKs46qw0QmoMSkac",

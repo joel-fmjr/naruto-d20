@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/social/intimidation-impressing.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097158,
+    "modifiedTime": 1797956097158,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character's Reputation bonus increases by +3 and the character is considered Infamous.</p>\n<p><b>Special:</b> You can't select both the Renown feat and the Infamy feat.</p>",
-      "summary": "The character's Reputation bonus increases by +3 and the character is considered Infamous.",
-      "instructions": ""
+      "summary": "The character's Reputation bonus increases by +3 and the character is considered Infamous."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

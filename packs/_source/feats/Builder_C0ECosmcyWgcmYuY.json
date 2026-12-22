@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/tools/smithing/anvil.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096095,
+    "modifiedTime": 1797956096095,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> Pick two of the following skills: Craft (chemical), Craft (electronic), Craft (mechanical), and Craft (structural). The character gets a +2 bonus on all checks with those skills.</p>\n<p><b>Special:</b> The character can select this feat twice. The second time, the character applies it to the two skills he or she didn't pick originally. Remember that Craft (chemical), Craft (electronic), and Craft (mechanical) cannot be used untrained.</p>",
-      "summary": "Pick two of the following skills: Craft (chemical), Craft (electronic), Craft (mechanical), and Craft (structural).…",
-      "instructions": ""
+      "summary": "Pick two of the following skills: Craft (chemical), Craft (electronic), Craft (mechanical), and Craft (structural).…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

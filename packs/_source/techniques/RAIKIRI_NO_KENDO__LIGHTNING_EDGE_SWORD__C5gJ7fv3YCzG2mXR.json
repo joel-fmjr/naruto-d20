@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092826,
+    "modifiedTime": 1797956092826,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Upon completion of this technique, the user condenses his Raikiri into a long blade of lightning. Thus formed, the Raikiri no Kendo has the same characteristics as a katana, in which the user is automatically proficient, that deals an additional 1d6 points of electricity damage and 1d4 points of sonic damage on a successful attack. Raikiri no Kendo attacks are chakra-enhanced.<br><br>If the user scores a critical hit with the Raikiri no Kendo, the user doubles the slashing damage only, and the target must succeed a Fortitude save (as per the technique) or become stunned for 1 round afterwards. Once sundered, or if it leaves the user's hand or the duration expires, the Raikiri no Kendo fades into nothingness.<br><br>If the user has an active Raikiri in his hand, he may use this technique as a swift action that does not provoke an attack of opportunity. His Raikiri transforms into the Raikiri no Kendo if the technique is performed this way.</p>\n\n<hr><p><b>Requires:</b> Raikiri (3)</p>\n<p><b>Effect:</b> One Raikiri no Kendo</p>\n",
+      "value": "<p>Upon completion of this technique, the user condenses his Raikiri into a long blade of lightning. Thus formed, the Raikiri no Kendo has the same characteristics as a katana, in which the user is automatically proficient, that deals an additional 1d6 points of electricity damage and 1d4 points of sonic damage on a successful attack. Raikiri no Kendo attacks are chakra-enhanced.<br><br>If the user scores a critical hit with the Raikiri no Kendo, the user doubles the slashing damage only, and the target must succeed a Fortitude save (as per the technique) or become stunned for 1 round afterwards. Once sundered, or if it leaves the user's hand or the duration expires, the Raikiri no Kendo fades into nothingness.<br><br>If the user has an active Raikiri in his hand, he may use this technique as a swift action that does not provoke an attack of opportunity. His Raikiri transforms into the Raikiri no Kendo if the technique is performed this way.</p>\n\n<hr><p><b>Requires:</b> Raikiri (3)</p>\n<p><b>Effect:</b> One Raikiri no Kendo</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "f767f4575ff9c31a": {
         "_id": "f767f4575ff9c31a",
         "name": "Use",
         "actionType": "spellsave",
@@ -86,10 +93,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -106,7 +114,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -118,8 +126,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "kmQEcKaeQMMkMWam",

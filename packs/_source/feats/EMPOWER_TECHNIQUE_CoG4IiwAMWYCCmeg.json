@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/fire/beam-jet-stream-yellow.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096098,
+    "modifiedTime": 1797956096098,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Any 2 meta-Chakra feats, Chakra Pool 40, Chakra Control 12 ranks.</p>\n<p><b>Benefit:</b> When applied to a Fuinjutsu, Genjutsu or Ninjutsu technique, increase all of its random variable, numerical values by 50%. Weapon damage and opposed rolls are unaffected. Increase the Perform Requirements by 3, and the Chakra Cost by 1 per Rank of the technique.</p>\n<p><b>Special:</b> An Empowered technique cannot be enhanced by other meta-Chakra feats.</p>",
-      "summary": "When applied to a Fuinjutsu, Genjutsu or Ninjutsu technique, increase all of its random variable, numerical values by…",
-      "instructions": ""
+      "summary": "When applied to a Fuinjutsu, Genjutsu or Ninjutsu technique, increase all of its random variable, numerical values by…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

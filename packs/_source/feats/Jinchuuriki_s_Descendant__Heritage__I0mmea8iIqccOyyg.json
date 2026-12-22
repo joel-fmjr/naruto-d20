@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/creatures/magical/spirit-undead-masked-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096601,
+    "modifiedTime": 1797956096601,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Chakra Control 4 ranks, Chakra Affinity feat. Can only be taken at 1st level; may not be chosen if the user has already selected the Advanced Bloodline feat.</p>\n<p><b>Benefit:</b> Somewhere in the history of your family, an individual was either blessed or cursed with having one of the legendary tailed beasts sealed inside of them. The user gains the Improved Chakra Pool feat for free and the Overwhelming Chakra ability. The user's chakra signature is always treated as 1 higher for the purpose of sensing chakra and is incapable of Suppressing Chakra. In addition, the user gains the Improved Chakra Pool feat at every 5th level.</p>",
-      "summary": "Somewhere in the history of your family, an individual was either blessed or cursed with having one of the legendary…",
-      "instructions": ""
+      "summary": "Somewhere in the history of your family, an individual was either blessed or cursed with having one of the legendary…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

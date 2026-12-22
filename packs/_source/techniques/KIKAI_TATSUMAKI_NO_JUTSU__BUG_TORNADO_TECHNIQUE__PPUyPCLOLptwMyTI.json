@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092838,
+    "modifiedTime": 1797956092838,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>A deadly attack created by the Aburame as a way to quickly eliminate a single opponent by sending multiple swarms of symbiotes at the opponent where they attack in a swirling motion, much like a tornado. The opponent suffers 1d4 points of chakra damage per swarm, and must succeed a fortitude save or be nauseated for 1 round.<br><br>The cost is 8+2 chakra for each additional swarm, up to a max of 1 per 3 levels of the user.</p>\n\n<hr><p><b>Requires:</b> ; Kikai Host</p>\n<p><b>Mastery:</b> At first, third and fifth step mastery, gain +1 chakra damage per swarm.</p>\n",
+      "value": "<p>A deadly attack created by the Aburame as a way to quickly eliminate a single opponent by sending multiple swarms of symbiotes at the opponent where they attack in a swirling motion, much like a tornado. The opponent suffers 1d4 points of chakra damage per swarm, and must succeed a fortitude save or be nauseated for 1 round.<br><br>The cost is 8+2 chakra for each additional swarm, up to a max of 1 per 3 levels of the user.</p>\n\n<hr><p><b>Requires:</b> ; Kikai Host</p>\n<p><b>Mastery:</b> At first, third and fifth step mastery, gain +1 chakra damage per swarm.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6546d6fbc09b7ce3": {
         "_id": "6546d6fbc09b7ce3",
         "name": "Use",
         "actionType": "spellsave",
@@ -81,10 +88,11 @@
         "save": {
           "type": "fort",
           "description": "Fort partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "Ss6sEWui4m2KO0ag",

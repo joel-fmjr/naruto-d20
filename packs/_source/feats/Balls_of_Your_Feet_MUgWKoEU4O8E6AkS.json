@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/movement/feet-winged-boots-brown.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097154,
+    "modifiedTime": 1797956097154,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Uncanny Dodge 1.</p>\n<p><b>Benefit:</b> You cannot be caught flat-footed unless the attacker is 4 levels higher than you, you have lost your Dexterity modifier, are unconscious, or are otherwise immobilized.</p>",
-      "summary": "You cannot be caught flat-footed unless the attacker is 4 levels higher than you, you have lost your Dexterity…",
-      "instructions": ""
+      "summary": "You cannot be caught flat-footed unless the attacker is 4 levels higher than you, you have lost your Dexterity…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

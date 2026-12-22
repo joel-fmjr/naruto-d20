@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092854,
+    "modifiedTime": 1797956092854,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You camouflage yourself expertly, gaining a bonus to Hide checks equal to your ranks in either the Disguise or Hide skill, up to +15, and can hide while being observed no matter the situation. You suffer no penalty to Hide while moving at your normal speed, and the penalty to Hide while running or charging is reduced to 10. If you remain still for at least 1 minute, you gain an additional +1 bonus to Hide checks every round (up to +10 extra), and your current Hide result (if you are currently hiding) improves by the same amount.<br><br>If you perform an offensive action of any kind, the technique is dispelled. If you move from your current environment, the benefits of the camouflage are lost. If you are damaged, you must make a Concentration check (DC 15 + damage taken) to maintain the technique.<br><br>A creature that can See Chakra gains a +4 bonus to Spot checks against you, and creatures that can See Through Chakra gain a +8 bonus to do the same.</p>\n<hr><p><b>Requires:</b> Disguise or Hide 6 ranks</p>\n",
+      "value": "<p>You camouflage yourself expertly, gaining a bonus to Hide checks equal to your ranks in either the Disguise or Hide skill, up to +15, and can hide while being observed no matter the situation. You suffer no penalty to Hide while moving at your normal speed, and the penalty to Hide while running or charging is reduced to 10. If you remain still for at least 1 minute, you gain an additional +1 bonus to Hide checks every round (up to +10 extra), and your current Hide result (if you are currently hiding) improves by the same amount.<br><br>If you perform an offensive action of any kind, the technique is dispelled. If you move from your current environment, the benefits of the camouflage are lost. If you are damaged, you must make a Concentration check (DC 15 + damage taken) to maintain the technique.<br><br>A creature that can See Chakra gains a +4 bonus to Spot checks against you, and creatures that can See Through Chakra gain a +8 bonus to do the same.</p>\n<hr><p><b>Requires:</b> Disguise or Hide 6 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "SFWm278My50mtqrP": {
         "_id": "SFWm278My50mtqrP",
         "name": "Use",
         "actionType": "other",
@@ -62,10 +69,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -74,7 +82,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -86,8 +94,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Ss6sEWui4m2KO0ag",

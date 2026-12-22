@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/needles-fire-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092828,
+    "modifiedTime": 1797956092828,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You imbue yourself with five air charges, which may be used to perform the following tricks. Each trick requires you to spend an air charge:<br><br>Air Dance (Free Action) - You stand up from prone as a free action without provoking attacks of opportunity.<br><br>Freestyle (Instant Action) - You slow your falling speed to 10 ft for a single round.<br><br>Monkey Charge (Swift Action) - Increase your base land speed by 10 ft for 3 rounds.<br><br>Uplift (Free Action) - Only usable while jumping. Make an immediate second jump, gaining a +10 circumstance bonus to the check and ignoring height restrictions for that jump.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to spend 1 additional Chakra to gain 2 additional air charges, up to a maximum of 11 air charges. Each step also allows you to expend additional air charges when using Uplift, increasing the bonus to the check by +10 per additional air charge spent.</p>\n<hr><p><b>Requires:</b> Primary Affinity (Wind), Sarutobi no Jutsu (5), Torihane no Jutsu (2)</p>\n",
+      "value": "<p>You imbue yourself with five air charges, which may be used to perform the following tricks. Each trick requires you to spend an air charge:<br><br>Air Dance (Free Action) - You stand up from prone as a free action without provoking attacks of opportunity.<br><br>Freestyle (Instant Action) - You slow your falling speed to 10 ft for a single round.<br><br>Monkey Charge (Swift Action) - Increase your base land speed by 10 ft for 3 rounds.<br><br>Uplift (Free Action) - Only usable while jumping. Make an immediate second jump, gaining a +10 circumstance bonus to the check and ignoring height restrictions for that jump.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to spend 1 additional Chakra to gain 2 additional air charges, up to a maximum of 11 air charges. Each step also allows you to expend additional air charges when using Uplift, increasing the bonus to the check by +10 per additional air charge spent.</p>\n<hr><p><b>Requires:</b> Primary Affinity (Wind), Sarutobi no Jutsu (5), Torihane no Jutsu (2)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "OqLNKYYDpClszeAc": {
         "_id": "OqLNKYYDpClszeAc",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -91,7 +99,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -103,8 +111,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0GCs6ew28oe8SoCQ",

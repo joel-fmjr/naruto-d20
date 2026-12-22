@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/spring-attack.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092818,
+    "modifiedTime": 1797956092818,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You strike with light but quick blows. This attack must be used as a follow-up to Taijutsu: Ougi - Rendan Kidouki, against the same target, gaining two additional attacks at a -5 penalty. These additional attacks cannot score critical hits, and you suffer a -6 penalty to confirming any critical hits with the other attacks.<br><br>If both additional attacks hit, the subject is knocked back 10 ft (Fortitude negates).</p>\n<hr><p><b>Requires:</b> Taijutsu: Ougi Rendan Kidouki (t)</p>\n",
+      "value": "<p>You strike with light but quick blows. This attack must be used as a follow-up to Taijutsu: Ougi - Rendan Kidouki, against the same target, gaining two additional attacks at a -5 penalty. These additional attacks cannot score critical hits, and you suffer a -6 penalty to confirming any critical hits with the other attacks.<br><br>If both additional attacks hit, the subject is knocked back 10 ft (Fortitude negates).</p>\n<hr><p><b>Requires:</b> Taijutsu: Ougi Rendan Kidouki (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "757af14e20142582": {
         "_id": "757af14e20142582",
         "name": "Use",
         "actionType": "mwak",
@@ -76,10 +83,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -96,7 +104,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -119,11 +127,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4iI06mcCswMk060w",

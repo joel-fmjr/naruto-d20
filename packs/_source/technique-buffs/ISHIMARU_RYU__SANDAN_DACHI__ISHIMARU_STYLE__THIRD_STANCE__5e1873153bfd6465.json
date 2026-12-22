@@ -1,83 +1,34 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "EYp2kmd9GwfG1N7H": {
         "type": "competence",
-        "_id": "8a0bc019",
-        "operator": "add",
-        "priority": 0,
+        "_id": "EYp2kmd9GwfG1N7H",
         "formula": "2",
-        "target": "mwdamage",
-        "flavor": "ISHIMARU RYU: SANDAN DACHI"
+        "target": "mwdamage"
       },
-      {
+      "9Ei0U6LMhHDpHTiQ": {
         "type": "competence",
-        "_id": "9a140350",
-        "operator": "add",
-        "priority": 0,
+        "_id": "9Ei0U6LMhHDpHTiQ",
         "formula": "2",
-        "target": "mattack",
-        "flavor": "ISHIMARU RYU: SANDAN DACHI"
+        "target": "mattack"
       },
-      {
+      "UwDuvcpndmSlhwhB": {
         "type": "untyped",
-        "_id": "a4938445",
-        "operator": "add",
-        "priority": 0,
+        "_id": "UwDuvcpndmSlhwhB",
         "formula": "4",
-        "target": "critConfirm",
-        "flavor": "ISHIMARU RYU: SANDAN DACHI"
+        "target": "critConfirm"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 5,
     "duration": {
       "value": "",
       "units": "perm",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "ISHIMARU RYU: SANDAN DACHI (ISHIMARU STYLE: THIRD STANCE)",
   "img": "systems/pf1/icons/skills/yellow_18.jpg",
@@ -91,12 +42,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780348642934,
-    "modifiedTime": 1780348642934,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094614,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "5e1873153bfd6465",
   "sort": 0,

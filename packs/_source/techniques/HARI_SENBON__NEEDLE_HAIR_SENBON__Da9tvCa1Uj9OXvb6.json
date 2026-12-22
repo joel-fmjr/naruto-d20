@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092827,
+    "modifiedTime": 1797956092827,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This jutsu can be used whilst Hari Jizou is being used or other defensive hair techniques are being used. The user fires their strengthened hair like tiny needles in either a cone shape or an area of affect around the user. It can hit no more than 2 targets doing 3d6 + 5 points of damage to each target and no one can be targeted more than once.</p>\n\n<hr><p><b>Requires:</b> Hari Jizou (t)</p>\n<p><b>Empower:</b> You may increase the number of targets by increasing the chakra cost by one per added target.</p>\n",
+      "value": "<p>This jutsu can be used whilst Hari Jizou is being used or other defensive hair techniques are being used. The user fires their strengthened hair like tiny needles in either a cone shape or an area of affect around the user. It can hit no more than 2 targets doing 3d6 + 5 points of damage to each target and no one can be targeted more than once.</p>\n\n<hr><p><b>Requires:</b> Hari Jizou (t)</p>\n<p><b>Empower:</b> You may increase the number of targets by increasing the chakra cost by one per added target.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "889d4aee39f81b95": {
         "_id": "889d4aee39f81b95",
         "name": "Use",
         "actionType": "rwak",
@@ -77,10 +84,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -97,7 +105,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -109,8 +117,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

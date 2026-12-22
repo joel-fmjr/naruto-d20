@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092866,
+    "modifiedTime": 1797956092866,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user imbues his strengthened hair with lightning from his lightning shield to increase the speed and damage of each senbon.<br><br>The technique works the same as Hari Senbon except that the user strengthens it by using his lightning shield. Lightning shield must be active for this technique to work. It does the same damage of Hari Senbon but with bonus 2d6 points of electrical damage. Due to the speed you cannot dodge the attack however they may still make a fortitude save against the lightning damage. You may increase the chakra cost by 3 to use this attack as a swift action, this can only be done if Hari Jizou or Insutanto Ke Hari Koukennin is still active.</p>\n\n<hr><p><b>Requires:</b> Hari Senbon (t) and Raidate no Jutsu (t)</p>\n",
+      "value": "<p>The user imbues his strengthened hair with lightning from his lightning shield to increase the speed and damage of each senbon.<br><br>The technique works the same as Hari Senbon except that the user strengthens it by using his lightning shield. Lightning shield must be active for this technique to work. It does the same damage of Hari Senbon but with bonus 2d6 points of electrical damage. Due to the speed you cannot dodge the attack however they may still make a fortitude save against the lightning damage. You may increase the chakra cost by 3 to use this attack as a swift action, this can only be done if Hari Jizou or Insutanto Ke Hari Koukennin is still active.</p>\n\n<hr><p><b>Requires:</b> Hari Senbon (t) and Raidate no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1afddf999ec0dbd6": {
         "_id": "1afddf999ec0dbd6",
         "name": "Use",
         "actionType": "other",
@@ -74,10 +81,11 @@
               "types": []
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -101,7 +109,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -113,8 +121,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "kmQEcKaeQMMkMWam",

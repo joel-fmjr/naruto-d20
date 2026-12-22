@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/great-fortitude.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096609,
+    "modifiedTime": 1797956100581,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +2 bonus on all Fortitude saving throws.</p>",
-      "summary": "The character gets a +2 bonus on all Fortitude saving throws.",
-      "instructions": ""
+      "summary": "The character gets a +2 bonus on all Fortitude saving throws."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "w82g0eEcOUeqYqiC",
+    "changes": {
+      "nQwtnYbx5DprI6q7": {
+        "_id": "nQwtnYbx5DprI6q7",
         "formula": "2",
-        "target": "sav.fort",
-        "type": "feat",
-        "operator": "add"
+        "target": "fort",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

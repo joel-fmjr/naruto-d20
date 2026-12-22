@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/vines-jade-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092860,
+    "modifiedTime": 1797956092860,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The target is teleported anywhere within Medium range, following the same limitations as Jigen Ugoku no Jutsu regarding moving through obstacles and potentially taking damage (above). The subject cannot be teleported underground if there is no space for it to appear.</p>\n<hr><p><b>Requires:</b> Chakra Control 12 ranks, Ninjutsu 12 ranks, Retrieval Expert (f), Jigen Ugoku no Jutsu (t) and 3 other Spacetime techniques</p>\n",
+      "value": "<p>The target is teleported anywhere within Medium range, following the same limitations as Jigen Ugoku no Jutsu regarding moving through obstacles and potentially taking damage (above). The subject cannot be teleported underground if there is no space for it to appear.</p>\n<hr><p><b>Requires:</b> Chakra Control 12 ranks, Ninjutsu 12 ranks, Retrieval Expert (f), Jigen Ugoku no Jutsu (t) and 3 other Spacetime techniques</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "d0253a7f1b1563ea": {
         "_id": "d0253a7f1b1563ea",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,8 +119,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "G2UIK2uSWwG6uCGo",

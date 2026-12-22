@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnKama000012",
-  "_key": "!items!NnjWpnKama000012",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102522,
+    "modifiedTime": 1797956102522,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Kama",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>A short sickle-like weapon favored by ninjas.</p>",
-      "unidentified": ""
+      "value": "<p>A short sickle-like weapon favored by ninjas.</p>"
     },
-    "actions": [
-      {
-        "_id": "KamaActMwak00001",
+    "actions": {
+      "VxTHcMJ4Fw7Oza9d": {
+        "_id": "VxTHcMJ4Fw7Oza9d",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -35,30 +38,55 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["slashing"]
+              "types": [
+                "slashing"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "close"],
-    "weight": { "value": 2 },
-    "price": 5,
+    "weaponGroups": [
+      "ninWeapons",
+      "close"
+    ],
+    "weight": {
+      "value": 2
+    },
+    "price": {
+      "base": 5,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 5 }
+    "hp": {
+      "base": 5
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnKama000012"
 }

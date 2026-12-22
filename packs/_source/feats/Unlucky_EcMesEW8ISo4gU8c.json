@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/symbols/clover-luck-white-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096102,
+    "modifiedTime": 1797956096102,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You can never benefit from a luck bonus. In addition, whenever a roll is made on a table for a result that would affect only you and is a subject of unforeseen circumstance, two rolls are made and the least desirable outcome is chosen.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "You can never benefit from a luck bonus. In addition, whenever a roll is made on a table for a result that would…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "You can never benefit from a luck bonus. In addition, whenever a roll is made on a table for a result that would…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "pQggIIuF9mfcu6ak": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "6S8AmYuycaS0uIu4"
+        "_id": "pQggIIuF9mfcu6ak"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

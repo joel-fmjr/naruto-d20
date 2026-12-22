@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092816,
+    "modifiedTime": 1797956092816,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Created as a counter to Konoha's great eye-based bloodlines, this technique and it's methods have been branded as forbidden since the peace treaty with Konoha was signed. While active, the Kaigan requires you spend 3 Chakra per 2 rounds.<br><br>Your eye turns red, with a black iris and white pupil. Anyone looking into your eyes becomes @Condition[shaken;duration=1]{shaken} for 1 round (Will DC 15 negates), which counts as a gaze attack with a range of 30 feet. You also gain a +6 insight bonus to Defense, attack rolls, saves and skill checks, High Speed Sight 3, and treat any concealment as 25% lower. You gain Darkvision with a range of 60 ft, and a +8 bonus to Genjutsu checks to detect a Genjutsu.<br><br>Once the technique ends, you suffer 1 temporary Wisdom damage for each round it was active (Fortitude DC 20 halves). If your Wisdom would be reduced to 0 due to this damage, you suffer 2 permanent Wisdom damage once you've recovered completely.</p>\n<hr><p><b>Requires:</b> Eyes of Divination (f)</p>\n",
+      "value": "<p>Created as a counter to Konoha's great eye-based bloodlines, this technique and it's methods have been branded as forbidden since the peace treaty with Konoha was signed. While active, the Kaigan requires you spend 3 Chakra per 2 rounds.<br><br>Your eye turns red, with a black iris and white pupil. Anyone looking into your eyes becomes @Condition[shaken;duration=1]{shaken} for 1 round (Will DC 15 negates), which counts as a gaze attack with a range of 30 feet. You also gain a +6 insight bonus to Defense, attack rolls, saves and skill checks, High Speed Sight 3, and treat any concealment as 25% lower. You gain Darkvision with a range of 60 ft, and a +8 bonus to Genjutsu checks to detect a Genjutsu.<br><br>Once the technique ends, you suffer 1 temporary Wisdom damage for each round it was active (Fortitude DC 20 halves). If your Wisdom would be reduced to 0 due to this damage, you suffer 2 permanent Wisdom damage once you've recovered completely.</p>\n<hr><p><b>Requires:</b> Eyes of Divination (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "lDkLSg6iWYS7WUUg": {
         "_id": "lDkLSg6iWYS7WUUg",
         "name": "Use",
         "actionType": "other",
@@ -65,10 +72,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "auugoyGu4ewiQgm0",

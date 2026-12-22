@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099296,
+    "modifiedTime": 1797956099296,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Must not be immune to fear.</p>\n<p><b>Benefit:</b> You have a -6 penalty on all saves against fear effects. Even if you succeed on such a save, you are still shaken for 1 round.</p>\n<p><b>Special:</b> If the effect would normally leave you shaken on a successful save, you become frightened instead. If the effect would normally leave you frightened on a successful save, you become panicked. This flaw overrides any class features, should they come into conflict.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "You have a -6 penalty on all saves against fear effects. Even if you succeed on such a save, you are still shaken for…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "You have a -6 penalty on all saves against fear effects. Even if you succeed on such a save, you are still shaken for…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "PBQLtNbq0LtKxu9H": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "o2GkGsYGasW6c6AC"
+        "_id": "PBQLtNbq0LtKxu9H"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/improved-trip.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092829,
+    "modifiedTime": 1797956092829,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This advanced form of Risai Butsu exerts such power that the target's chest cavity looks like it might cave in. This technique functions as Juuryu: Risai Butsu, except as noted above, and the attack instead deals unarmed damage as though you were two size categories larger, plus 2 per Strength Rank you currently benefit from. If hit, the target also suffers 1d6 damage per two levels (10d6 maximum; Fortitude halves).</p>\n\n\n<p><b>Mastery:</b> The third step has the target fall @Condition[prone]{prone} if they fail their Fortitude save.<br><br>The fifth step increases the bonus damage by 2d6, and increases the maximum bonus damage to 12d6.</p>\n<hr><p><b>Requires:</b> Combat Martial Arts (f) and Juuryu: Risai Butsu (2)</p>\n",
+      "value": "<p>This advanced form of Risai Butsu exerts such power that the target's chest cavity looks like it might cave in. This technique functions as Juuryu: Risai Butsu, except as noted above, and the attack instead deals unarmed damage as though you were two size categories larger, plus 2 per Strength Rank you currently benefit from. If hit, the target also suffers 1d6 damage per two levels (10d6 maximum; Fortitude halves).</p>\n\n\n<p><b>Mastery:</b> The third step has the target fall @Condition[prone]{prone} if they fail their Fortitude save.<br><br>The fifth step increases the bonus damage by 2d6, and increases the maximum bonus damage to 12d6.</p>\n<hr><p><b>Requires:</b> Combat Martial Arts (f) and Juuryu: Risai Butsu (2)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e02501bf2439a835": {
         "_id": "e02501bf2439a835",
         "name": "Use",
         "actionType": "mwak",
@@ -81,10 +88,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -108,7 +116,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -120,8 +128,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "uIEYEkwqMmeOcKau",

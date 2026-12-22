@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092832,
+    "modifiedTime": 1797956092832,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a seal on the target's body, into which its bearer can pour up to 5 Chakra, reducing their maximum Chakra by the same amount while the seal is present. The Chakra inside the seal cannot be sensed, but creatures who can See (Through) Chakra gain a +4 bonus when trying to Spot the bearer.<br><br>As a free action, the bearer can release up to three seals created by this technique, removing the penalty to their maximum Chakra and regaining the Chakra poured into the seal when it was created. Releasing more than 3 seals at once is a move action. Each seal requires a Ninjutsu check (DC 15 + Chakra contained in the seal) to be released successfully. Attempting to release one or more seals provokes attacks of opportunity.</p>\n\n\n<p><b>Mastery:</b> The first, third and fifth step allow the seal to hold 1 additional Chakra each.</p>\n",
+      "value": "<p>You create a seal on the target's body, into which its bearer can pour up to 5 Chakra, reducing their maximum Chakra by the same amount while the seal is present. The Chakra inside the seal cannot be sensed, but creatures who can See (Through) Chakra gain a +4 bonus when trying to Spot the bearer.<br><br>As a free action, the bearer can release up to three seals created by this technique, removing the penalty to their maximum Chakra and regaining the Chakra poured into the seal when it was created. Releasing more than 3 seals at once is a move action. Each seal requires a Ninjutsu check (DC 15 + Chakra contained in the seal) to be released successfully. Attempting to release one or more seals provokes attacks of opportunity.</p>\n\n\n<p><b>Mastery:</b> The first, third and fifth step allow the seal to hold 1 additional Chakra each.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "vorFtshkGlcqqE0a": {
         "_id": "vorFtshkGlcqqE0a",
         "name": "Use",
         "actionType": "save",
@@ -64,18 +71,19 @@
           "units": "touch"
         },
         "area": "5 ft. Emanation",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "5"
-        },
         "save": {
           "type": "will",
           "description": "Will negates",
           "harmless": true
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "aI6iWiayq6CkkSsU",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/shielding-acid-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092838,
+    "modifiedTime": 1797956092838,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This relatively obscure technique allows you to feed Chakra into a seal to increase the weight of an object. When performing the technique, you may pour up to 5 Chakra into the seal. The seal radiates a Chakra Signature based on the amount of Chakra in it, and feels identical to your Signature. Each point of Chakra in the seal, increases the object's weight by 5 lbs. You may perform this technique again (without having to draw the seal) to add more Chakra to it, though it may not hold more than 5 Chakra.<br><br>As an instant action, you may make a Chakra Control check (DC 10 + 2 per point of Chakra removed) to reduce the Chakra contained within in the seal by up to 1 per 2 levels.</p>\n<hr><p><b>Requires:</b> Fuinjutsu 4 ranks or Knowledge (Ninja Lore) 4 ranks</p>\n",
+      "value": "<p>This relatively obscure technique allows you to feed Chakra into a seal to increase the weight of an object. When performing the technique, you may pour up to 5 Chakra into the seal. The seal radiates a Chakra Signature based on the amount of Chakra in it, and feels identical to your Signature. Each point of Chakra in the seal, increases the object's weight by 5 lbs. You may perform this technique again (without having to draw the seal) to add more Chakra to it, though it may not hold more than 5 Chakra.<br><br>As an instant action, you may make a Chakra Control check (DC 10 + 2 per point of Chakra removed) to reduce the Chakra contained within in the seal by up to 1 per 2 levels.</p>\n<hr><p><b>Requires:</b> Fuinjutsu 4 ranks or Knowledge (Ninja Lore) 4 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "15f9LYYhGobfyaXS": {
         "_id": "15f9LYYhGobfyaXS",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "KwQsIKM0QeaE6WQC",

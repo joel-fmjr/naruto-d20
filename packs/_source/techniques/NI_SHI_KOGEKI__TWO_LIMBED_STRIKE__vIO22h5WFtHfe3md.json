@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_08.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092868,
+    "modifiedTime": 1797956092868,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique utilizes the unorthodox Dangling Limb stance to both catch an opponent off guard while also striking with additional force.<br><br>While in the Taijutsu: Dachi - Kensui Teashi stance, the user makes melee attack at his highest attack bonus that uses both his limbs. The attack deals normal unarmed damage plus double the user's Strength modifier. If this technique was performed as part of a charge, the damage adds triple the user's Strength modifier.</p>\n\n<hr><p><b>Requires:</b> Kensui Teashi Dachi(t)</p>\n",
+      "value": "<p>This technique utilizes the unorthodox Dangling Limb stance to both catch an opponent off guard while also striking with additional force.<br><br>While in the Taijutsu: Dachi - Kensui Teashi stance, the user makes melee attack at his highest attack bonus that uses both his limbs. The attack deals normal unarmed damage plus double the user's Strength modifier. If this technique was performed as part of a charge, the damage adds triple the user's Strength modifier.</p>\n\n<hr><p><b>Requires:</b> Kensui Teashi Dachi(t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1144304f60e34908": {
         "_id": "1144304f60e34908",
         "name": "Use",
         "actionType": "mwak",
@@ -73,10 +80,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "yUI8Y6kUaMCw0mQw",

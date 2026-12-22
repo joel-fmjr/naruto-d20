@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnKsrGm00017",
-  "_key": "!items!NnjWpnKsrGm00017",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102524,
+    "modifiedTime": 1797956102524,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Kusari-Gama",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>This weapon is a kama and a weighted end, connected by a length of chain. You can wield it as a kama (1d6 slashing), a chain with a weighted end (1d6 bludgeoning), or as a double weapon, in which case you treat it as though wielding two light weapons. Weapon specific feats do not apply unless they specifically affect the kusari-gama, and weapon-specific feats you take for the kusari-gama do not affect attacks with a kama or a chain. The Kusari-Gama Style feat offers additional benefits.</p>",
-      "unidentified": ""
+      "value": "<p>This weapon is a kama and a weighted end, connected by a length of chain. You can wield it as a kama (1d6 slashing), a chain with a weighted end (1d6 bludgeoning), or as a double weapon, in which case you treat it as though wielding two light weapons. Weapon specific feats do not apply unless they specifically affect the kusari-gama, and weapon-specific feats you take for the kusari-gama do not affect attacks with a kama or a chain. The Kusari-Gama Style feat offers additional benefits.</p>"
     },
-    "actions": [
-      {
-        "_id": "KsrGmActMwak0001",
+    "actions": {
+      "YhedV587eq9LjjKF": {
+        "_id": "YhedV587eq9LjjKF",
         "name": "Attack (Kama)",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -35,22 +38,36 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["slashing"]
+              "types": [
+                "slashing"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       },
-      {
-        "_id": "KsrGmActMwak0002",
+      "4dOsxyyRgpKvupG0": {
+        "_id": "4dOsxyyRgpKvupG0",
         "name": "Attack (Chain)",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -60,35 +77,62 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["bludgeoning"]
+              "types": [
+                "bludgeoning"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 100000
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "2h",
     "hands": 2,
     "held": "2h",
-    "properties": {
-      "double": true
+    "properties": [
+      "double"
+    ],
+    "weaponGroups": [
+      "ninWeapons",
+      "double",
+      "flails",
+      "close"
+    ],
+    "weight": {
+      "value": 2
     },
-    "weaponGroups": ["ninWeapons", "double", "flails", "close"],
-    "weight": { "value": 2 },
-    "price": 9,
+    "price": {
+      "base": 9,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 5 }
+    "hp": {
+      "base": 5
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnKsrGm00017"
 }

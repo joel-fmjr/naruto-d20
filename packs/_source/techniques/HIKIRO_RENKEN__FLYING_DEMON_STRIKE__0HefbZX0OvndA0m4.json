@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092815,
+    "modifiedTime": 1797956092815,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You treat an object up to one size category larger than you as a thrown weapon, and can make a thrown attack against a creature within range at your highest attack bonus. At the start of your next turn, if you moved less than 30 ft. away from the location you used this technique from, the object safely returns to your hand.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to ignore the size limit when throwing a Fullblade or oversized weapon.</p>\n",
+      "value": "<p>You treat an object up to one size category larger than you as a thrown weapon, and can make a thrown attack against a creature within range at your highest attack bonus. At the start of your next turn, if you moved less than 30 ft. away from the location you used this technique from, the object safely returns to your hand.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to ignore the size limit when throwing a Fullblade or oversized weapon.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "CWXgYc80wkwwYDIa": {
         "_id": "CWXgYc80wkwwYDIa",
         "name": "Use",
         "actionType": "other",
@@ -61,10 +68,11 @@
         },
         "range": {
           "units": "close"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -73,7 +81,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -86,8 +94,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "CSU208goeGQok08K",

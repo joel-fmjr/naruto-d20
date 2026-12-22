@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092865,
+    "modifiedTime": 1797956092865,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You summon a murder of crows to swarm the area, without any regard for the allegiance of creatures within. The crows deal 5d4+5 slashing damage with their talons (Fortitude halves). A creature taking damage is @Condition[nauseated;duration=1]{nauseated} for 1 round (Fortitude DC 20 negates).</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d4+1, up to 1d4+1 per level or 15d4+15 total.</p>\n<hr><p><b>Requires:</b> Blood Pact (Raven) (a)</p>\n",
+      "value": "<p>You summon a murder of crows to swarm the area, without any regard for the allegiance of creatures within. The crows deal 5d4+5 slashing damage with their talons (Fortitude halves). A creature taking damage is @Condition[nauseated;duration=1]{nauseated} for 1 round (Fortitude DC 20 negates).</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the damage by 1d4+1, up to 1d4+1 per level or 15d4+15 total.</p>\n<hr><p><b>Requires:</b> Blood Pact (Raven) (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6wsSz74Kw8qjv28j": {
         "_id": "6wsSz74Kw8qjv28j",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "medium"
         },
         "area": "10 ft Spread",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "10"
-        },
         "damage": {
           "parts": [
             {
@@ -82,10 +85,15 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "10"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -106,8 +114,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "8YakA6qiAo2Ke0ku",

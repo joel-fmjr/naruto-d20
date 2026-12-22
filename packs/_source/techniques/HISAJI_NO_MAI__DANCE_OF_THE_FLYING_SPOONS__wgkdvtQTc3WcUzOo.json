@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092869,
+    "modifiedTime": 1797956092869,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>In order to use this technique, you must have Chakra threads active. You create up to one Chakra thread per two levels (up to 10), each of which can be used to move an inanimate object weighing up to 10 lbs. by up to 40 ft. per round. Doing so requires you have one hand free, or two if you created more than five Chakra threads.<br><br>Objects cannot be moved outside of the technique's range, but can otherwise be moved freely. You can move objects heavier than 10 lbs by attaching multiple threads, combining their weight capacity (i.e. an object weighing 25 lbs could be manipulated by attaching three or more threads).<br><br>You can attach and detach the threads to change which objects you are manipulating as a free action.<br><br>This technique cannot be used to manipulate held items unless their holder allows for it.</p>\n<hr><p><b>Requires:</b> Ninpou: Chakra no Ito (3)</p>\n",
+      "value": "<p>In order to use this technique, you must have Chakra threads active. You create up to one Chakra thread per two levels (up to 10), each of which can be used to move an inanimate object weighing up to 10 lbs. by up to 40 ft. per round. Doing so requires you have one hand free, or two if you created more than five Chakra threads.<br><br>Objects cannot be moved outside of the technique's range, but can otherwise be moved freely. You can move objects heavier than 10 lbs by attaching multiple threads, combining their weight capacity (i.e. an object weighing 25 lbs could be manipulated by attaching three or more threads).<br><br>You can attach and detach the threads to change which objects you are manipulating as a free action.<br><br>This technique cannot be used to manipulate held items unless their holder allows for it.</p>\n<hr><p><b>Requires:</b> Ninpou: Chakra no Ito (3)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "272dc4020cdc2067": {
         "_id": "272dc4020cdc2067",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "target": {
           "value": "*"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

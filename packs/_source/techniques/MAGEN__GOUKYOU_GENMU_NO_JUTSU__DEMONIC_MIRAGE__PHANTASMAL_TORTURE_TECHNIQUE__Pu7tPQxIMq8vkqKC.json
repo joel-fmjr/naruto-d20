@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/shadow_10.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092838,
+    "modifiedTime": 1797956092838,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The subject writhes in pain as they experience their flesh being ripped from its body and their flesh being burned and torn from their bones. The subject suffers 1d4+1 damage each round, and a -1 penalty to skill checks, ability checks and attack rolls that stacks up to eight times. Once the technique expires, these penalties persist, but are reduced by one each round until they disappear entirely. If the subject is reduced to 0 HP, it stops taking damage and becomes unable to act while the technique lasts. This technique can be dispelled.</p>\n<hr><p><b>Requires:</b> Genjutsu 13 ranks</p>\n",
+      "value": "<p>The subject writhes in pain as they experience their flesh being ripped from its body and their flesh being burned and torn from their bones. The subject suffers 1d4+1 damage each round, and a -1 penalty to skill checks, ability checks and attack rolls that stacks up to eight times. Once the technique expires, these penalties persist, but are reduced by one each round until they disappear entirely. If the subject is reduced to 0 HP, it stops taking damage and becomes unable to act while the technique lasts. This technique can be dispelled.</p>\n<hr><p><b>Requires:</b> Genjutsu 13 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "pJmWZe743OjwIJJ5": {
         "_id": "pJmWZe743OjwIJJ5",
         "name": "Use",
         "actionType": "spellsave",
@@ -81,10 +88,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -106,8 +114,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "a4W0c4GqAYQWAi60",

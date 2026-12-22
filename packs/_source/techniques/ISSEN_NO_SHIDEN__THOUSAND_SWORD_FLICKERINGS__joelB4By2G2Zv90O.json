@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_12.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092858,
+    "modifiedTime": 1797956092858,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>To use this technique, you must have a Speed Rank of 4 or higher active. You move forward up to 30 ft, making a series of extremely fast and subtle attacks. You can make a single melee attack against up to one creature per level inside the area (maximum 15).<br><br>These attacks cannot score a critical hit, and apply a number of sneak attack dice up to your Intelligence modifier (maximum 3d6). You do not provoke attacks of opportunity while moving this way.</p>\n<hr><p><b>Requires:</b> Speed Rank 4 (a) and Shiden (t)</p>\n",
+      "value": "<p>To use this technique, you must have a Speed Rank of 4 or higher active. You move forward up to 30 ft, making a series of extremely fast and subtle attacks. You can make a single melee attack against up to one creature per level inside the area (maximum 15).<br><br>These attacks cannot score a critical hit, and apply a number of sneak attack dice up to your Intelligence modifier (maximum 3d6). You do not provoke attacks of opportunity while moving this way.</p>\n<hr><p><b>Requires:</b> Speed Rank 4 (a) and Shiden (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "bhZg6P9PsNNCYepD": {
         "_id": "bhZg6P9PsNNCYepD",
         "name": "Use",
         "actionType": "mwak",
@@ -60,19 +67,20 @@
           "units": "inst"
         },
         "area": "15 ft wide, up to 30 ft long Line *",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "30"
-        },
         "ability": {
           "attack": "dex",
           "damage": "str",
           "critRange": 20,
           "critMult": 2
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -96,7 +104,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -119,11 +127,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "kAYWU2aeEuCgyieY",

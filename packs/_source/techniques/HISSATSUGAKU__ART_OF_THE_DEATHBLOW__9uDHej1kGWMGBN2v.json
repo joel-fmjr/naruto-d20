@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092824,
+    "modifiedTime": 1797956092824,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make a Spot check to assess the target's condition (as per the Keirigan ability) to gain a +2 bonus to attack rolls against the target, and you can lower your Keirigan bonus by any amount (to no lower than 0) to gain the same amount as a weapon damage bonus against the target. If you have the Destruction Mark feat, you can apply it on your next attack against the target. A failed Spot check still grants a +2 bonus to your attack rolls for your next attack.</p>\n\n\n<p><b>Mastery:</b> Each step grants a +1 bonus to the Spot check. The fifth step lets you use this technique as a Swift action once per encounter, at a cost of 6 Chakra.</p>\n<hr><p><b>Requires:</b> Executioner's Mark (a) and Keirigan +2 (a)</p>\n",
+      "value": "<p>You make a Spot check to assess the target's condition (as per the Keirigan ability) to gain a +2 bonus to attack rolls against the target, and you can lower your Keirigan bonus by any amount (to no lower than 0) to gain the same amount as a weapon damage bonus against the target. If you have the Destruction Mark feat, you can apply it on your next attack against the target. A failed Spot check still grants a +2 bonus to your attack rolls for your next attack.</p>\n\n\n<p><b>Mastery:</b> Each step grants a +1 bonus to the Spot check. The fifth step lets you use this technique as a Swift action once per encounter, at a cost of 6 Chakra.</p>\n<hr><p><b>Requires:</b> Executioner's Mark (a) and Keirigan +2 (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "bbba05b1dedc11a3": {
         "_id": "bbba05b1dedc11a3",
         "name": "Use",
         "actionType": "other",
@@ -68,10 +75,11 @@
         },
         "target": {
           "value": "One creature"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -80,7 +88,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -92,8 +100,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

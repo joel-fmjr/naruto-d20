@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092853,
+    "modifiedTime": 1797956092853,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You teleport to a location you can see or have been to previously, bringing up to a single creature carrying up to their maximum load. You can teleport through up to 3 ft of concrete (or similar materials) per level. If you reach that limit before reaching the location, you appear outside the obstacle preventing you from moving further. You must grasp or hold the creature you bring along firmly: merely touching it is insufficient.<br><br>If the location is already occupied (by a creature, object or structure), you appear adjacent to it and suffer 1d6 damage. If all adjacent spaces are also occupied, you are moved 2d6 x 10 ft in a random direction and suffer 6d8 damage. Any creature you carry also suffers any damage taken this way.</p>\n<hr><p><b>Requires:</b> Chakra Control and Ninjutsu 10 ranks, Retrieval Expert (f)</p>\n",
+      "value": "<p>You teleport to a location you can see or have been to previously, bringing up to a single creature carrying up to their maximum load. You can teleport through up to 3 ft of concrete (or similar materials) per level. If you reach that limit before reaching the location, you appear outside the obstacle preventing you from moving further. You must grasp or hold the creature you bring along firmly: merely touching it is insufficient.<br><br>If the location is already occupied (by a creature, object or structure), you appear adjacent to it and suffer 1d6 damage. If all adjacent spaces are also occupied, you are moved 2d6 x 10 ft in a random direction and suffer 6d8 damage. Any creature you carry also suffers any damage taken this way.</p>\n<hr><p><b>Requires:</b> Chakra Control and Ninjutsu 10 ranks, Retrieval Expert (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "fcxRbV13vqGvUM1N": {
         "_id": "fcxRbV13vqGvUM1N",
         "name": "Use",
         "actionType": "spellsave",
@@ -80,10 +87,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -100,7 +108,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -113,8 +121,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "qeSC2qqo8CqyuQWo",

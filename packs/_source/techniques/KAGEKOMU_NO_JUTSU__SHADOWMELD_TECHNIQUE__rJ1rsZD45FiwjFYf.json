@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fog-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092864,
+    "modifiedTime": 1797956092864,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You prepare a special pattern to your Chakra, allowing you to activate (and deactivate) a 'non-detection field' on your turn, as a free action. Each round this field is active costs 1 Chakra. While the field is active, any creature that would detect the user by scent, sound or sight must make a save to avoid dismissing you as an unimportant detail, allowing you to hide while being observed, even without any cover. If you remain stationary, you also gain a +2 bonus to your Hide checks against creatures who failed their save. Each time you are outside of a creature's line of sight for at least 5 rounds, it must make a new save to resist the technique (even if it had failed before).<br><br>Certain conditions may make the field ineffective, such as standing alone in a nearly featureless room, not having enough details to 'blend in' with.<br><br>This technique cannot be dispelled.</p>\n\n\n\n",
+      "value": "<p>You prepare a special pattern to your Chakra, allowing you to activate (and deactivate) a 'non-detection field' on your turn, as a free action. Each round this field is active costs 1 Chakra. While the field is active, any creature that would detect the user by scent, sound or sight must make a save to avoid dismissing you as an unimportant detail, allowing you to hide while being observed, even without any cover. If you remain stationary, you also gain a +2 bonus to your Hide checks against creatures who failed their save. Each time you are outside of a creature's line of sight for at least 5 rounds, it must make a new save to resist the technique (even if it had failed before).<br><br>Certain conditions may make the field ineffective, such as standing alone in a nearly featureless room, not having enough details to 'blend in' with.<br><br>This technique cannot be dispelled.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "8iRvfkIhQMlOeQPJ": {
         "_id": "8iRvfkIhQMlOeQPJ",
         "name": "Use",
         "actionType": "save",
@@ -69,10 +76,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "GCy4gYQIIguc6uIw",

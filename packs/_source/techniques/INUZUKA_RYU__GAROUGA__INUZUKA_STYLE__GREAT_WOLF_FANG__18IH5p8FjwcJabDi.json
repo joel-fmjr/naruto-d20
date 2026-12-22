@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/improved-disarm.png",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092816,
+    "modifiedTime": 1797956092816,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be under the effects of Inuzuka Ryuu: Soutourou and be able to charge the target. This technique is a charge attack made against a single target, but is treated as a Line area (width equal to your FS) that knocks all creatures it encounters aside (to the outside edge of the Line) if they fail a Fortitude save.<br><br>The target of the charge is not knocked back, and the charge attack deals double damage if using a claw or bite attack, though it suffers a 20% miss chance.<br><br>You must make a Fortitude save (DC 15) to avoid becoming @Condition[nauseated;duration=1]{nauseated} for 1 round.</p>\n\n\n<p><b>Mastery:</b> Each step reduces the miss chance by 5%.</p>\n<hr><p><b>Requires:</b> Inuzuka Ryu: Soutourou (t) and Inuzuka Ryu: Tsuuga (t)</p>\n",
+      "value": "<p>You must be under the effects of Inuzuka Ryuu: Soutourou and be able to charge the target. This technique is a charge attack made against a single target, but is treated as a Line area (width equal to your FS) that knocks all creatures it encounters aside (to the outside edge of the Line) if they fail a Fortitude save.<br><br>The target of the charge is not knocked back, and the charge attack deals double damage if using a claw or bite attack, though it suffers a 20% miss chance.<br><br>You must make a Fortitude save (DC 15) to avoid becoming @Condition[nauseated;duration=1]{nauseated} for 1 round.</p>\n\n\n<p><b>Mastery:</b> Each step reduces the miss chance by 5%.</p>\n<hr><p><b>Requires:</b> Inuzuka Ryu: Soutourou (t) and Inuzuka Ryu: Tsuuga (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "aM9L7Gziy9cCbOaZ": {
         "_id": "aM9L7Gziy9cCbOaZ",
         "name": "Use",
         "actionType": "mwak",
@@ -65,19 +72,20 @@
           "units": "seeText"
         },
         "area": "Line *",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "30"
-        },
         "ability": {
           "attack": "dex",
           "damage": "str",
           "critRange": 20,
           "critMult": 2
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -101,7 +109,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -124,11 +132,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Eqy2qUyS0soSeisE",

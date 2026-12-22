@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnThrKn00023",
-  "_key": "!items!NnjWpnThrKn00023",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102708,
+    "modifiedTime": 1797956102708,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Throwing Knife",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>These knives can be used in melee, but you suffer a −4 penalty to attack rolls when doing so. Counts as ammunition for the purpose of crafting them, applying enhancement seals to them and what happens after they are thrown.</p>",
-      "unidentified": ""
+      "value": "<p>These knives can be used in melee, but you suffer a −4 penalty to attack rolls when doing so. Counts as ammunition for the purpose of crafting them, applying enhancement seals to them and what happens after they are thrown.</p>"
     },
-    "actions": [
-      {
-        "_id": "ThrKnActTwak0001",
+    "actions": {
+      "kI5p5Yvr5CfUCk6K": {
+        "_id": "kI5p5Yvr5CfUCk6K",
         "name": "Throw",
         "actionType": "twak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -36,7 +39,9 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 4, @size)",
-              "types": ["piercing"]
+              "types": [
+                "piercing"
+              ]
             }
           ]
         },
@@ -45,17 +50,26 @@
           "value": "10",
           "maxIncrements": 5
         },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       },
-      {
-        "_id": "ThrKnActMwak0002",
+      "86akDRVFzRbImLv9": {
+        "_id": "86akDRVFzRbImLv9",
         "name": "Melee (−4)",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -67,30 +81,55 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 4, @size)",
-              "types": ["piercing"]
+              "types": [
+                "piercing"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 100000
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "thrown"],
-    "weight": { "value": 2 },
-    "price": 4,
+    "weaponGroups": [
+      "ninWeapons",
+      "thrown"
+    ],
+    "weight": {
+      "value": 2
+    },
+    "price": {
+      "base": 4,
+      "unit": "gp"
+    },
     "quantity": 5,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 2 }
+    "hp": {
+      "base": 2
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnThrKn00023"
 }

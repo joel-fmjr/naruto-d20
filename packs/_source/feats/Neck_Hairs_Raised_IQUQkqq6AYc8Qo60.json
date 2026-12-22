@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096604,
+    "modifiedTime": 1797956096604,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You can make a Wisdom check (DC 20) to avoid being surprised. A successful check allows you to act during the surprise round, even if you would otherwise be surprised.</p>",
-      "summary": "You can make a Wisdom check (DC 20) to avoid being surprised. A successful check allows you to act during the…",
-      "instructions": ""
+      "summary": "You can make a Wisdom check (DC 20) to avoid being surprised. A successful check allows you to act during the…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092856,
+    "modifiedTime": 1797956092856,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is actually a collection of techniques, elemental variants on the same core idea, which vary only slightly. The six techniques covered by Godai Taigeki: Shodan Jutsu are listed below. Each is a separate technique using the statistics above, and has a subtype and descriptor as indicated. Each of these techniques deal their damage as the type listed as their descriptor (the Denha no Jutsu technique is a Ninjutsu (Raiton) [Electric] technique that deals electric damage, for example).<br><br>This technique cannot be learned or mastered, and feats or special abilities cannot be applied to it. Instead, such things apply only to the individual techniques presented below, meaning you must learn each of the six variants separately in order to use them all (if your elemental affinities allow for it). Below is given the general effect and the variants available. If you learn any of these techniques, list it on your character sheet as the name of the variant, not as a Godai Taigeki technique. Some variants may require a material focus. If they do, the material focus is listed with the variant.<br><br>You breathe out a cone of energy, dealing 2d6 damage. The cone's length cannot exceed 30 ft. This technique has the following variants:<br><br>- Denha no Jutsu (Raiton) [Electric]: Can be empowered up to 10d6.<br>- Doronami no Jutsu (Doton) [Earth]: Can be empowered up to 8d6. Material Focus - At least 25 lbs of earth, stone or mud nearby.<br>- Goukakyuu no Jutsu (Katon) [Fire]: Can be empowered up to 10d6.<br>- Gufuuran no Jutsu (Fuuton) [Wind]: Can be empowered up to 10d6.<br>- Hyoukaimen no Jutsu (Hyouton) [Cold]: Can be empowered up to 8d6. Material Focus - At least 5 cubic ft of snow or ice nearby.<br>- Mizurappa (Suiton) [Water]: Can be empowered up to 8d6. Material Focus - At least 25 liters of water nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or the maximum indicated per variant (whichever is lower).</p>\n\n",
+      "value": "<p>This technique is actually a collection of techniques, elemental variants on the same core idea, which vary only slightly. The six techniques covered by Godai Taigeki: Shodan Jutsu are listed below. Each is a separate technique using the statistics above, and has a subtype and descriptor as indicated. Each of these techniques deal their damage as the type listed as their descriptor (the Denha no Jutsu technique is a Ninjutsu (Raiton) [Electric] technique that deals electric damage, for example).<br><br>This technique cannot be learned or mastered, and feats or special abilities cannot be applied to it. Instead, such things apply only to the individual techniques presented below, meaning you must learn each of the six variants separately in order to use them all (if your elemental affinities allow for it). Below is given the general effect and the variants available. If you learn any of these techniques, list it on your character sheet as the name of the variant, not as a Godai Taigeki technique. Some variants may require a material focus. If they do, the material focus is listed with the variant.<br><br>You breathe out a cone of energy, dealing 2d6 damage. The cone's length cannot exceed 30 ft. This technique has the following variants:<br><br>- Denha no Jutsu (Raiton) [Electric]: Can be empowered up to 10d6.<br>- Doronami no Jutsu (Doton) [Earth]: Can be empowered up to 8d6. Material Focus - At least 25 lbs of earth, stone or mud nearby.<br>- Goukakyuu no Jutsu (Katon) [Fire]: Can be empowered up to 10d6.<br>- Gufuuran no Jutsu (Fuuton) [Wind]: Can be empowered up to 10d6.<br>- Hyoukaimen no Jutsu (Hyouton) [Cold]: Can be empowered up to 8d6. Material Focus - At least 5 cubic ft of snow or ice nearby.<br>- Mizurappa (Suiton) [Water]: Can be empowered up to 8d6. Material Focus - At least 25 liters of water nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or the maximum indicated per variant (whichever is lower).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "7TlUBzGuQlauL6oG": {
         "_id": "7TlUBzGuQlauL6oG",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "close"
         },
         "area": "Cone",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -80,10 +83,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "MaA0ku20mCwSOc4g",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-acid-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092847,
+    "modifiedTime": 1797956092847,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make an attack that reaches deeper within the target's Chakra pathways, targeting the Initial Gate.<br><br>You must be in the Hyuuga Ryu: Jyuuken - Nidan Dachi stance to use this technique. Make a jyuuken attack against the target. If the target is hit, it suffers normal damage and must make a save. If they fail, the Initial Gate is forced open, and the target will gain the benefit of Kai-mon Kai (See Hachimon Tonkou, p239). For the duration of this technique, the Gate cannot be closed, and if the target does not have the Initiate of the Eight Celestial Gates feat, they will suffer double damage from the Gate. Once the duration ends, the target can close the Gate, even if they do not know Kai-mon Kai, but they will suffer the normal effects of it being closed.<br><br>Alternatively, this technique can be used to cancel its own effects on another creature, which also instantly closes the Gate. Doing so costs no Chakra, but you must make an opposed level check against the creature who used this technique on the target to successfully end its effects.</p>\n<hr><p><b>Requires:</b> Hyuuga Ryu: Jyuuken Nidan Dachi (t)</p>\n",
+      "value": "<p>You make an attack that reaches deeper within the target's Chakra pathways, targeting the Initial Gate.<br><br>You must be in the Hyuuga Ryu: Jyuuken - Nidan Dachi stance to use this technique. Make a jyuuken attack against the target. If the target is hit, it suffers normal damage and must make a save. If they fail, the Initial Gate is forced open, and the target will gain the benefit of Kai-mon Kai (See Hachimon Tonkou, p239). For the duration of this technique, the Gate cannot be closed, and if the target does not have the Initiate of the Eight Celestial Gates feat, they will suffer double damage from the Gate. Once the duration ends, the target can close the Gate, even if they do not know Kai-mon Kai, but they will suffer the normal effects of it being closed.<br><br>Alternatively, this technique can be used to cancel its own effects on another creature, which also instantly closes the Gate. Doing so costs no Chakra, but you must make an opposed level check against the creature who used this technique on the target to successfully end its effects.</p>\n<hr><p><b>Requires:</b> Hyuuga Ryu: Jyuuken Nidan Dachi (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6dc1870b45253b4d": {
         "_id": "6dc1870b45253b4d",
         "name": "Use",
         "actionType": "mwak",
@@ -78,10 +85,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -121,11 +129,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "kAYWU2aeEuCgyieY",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/horror-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092855,
+    "modifiedTime": 1797956092855,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You trap the target's mind into an imaginary battlefield, where it must fight a foe that is its equal in strength (or weakness). You and the subject make opposed Will saves to determine the winner. If the subject wins, it suffers a -4 penalty to Spot and Listen checks for 1 round.<br><br>If you win, the subject is defeated and suffers 3d6 damage, +1 per level (up to 3d6+10), suffers a -4 penalty to Spot and Listen checks for two rounds, and cannot act on its next turn. This technique cannot be used more than once per minute on the same target, and can't be dispelled.</p>\n\n\n\n",
+      "value": "<p>You trap the target's mind into an imaginary battlefield, where it must fight a foe that is its equal in strength (or weakness). You and the subject make opposed Will saves to determine the winner. If the subject wins, it suffers a -4 penalty to Spot and Listen checks for 1 round.<br><br>If you win, the subject is defeated and suffers 3d6 damage, +1 per level (up to 3d6+10), suffers a -4 penalty to Spot and Listen checks for two rounds, and cannot act on its next turn. This technique cannot be used more than once per minute on the same target, and can't be dispelled.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "FjJdv2adhRxXCGzO": {
         "_id": "FjJdv2adhRxXCGzO",
         "name": "Use",
         "actionType": "other",
@@ -77,10 +84,11 @@
               "types": []
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -89,7 +97,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "gyoY80WeI0kOc6WA",

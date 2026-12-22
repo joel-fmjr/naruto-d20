@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092819,
+    "modifiedTime": 1797956092819,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>An extremely powerful technique devised by the fourth Hokage, this complex technique has you spin Chakra into the palm of your hand, forming a sphere of great power. Once created, the sphere can be used to make a melee touch attack, either as an attack action or as part of a Full Attack. Once used it is discharged regardless of whether it hit. The rasengan can be held for up to 1 round per level before it dissipates.<br><br>A target hit by the rasengan takes 7d8 force damage, and will be pushed back a number of feet equal to half the damage dealt (rounded to the nearest 5 ft unit).</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d8, up to 1d8 per level or 18d8 total, whichever is lower. For every 2 Chakra spent this way, the Perform Requirements of this technique increase by 1.</p>\n<hr><p><b>Requires:</b> Chakra Control 11 ranks</p>\n",
+      "value": "<p>An extremely powerful technique devised by the fourth Hokage, this complex technique has you spin Chakra into the palm of your hand, forming a sphere of great power. Once created, the sphere can be used to make a melee touch attack, either as an attack action or as part of a Full Attack. Once used it is discharged regardless of whether it hit. The rasengan can be held for up to 1 round per level before it dissipates.<br><br>A target hit by the rasengan takes 7d8 force damage, and will be pushed back a number of feet equal to half the damage dealt (rounded to the nearest 5 ft unit).</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d8, up to 1d8 per level or 18d8 total, whichever is lower. For every 2 Chakra spent this way, the Perform Requirements of this technique increase by 1.</p>\n<hr><p><b>Requires:</b> Chakra Control 11 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "x8Sbzb5ifPGpg6Eh": {
         "_id": "x8Sbzb5ifPGpg6Eh",
         "name": "Use",
         "actionType": "other",
@@ -72,10 +79,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,14 +112,20 @@
         "maxStepsFormula": "min(@cl, 18) - 7",
         "performIncreaseEvery": 2,
         "performIncreaseAmount": 1
-      }
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
     "sources": [
       {
         "title": "NarutoD20 Redux v1.3",
         "pages": "306"
       }
-    ]
+    ],
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "m8SwiwcAKa0gkEOK",

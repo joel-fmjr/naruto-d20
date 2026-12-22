@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/fire/explosion-fire-orange.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099295,
+    "modifiedTime": 1797956099295,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Empower Technique, Chakra Pool 60, Chakra Control 15 ranks.</p>\n<p><b>Benefit:</b> When applied to a Fuinjutsu, Genjutsu or Ninjutsu technique, all random, numerical variables are counted as though you rolled the highest amount possible. Saving throws, weapon damage and opposed rolls are not affected. The Perform Requirements increase by 3, and the Chakra Cost increases by 3, plus 1 for every Rank of the technique.</p>\n<p><b>Special:</b> A technique enhanced in this way cannot be enhanced by other meta-Chakra feats.</p>",
-      "summary": "When applied to a Fuinjutsu, Genjutsu or Ninjutsu technique, all random, numerical variables are counted as though…",
-      "instructions": ""
+      "summary": "When applied to a Fuinjutsu, Genjutsu or Ninjutsu technique, all random, numerical variables are counted as though…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

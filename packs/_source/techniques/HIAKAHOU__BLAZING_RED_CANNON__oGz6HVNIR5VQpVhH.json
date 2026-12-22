@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092862,
+    "modifiedTime": 1797956092862,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a head-sized sphere of fiery Chakra in front of your hands, and then fire it towards the area to deal 1d4 fire damage. If you wish to target a very small object or send the sphere through a small passage, you must make a ranged touch attack in order to hit it (it has a Defense of 5 + size modifiers). In that case, the sphere has a range increment of 10 ft and cannot exceed the technique's range.</p>\n\n<hr><p><b>Empower:</b> You can spend 1 Chakra to increase the damage by 1d4 (maximum 3d4).</p>\n\n",
+      "value": "<p>You create a head-sized sphere of fiery Chakra in front of your hands, and then fire it towards the area to deal 1d4 fire damage. If you wish to target a very small object or send the sphere through a small passage, you must make a ranged touch attack in order to hit it (it has a Defense of 5 + size modifiers). In that case, the sphere has a range increment of 10 ft and cannot exceed the technique's range.</p>\n\n<hr><p><b>Empower:</b> You can spend 1 Chakra to increase the damage by 1d4 (maximum 3d4).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "fdb39a42c86b94a8": {
         "_id": "fdb39a42c86b94a8",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "units": "close"
         },
         "area": "5 ft Burst",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "5"
-        },
         "damage": {
           "parts": [
             {
@@ -83,10 +86,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -108,8 +116,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "EgMguyq8ECWM4OIA",

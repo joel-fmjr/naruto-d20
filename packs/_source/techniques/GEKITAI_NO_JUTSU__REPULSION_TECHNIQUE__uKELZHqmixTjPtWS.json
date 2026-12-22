@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/link-blue-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092867,
+    "modifiedTime": 1797956092867,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a current of spinning Chakra in your hand which knocks a touched creature or unattended object back 5 ft. If a creature encounters a solid surface while being pushed back, it suffers 1d3 nonlethal damage for every 5 ft. of knockback remaining. The surface suffers the same damage. If the target was a held object, its holder can make a Strength check (DC 16) to keep hold of it. If it fails, the object lands in a square of your choice, within 5 ft. Equipment that aids against being disarmed may grant the target bonuses or make it impossible for it to lose its grip on the object (GMs discretion).</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the knockback distance by 5 ft. (maximum 50 ft., or 25 ft. for a held object) and increase the Strength check DC to keep hold of an object by 1. Every 3 Chakra spent on this technique (total) increases its Perform Requirements by 1.</p>\n\n",
+      "value": "<p>You create a current of spinning Chakra in your hand which knocks a touched creature or unattended object back 5 ft. If a creature encounters a solid surface while being pushed back, it suffers 1d3 nonlethal damage for every 5 ft. of knockback remaining. The surface suffers the same damage. If the target was a held object, its holder can make a Strength check (DC 16) to keep hold of it. If it fails, the object lands in a square of your choice, within 5 ft. Equipment that aids against being disarmed may grant the target bonuses or make it impossible for it to lose its grip on the object (GMs discretion).</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the knockback distance by 5 ft. (maximum 50 ft., or 25 ft. for a held object) and increase the Strength check DC to keep hold of an object by 1. Every 3 Chakra spent on this technique (total) increases its Perform Requirements by 1.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "t7N6gfeFDSqat94N": {
         "_id": "t7N6gfeFDSqat94N",
         "name": "Use",
         "actionType": "mwak",
@@ -79,10 +86,11 @@
           "damage": "",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -91,7 +99,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "AkaSqEuGoM2sE2kA",

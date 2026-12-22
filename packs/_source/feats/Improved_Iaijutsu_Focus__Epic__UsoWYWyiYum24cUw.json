@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/weapons/swords/greatsword-crossguard-embossed-gold.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097708,
+    "modifiedTime": 1797956097708,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Iaijutsu Focus 27 ranks.</p>\n<p><b>Benefit:</b> The extra damage you inflict when you make an Iaijutsu Focus check no longer has a maximum die cap. The progression of extra damage continues indefinitely, increasing by +1d6 for every 5 points over a result of 10 you receive on the check.</p>",
-      "summary": "The extra damage you inflict when you make an Iaijutsu Focus check no longer has a maximum die cap. The progression…",
-      "instructions": ""
+      "summary": "The extra damage you inflict when you make an Iaijutsu Focus check no longer has a maximum die cap. The progression…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

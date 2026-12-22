@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-red-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092847,
+    "modifiedTime": 1797956092847,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user channels electricity through his body and fires it towards an enemy. This jutsu may be used when targeted by any Raton technique that deals damage. You may spend any amount of chakra to gain 1 point of electricity resistance per point spent (you must choose the amount of chakra you wish to spend after you know if the attack hits or after you make the save, but before you know how much damage it deals). After the attack is resolved, you may fire a bolt of electricity, a ranged touch attack, at an opponent within range, dealing 1 point of electricity damage for every point of damage prevented by this technique.</p>\n\n<hr><p><b>Requires:</b> Blood Mage (f), Gift of Blood (a)</p>\n",
+      "value": "<p>The user channels electricity through his body and fires it towards an enemy. This jutsu may be used when targeted by any Raton technique that deals damage. You may spend any amount of chakra to gain 1 point of electricity resistance per point spent (you must choose the amount of chakra you wish to spend after you know if the attack hits or after you make the save, but before you know how much damage it deals). After the attack is resolved, you may fire a bolt of electricity, a ranged touch attack, at an opponent within range, dealing 1 point of electricity damage for every point of damage prevented by this technique.</p>\n\n<hr><p><b>Requires:</b> Blood Mage (f), Gift of Blood (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "3e3fbc585b0d4f49": {
         "_id": "3e3fbc585b0d4f49",
         "name": "Use",
         "actionType": "other",
@@ -57,7 +64,7 @@
           "type": "immediate",
           "unchained": {
             "type": "reaction",
-            "cost": 0
+            "cost": 1
           }
         },
         "duration": {
@@ -68,10 +75,11 @@
         },
         "target": {
           "value": "One enemy"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -88,7 +96,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "kmQEcKaeQMMkMWam",

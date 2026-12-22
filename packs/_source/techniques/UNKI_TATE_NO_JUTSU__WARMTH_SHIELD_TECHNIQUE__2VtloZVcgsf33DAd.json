@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/light-jade-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092818,
+    "modifiedTime": 1797956092818,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You surround yourself with a thin layer of insulating Chakra to shield you from cold weather. If the outside temperature is between 40°F and 10°F (4°C and -12C°), you will not suffer any adverse effects of cold weather,and will feel as though the temperature was moderate.</p>\n\n\n<p><b>Mastery:</b> Each step decreases the minimum temperature at which this technique works by 2°F (-1°C), down to 0°F (-17°C).</p>\n<hr><p><b>Requires:</b> Ryokujun no Jutsu (t)</p>\n",
+      "value": "<p>You surround yourself with a thin layer of insulating Chakra to shield you from cold weather. If the outside temperature is between 40°F and 10°F (4°C and -12C°), you will not suffer any adverse effects of cold weather,and will feel as though the temperature was moderate.</p>\n\n\n<p><b>Mastery:</b> Each step decreases the minimum temperature at which this technique works by 2°F (-1°C), down to 0°F (-17°C).</p>\n<hr><p><b>Requires:</b> Ryokujun no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "Ciijv03d2mYG2FZx": {
         "_id": "Ciijv03d2mYG2FZx",
         "name": "Use",
         "actionType": "other",
@@ -62,10 +69,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -82,7 +90,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "acGq4KogWGgwEsYI",

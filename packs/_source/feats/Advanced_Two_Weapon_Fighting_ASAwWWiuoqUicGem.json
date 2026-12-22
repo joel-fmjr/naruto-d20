@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/weapons/swords/greatsword-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095598,
+    "modifiedTime": 1797956095598,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Base attack bonus 11, Dexterity 13, Two-Weapon Fighting, Improved Two-Weapon Fighting.</p>\n<p><b>Benefit:</b> The character gets a third attack with their offhand weapon, albeit at a -10 penalty. This feat also allows the character to use a melee weapon in one hand and a ranged weapon in the other.</p>",
-      "summary": "The character gets a third attack with their offhand weapon, albeit at a -10 penalty. This feat also allows the…",
-      "instructions": ""
+      "summary": "The character gets a third attack with their offhand weapon, albeit at a -10 penalty. This feat also allows the…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

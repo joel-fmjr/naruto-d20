@@ -1,13 +1,15 @@
 {
   "_id": "ArcWpnArrow00004",
-  "_key": "!items!ArcWpnArrow00004",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102504,
+    "modifiedTime": 1797956102504,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Arrows",
@@ -15,23 +17,34 @@
   "folder": "ArcWpnFolderD004",
   "system": {
     "description": {
-      "value": "<p>Ammunition for bows (Daikyuu, Greatbow, Hankyuu).</p>",
-      "unidentified": ""
+      "value": "<p>Ammunition for bows (Daikyuu, Greatbow, Hankyuu).</p>"
     },
-    "actions": [],
     "weaponSubtype": "1h",
-    "weaponGroups": ["bows"],
-    "weight": { "value": 3 },
-    "price": 6,
+    "weaponGroups": [
+      "bows"
+    ],
+    "weight": {
+      "value": 3
+    },
+    "price": {
+      "base": 6,
+      "unit": "gp"
+    },
     "quantity": 20,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 2,
-    "hp": { "base": 1 }
+    "hp": {
+      "base": 1
+    },
+    "subType": "misc",
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnArrow00004"
 }

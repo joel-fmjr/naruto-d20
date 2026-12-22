@@ -1,6 +1,5 @@
 {
   "_id": "2f5d775b443c378b",
-  "_key": "!items!2f5d775b443c378b",
   "name": "Yuki Clan",
   "type": "feat",
   "system": {
@@ -12,11 +11,7 @@
       "Occupation",
       "Community Compendium"
     ],
-    "classSkills": {},
-    "changes": [],
-    "links": {
-      "supplements": []
-    }
+    "alignments": {}
   },
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "flags": {
@@ -83,5 +78,23 @@
         "manualFeatOptions": []
       }
     }
-  }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956102975,
+    "modifiedTime": 1797956102975,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!2f5d775b443c378b"
 }

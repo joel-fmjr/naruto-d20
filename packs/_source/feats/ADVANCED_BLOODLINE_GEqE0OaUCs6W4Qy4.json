@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/life/heart-cross-purple-orange.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096105,
+    "modifiedTime": 1797956096105,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Can only be taken at first level.</p>\n<p><b>Benefit:</b> You gain a bloodline of your choice (see Chapter 10 for the available bloodlines).</p>\n<p><b>Special:</b> Circumstances may allow you to select this feat at a later time, such as having a doujutsu eye implanted.</p>",
-      "summary": "You gain a bloodline of your choice (see Chapter 10 for the available bloodlines).",
-      "instructions": ""
+      "summary": "You gain a bloodline of your choice (see Chapter 10 for the available bloodlines)."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

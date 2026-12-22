@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/improved-lighting-reflexes.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092859,
+    "modifiedTime": 1797956092859,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Intensive full contact training between a student and a teacher. The student dodges as the teacher throws punches and tries to hit the student full force. This intensive training is reserved for medical ninja of Jounin level because of the training style and how medical ninja must not be hit so they can heal their comrades in battle. Upon completion of this training the student gains a +1 Dodge bonus to Defense and a +1 bonus to his Reflex saves. In addition, after every day of this training the character takes 6d6 lethal damage, which can kill the character.<br><br>Extended Training -A character who already has a base Reflex save of 10 or greater must double the amount of time to gain the training benefits of this technique.</p>\n\n<hr><p><b>Requires:</b> Training (f)</p>\n",
+      "value": "<p>Intensive full contact training between a student and a teacher. The student dodges as the teacher throws punches and tries to hit the student full force. This intensive training is reserved for medical ninja of Jounin level because of the training style and how medical ninja must not be hit so they can heal their comrades in battle. Upon completion of this training the student gains a +1 Dodge bonus to Defense and a +1 bonus to his Reflex saves. In addition, after every day of this training the character takes 6d6 lethal damage, which can kill the character.<br><br>Extended Training -A character who already has a base Reflex save of 10 or greater must double the amount of time to gain the training benefits of this technique.</p>\n\n<hr><p><b>Requires:</b> Training (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "4dcd3071a02fbb28": {
         "_id": "4dcd3071a02fbb28",
         "name": "Use",
         "actionType": "other",
@@ -68,10 +75,11 @@
               "types": []
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -88,7 +96,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "19Bnagm71undFCv2",

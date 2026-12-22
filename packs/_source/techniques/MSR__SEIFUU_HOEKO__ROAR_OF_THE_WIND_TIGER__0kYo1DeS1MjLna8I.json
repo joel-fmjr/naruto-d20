@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-red-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092816,
+    "modifiedTime": 1797956092816,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a wind tiger that unleashes a fierce roar and pounces on your enemies. Creatures in the area take 6d6 wind damage (Fortitude halves), and are @Condition[deaf]{deafened} for 1d6 rounds (Fortitude negates). Additionally, you can make a melee attack with your held weapon against up to six creatures in the area, which deals half damage, and all of its damage becomes wind damage. A creature cannot be targeted more than once, and the attacks cannot score critical hits.<br><br>You can deal 5d6 damage to yourself to improve the melee attack, allowing it to deal its normal damage instead. If you do, all damage dealt becomes half negative energy, half wind (including the first 6d6) as the created tiger becomes dark and vile.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra and 1 HP to increase the damage by 1d6, up to 1d6 per level or 10d6 total.</p>\n<p><b>Mastery:</b> The third step allows you to take no damage when creating a more powerful attack. The fifth step allows you to ignore the damage you would take when empowering this technique.</p>\n",
+      "value": "<p>You create a wind tiger that unleashes a fierce roar and pounces on your enemies. Creatures in the area take 6d6 wind damage (Fortitude halves), and are @Condition[deaf]{deafened} for 1d6 rounds (Fortitude negates). Additionally, you can make a melee attack with your held weapon against up to six creatures in the area, which deals half damage, and all of its damage becomes wind damage. A creature cannot be targeted more than once, and the attacks cannot score critical hits.<br><br>You can deal 5d6 damage to yourself to improve the melee attack, allowing it to deal its normal damage instead. If you do, all damage dealt becomes half negative energy, half wind (including the first 6d6) as the created tiger becomes dark and vile.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra and 1 HP to increase the damage by 1d6, up to 1d6 per level or 10d6 total.</p>\n<p><b>Mastery:</b> The third step allows you to take no damage when creating a more powerful attack. The fifth step allows you to ignore the damage you would take when empowering this technique.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "g5Rwxc1btIPEsQ6w": {
         "_id": "g5Rwxc1btIPEsQ6w",
         "name": "Use",
         "actionType": "spellsave",
@@ -67,10 +74,6 @@
           "value": "30"
         },
         "area": "Cone *",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -88,10 +91,15 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -100,7 +108,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "QkUo4kWCgCmMoQa8",

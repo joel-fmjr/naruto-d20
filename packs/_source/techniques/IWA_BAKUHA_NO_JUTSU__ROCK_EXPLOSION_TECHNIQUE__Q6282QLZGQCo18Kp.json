@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092841,
+    "modifiedTime": 1797956092841,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You send your Chakra through the ground to cause up to one rock per 3 levels within range to explode. The Cost and effects of this technique depend on the size of the rocks targeted. You must may the Cost for each rock or boulder you target.<br><br>- Small (2 Chakra): 5 ft Burst, 1d6 earth damage.<br>- Medium (4 Chakra): 10 ft Burst, 2d8 earth damage.<br>- Large (6 Chakra): 20 ft Burst, 3d10 earth damage.<br>- Huge (8 Chakra): 30 ft Burst, 4d12 earth damage.<br><br>The area is centered on the targeted rock(s), and creatures within the area(s) can make a Reflex save to halve the damage. You can target a stone object you created with Shouchite or Kaigeki Chite no Jutsu. Such objects count as Large boulders, and are destroyed after exploding.</p>\n\n\n\n",
+      "value": "<p>You send your Chakra through the ground to cause up to one rock per 3 levels within range to explode. The Cost and effects of this technique depend on the size of the rocks targeted. You must may the Cost for each rock or boulder you target.<br><br>- Small (2 Chakra): 5 ft Burst, 1d6 earth damage.<br>- Medium (4 Chakra): 10 ft Burst, 2d8 earth damage.<br>- Large (6 Chakra): 20 ft Burst, 3d10 earth damage.<br>- Huge (8 Chakra): 30 ft Burst, 4d12 earth damage.<br><br>The area is centered on the targeted rock(s), and creatures within the area(s) can make a Reflex save to halve the damage. You can target a stone object you created with Shouchite or Kaigeki Chite no Jutsu. Such objects count as Large boulders, and are destroyed after exploding.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "gAzobHOnyTjUigW9": {
         "_id": "gAzobHOnyTjUigW9",
         "name": "Use",
         "actionType": "save",
@@ -98,10 +105,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -110,7 +118,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -122,8 +130,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "gyoESygouuMEMioc",

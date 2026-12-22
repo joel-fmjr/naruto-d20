@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092848,
+    "modifiedTime": 1797956092848,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique creates a sphere of water 1 ft in diameter per level, centered on the target. If the sphere is not big enough to completely engulf the target, it automati- cally fails. In addition, the target must be at least halfway submerged in water. If hit, the target is engulfed, becomes unable to take any action and will start drowning. The target can see outside the sphere, but it takes a -4 penalty to Spot and Listen checks. When freed, it will be @Condition[flatFooted]{flat-footed} until the start of its next turn.<br><br>If you lose contact with the sphere, the technique ends. The sphere is immune to damage, and objects cannot pass into, out of or through it. Any hand used to maintain the prison cannot be used for anything else.</p>\n\n\n\n",
+      "value": "<p>This technique creates a sphere of water 1 ft in diameter per level, centered on the target. If the sphere is not big enough to completely engulf the target, it automati- cally fails. In addition, the target must be at least halfway submerged in water. If hit, the target is engulfed, becomes unable to take any action and will start drowning. The target can see outside the sphere, but it takes a -4 penalty to Spot and Listen checks. When freed, it will be @Condition[flatFooted]{flat-footed} until the start of its next turn.<br><br>If you lose contact with the sphere, the technique ends. The sphere is immune to damage, and objects cannot pass into, out of or through it. Any hand used to maintain the prison cannot be used for anything else.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "605e461b5e855f59": {
         "_id": "605e461b5e855f59",
         "name": "Use",
         "actionType": "mwak",
@@ -73,10 +80,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sQyMqQ8wSw8cSCkc",

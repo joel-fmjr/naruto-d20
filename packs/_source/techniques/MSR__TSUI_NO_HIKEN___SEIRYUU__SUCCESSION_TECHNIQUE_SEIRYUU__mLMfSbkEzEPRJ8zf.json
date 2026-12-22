@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/air-burst-air-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092860,
+    "modifiedTime": 1797956092860,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This ultimate water style technique calls forth the terrible power of Seiryuu, the great dragon, guardian of the West. Make a melee attack with your held weapon against each creature in the area, which deals weapon damage as water damage, plus 5d6. Creatures hit must make a Reflex save. If they fail, they are knocked up 10 ft before a water dragon slams them back down, making them suffer 5d6 water damage (Fortitude halves), as well as 3d6 fall damage. The attack cannot score a critical hit. You take 7d6 damage when performing this technique.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase both instances of damage by 1d6, up to 1d6 per level or 10d6 total per instance. Each additional die increases the damage you take by 1.</p>\n<p><b>Mastery:</b> The third step allows you to take no damage when performing this technique.<br><br>The fifth step allows you to ignore the damage you would take when empowering this technique.</p>\n",
+      "value": "<p>This ultimate water style technique calls forth the terrible power of Seiryuu, the great dragon, guardian of the West. Make a melee attack with your held weapon against each creature in the area, which deals weapon damage as water damage, plus 5d6. Creatures hit must make a Reflex save. If they fail, they are knocked up 10 ft before a water dragon slams them back down, making them suffer 5d6 water damage (Fortitude halves), as well as 3d6 fall damage. The attack cannot score a critical hit. You take 7d6 damage when performing this technique.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase both instances of damage by 1d6, up to 1d6 per level or 10d6 total per instance. Each additional die increases the damage you take by 1.</p>\n<p><b>Mastery:</b> The third step allows you to take no damage when performing this technique.<br><br>The fifth step allows you to ignore the damage you would take when empowering this technique.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "2b438c3e8cfa9485": {
         "_id": "2b438c3e8cfa9485",
         "name": "Use",
         "actionType": "spellsave",
@@ -63,10 +70,6 @@
           "units": "inst"
         },
         "area": "30 ft Spread (S), centered on you",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -88,10 +91,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex partial, Fortitude partial"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -100,7 +108,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "gQgsgME8QeikUQmw",

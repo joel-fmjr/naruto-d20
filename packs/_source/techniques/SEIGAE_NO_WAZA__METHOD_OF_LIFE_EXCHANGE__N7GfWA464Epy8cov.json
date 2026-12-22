@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092835,
+    "modifiedTime": 1797956092835,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique allows for quick and effective healing of even deep wounds, but does so by channeling your life force, making it dangerous and ineffective for use on yourself. This technique cannot be used on a target below 0 HP. Each round you concentrate, you heal the target for 1d6 HP, but take 1d6 damage (not affected by damage reductions). If you heal the target for more than 3 rounds, the target suffers from Chakra Overload for 1 hour (as per Iryou Ninjutsu: Chiyu techniques).</p>\n\n\n<p><b>Mastery:</b> The first step decreases the damage you take to 1d4.<br><br>The third step increases the healing to 1d6+1. The fifth step increases the healing to 1d6+3.</p>\n",
+      "value": "<p>This technique allows for quick and effective healing of even deep wounds, but does so by channeling your life force, making it dangerous and ineffective for use on yourself. This technique cannot be used on a target below 0 HP. Each round you concentrate, you heal the target for 1d6 HP, but take 1d6 damage (not affected by damage reductions). If you heal the target for more than 3 rounds, the target suffers from Chakra Overload for 1 hour (as per Iryou Ninjutsu: Chiyu techniques).</p>\n\n\n<p><b>Mastery:</b> The first step decreases the damage you take to 1d4.<br><br>The third step increases the healing to 1d6+1. The fifth step increases the healing to 1d6+3.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "ec2c60607f854fb5": {
         "_id": "ec2c60607f854fb5",
         "name": "Use",
         "actionType": "spellsave",
@@ -81,10 +88,11 @@
           "type": "fort",
           "description": "Fortitude negates",
           "harmless": true
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -106,8 +114,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "isMAEiysKUKmIWKO",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fog-blue-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092818,
+    "modifiedTime": 1797956092818,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Your sharingan must be active to use this technique. The first time you make a successful save against a harmful genjutsu before your next turn, you can 'bounce' the genjutsu to any creature within 30 ft, as long as you are aware of them.<br><br>The new target is now targeted by the genjutsu, as though it had been the original target (it can still make a save, and CR still applies).</p>\n<hr><p><b>Requires:</b> Mangekyou Sharingan (a)</p>\n",
+      "value": "<p>Your sharingan must be active to use this technique. The first time you make a successful save against a harmful genjutsu before your next turn, you can 'bounce' the genjutsu to any creature within 30 ft, as long as you are aware of them.<br><br>The new target is now targeted by the genjutsu, as though it had been the original target (it can still make a save, and CR still applies).</p>\n<hr><p><b>Requires:</b> Mangekyou Sharingan (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6mAmkDWRbmrDuD3o": {
         "_id": "6mAmkDWRbmrDuD3o",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -76,7 +84,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -88,8 +96,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "OgaGUGo8uCEie0yU",

@@ -1,6 +1,5 @@
 {
   "_id": "9754a3dc44d985a4",
-  "_key": "!items!9754a3dc44d985a4",
   "name": "Phoenix Clan",
   "type": "feat",
   "system": {
@@ -13,11 +12,7 @@
       "Community Compendium",
       "Samurai Clans"
     ],
-    "classSkills": {},
-    "changes": [],
-    "links": {
-      "supplements": []
-    }
+    "alignments": {}
   },
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "flags": {
@@ -80,5 +75,23 @@
         ]
       }
     }
-  }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956102979,
+    "modifiedTime": 1797956102979,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!9754a3dc44d985a4"
 }

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-blue-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092843,
+    "modifiedTime": 1797956092843,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You cause a seal to appear on the subject, which scrambles its Chakra pathways. The subject suffers a -6 penalty to meet the Perform Requirements of Chakra Control, Genjutsu and Ninjutsu techniques, and cannot benefit from any Medical ninjutsu of Rank 9 or lower.<br><br>This seal can be dispelled by using this technique on the target and succeeding at a level check (DC equal to the original seal's save DC).</p>\n\n\n\n",
+      "value": "<p>You cause a seal to appear on the subject, which scrambles its Chakra pathways. The subject suffers a -6 penalty to meet the Perform Requirements of Chakra Control, Genjutsu and Ninjutsu techniques, and cannot benefit from any Medical ninjutsu of Rank 9 or lower.<br><br>This seal can be dispelled by using this technique on the target and succeeding at a level check (DC equal to the original seal's save DC).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "y8XvxmHZm11KmzjP": {
         "_id": "y8XvxmHZm11KmzjP",
         "name": "Use",
         "actionType": "save",
@@ -69,10 +76,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -92,7 +100,9 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "122"
       }
-    ]
+    ],
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sU0AUUqy0G8KMqiW",

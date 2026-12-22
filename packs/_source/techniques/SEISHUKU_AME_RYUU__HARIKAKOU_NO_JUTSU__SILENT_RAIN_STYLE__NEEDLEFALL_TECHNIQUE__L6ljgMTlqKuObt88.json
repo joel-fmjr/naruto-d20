@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092834,
+    "modifiedTime": 1797956092834,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>A technique that builds on the Maboroshi Senbon Ame technique, the user creates clouds from the water vapor in the air which rain needles created from the water. The user of this technique creates a burst of clouds centered on himself that rain Senbon formed from the water. Any hostile creature caught in the burst takes 2d6 damage every round it stays there, and may spend an additional point of chakra to increase the damage by +1d6 (maximum 6d6). In addition to hostile creatures taking damage every round they are in the burst, the burst increases by 5 ft. every round.<br><br>This technique cannot be performed in dry climates (such as dessert), though it will still work on a dry day.<br><br>Material Focus -Either nearby clouds, a humid environment or 5 liters or more of water.</p>\n\n<hr><p><b>Requires:</b> Maboroshi Senbon Ame (t)</p>\n",
+      "value": "<p>A technique that builds on the Maboroshi Senbon Ame technique, the user creates clouds from the water vapor in the air which rain needles created from the water. The user of this technique creates a burst of clouds centered on himself that rain Senbon formed from the water. Any hostile creature caught in the burst takes 2d6 damage every round it stays there, and may spend an additional point of chakra to increase the damage by +1d6 (maximum 6d6). In addition to hostile creatures taking damage every round they are in the burst, the burst increases by 5 ft. every round.<br><br>This technique cannot be performed in dry climates (such as dessert), though it will still work on a dry day.<br><br>Material Focus -Either nearby clouds, a humid environment or 5 liters or more of water.</p>\n\n<hr><p><b>Requires:</b> Maboroshi Senbon Ame (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,7 +52,7 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
+    "changes": {},
     "automation": {
       "enabled": false,
       "targetMode": "auto",
@@ -58,10 +65,14 @@
         "maxStepsFormula": "4",
         "performIncreaseEvery": 0,
         "performIncreaseAmount": 0
-      }
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
-    "actions": [
-      {
+    "actions": {
+      "70a7fc27ec8dc120": {
         "_id": "70a7fc27ec8dc120",
         "name": "Use",
         "actionType": "spellsave",
@@ -82,10 +93,6 @@
           "value": "Self"
         },
         "area": "20 ft. burst",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "20"
-        },
         "damage": {
           "parts": [
             {
@@ -97,10 +104,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -117,7 +129,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -127,7 +139,8 @@
         "title": "Community Compendium",
         "pages": "178"
       }
-    ]
+    ],
+    "mastery": 0
   },
   "effects": [],
   "folder": "E4W4cQEYAyqw6Wmy",

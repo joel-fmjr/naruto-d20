@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-grasp-air-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092837,
+    "modifiedTime": 1797956092837,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>To enter this stance, the user must exact several exact steps, causing both sight based dizziness and sound based because of the specially designed clothes used. The user of this technique starts to become blurred to any creature who can see or hear the illusion that this technique begins, although not quite at a genjutsu level as it is partially based on the character's own movements. Any creature within 30 feet of the user has a 20% miss chance when trying to hit a character in this stance. As the sound and ability caused, the penalty is reduced to 10% at 45 feet, and the ability is negated at<br><br>60 feet. This penalty is halved by anyone who succeeds a will save.</p>\n\n<hr><p><b>Requires:</b> 8 Ranks in Genjutsu</p>\n<p><b>Material Focus:</b> To accurately perform this technique, the user needs specially made clothes, usually equipped with whistles or bells that cause the illusion. These clothes usually have a Cost DC of 10.</p>\n",
+      "value": "<p>To enter this stance, the user must exact several exact steps, causing both sight based dizziness and sound based because of the specially designed clothes used. The user of this technique starts to become blurred to any creature who can see or hear the illusion that this technique begins, although not quite at a genjutsu level as it is partially based on the character's own movements. Any creature within 30 feet of the user has a 20% miss chance when trying to hit a character in this stance. As the sound and ability caused, the penalty is reduced to 10% at 45 feet, and the ability is negated at<br><br>60 feet. This penalty is halved by anyone who succeeds a will save.</p>\n\n<hr><p><b>Requires:</b> 8 Ranks in Genjutsu</p>\n<p><b>Material Focus:</b> To accurately perform this technique, the user needs specially made clothes, usually equipped with whistles or bells that cause the illusion. These clothes usually have a Cost DC of 10.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "a1fc32e26436ae9f": {
         "_id": "a1fc32e26436ae9f",
         "name": "Use",
         "actionType": "other",
@@ -70,10 +77,11 @@
         "save": {
           "type": "will",
           "description": "Will"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -82,7 +90,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,8 +103,13 @@
     ],
     "automation": {
       "enabled": true,
-      "targetMode": "self"
-    }
+      "targetMode": "self",
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "6iy2kCwwaWYcUoA0",

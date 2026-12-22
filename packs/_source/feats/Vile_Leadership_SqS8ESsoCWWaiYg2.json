@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/unholy/beam-impact-purple.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097704,
+    "modifiedTime": 1797956097704,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Character level 7th.</p>\n<p><b>Benefit:</b> You can attract a loyal cohort and a number of cowed followers to assist you. This feat is similar to Leadership, except Vile Leadership rewards rather than hinders leaders who have cruel reputations or who cause the deaths of their followers. In order to benefit from this feat, you must belong to one of the evil organizations and be in good standing with that organization. Your Vile Leadership score is determined by your character level, Reputation, and Charisma modifier, adjusted by various table factors.</p>",
-      "summary": "You can attract a loyal cohort and a number of cowed followers to assist you. This feat is similar to Leadership,…",
-      "instructions": ""
+      "summary": "You can attract a loyal cohort and a number of cowed followers to assist you. This feat is similar to Leadership,…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

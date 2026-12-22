@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/toughness.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092823,
+    "modifiedTime": 1797956092823,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This training technique comes in six varieties, each with a different subtype, and each relating to one of your ability scores: Strength (Taijutsu), Dexterity (Taijutsu), Constitution (Chakra Control), Intelligence (Ninjutsu), Wisdom (Chakra Control) and Charisma (Genjutsu). This technique can be learned six times: Once for each ability score. You cannot learn it twice for the same ability score.<br><br>You must have previously ingested an abilityenhancing drug of the appropriate kind (such as a Strength-enhancing Shinobi drug for the Strength variation) in order to be able to complete this training, which will increase the inherent bonus granted by the drug by +1.</p>\n\n\n\n",
+      "value": "<p>This training technique comes in six varieties, each with a different subtype, and each relating to one of your ability scores: Strength (Taijutsu), Dexterity (Taijutsu), Constitution (Chakra Control), Intelligence (Ninjutsu), Wisdom (Chakra Control) and Charisma (Genjutsu). This technique can be learned six times: Once for each ability score. You cannot learn it twice for the same ability score.<br><br>You must have previously ingested an abilityenhancing drug of the appropriate kind (such as a Strength-enhancing Shinobi drug for the Strength variation) in order to be able to complete this training, which will increase the inherent bonus granted by the drug by +1.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "d4e59332652902f4": {
         "_id": "d4e59332652902f4",
         "name": "Use",
         "actionType": "other",
@@ -60,10 +67,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -72,7 +80,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -84,8 +92,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Ow0mGgOceCQO8SeC",

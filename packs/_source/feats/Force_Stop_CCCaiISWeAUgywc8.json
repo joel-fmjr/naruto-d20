@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/defensive/barrier-shield-dome-deflect-teal.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096096,
+    "modifiedTime": 1797956096096,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Drive 4 ranks, Vehicle Expert.</p>\n<p><b>Benefit:</b> When the character attempts a sideswipe stunt with a surface vehicle, the character can force the other vehicle to a stop by nudging it into a controlled sideways skid. After succeeding on the sideswipe check, the character makes a Drive check opposed by the other driver. If the character succeeds, both vehicles end stationary and take normal sideswipe damage. If the character fails, resolve the sideswipe normally.</p>",
-      "summary": "When the character attempts a sideswipe stunt with a surface vehicle, the character can force the other vehicle to a…",
-      "instructions": ""
+      "summary": "When the character attempts a sideswipe stunt with a surface vehicle, the character can force the other vehicle to a…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",
