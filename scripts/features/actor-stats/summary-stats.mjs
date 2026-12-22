@@ -6,6 +6,7 @@ import { actionPointsPath, hasChakraPath } from "../../core/flag-paths.mjs";
  *
  * Added while the part is drawn, not in a render hook: Foundry gives focus back to
  * the field being edited before that hook runs, and the field must already exist.
+ * A failure is logged and leaves PF1e's sheet as it was.
  */
 export function registerSummaryStats() {
   // The character, NPC and NPC Lite sheets, and only they, inherit from here.
@@ -14,7 +15,13 @@ export function registerSummaryStats() {
 
   proto._renderHTML = async function (context, options) {
     const rendered = await _renderHTML.call(this, context, options);
-    if (rendered.summary) await addSummaryStats(this.actor, $(rendered.summary), context);
+    if (rendered.summary) {
+      try {
+        await addSummaryStats(this.actor, $(rendered.summary), context);
+      } catch (error) {
+        console.error(`${MODULE_ID} | could not add to the summary of ${this.actor.name}`, error);
+      }
+    }
     return rendered;
   };
 }
@@ -80,6 +87,5 @@ async function rollActionPoint(actor) {
       from: current,
       to: remaining,
     }),
-    rollMode: game.settings.get("core", "rollMode"),
   });
 }

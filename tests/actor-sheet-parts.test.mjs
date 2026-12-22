@@ -132,6 +132,24 @@ describe("Hero Statistics", () => {
     assert.equal(part.children.indexOf(blocks(part)[0]), 0);
   });
 
+  it("leaves the sheet to render when its template fails", async (t) => {
+    const failure = new Error("bad template");
+    t.mock.method(foundry.applications.handlebars, "renderTemplate", async () => {
+      throw failure;
+    });
+    const logged = t.mock.method(console, "error", () => {});
+    const part = new FakeNode("summary");
+    sheet.drawn = { main: "main", summary: part };
+
+    const result = await sheet._renderHTML({ editable: true }, { parts: ["main", "summary"] });
+
+    assert.deepEqual(result, { main: "main", summary: part });
+    assert.equal(blocks(part).length, 0);
+    assert.equal(logged.mock.callCount(), 1);
+    assert.match(logged.mock.calls[0].arguments[0], /^naruto-d20 \| /);
+    assert.equal(logged.mock.calls[0].arguments[1], failure);
+  });
+
   it("is not added again when another part is redrawn", async () => {
     const part = new FakeNode("summary");
     await redraw({ summary: part });
