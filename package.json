@@ -22,8 +22,6 @@
     "unpack:all": "npm run unpack && npm run unpack:skills && npm run unpack:buffs && npm run unpack:feats && npm run unpack:classes && npm run unpack:equipments && npm run unpack:occupations && npm run unpack:occupations-community && npm run unpack:swarms",
     "unpack:equipments": "node node_modules/@foundryvtt/foundryvtt-cli/fvtt.mjs package unpack --id naruto-d20 --type Module --compendiumName equipments --in packs --out packs/_source/equipments",
     "add-actions": "node tools/add-actions.mjs",
-    "fix-action-ids": "node tools/fix-action-ids.mjs",
-    "fix-spell-attacks": "node tools/fix-spell-attacks.mjs",
     "sync-activation": "node tools/sync-technique-activation-from-db.mjs",
     "add-sources": "node tools/add-sources.mjs",
     "release:local": "node tools/release-local.mjs",

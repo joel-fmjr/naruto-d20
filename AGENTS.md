@@ -12,8 +12,7 @@ Compendium source JSON is under `packs/_source/{techniques,feats,technique-buffs
 - `npm run pack` builds `packs/techniques/` from `packs/_source/techniques/`.
 - `npm run unpack` exports `packs/techniques/` into source JSON; use only when resyncing from in-app edits because it overwrites source files.
 - `npm run add-actions -- --dry-run` previews generated technique actions; omit `--dry-run` to apply.
-- `npm run fix-spell-attacks -- --dry-run` previews attack-type cleanup.
-- `npm run validate:compendia` validates technique, feat, and technique-buff source JSON.
+- `npm run validate:compendia` validates the source JSON of every pack and rejects data in the v11 format.
 
 There is no build step. Edit `.mjs`, `.hbs`, `.css`, or JSON source files, then reload Foundry with `F5` or in-world `Ctrl+R`.
 

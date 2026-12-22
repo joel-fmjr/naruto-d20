@@ -2,7 +2,7 @@
  * tools/add-actions.mjs
  *
  * Reads every naruto-d20.technique JSON in packs/_source/techniques/,
- * generates system.actions[0] from the technique's own flat fields
+ * generates one entry in system.actions from the technique's own flat fields
  * (activation, range, duration, save, area, target, discipline, description),
  * and writes the file back.
  *
@@ -342,7 +342,7 @@ for (const filename of files) {
 
   const sys = doc.system ?? {};
 
-  if (!FORCE && Array.isArray(sys.actions) && sys.actions.length > 0) {
+  if (!FORCE && Object.keys(sys.actions ?? {}).length > 0) {
     skipped++;
     continue;
   }
@@ -352,7 +352,7 @@ for (const filename of files) {
 
   // Only populate "other" actions when there is something useful (range, save, or damage)
   // Pure buffs with no details still get an "other" action for the Use button to work
-  doc.system.actions = [action];
+  doc.system.actions = { [action._id]: action };
 
   if (DRY_RUN) {
     console.log(

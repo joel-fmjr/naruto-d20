@@ -154,7 +154,7 @@ const EXACT_TARGETS = new Set([
 
 // Targets that match prefix patterns
 const PATTERN_PREFIXES = [
-  "skill.", // skill.acr, skill.ste, skill.ckc (custom), etc.
+  "skill.", // skill.acrobatics, skill.stealth, skill.ckc, etc.
   "concn.", // concentration per spellbook
   "cl.book.", // caster level per spellbook
   "dc.school.", // DC per school
@@ -220,7 +220,7 @@ function findBuff(techniqueName, buffMap) {
 // ---------------------------------------------------------------------------
 
 function validateBuff(buffDoc) {
-  const changes = buffDoc.system?.changes ?? [];
+  const changes = Object.values(buffDoc.system?.changes ?? {});
   const invalid = [];
   for (let i = 0; i < changes.length; i++) {
     const t = changes[i]?.target;
@@ -268,7 +268,7 @@ async function main() {
     } else if (count === 0) {
       buffsEmptyChanges.push({ file, name: doc.name });
     } else {
-      const targets = (doc.system?.changes ?? []).map((c) => c.target);
+      const targets = Object.values(doc.system?.changes ?? {}).map((c) => c.target);
       buffsValidChanges.push({ file, name: doc.name, count, targets });
     }
   }
@@ -356,7 +356,7 @@ async function main() {
     `3. Decidir candidatos. Regra: só vira buff-com-change o efeito **persistente** com **bônus numérico explícito** no texto. Técnicas Strike (ataque único) ficam de fora — o bônus pertence à _action_ da técnica, não a um buff.`,
   );
   h(
-    `4. Criar os buffs (nome idêntico ao da técnica, para a automação casar) com os \`changes\` mapeados; deixar \`changes: []\` nos casos sem alvo limpo.`,
+    `4. Criar os buffs (nome idêntico ao da técnica, para a automação casar) com os \`changes\` mapeados; deixar \`changes: {}\` nos casos sem alvo limpo.`,
   );
   h(
     `5. Registrar a varredura em \`dev-notes/buff-analysis-reviewed.json\` (disciplina inteira ou nomes avulsos) com uma nota da decisão.`,

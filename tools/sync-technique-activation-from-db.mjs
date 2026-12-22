@@ -188,8 +188,8 @@ for (const filename of readdirSync(SRC_DIR)
     continue;
   }
 
-  const actions = doc.system?.actions;
-  if (!Array.isArray(actions) || actions.length === 0) summary.missingActions++;
+  const actions = Object.values(doc.system?.actions ?? {});
+  if (actions.length === 0) summary.missingActions++;
 
   let changed = false;
   if (doc.system.activation !== parsed.system) {
@@ -197,13 +197,10 @@ for (const filename of readdirSync(SRC_DIR)
     changed = true;
   }
 
-  if (Array.isArray(actions)) {
-    for (const action of actions) {
-      if (!action || typeof action !== "object") continue;
-      if (sameActivation(action.activation, parsed.action)) continue;
-      action.activation = structuredClone(parsed.action);
-      changed = true;
-    }
+  for (const action of actions) {
+    if (sameActivation(action.activation, parsed.action)) continue;
+    action.activation = structuredClone(parsed.action);
+    changed = true;
   }
 
   if (!changed) {

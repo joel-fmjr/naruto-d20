@@ -5,7 +5,8 @@ Ela foi verificada contra a instalacao local em
 `Data/systems/pf1` (`system.json` versao `11.11`) e contra os targets extras
 registrados por este modulo em `scripts/flag-paths.mjs`.
 
-No JSON do item, cada change fica em `item.system.changes[]`:
+No JSON do item, cada change fica em `item.system.changes`, um registro cuja chave é o `_id`
+(no PF1e v11 era uma lista):
 
 ```json
 {
