@@ -1,13 +1,10 @@
-import { TECHNIQUE_ITEM_TYPE } from "../core/constants.mjs";
-
-/** Whether PF1e still holds unsaved v11 data for this document. */
+/** Whether this document still holds converted but unsaved v11 data. */
 export function isPending(document) {
   return Object.keys(document.system?._pending ?? {}).length > 0;
 }
 
 /**
- * Count documents still waiting for a data migration. Techniques are excluded:
- * PF1e ignores module item types and they get their own migration.
+ * Count documents still waiting for a data migration.
  *
  * @param {Iterable<object>} documents
  * @returns {{ count: number, names: string[] }}
@@ -15,7 +12,7 @@ export function isPending(document) {
 export function countPending(documents) {
   const names = [];
   for (const document of documents) {
-    if (document.type !== TECHNIQUE_ITEM_TYPE && isPending(document)) names.push(document.name);
+    if (isPending(document)) names.push(document.name);
   }
   return { count: names.length, names };
 }

@@ -2,12 +2,14 @@ import { MODULE_ID, TECHNIQUE_ITEM_TYPE } from "../core/constants.mjs";
 import { runMaintenanceMigrations } from "../data/maintenance-migration.mjs";
 import { SKILL_PACK_ID } from "../features/actor-stats/skills.mjs";
 import { planAthleticsReferences, planSkillMigration } from "./skills.mjs";
+import { planTechniqueUpdate } from "./techniques.mjs";
 import { countPending, isPending } from "./verify.mjs";
 
 const BACKGROUND_SKILL_PACK_ID = "pf1.skills-background";
 
 export const MIGRATION_SETTING = "migrationVersion";
-export const MIGRATION_VERSION = 1;
+/** 1: skills and settings. 2: techniques. */
+export const MIGRATION_VERSION = 2;
 
 /**
  * Bring the world up to this module's current data. Runs in `pf1.ready`, after
@@ -29,23 +31,40 @@ export async function runModuleMigrations() {
     }
   };
 
-  await attempt("maintenance", runMaintenanceMigrations);
-  if (version < 1) await attempt("skill settings", migrateSkillSettings);
-
+  const needsSkills = version < 1;
   let packSkills = null;
-  await attempt("skill compendium", async () => {
-    const skills = await game.packs.get(SKILL_PACK_ID).getDocuments();
-    packSkills = skills.map((doc) =>
-      game.items.fromCompendium(doc, { clearOwnership: true, clearSort: true, clearFolder: true }),
-    );
-  });
+  if (needsSkills) {
+    await attempt("skill settings", migrateSkillSettings);
+    await attempt("skill compendium", async () => {
+      const skills = await game.packs.get(SKILL_PACK_ID).getDocuments();
+      packSkills = skills.map((doc) =>
+        game.items.fromCompendium(doc, {
+          clearOwnership: true,
+          clearSort: true,
+          clearFolder: true,
+        }),
+      );
+    });
+  }
 
   const documents = [];
-  const migrate = async (doc, options) => {
-    documents.push(doc, ...(doc.documentName === "Actor" ? doc.items : []));
-    await attempt(doc.name, () =>
-      doc.documentName === "Actor" ? migrateActor(doc, packSkills, options) : migrateItem(doc),
-    );
+  const migrate = async (doc, { inherited, owns = () => true } = {}) => {
+    if (doc.documentName !== "Actor") {
+      documents.push(doc);
+      await attempt(doc.name, () => migrateItem(doc, { needsSkills }));
+      return;
+    }
+    // A token's inherited techniques are the base actor's to save. Saving them
+    // here would copy them into the token and cut the tie.
+    const items = [...doc.items].filter((i) => i.type !== TECHNIQUE_ITEM_TYPE || owns(i.id));
+    documents.push(doc, ...items);
+    await attempt(doc.name, async () => {
+      // PF1e has not converted this actor yet; its old skills would be lost.
+      if (isPending(doc)) return;
+      if (needsSkills) await migrateActorSkills(doc, packSkills, { inherited });
+      const updates = plan(items, planTechniqueUpdate);
+      if (updates.length) await doc.updateEmbeddedDocuments("Item", updates);
+    });
   };
 
   // World actors first: unlinked tokens inherit their items.
@@ -54,7 +73,8 @@ export async function runModuleMigrations() {
     for (const token of scene.tokens) {
       if (token.actorLink || !token.actor) continue;
       const inherited = new Set([...(token.baseActor?.items ?? [])].map((item) => item.id));
-      await migrate(token.actor, { inherited });
+      const owns = (id) => token.delta?.items.manages(id) ?? true;
+      await migrate(token.actor, { inherited, owns });
     }
   }
   for (const item of game.items) await migrate(item);
@@ -79,7 +99,10 @@ export async function runModuleMigrations() {
     );
   }
 
+  // Updates single fields, which PF1e refuses while a technique is unsaved.
   const pending = countPending(documents);
+  if (!failures.length && !pending.count) await attempt("maintenance", runMaintenanceMigrations);
+
   if (failures.length || pending.count) {
     console.warn(`${MODULE_ID} | migration incomplete`, { failures, pending: pending.names });
     ui.notifications.warn(
@@ -121,21 +144,28 @@ function hasOnlyEmptyCharges(item) {
   return Array.isArray(charges) && !charges.length && !Object.keys(rest).length;
 }
 
-async function migrateItem(item) {
-  if (hasOnlyEmptyCharges(item)) await item.update({ "system._pending": globalThis._del });
-  const update = athleticsUpdate(item);
+async function migrateItem(item, { needsSkills }) {
+  if (needsSkills) {
+    if (hasOnlyEmptyCharges(item)) await item.update({ "system._pending": globalThis._del });
+    const update = athleticsUpdate(item);
+    if (update) await item.update(update);
+  }
+  const update = planTechniqueUpdate(item);
   if (update) await item.update(update);
 }
 
-async function migrateActor(actor, packSkills, { inherited } = {}) {
-  // PF1e has not converted this actor yet; its old skills would be lost.
-  if (isPending(actor)) return;
-
-  const itemUpdates = [];
-  for (const item of actor.items) {
-    const update = athleticsUpdate(item);
-    if (update) itemUpdates.push({ _id: item.id, ...update });
+/** Collect one embedded update per item that `planItem` has something for. */
+function plan(items, planItem) {
+  const updates = [];
+  for (const item of items) {
+    const update = planItem(item);
+    if (update) updates.push({ _id: item.id, ...update });
   }
+  return updates;
+}
+
+async function migrateActorSkills(actor, packSkills, { inherited } = {}) {
+  const itemUpdates = plan(actor.items, athleticsUpdate);
   if (itemUpdates.length) await actor.updateEmbeddedDocuments("Item", itemUpdates);
 
   if (!packSkills || !["character", "npc"].includes(actor.type)) return;
@@ -143,10 +173,10 @@ async function migrateActor(actor, packSkills, { inherited } = {}) {
     .filter((item) => item.type === "skill")
     .map((item) => item.toObject());
   const hasChakra = actor.flags?.[MODULE_ID]?.hasChakra ?? true;
-  const plan = planSkillMigration(skillItems, packSkills, { hasChakra, inherited });
-  if (plan.update.length) await actor.updateEmbeddedDocuments("Item", plan.update);
-  if (plan.create.length) await actor.createEmbeddedDocuments("Item", plan.create);
-  if (plan.delete.length) await actor.deleteEmbeddedDocuments("Item", plan.delete);
+  const skills = planSkillMigration(skillItems, packSkills, { hasChakra, inherited });
+  if (skills.update.length) await actor.updateEmbeddedDocuments("Item", skills.update);
+  if (skills.create.length) await actor.createEmbeddedDocuments("Item", skills.create);
+  if (skills.delete.length) await actor.deleteEmbeddedDocuments("Item", skills.delete);
 }
 
 function athleticsUpdate(item) {

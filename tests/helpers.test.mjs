@@ -1671,7 +1671,10 @@ describe("synckit normalization", () => {
 });
 
 describe("maintenance migration", () => {
-  it("persists prepared maintenance and deletes every legacy automation key", () => {
+  it("persists prepared maintenance and deletes every legacy automation key", (t) => {
+    const original = globalThis._del;
+    globalThis._del = "DELETE";
+    t.after(() => (globalThis._del = original));
     assert.deepEqual(
       maintenanceMigrationPatch({
         enabled: true,
@@ -1700,13 +1703,13 @@ describe("maintenance migration", () => {
           element: false,
           elementDoubleStep: 5,
         },
-        "system.automation.-=stanceMode": null,
-        "system.automation.-=stanceUpkeep": null,
-        "system.automation.-=elementChoice": null,
-        "system.automation.-=upkeepFormula": null,
-        "system.automation.-=upkeepMode": null,
-        "system.automation.-=upkeepWaiverStep": null,
-        "system.automation.-=elementDoubleStep": null,
+        "system.automation.stanceMode": "DELETE",
+        "system.automation.stanceUpkeep": "DELETE",
+        "system.automation.elementChoice": "DELETE",
+        "system.automation.upkeepFormula": "DELETE",
+        "system.automation.upkeepMode": "DELETE",
+        "system.automation.upkeepWaiverStep": "DELETE",
+        "system.automation.elementDoubleStep": "DELETE",
       },
     );
   });

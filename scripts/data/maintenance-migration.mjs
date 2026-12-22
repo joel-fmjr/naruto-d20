@@ -24,7 +24,7 @@ export function maintenanceMigrationPatch(maintenance) {
     "system.automation.maintenance": structuredClone(maintenance),
   };
   for (const key of LEGACY_AUTOMATION_KEYS) {
-    patch[`system.automation.-=${key}`] = null;
+    patch[`system.automation.${key}`] = globalThis._del;
   }
   return patch;
 }
@@ -96,7 +96,7 @@ async function migrateVersion2(actors) {
       updates.push({
         _id: item.id,
         [`flags.${MODULE_ID}.maintenanceBuff`]: legacyRankBuffToMaintenance(legacy),
-        [`flags.${MODULE_ID}.-=rankBuff`]: null,
+        [`flags.${MODULE_ID}.rankBuff`]: globalThis._del,
       });
     }
     if (updates.length) await actor.updateEmbeddedDocuments("Item", updates);
@@ -107,7 +107,7 @@ async function migrateVersion2(actors) {
     if (!legacy) continue;
     await item.update({
       [`flags.${MODULE_ID}.maintenanceBuff`]: legacyRankBuffToMaintenance(legacy),
-      [`flags.${MODULE_ID}.-=rankBuff`]: null,
+      [`flags.${MODULE_ID}.rankBuff`]: globalThis._del,
     });
   }
 }

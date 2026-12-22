@@ -208,14 +208,14 @@ describe("planAthleticsReferences", () => {
 });
 
 describe("countPending", () => {
-  it("counts unmigrated documents but not techniques", () => {
+  it("counts unmigrated documents, techniques included", () => {
     const result = countPending([
       { name: "Old", type: "npc", system: { _pending: { skills: {} } } },
       { name: "New", type: "npc", system: { _pending: {} } },
       { name: "Clean", type: "feat", system: {} },
       { name: "Jutsu", type: "naruto-d20.technique", system: { _pending: { actions: true } } },
     ]);
-    assert.deepEqual(result, { count: 1, names: ["Old"] });
+    assert.deepEqual(result, { count: 2, names: ["Old", "Jutsu"] });
   });
 });
 
@@ -339,7 +339,7 @@ describe("runModuleMigrations", () => {
       consolidated: false,
       sets: false,
     });
-    assert.equal(settings["naruto-d20.migrationVersion"], 1);
+    assert.equal(settings["naruto-d20.migrationVersion"], 2);
     assert.deepEqual(warnings, []);
   });
 
@@ -384,7 +384,7 @@ describe("runModuleMigrations", () => {
     game.items.push(makeWorldItem("empty", { charges: [] }), makeWorldItem("clean", undefined));
     await runModuleMigrations();
     assert.deepEqual(updates, [["empty", { "system._pending": "DELETE" }]]);
-    assert.equal(settings["naruto-d20.migrationVersion"], 1);
+    assert.equal(settings["naruto-d20.migrationVersion"], 2);
 
     settings["naruto-d20.migrationVersion"] = 0;
     updates.length = 0;
@@ -480,7 +480,7 @@ describe("runModuleMigrations", () => {
     await runModuleMigrations();
     assert.ok(unlocked.items.some((i) => i.system.identifier === "athletics"));
     for (const actor of [locked, other]) assert.equal(actor.items[0].system.identifier, "ath");
-    assert.equal(settings["naruto-d20.migrationVersion"], 1);
+    assert.equal(settings["naruto-d20.migrationVersion"], 2);
     assert.deepEqual(
       warnings.map((w) => w.message),
       ["NarutoD20.Migration.LockedPacks Actor pack"],
