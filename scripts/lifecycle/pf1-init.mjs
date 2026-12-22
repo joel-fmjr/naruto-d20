@@ -9,7 +9,7 @@ import { guardSkillCache } from "../core/pf1-workarounds.mjs";
 import { runSteps } from "../core/run-steps.mjs";
 import { preselectSkillPreset, registerSkillPresets } from "../features/actor-stats/skills.mjs";
 import { installTechniqueSaveDCPatch } from "../features/techniques/save-dc.mjs";
-import { installTechniqueRollDataPatch } from "../features/techniques/rolldata.mjs";
+import { registerTechniqueRollData } from "../features/techniques/rolldata.mjs";
 import { installTechniqueRangePatch } from "../features/techniques/range.mjs";
 import { registerStrengthRankCombat } from "../features/automation/combat/strength-rank-combat.mjs";
 import { registerSpeedRankAttack } from "../features/automation/combat/speed-rank-attack.mjs";
@@ -26,7 +26,7 @@ export function registerPf1InitHook() {
       skillPresets: () => registerSkillPresets(pf1.config),
       scriptCallCategories: () => registerScriptCallCategories(pf1.registry.scriptCalls),
       techniqueSaveDC: installTechniqueSaveDCPatch,
-      techniqueRollData: installTechniqueRollDataPatch,
+      techniqueRollData: registerTechniqueRollData,
       techniqueRange: installTechniqueRangePatch,
       strengthRankCombat: registerStrengthRankCombat,
       speedRankAttack: registerSpeedRankAttack,

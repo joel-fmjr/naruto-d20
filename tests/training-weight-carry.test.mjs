@@ -90,6 +90,7 @@ describe("training weight carry lifecycle", () => {
       globalThis.pf1 = {
         config: globalThis.CONFIG.PF1,
         components: {},
+        models: { components: { Action: class {} } },
         documents: { ActorPF },
         registry: {
           scriptCalls: {

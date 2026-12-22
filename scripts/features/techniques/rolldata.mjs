@@ -1,8 +1,6 @@
 import { TECHNIQUE_ITEM_TYPE } from "../../core/constants.mjs";
 import { getActorStrengthRankLevel } from "../automation/ranks/effective-level.mjs";
 
-const PATCH_KEY = Symbol.for("naruto-d20.techniqueRollDataPatched");
-
 export function getTechniqueCasterLevel(item, actor = item?.actor) {
   const charLevel =
     actor?.system?.details?.level?.value ?? actor?.system?.attributes?.hd?.total ?? 0;
@@ -11,25 +9,17 @@ export function getTechniqueCasterLevel(item, actor = item?.actor) {
 }
 
 /**
- * Inject `cl` into a technique action's rollData so action formulas using
- * `@cl` (duration, range, damage, …) resolve. Techniques have no caster level,
- * so cl = character level + the mastery "Level" offset (acts like a spell's
- * caster level offset). Mirrors installTechniqueSaveDCPatch.
+ * Give technique formulas `@cl` and `@strRankLevel`. Techniques have no caster
+ * level, so cl = character level + the mastery "Level" offset (acts like a
+ * spell's caster level offset).
+ *
+ * The hook also runs for actions, which build on their item's roll data, so
+ * adding the values to the item is enough.
  */
-export function installTechniqueRollDataPatch() {
-  const proto = pf1.components.ItemAction?.prototype;
-  if (!proto || proto[PATCH_KEY]) return;
-
-  const _original = proto.getRollData;
-
-  proto.getRollData = function (...args) {
-    const rd = _original.apply(this, args);
-    if (this.item?.type === TECHNIQUE_ITEM_TYPE) {
-      rd.cl = getTechniqueCasterLevel(this.item);
-      rd.strRankLevel = getActorStrengthRankLevel(this.item.actor);
-    }
-    return rd;
-  };
-
-  proto[PATCH_KEY] = true;
+export function registerTechniqueRollData() {
+  Hooks.on("pf1.rollData", (document, rollData) => {
+    if (document.type !== TECHNIQUE_ITEM_TYPE) return;
+    rollData.cl = getTechniqueCasterLevel(document);
+    rollData.strRankLevel = getActorStrengthRankLevel(document.actor);
+  });
 }

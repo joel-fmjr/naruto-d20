@@ -26,7 +26,7 @@ describe("Naruto technique range formulas", () => {
 });
 
 describe("technique range patch lifecycle", () => {
-  it("installs the getRange override during pf1PostInit", () => {
+  it("installs the getRange override during pf1.init", () => {
     const originalHooks = globalThis.Hooks;
     const originalPf1 = globalThis.pf1;
     const originalConfig = globalThis.CONFIG;
@@ -75,7 +75,7 @@ describe("technique range patch lifecycle", () => {
       };
       globalThis.pf1 = {
         config: globalThis.CONFIG.PF1,
-        components: { ItemAction },
+        models: { components: { Action: ItemAction } },
         utils: { packs: {} },
         registry: {
           scriptCalls: {
@@ -133,7 +133,7 @@ describe("technique range patch lifecycle", () => {
     }
 
     try {
-      globalThis.pf1 = { components: { ItemAction } };
+      globalThis.pf1 = { models: { components: { Action: ItemAction } } };
       installTechniqueRangePatch();
       const once = ItemAction.prototype.getRange;
       installTechniqueRangePatch();

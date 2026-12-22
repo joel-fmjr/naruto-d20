@@ -62,7 +62,7 @@ export function prepareBaseActorData(actor) {
   }
 
   // Technique DC bonuses — reset so the changes engine writes onto a clean slate.
-  // "all" = global, discipline keys = per-type (read on demand in ItemAction#getDC).
+  // "all" = global, discipline keys = per-type (read on demand in Action#getDC).
   nData.techniqueDC ??= {};
   for (const k of ["all", ...LEARN_KEYS]) {
     nData.techniqueDC[k] ??= {};
