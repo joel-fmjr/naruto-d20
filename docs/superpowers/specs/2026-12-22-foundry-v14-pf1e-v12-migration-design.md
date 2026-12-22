@@ -202,5 +202,30 @@ Checked in Foundry 14.371 with PF1e 12.1.
   actor failures.
 - **Still broken, by design:** the chakra tab, the synckit header button and the chat resistance
   pill, until their phases.
-- **For phase 2:** the class items in `packs/classes` need `system.identifier`, and may list `ath`; check training weight
-  capacity once techniques work.
+- **For phase 2:** the class items in `packs/classes` need an identifier (phase 2 found that PF1e stores it in
+  `system.tag`), and may list `ath`; check training weight capacity once techniques work.
+
+## Phase 2 results (2026-12-22)
+
+Checked in Foundry 14.371 with PF1e 12.1, on two fresh copies of `kaihou`.
+
+- **Data:** all 1,420 stored techniques (1,382 in actors, 30 in tokens, 8 in the world) match v13 in
+  action IDs (1,417), learning (1,235 learned), mastery (111), prerequisites (41), rank, chakra cost,
+  change IDs and flags. Nothing is pending in 20,631 documents.
+- **Interrupted migration:** the GM reloaded with 894 techniques still unsaved. The next load finished
+  the work.
+- **Use:** success spends chakra; failure, a closed dialog and a PF1e refusal do not. A player without
+  GM rights used their own technique. A technique without actions shows a warning and spends nothing.
+- **Learning, mastery and Tap Reserves** work and post their cards.
+- **Training weights:** 25 lb are ignored while a strength rank is learned, and count again when not.
+- **Phase 1 leftovers:** both skill tabs are filled. A hurt unlinked token heals itself, and its base
+  actor does not change.
+- **Imported techniques:** a technique inside an imported actor is never created or migrated on its
+  own, so PF1e refused every edit to it. Its first edit now saves the conversion too. Until someone
+  edits it, it stays in v11 form in the database, where it still reads correctly.
+- **Known gaps:** rank mastery's daily free use is not offered until the first rest (older than this
+  work). Resting an unlinked token can end without PF1e's "rested" message. A world whose maintenance
+  migration never reached version 2 still copies inherited maintenance techniques into its tokens.
+- **Until phase 4:** do not edit techniques in the old sheet. It saves actions as a list.
+- **For phase 3:** 103 of the 105 classes have no `system.tag`. PF1e derives one from the name on
+  each item, but skips the class in its own class list and warns on every load.
