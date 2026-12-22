@@ -16,6 +16,7 @@
 
 import { MAX_MASTERY_STEP } from "../../core/constants.mjs";
 import { actionPointsPath, masteryCurrentTechniqueIdPath } from "../../core/flag-paths.mjs";
+import { skillLabel } from "../actor-stats/skills.mjs";
 import { chatVisibilityFrom } from "../chat/visibility.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 import { buildMasteryCheckBreakdown } from "../chakra/bonus-sources.mjs";
@@ -221,7 +222,7 @@ function validateMasterySkillAndChakra(item, actor, skillKey, mode) {
     ui.notifications.warn(
       game.i18n.format("NarutoD20.Notifications.SkillRankRequired", {
         actor: actor.name,
-        skill: pf1.config.skills?.[skillKey] ?? skillKey,
+        skill: skillLabel(skillKey),
         name: item.name,
       }),
     );

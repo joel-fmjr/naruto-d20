@@ -98,12 +98,18 @@ describe("rank roll data", () => {
     return hooks["pf1.rollData"];
   };
   const rankFlags = {
-    "naruto-d20": { maintenanceBuff: { key: "KOUSOKU", sourceTechniqueId: "t1", grantType: "paid" } },
+    "naruto-d20": {
+      maintenanceBuff: { key: "KOUSOKU", sourceTechniqueId: "t1", grantType: "paid" },
+    },
   };
 
   it("leaves actor and action roll data alone", () => {
     const handler = getHandler();
-    for (const document of [{ type: "character" }, { id: "action" }, { type: "feat", flags: rankFlags }]) {
+    for (const document of [
+      { type: "character" },
+      { id: "action" },
+      { type: "feat", flags: rankFlags },
+    ]) {
       const data = {};
       handler(document, data);
       assert.deepEqual(data, {});
@@ -113,7 +119,13 @@ describe("rank roll data", () => {
   it("adds speed rank values for an inactive rank buff", () => {
     const handler = getHandler();
     const actor = { items: [], system: {}, statuses: new Set() };
-    const buff = { type: "buff", id: "b1", actor, flags: rankFlags, system: { active: false, level: 0 } };
+    const buff = {
+      type: "buff",
+      id: "b1",
+      actor,
+      flags: rankFlags,
+      system: { active: false, level: 0 },
+    };
     const data = { item: {} };
     handler(buff, data);
     assert.equal(typeof data.item.speedRank, "object");

@@ -1,0 +1,19 @@
+{
+  "_id": "nd20SkillNin0001",
+  "_key": "!items!nd20SkillNin0001",
+  "name": "Ninjutsu",
+  "type": "skill",
+  "img": "icons/magic/fire/flame-burning-hand-orange.webp",
+  "system": {
+    "identifier": "nin",
+    "ability": "int",
+    "sets": [
+      "adventure"
+    ]
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1"
+  }
+}

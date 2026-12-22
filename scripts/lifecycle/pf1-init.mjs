@@ -5,7 +5,7 @@ import {
   sortBuffTargets,
 } from "../core/pf1-config.mjs";
 import { runSteps } from "../core/run-steps.mjs";
-import { registerNarutoSkills } from "../features/actor-stats/skills.mjs";
+import { registerSkillPresets } from "../features/actor-stats/skills.mjs";
 import { installTechniqueSaveDCPatch } from "../features/techniques/save-dc.mjs";
 import { installTechniqueRollDataPatch } from "../features/techniques/rolldata.mjs";
 import { installTechniqueRangePatch } from "../features/techniques/range.mjs";
@@ -19,7 +19,7 @@ export function registerPf1InitHook() {
     runSteps("pf1.init", {
       buffTargets: () => registerBuffTargets(pf1.config),
       weaponConfig: () => registerWeaponConfig(pf1.config),
-      skills: registerNarutoSkills,
+      skillPresets: () => registerSkillPresets(pf1.config),
       scriptCallCategories: () => registerScriptCallCategories(pf1.registry.scriptCalls),
       techniqueSaveDC: installTechniqueSaveDCPatch,
       techniqueRollData: installTechniqueRollDataPatch,

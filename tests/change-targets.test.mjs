@@ -107,9 +107,7 @@ describe("bonus source names", () => {
         flags: { "naruto-d20": { chakra: { tapReserves: { buffBonus: 5 } } } },
         getSourceDetails: () => [{ name: "Fixed", value: "Set to 5" }],
       };
-      assert.deepEqual(buildTapReservesBonusParts(actor), [
-        "5[NarutoD20.BuffTargets.TapReserves]",
-      ]);
+      assert.deepEqual(buildTapReservesBonusParts(actor), ["5[NarutoD20.BuffTargets.TapReserves]"]);
     } finally {
       if (originalGame === undefined) delete globalThis.game;
       else globalThis.game = originalGame;

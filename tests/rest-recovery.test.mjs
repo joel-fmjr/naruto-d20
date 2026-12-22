@@ -130,6 +130,9 @@ describe("rest hooks", () => {
   it("does not update a linked actor twice", async () => {
     const actor = makeActor();
     await hooks["pf1.rest"](actor, FULL_REST, []);
-    assert.deepEqual(actor.updates.filter((u) => POOL in u), []);
+    assert.deepEqual(
+      actor.updates.filter((u) => POOL in u),
+      [],
+    );
   });
 });

@@ -22,6 +22,7 @@ const DEFAULT_SOURCE_ROOT = join(DEFAULT_ROOT, "packs/_source");
 const ACTION_ID_RE = /^[A-Za-z0-9]+$/;
 
 const PACKS = [
+  { name: "skills", dir: "skills", type: "skill" },
   { name: "techniques", dir: "techniques", type: "naruto-d20.technique" },
   { name: "feats", dir: "feats", type: "feat" },
   { name: "technique-buffs", dir: "technique-buffs", type: "buff" },

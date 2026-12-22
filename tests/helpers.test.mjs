@@ -145,6 +145,7 @@ function makeSourceRoot(filesByPack) {
     "equipments",
     "occupations",
     "occupations-community",
+    "skills",
   ]) {
     mkdirSync(join(sourceRoot, pack), { recursive: true });
   }
@@ -1871,6 +1872,7 @@ describe("source JSON validation", () => {
     assert.deepEqual(
       result.counts.map((c) => [c.name, c.documents]),
       [
+        ["skills", 0],
         ["techniques", 1],
         ["feats", 1],
         ["technique-buffs", 1],

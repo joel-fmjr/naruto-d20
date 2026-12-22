@@ -1,0 +1,5 @@
+2026/12/22-11:19:54.516588 170f77000 Delete type=3 #1
+2026/12/22-11:19:54.517765 17201b000 Level-0 table #5: started
+2026/12/22-11:19:54.517883 17201b000 Level-0 table #5: 952 bytes OK
+2026/12/22-11:19:54.517944 17201b000 Delete type=0 #3
+2026/12/22-11:19:54.517983 17201b000 Manual compaction at level-0 from '!items!nd20SkillAth0001' @ 72057594037927935 : 1 .. '!items!nd20SkillTai0001' @ 0 : 0; will stop at (end)

@@ -20,8 +20,11 @@
       "fui": "Fuinjutsu",
       "gnj": "Genjutsu",
       "tai": "Taijutsu",
-      "ath": "Athletics",
       "nin": "Ninjutsu"
+    },
+    "SkillPresets": {
+      "naruto": "Naruto D20",
+      "narutoBackground": "Naruto D20 + Background Skills"
     },
     "Item": {
       "TypeTechnique": "Technique"

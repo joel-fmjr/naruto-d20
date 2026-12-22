@@ -78,6 +78,13 @@
   ],
   "packs": [
     {
+      "name": "skills",
+      "label": "Skills",
+      "path": "packs/skills",
+      "type": "Item",
+      "system": "pf1"
+    },
+    {
       "name": "techniques",
       "label": "Techniques",
       "path": "packs/techniques",
@@ -140,6 +147,7 @@
       "sorting": "m",
       "color": "#c0392b",
       "packs": [
+        "skills",
         "techniques",
         "technique-buffs",
         "feats",

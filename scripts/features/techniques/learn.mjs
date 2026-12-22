@@ -14,6 +14,7 @@ import {
   DISCIPLINE_SKILL_MAP,
   LEARN_KEYS,
   LEARN_DISCIPLINES,
+  skillLabel,
 } from "../actor-stats/skills.mjs";
 import {
   PROGRESSION_MODES,
@@ -626,7 +627,7 @@ function validateLearningSkillAndChakra(item, actor, skillKey, mode) {
     ui.notifications.warn(
       game.i18n.format("NarutoD20.Notifications.SkillRankRequired", {
         actor: actor.name,
-        skill: pf1.config.skills?.[skillKey] ?? skillKey,
+        skill: skillLabel(skillKey),
         name: item.name,
       }),
     );
