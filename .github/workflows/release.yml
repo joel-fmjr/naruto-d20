@@ -1,9 +1,10 @@
 name: Release
 
 # Publishes a Foundry VTT module release whenever a version tag is pushed.
+# v2.* tags (Foundry 13) are released by the workflow of the 2.x branch.
 #
-#   git tag v1.2.3
-#   git push origin v1.2.3
+#   git tag v3.1.1
+#   git push origin v3.1.1
 #
 # Produces a GitHub Release with two assets:
 #   - module.json  (with version + download URL stamped to this tag)
@@ -24,6 +25,7 @@ on:
   push:
     tags:
       - "v*"
+      - "!v2.*"
 
 permissions:
   contents: write
@@ -127,6 +129,7 @@ jobs:
         with:
           name: ${{ github.ref_name }}
           body_path: release-notes.md
+          make_latest: true
           files: |
             module.json
             module.zip

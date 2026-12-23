@@ -36,7 +36,7 @@ The tests use fakes of Foundry and PF1e, so they do not prove how PF1e behaves. 
 
 Recent history uses short conventional-style subjects such as `feat(rest): ...`, `fix(tap-reserves): ...`, `docs: ...`, and `chore: ...`. Keep commits focused and mention the subsystem when helpful.
 Unless the change is truly trivial, write a commit body that briefly explains the behavioral change and any notable scope or follow-up context.
-Create feature branches off `master` and open pull requests against `master` (do not target `develop`). Always merge into `master` using **squash merge**, then delete the merged branch afterward.
+This checkout is the `master` line; `2.x` holds Foundry 13 / PF1e 11.11 and `master` holds Foundry 14 / PF1e 12.1. Create feature branches off `master` and open pull requests against `master`. Always merge using **squash merge**, then delete the merged branch afterward. Never merge one line into the other; port fixes with `git cherry-pick -x` in a separate pull request.
 
 Pull requests should describe the behavior change, list manual Foundry verification steps, link related issues, and include screenshots or clips for visible sheet/UI changes. Note any compendium packing performed.
 
