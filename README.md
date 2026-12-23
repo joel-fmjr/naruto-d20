@@ -31,8 +31,6 @@ do manifest e instale — assim o Foundry detecta e aplica atualizações automa
 https://github.com/joel-fmjr/naruto-d20/releases/download/foundry-v13/module.json
 ```
 
-Esta URL passa a funcionar com o lançamento da 2.5.2.
-
 **Já tem a 2.5.1 ou anterior?** Ela procura atualizações no endereço que agora é da 3.x. Desinstale o
 módulo na tela de setup e instale de novo pela URL acima, uma única vez, antes de
 abrir qualquer mundo. Os dados dos mundos não são apagados.
