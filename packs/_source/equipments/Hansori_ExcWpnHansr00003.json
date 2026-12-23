@@ -106,7 +106,7 @@
     "hands": 2,
     "held": "2h",
     "properties": [
-      "double"
+      "dbl"
     ],
     "weaponGroups": [
       "bladesHeavy",

@@ -122,6 +122,20 @@ describe("validateCompendia on PF1e v12 data", () => {
     assert.deepEqual(weapon({ subType: "simple" }), []);
   });
 
+  it("requires weapon properties that PF1e knows", () => {
+    const weapon = (properties) =>
+      errorsFor("equipments", item("weapon", { subType: "simple", properties }));
+    assertRejected(weapon(["trip"]), /properties/);
+    assertRejected(weapon({ trp: true }), /properties/);
+    assert.deepEqual(weapon(["trp", "fin"]), []);
+  });
+
+  it("requires class weapon proficiencies that PF1e or the module registers", () => {
+    const cls = (weaponProf) => errorsFor("classes", item("class", { tag: "example", weaponProf }));
+    assertRejected(cls(["simple", "Nin Weapon"]), /weaponProf/);
+    assert.deepEqual(cls(["simple", "ninWeapons"]), []);
+  });
+
   it("requires every class to have its own tag", () => {
     const cls = (id, tag) => ({ ...item("class", { tag }), _id: id, _key: `!items!${id}` });
     assert.deepEqual(errorsFor("classes", cls("c1", "genin"), cls("c2", "chuunin")), []);

@@ -65,8 +65,8 @@
     "subType": "exoticWeapons",
     "weaponSubtype": "1h",
     "properties": [
-      "disarm",
-      "trip"
+      "dis",
+      "trp"
     ],
     "weaponGroups": [
       "bladesHeavy"

@@ -212,6 +212,25 @@ function validateCommon({ doc, filename, packName, expectedType }) {
   }
 }
 
+/** `pf1.config.weaponProperties` of PF1e 12.1. */
+const WEAPON_PROPERTIES = new Set(
+  "ato blc brc dea dst dbl dis fin frg grp imp mnk nnl prf rch sct sma slf snd spc thr trp".split(
+    " ",
+  ),
+);
+
+/** `pf1.config.weaponProficiencies` of PF1e 12.1, and the ones `registerWeaponConfig` adds. */
+const WEAPON_PROFICIENCIES = new Set([
+  "simple",
+  "martial",
+  "firearm",
+  "siege",
+  "heavy",
+  "ninWeapons",
+  "archaicWeapons",
+  "exoticWeapons",
+]);
+
 /** Checks that apply to any item, also inside an actor, and to actors themselves. */
 function validateSystem(packName, filename, doc) {
   const system = doc.system ?? {};
@@ -240,9 +259,28 @@ function validateSystem(packName, filename, doc) {
   if (doc.type === "weapon" && (system.subType ?? "misc") === "misc") {
     error(packName, filename, 'weapon needs a system.subType, such as "simple", for proficiency');
   }
+  if (doc.type === "weapon") {
+    validateKnownIds(packName, filename, "properties", system.properties, WEAPON_PROPERTIES);
+  }
+  if (doc.type === "class") {
+    validateKnownIds(packName, filename, "weaponProf", system.weaponProf, WEAPON_PROFICIENCIES);
+  }
   validateLinks(packName, filename, system.links, {
     needIds: doc.type === "naruto-d20.technique",
   });
+}
+
+/** PF1e keeps an unknown ID without complaint, but nothing answers to it. */
+function validateKnownIds(packName, filename, field, ids, known) {
+  if (ids === undefined) return;
+  if (!Array.isArray(ids)) {
+    error(packName, filename, `system.${field} must be a list of IDs`);
+    return;
+  }
+  const unknown = ids.filter((id) => !known.has(id));
+  if (unknown.length) {
+    error(packName, filename, `system.${field} has unknown IDs: ${unknown.join(", ")}`);
+  }
 }
 
 /** Rows of a record. Lists are already reported by validateSystem. */
