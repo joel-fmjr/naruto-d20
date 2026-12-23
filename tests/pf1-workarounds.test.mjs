@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 
 import {
   guardSkillCache,
-  keepCustomSubskills,
+  keepCustomSkills,
   keepImplicitCriticals,
 } from "../scripts/core/pf1-workarounds.mjs";
 
@@ -130,9 +130,7 @@ describe("keepImplicitCriticals", () => {
   });
 });
 
-describe("keepCustomSubskills", () => {
-  /** PF1e 12.1 drops a skill whose ID is not its own slug; `slug` stands in for that check. */
-  const slug = (id) => id.replace(/[^\w]/g, "").replace(/^[A-Z]/, (c) => c.toLowerCase());
+describe("keepCustomSkills", () => {
   function convert(skills) {
     class BaseCharacterModel {
       static migrateData(source) {
@@ -142,7 +140,7 @@ describe("keepCustomSubskills", () => {
       }
     }
     class NPCModel extends BaseCharacterModel {}
-    keepCustomSubskills(BaseCharacterModel, slug);
+    keepCustomSkills(BaseCharacterModel);
     const source = NPCModel.migrateData(skills === undefined ? {} : { skills });
     assert.equal(source.migratedBy, "NPCModel");
     return source._pending?.skills;
@@ -172,6 +170,15 @@ describe("keepCustomSubskills", () => {
       ninja2: { rank: 1 },
       ninja: { rank: 2 },
       custom: { rank: 3 },
+    });
+  });
+
+  it("gives a custom skill of its own a valid ID too, never one of PF1e's", () => {
+    const skills = convert({ per: { rank: 1 }, Ninja: { rank: 4, custom: true }, Acr: { rank: 2 } });
+    assert.deepEqual(skills, {
+      per: { rank: 1 },
+      ninja: { rank: 4, custom: true },
+      acr2: { rank: 2 },
     });
   });
 

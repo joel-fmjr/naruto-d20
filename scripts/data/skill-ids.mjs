@@ -44,8 +44,32 @@ export const SKILL_RENAMES = Object.freeze({
   umd: "useMagicDevice",
 });
 
-/** The v12 form of a skill ID, with or without a subskill (`crf.alchemy`). */
+/**
+ * The v12 form of a skill ID, with or without a subskill (`crf.alchemy`). Also
+ * gives a custom skill the ID it gets when PF1e does not accept its old one.
+ */
 export function renameSkill(id) {
+  if (!id) return id;
   const [parent, ...rest] = id.split(".");
-  return [SKILL_RENAMES[parent] ?? parent, ...rest].join(".");
+  return [SKILL_RENAMES[parent] ?? toSkillId(parent), ...rest.map(toSkillId)].join(".");
+}
+
+/**
+ * An ID that PF1e v12 accepts for a skill item. Same result as its
+ * `pf1.utils.createTag(id, { camelCase: true, allowUpperCase: true })`, which
+ * the tools outside Foundry cannot call. A valid ID stays as it is.
+ */
+export function toSkillId(id) {
+  const words = id
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .replace(/[^a-zA-Z0-9_\s]/g, "")
+    .trim()
+    .replace(/^\d+/, "")
+    .trim()
+    .split(/\s+/);
+  const slug = words
+    .map((word, i) => word.slice(0, 1)[i ? "toUpperCase" : "toLowerCase"]() + word.slice(1))
+    .join("");
+  return slug || "custom";
 }

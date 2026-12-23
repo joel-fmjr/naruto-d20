@@ -18,6 +18,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 
+import { ATTACK_TYPES } from "../scripts/core/pf1-workarounds.mjs";
 import { renameSkill, renameTarget, TARGET_RENAMES } from "../scripts/dev/v11-ids.mjs";
 
 const MODULE_ID = "naruto-d20";
@@ -185,7 +186,7 @@ export function cleanHtml(html) {
 }
 
 /** v11 kept free text; v12 has a list, where text without an amount gets a zero. */
-function energyResistance(eres) {
+export function energyResistance(eres) {
   if (!eres) return [];
   if (!Array.isArray(eres)) {
     const entries = (eres.value ?? []).map((entry) =>
@@ -221,7 +222,6 @@ const toScript = (row) => ({
   value: row.value ?? "",
   hidden: row.hidden ?? false,
 });
-const ATTACK_TYPES = new Set(["mwak", "rwak", "twak"]);
 const isV12 = (doc) => parseInt(doc._stats?.systemVersion) >= 12;
 const toAction = (row, v12) => ({
   name: row.name ?? "",

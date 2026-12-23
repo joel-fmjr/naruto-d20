@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 
-import { compareWorlds } from "../tools/compare-worlds.mjs";
+import { ClassicLevel } from "classic-level";
+
+import { compareWorlds, readWorld } from "../tools/compare-worlds.mjs";
 
 const ACTOR = "actorAAAAAAAAAAA";
 const ITEM = "itemAAAAAAAAAAAA";
@@ -200,7 +205,7 @@ describe("compareWorlds", () => {
       const items = {
         s1: skill("nin", 7),
         s2: skill("athletics", 5),
-        s3: skill("smith", 6, { grouping: "profession" }),
+        s3: { ...skill("smith", 6, { grouping: "profession" }), name: "Smith" },
       };
       const before = { actor: { system: { skills } } };
       assert.deepEqual(unexpected(before, { items }), []);
@@ -307,5 +312,150 @@ describe("compareWorlds", () => {
   it("reports data PF1e has not converted", () => {
     const pending = { _pending: { actions: true } };
     assertOnly(unexpected(...item("loot", {}, pending)), /not converted/);
+  });
+
+  describe("actions", () => {
+    const base = { _id: "a", name: "Atk", actionType: "rsak", ability: { critRange: 20 } };
+    const action = (was, is) =>
+      item(
+        "spell",
+        { actions: [{ ...base, ...was }] },
+        { actions: { a: { ...base, ability: { critRange: 20, critMult: 2 }, ...is } } },
+      );
+
+    it("reports a lost range, save, duration, cost, bonus or extra attack", () => {
+      const lost = {
+        range: { units: "ft", value: "60" },
+        save: { dc: "20", type: "ref" },
+        duration: { units: "round", value: "5" },
+        attackBonus: "4",
+        uses: { autoDeductChargesCost: "3" },
+        extraAttacks: { type: "standard", manual: [{ formula: "-5" }] },
+        conditionals: [{ _id: "c", name: "Rage", modifiers: [{ _id: "m", formula: "2" }] }],
+      };
+      for (const [key, value] of Object.entries(lost)) {
+        const found = unexpected(...action({ [key]: value }, {}));
+        assert.ok(found.length && found.every((line) => line.includes("Atk")), `${key} is ignored`);
+      }
+    });
+
+    it("reports the lost critical of a ray", () => {
+      assertOnly(unexpected(...action({}, { ability: {} })), /actions/);
+    });
+
+    it("follows renamed fields and accepts the defaults v12 leaves out", () => {
+      const was = {
+        measureTemplate: { type: "ray", size: "30" },
+        uses: { autoDeductChargesCost: "3" },
+        activation: { cost: 1, type: "standard" },
+        naturalAttack: { primary: true },
+        conditionals: [
+          { _id: "c", name: "Rage", default: false, modifiers: [{ _id: "m", formula: "2" }] },
+        ],
+      };
+      const is = {
+        areaTemplate: { type: "line", size: "30" },
+        uses: { cost: "3" },
+        activation: { type: "standard" },
+        conditionals: {
+          c: { _id: "c", name: "Rage", modifiers: { m: { _id: "m", formula: "2" } } },
+        },
+      };
+      assert.deepEqual(unexpected(...action(was, is)), []);
+      assertOnly(
+        unexpected(...action({ activation: { cost: 3 } }, {})),
+        /activation\.cost: 3 → nothing/,
+      );
+    });
+  });
+
+  it("reports a custom skill that is gone, renamed or uses another ability, at rank 0 too", () => {
+    const lore = { rank: 0, name: "Clan lore", ability: "wis", custom: true };
+    const before = { actor: { system: { skills: { lore1: lore } } } };
+    const after = (name, ability) => ({
+      items: { s: { name, type: "skill", system: { identifier: "lore1", ability } } },
+    });
+    assert.deepEqual(unexpected(before, after("Clan lore", "wis")), []);
+    assertOnly(unexpected(before, {}), /lore1.*missing/);
+    assertOnly(unexpected(before, after("Lore", "wis")), /lore1 name/);
+    assertOnly(unexpected(before, after("Clan lore", "int")), /lore1 ability/);
+  });
+
+  it("reports a bonus that still points at the old ID of a custom subskill", () => {
+    const skills = { pro: { subSkills: { Ninja: { name: "Ninja", rank: 6 } } } };
+    const feat = (changes) => ({ name: "Feat", type: "feat", system: { changes } });
+    const bonus = (target) => ({ _id: "c", formula: "2", target });
+    const ninja = {
+      name: "Ninja",
+      type: "skill",
+      system: { identifier: "ninja", grouping: "profession", rank: 6 },
+    };
+    const before = {
+      actor: { system: { skills } },
+      items: { f: feat([bonus("skill.pro.Ninja")]) },
+    };
+    const after = (target) => ({ items: { f: feat({ c: bonus(target) }), s: ninja } });
+    assert.deepEqual(unexpected(before, after("skill.profession.ninja")), []);
+    assertOnly(unexpected(before, after("skill.profession.Ninja")), /Feat.*changes/);
+  });
+
+  it("reports a zero that v12 would read as another number", () => {
+    assertOnly(unexpected(...item("loot", { quantity: 0 }, {})), /quantity: 0 → nothing/);
+    assertOnly(unexpected(...item("loot", { sellMultiplier: 0 }, {})), /sellMultiplier: 0/);
+    const actor = { system: { abilities: { int: { value: 0 } } } };
+    assertOnly(unexpected({ actor }, {}), /int\.value: 0 → nothing/);
+  });
+
+  it("compares a token's link, visibility and its own energy resistance", () => {
+    const token = (data, system = {}) => ({
+      rest: {
+        "!scenes.tokens!s.t": { _id: "t", name: "Guard", actorId: ACTOR, ...data },
+        "!scenes.tokens.delta!s.t.d": { _id: "d", system, items: [], flags: {} },
+      },
+    });
+    assertOnly(unexpected(token({ actorLink: true }), token({})), /Guard.*actorLink/);
+    assertOnly(unexpected(token({ hidden: true }), token({})), /Guard.*hidden/);
+    const fire = { traits: { eres: { value: [{ amount: 10, types: ["fire"] }] } } };
+    assertOnly(unexpected(token({}, fire), token({})), /Guard.*energy resistance/);
+    // PF1e copies the base actor's into the token.
+    const converted = { traits: { eres: [{ formula: "10", types: ["fire"] }] } };
+    const base = { actor: { system: fire } };
+    const now = { actor: { system: converted } };
+    assert.deepEqual(
+      unexpected({ ...base, ...token({}) }, { ...now, ...token({}, converted) }),
+      [],
+    );
+  });
+
+  it("reports an effect's lost changes and rounds, and a journal page's lost text", () => {
+    const rest = (key, was, is) => [{ rest: { [key]: was } }, { rest: { [key]: is } }];
+    const effect = "!actors.effects!a.e";
+    const changes = [{ key: "x", value: "1" }];
+    assertOnly(unexpected(...rest(effect, { changes }, {})), /changes/);
+    assert.deepEqual(unexpected(...rest(effect, { changes }, { system: { changes } })), []);
+    assertOnly(unexpected(...rest(effect, { duration: { rounds: 5 } }, {})), /rounds: 5/);
+    const page = (content) => ({ _id: "p", name: "P", text: { content } });
+    assertOnly(unexpected(...rest("!journal.pages!j.p", page("Long"), page(""))), /text/);
+  });
+});
+
+describe("readWorld", () => {
+  it("never writes to the world, even through a link", async () => {
+    const root = mkdtempSync(join(tmpdir(), "naruto-test-"));
+    try {
+      const real = join(root, "real");
+      const db = new ClassicLevel(real, { valueEncoding: "json" });
+      await db.put("!actors!a", { _id: "a", name: "Sample" });
+      await db.close();
+      mkdirSync(join(root, "world", "data"), { recursive: true });
+      symlinkSync(real, join(root, "world", "data", "actors"));
+      const before = readdirSync(real).sort();
+
+      const docs = await readWorld(join(root, "world"));
+      assert.equal(docs["!actors!a"].name, "Sample");
+      assert.deepEqual(readdirSync(real).sort(), before);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

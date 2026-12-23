@@ -2,9 +2,9 @@
  * Compare a world in PF1e v11's format with its copy after the migration to v12.
  *
  * Reads both databases and lists every difference in actors, items, tokens and
- * effects. A difference that PF1e's or this module's conversion explains is
- * only counted, with its reason. In the other collections it checks that every
- * document is still there under the same name. World compendiums are not read.
+ * effects, item actions included. A difference that PF1e's or this module's
+ * conversion explains is only counted, with its reason. `NOT_CHECKED` lists
+ * what it leaves out.
  *
  * Close both worlds first. The tool works on temporary copies of the databases,
  * because LevelDB writes to a folder as soon as it opens it.
@@ -15,14 +15,23 @@
  * `--explain` also lists the explained differences by field.
  */
 
-import { constants, cpSync, existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import {
+  constants,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  statSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 
 import { renameSkill } from "../scripts/dev/v11-ids.mjs";
-import { cleanHtml, compareDocument, rows, show } from "./compare-compendia.mjs";
+import { cleanHtml, compareDocument, energyResistance, rows, show } from "./compare-compendia.mjs";
 
 const TECHNIQUE = "naruto-d20.technique";
 
@@ -31,6 +40,14 @@ const ACTORS = "actors";
 const DELTAS = "scenes.tokens.delta";
 const isItem = (collection) => /(^|\.)items$/.test(collection);
 const isEffect = (collection) => collection.endsWith("effects");
+
+/** Printed with the result, so that a clean one does not promise too much. */
+const NOT_CHECKED = [
+  "world compendiums",
+  "settings and explored fog of war",
+  "scenes, walls, lights, sounds, playlists, macros, tables, cards and chat: only that each one is there under the same name",
+  "tokens: only name, actor, link, visibility, disposition and what they change on their actor",
+];
 
 /** Collections Foundry 14 creates or rewrites by itself. */
 const IGNORED = new Set(["settings", "fog"]);
@@ -71,6 +88,21 @@ const MOVED = [
 /** Parts of `system` that `compareDocument` or a check of their own covers. */
 const COVERED =
   /^system\.(_pending|sources|description|changes|contextNotes|scriptCalls|classSkills|actions|skills|attackNotes|effectNotes|notes|properties|baseTypes|changeFlags|flags|traits\.(eres|dr)|attributes\.speed|attributes\.spells|htmlFields|links\.(classAssociations|supplements))(\.|$)/;
+
+/** Numbers v12 reads as something else when they are missing, so a lost zero matters. */
+const ZERO_MATTERS = /^system\.(quantity|abilities\.\w+\.value)$/;
+
+/** The same as `V12_DEFAULTS`, for an item's action. */
+const V12_ACTION_DEFAULTS = {
+  "activation.cost": 1,
+  "naturalAttack.primary": true,
+  "naturalAttack.secondary.damageMult": 0.5,
+  "powerAttack.critMultiplier": 1,
+  "powerAttack.damageBonus": 2,
+};
+
+/** Parts of an action that `compareDocument` covers. */
+const COVERED_ACTION = /^(_id|sort|name|actionType|damage|ability\.crit(Range|Mult))(\.|$)/;
 
 /** Values that v12 drops without losing anything. `on` is an item type or a collection. */
 const EXPLAINED = [
@@ -166,8 +198,7 @@ export function compareWorlds(before, after) {
     if (isEffect(collection)) compareEffect(context);
     else if (isItem(collection)) compareItem(context);
     else if (collection === ACTORS || collection === DELTAS) compareActor(context);
-    else if ((was.name || null) !== (is.name || null))
-      report(`name: ${show(was.name)} → ${show(is.name)}`);
+    else compareOther(context);
   }
 
   for (const [key, is] of Object.entries(after)) {
@@ -198,6 +229,7 @@ function compareItem(context) {
   for (const line of compareDocument(old, is)) report(line);
 
   compareLists(context);
+  compareActions(context);
   const skip = (path) => becameAmmo && /^system\.(subType|extraType)$/.test(path);
   compareFields({ ...context, skip });
 }
@@ -215,6 +247,13 @@ function compareActor(context) {
     if (!isDeepStrictEqual(flags(was), flags(is))) {
       report(`module flags: ${show(flags(was))} → ${show(flags(is))}`);
     }
+    const base = baseActor(context.after, context.key);
+    const [from, to, inherited] = [was, is, base].map((doc) =>
+      energyResistance(doc?.system?.traits?.eres),
+    );
+    if (!from.length && to.length && isDeepStrictEqual(to, inherited))
+      context.explain("copied from the base actor", "system.traits.eres");
+    else if (!isDeepStrictEqual(from, to)) report(`energy resistance: ${show(from)} → ${show(to)}`);
   }
   compareExtractedItems(context);
   compareFields({
@@ -238,6 +277,15 @@ function compareEffect({ was, is, report }) {
   const { seconds } = duration;
   const now = is.duration?.units === "seconds" ? is.duration.value : is.duration?.seconds;
   check("seconds", seconds ?? null, now ?? null);
+  for (const unit of ["rounds", "turns"]) {
+    if (!seconds && duration[unit]) {
+      const { units, value } = is.duration ?? {};
+      check(unit, duration[unit], units === unit ? value : (is.duration?.[unit] ?? null));
+    }
+  }
+  const changes = (doc) =>
+    (doc.system?.changes ?? doc.changes ?? []).map(({ key, value }) => [key, String(value)]);
+  check("changes", changes(was), changes(is));
   for (const [from, to] of [
     ["startTime", "time"],
     ["startRound", "round"],
@@ -245,6 +293,76 @@ function compareEffect({ was, is, report }) {
   ]) {
     if (duration[from]) check(from, duration[from], is.start?.[to] ?? null);
   }
+}
+
+/** Documents of which only the listed values are compared. */
+function compareOther({ collection, was, is, report }) {
+  const fields = ["name"];
+  if (collection === "scenes.tokens") fields.push("actorId", "actorLink", "hidden", "disposition");
+  for (const field of fields) {
+    if ((was[field] || null) !== (is[field] || null))
+      report(`${field}: ${show(was[field])} → ${show(is[field])}`);
+  }
+  if (
+    collection === "journal.pages" &&
+    cleanHtml(was.text?.content) !== cleanHtml(is.text?.content)
+  )
+    report(`text: ${show(was.text?.content)} → ${show(is.text?.content)}`);
+}
+
+/** Compare every value of an item's actions that `compareDocument` does not cover. */
+function compareActions({ was, is, report, explain }) {
+  const [old, now] = [rows(was.system?.actions), rows(is.system?.actions)];
+  // A missing or new action is already reported.
+  if (old.length !== now.length) return;
+  for (const [i, action] of old.entries()) {
+    const [from, to] = [flatten(toV12Action(action)), flatten(toV12Action(now[i]))];
+    for (const path of [...new Set([...from.keys(), ...to.keys()])].sort()) {
+      const [a, b] = [from.get(path), to.get(path)];
+      if (COVERED_ACTION.test(path) || isDeepStrictEqual(a, b)) continue;
+      const place = `actions.${path}`;
+      if (b === undefined && a === V12_ACTION_DEFAULTS[path]) {
+        explain("default v12 does not store", place);
+      } else if (path === "activation.unchained.type" && a === undefined && b === "nonaction") {
+        explain("default v12 writes", place);
+      } else if (path === "activation.unchained.cost" && a === 0 && b === 1) {
+        explain("unchained action cost, at least 1 in v12", place);
+      } else if (typeof a === "string" && typeof b === "number" && a && Number(a) === b) {
+        explain("text that became a number", place);
+      } else if (!isEmpty(a) || !isEmpty(b)) {
+        report(`action ${show(action.name)} ${path}: ${show(a)} → ${show(b)}`);
+      }
+    }
+  }
+}
+
+/** An action with v12's field names, whichever version wrote it. */
+function toV12Action({ measureTemplate, conditionals, ...action }) {
+  const { autoDeductChargesCost, ...uses } = action.uses ?? {};
+  const { customColor, customTexture, ...template } = {
+    ...(action.areaTemplate ?? measureTemplate),
+  };
+  const shapes = { ray: "line", rect: "rectangle" };
+  return {
+    ...action,
+    uses: { ...uses, cost: uses.cost ?? autoDeductChargesCost },
+    areaTemplate: {
+      ...template,
+      type: shapes[template.type] ?? template.type,
+      color: template.color || customColor,
+      texture: template.texture || customTexture,
+    },
+    conditionals: rows(conditionals).map(({ modifiers, ...conditional }) => [
+      withoutEmpty(conditional),
+      rows(modifiers).map(withoutEmpty),
+    ]),
+  };
+}
+
+function withoutEmpty(row) {
+  return Object.fromEntries(
+    Object.entries(row).filter(([key, value]) => key !== "_id" && !isEmpty(value)),
+  );
 }
 
 /** Text whose HTML Foundry may write differently. */
@@ -323,22 +441,28 @@ function compareExtractedItems({ after, key, collection, was, report }) {
   const items = itemsOf(after, key, collection);
   const old = was.system ?? {};
 
-  const ranks = new Map();
-  for (const { type, system } of items) {
-    if (type !== "skill") continue;
-    ranks.set([system.grouping, system.identifier].filter(Boolean).join("."), system.rank ?? 0);
+  const skills = new Map();
+  for (const item of items) {
+    if (item.type !== "skill") continue;
+    const { grouping, identifier } = item.system;
+    skills.set([grouping, identifier].filter(Boolean).join("."), item);
   }
-  const checkRank = (id, rank) => {
-    // This module gives subskills an ID that starts in lower case.
-    const [group, sub] = renameSkill(id).split(".");
-    const name = sub ? `${group}.${sub[0].toLowerCase()}${sub.slice(1)}` : group;
-    if (rank && ranks.get(name) !== rank)
-      report(`skill ${id} rank: ${rank} → ${show(ranks.get(name))}`);
+  const checkSkill = (id, skill) => {
+    const item = skills.get(renameSkill(id));
+    const { rank = 0, name, ability } = skill ?? {};
+    if (rank && item?.system.rank !== rank)
+      return report(`skill ${id} rank: ${rank} → ${show(item?.system.rank)}`);
+    // PF1e's own skills have no name in v11, and v12 lists them without an item.
+    if (!name) return;
+    if (!item) return report(`skill ${id} (${name}): missing`);
+    if (item.name !== name) report(`skill ${id} name: ${show(name)} → ${show(item.name)}`);
+    if (ability && item.system.ability !== ability)
+      report(`skill ${id} ability: ${ability} → ${show(item.system.ability)}`);
   };
   for (const [id, skill] of Object.entries(old.skills ?? {})) {
-    checkRank(id, skill?.rank);
+    checkSkill(id, skill);
     for (const [sub, data] of Object.entries(skill?.subSkills ?? {}))
-      checkRank(`${id}.${sub}`, data?.rank);
+      checkSkill(`${id}.${sub}`, data);
   }
 
   const changes = items.flatMap((item) => rows(item.system?.changes));
@@ -447,7 +571,7 @@ function compareFields({ after, key, collection, was, is, report, explain, skip 
     if (isDeepStrictEqual(from, to)) continue;
 
     if (path in V12_DEFAULTS && to === undefined) {
-      if (from === V12_DEFAULTS[path] || (from !== false && isEmpty(from)))
+      if (from === V12_DEFAULTS[path] || (from !== false && from !== 0 && isEmpty(from)))
         explain("default v12 does not store", path);
       else report(`${path}: ${show(from)} → nothing`);
       continue;
@@ -460,7 +584,8 @@ function compareFields({ after, key, collection, was, is, report, explain, skip 
       else report(`${path} → ${target}: ${show(from)} → ${show(now.get(target))}`);
       continue;
     }
-    if (isEmpty(from) && isEmpty(to)) continue;
+    const isLostZero = from === 0 && to === undefined && ZERO_MATTERS.test(path);
+    if (isEmpty(from) && isEmpty(to) && !isLostZero) continue;
     if (typeof from === "string" && typeof to === "number" && Number(from) === to) {
       explain("text that became a number", path);
       continue;
@@ -545,17 +670,28 @@ function describe(docs, key) {
   return `${collection} ${names.filter(Boolean).join(" > ")} [${ids.at(-1)}]`;
 }
 
-/** Read every document of a world without writing to its folder. */
-async function readWorld(folder) {
+/**
+ * Read every document of a world without writing to its folder. The copy follows
+ * links, because one that still pointed at the world would be written to.
+ */
+export async function readWorld(folder) {
   const { ClassicLevel } = await import("classic-level");
   const source = join(resolve(folder), "data");
   if (!existsSync(source)) throw new Error(`${folder} is not a world folder`);
   const copy = mkdtempSync(join(tmpdir(), "naruto-world-"));
   try {
-    cpSync(source, copy, { recursive: true, mode: constants.COPYFILE_FICLONE });
+    for (const name of readdirSync(source)) {
+      const folder = join(source, name);
+      if (!existsSync(join(folder, "CURRENT"))) continue;
+      mkdirSync(join(copy, name));
+      for (const file of readdirSync(folder)) {
+        const from = join(folder, file);
+        if (statSync(from).isFile())
+          copyFileSync(from, join(copy, name, file), constants.COPYFILE_FICLONE);
+      }
+    }
     const docs = {};
     for (const name of readdirSync(copy)) {
-      if (!existsSync(join(copy, name, "CURRENT"))) continue;
       const db = new ClassicLevel(join(copy, name), { valueEncoding: "json" });
       await db.open({ createIfMissing: false });
       for await (const [key, doc] of db.iterator()) docs[key] = doc;
@@ -591,6 +727,8 @@ async function main() {
   for (const [reason, count] of [...reasons].sort((a, b) => b[1] - a[1])) {
     console.log(`  ${count} × ${reason}`);
   }
+  console.log("\nNot checked:");
+  for (const line of NOT_CHECKED) console.log(`  ${line}`);
   console.log(`\nUnexplained differences: ${unexpected.length}`);
   for (const line of unexpected) console.log(`  ${line}`);
   if (unexpected.length) process.exitCode = 1;

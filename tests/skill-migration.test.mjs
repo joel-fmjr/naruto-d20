@@ -222,6 +222,26 @@ describe("planSkillReferences", () => {
     );
   });
 
+  it("points at a custom skill's new ID when PF1e did not accept the old one", () => {
+    assert.deepEqual(
+      planSkillReferences({
+        classSkills: ["profession.Ninja"],
+        changes: {
+          c1: { target: "skill.profession.Ninja" },
+          c2: { target: "skill.Clã Lore" },
+          c3: { target: "skill.profession.professionSmith" },
+        },
+        contextNotes: { n1: { target: "skill.pro.Ninja" } },
+      }),
+      {
+        "system.changes.c1.target": "skill.profession.ninja",
+        "system.changes.c2.target": "skill.claLore",
+        "system.contextNotes.n1.target": "skill.profession.ninja",
+        "system.classSkills": ["profession.ninja"],
+      },
+    );
+  });
+
   it("returns null when there is nothing to change", () => {
     assert.equal(planSkillReferences({ changes: { c: { target: "ac" } } }), null);
     assert.equal(planSkillReferences({}), null);

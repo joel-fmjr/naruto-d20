@@ -34,13 +34,13 @@ MUNDO=kaihou                 # nome da pasta do mundo
 2. Se a v14 já tem uma pasta com esse nome, de um teste antigo, tire-a do lugar. Não copie por cima.
 
    ```bash
-   [ -e "$V14/worlds/$MUNDO" ] && mv "$V14/worlds/$MUNDO" ~/backup-foundry/$MUNDO-v14-antigo
+   [ -e "$V14/worlds/$MUNDO" ] && mv "$V14/worlds/$MUNDO" ~/backup-foundry/$MUNDO-v14-$(date +%Y%m%d-%H%M%S)
    ```
 
-3. Copie o mundo:
+3. Copie o mundo. Se o comando avisar que a pasta já existe, volte ao item anterior.
 
    ```bash
-   cp -R "$V13/worlds/$MUNDO" "$V14/worlds/$MUNDO"
+   [ -e "$V14/worlds/$MUNDO" ] && echo "A pasta já existe" || cp -R "$V13/worlds/$MUNDO" "$V14/worlds/$MUNDO"
    ```
 
 4. Copie as imagens que o mundo usa e que ficam fora da pasta dele. No `kaihou` são duas pastas, com
@@ -76,15 +76,18 @@ compêndio destrancado no mundo da v13.
 
 ## 4. Conferir
 
-1. Antes de mudar qualquer coisa, volte para a tela de setup e compare os dois mundos:
+1. Antes de mudar qualquer coisa, volte para a tela de setup e compare os dois mundos.
+   A ferramenta não vem na instalação pelo Foundry: rode de um clone do repositório, com Node 22 ou mais
+   novo.
 
    ```bash
-   cd "$V14/modules/naruto-d20" && npm install
+   cd "$V14/modules/naruto-d20" && npm install    # ou a pasta do seu clone
    node tools/compare-worlds.mjs "$V13/worlds/$MUNDO" "$V14/worlds/$MUNDO"
    ```
 
    O fim esperado é `Unexplained differences: 0`. A ferramenta só lê os dois mundos. Com `--explain` ela
-   lista também as diferenças esperadas.
+   lista também as diferenças esperadas. Antes do resultado ela mostra o que não confere, como cenas,
+   macros e os compêndios do próprio mundo: desses, abra alguns e olhe.
 2. Abra o mundo e confira a ficha de cada jogador: PV, chakra, perícias, técnicas e armas.
 3. Entre como jogador e use uma técnica, faça um ataque e descanse.
 4. Abra uma cena com tokens e a ficha de um token.
@@ -103,7 +106,8 @@ não abrem. Elas continuam gravadas no mundo.
 
 ## 6. O que muda e o que refazer
 
-Nada precisa ser recriado à mão se a comparação terminou em zero. O que aparece diferente:
+Se a comparação terminou em zero, nada do que ela confere em atores, itens e efeitos precisa ser recriado
+à mão. O que aparece diferente:
 
 - As perícias viraram itens na ficha. Graus e nomes são os mesmos.
 - Atletismo passou a sofrer a penalidade de armadura.

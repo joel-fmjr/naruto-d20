@@ -1,3 +1,5 @@
+import { SKILL_RENAMES, toSkillId } from "../data/skill-ids.mjs";
+
 /**
  * Stop PF1e 12.1 from losing its skill cache.
  *
@@ -95,7 +97,8 @@ export function keepImplicitCriticals(ActionItemModel) {
   };
 }
 
-const ATTACK_TYPES = new Set(["mwak", "rwak", "twak", "msak", "rsak", "mcman", "rcman"]);
+/** Actions with an attack roll, the ones that can threaten a critical. */
+export const ATTACK_TYPES = new Set(["mwak", "rwak", "twak", "msak", "rsak", "mcman", "rcman"]);
 
 /** Write down, in place, the threat range v11 assumed for an attack that stores none. */
 export function fillThreatRange(action) {
@@ -103,38 +106,42 @@ export function fillThreatRange(action) {
   action.ability = { ...action.ability, critRange: 20 };
 }
 
+/** v11's own skill IDs and their v12 names, which a custom skill must not take. */
+const PF1_SKILL_IDS = new Set(Object.entries(SKILL_RENAMES).flat());
+
 /**
- * Keep custom subskills that PF1e's migration would drop.
+ * Keep custom skills and subskills that PF1e's migration would drop.
  *
- * v11 accepted any ID for a subskill. PF1e 12.1 reuses it as the new skill
- * item's identifier, refuses one that is not a slug ("Ninja"), and goes on
- * without the skill. Only v11 stores skills on the actor itself, so an actor
- * that has been converted is never touched.
+ * v11 accepted any ID for them. PF1e 12.1 reuses it as the new skill item's
+ * identifier, refuses one that is not a slug ("Ninja"), and goes on without the
+ * skill. Only v11 stores skills on the actor itself, so an actor that has been
+ * converted is never touched. `renameSkill` gives the bonuses the same new ID.
  *
  * @param {typeof BaseCharacterModel} CharacterModel - Shared by characters and NPCs.
- * @param {(id: string) => string} toSlug - The slug PF1e would accept for an ID.
  */
-export function keepCustomSubskills(CharacterModel, toSlug) {
+export function keepCustomSkills(CharacterModel) {
   const migrateData = CharacterModel.migrateData;
   CharacterModel.migrateData = function (source, ...args) {
+    if (source.skills) source.skills = withValidIds(source.skills, PF1_SKILL_IDS);
     for (const skill of Object.values(source.skills ?? {})) {
-      if (skill?.subSkills) skill.subSkills = withValidIds(skill.subSkills, toSlug);
+      if (skill?.subSkills) skill.subSkills = withValidIds(skill.subSkills);
     }
     return migrateData.call(this, source, ...args);
   };
 }
 
-function withValidIds(subSkills, toSlug) {
-  const ids = Object.keys(subSkills);
-  const taken = new Set(ids.filter((id) => toSlug(id) === id));
-  if (taken.size === ids.length) return subSkills;
+function withValidIds(skills, reserved = []) {
+  const ids = Object.keys(skills);
+  const valid = ids.filter((id) => toSkillId(id) === id);
+  if (valid.length === ids.length) return skills;
+  const taken = new Set([...valid, ...reserved]);
   const rename = (id) => {
-    if (taken.has(id)) return id;
-    const slug = toSlug(id) || "custom";
+    if (valid.includes(id)) return id;
+    const slug = toSkillId(id);
     let next = slug;
     for (let n = 2; taken.has(next); n++) next = `${slug}${n}`;
     taken.add(next);
     return next;
   };
-  return Object.fromEntries(ids.map((id) => [rename(id), subSkills[id]]));
+  return Object.fromEntries(ids.map((id) => [rename(id), skills[id]]));
 }
