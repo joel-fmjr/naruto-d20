@@ -250,7 +250,10 @@
   min-width: 0;
 }
 
-.pf1.sheet.item.naruto-d20-technique-sheet .weapon-attack-damage-row .damage-type-visual .damage-type {
+.pf1.sheet.item.naruto-d20-technique-sheet
+  .weapon-attack-damage-row
+  .damage-type-visual
+  .damage-type {
   align-items: center;
   display: inline-flex;
   gap: 0.25rem;
