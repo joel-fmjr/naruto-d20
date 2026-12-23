@@ -72,6 +72,7 @@ describe("training weight carry lifecycle", () => {
         on: () => {},
       };
       globalThis.CONFIG = {
+        statusEffects: [],
         PF1: {
           buffTargetCategories: {},
           buffTargets: {},
@@ -96,6 +97,7 @@ describe("training weight carry lifecycle", () => {
           },
           conditions: {
             register: () => {},
+            get: (id) => ({ toStatusEffect: () => ({ id }) }),
           },
         },
         utils: {

@@ -66,6 +66,13 @@ export function registerChakraConditions() {
     showInDefense: false,
   });
 
+  // PF1e builds CONFIG.statusEffects before pf1PostInit fires, so conditions registered
+  // here are missing from it, and the token HUD crashes on a token that has one.
+  for (const id of [LOW_RESERVES_CONDITION_ID, CHAKRA_DEPLETION_CONDITION_ID]) {
+    if (CONFIG.statusEffects.some((status) => status.id === id)) continue;
+    CONFIG.statusEffects.push(pf1.registry.conditions.get(id).toStatusEffect());
+  }
+
   console.log("naruto-d20 | Chakra conditions registered.");
 }
 
