@@ -5,7 +5,8 @@
   "version": "2.5.1",
   "compatibility": {
     "minimum": "11",
-    "verified": "13"
+    "verified": "13",
+    "maximum": "13"
   },
   "authors": [
     {
@@ -20,9 +21,9 @@
     }
   ],
   "url": "https://github.com/joel-fmjr/naruto-d20",
-  "manifest": "https://github.com/joel-fmjr/naruto-d20/releases/latest/download/module.json",
-  "download": "https://github.com/joel-fmjr/naruto-d20/releases/latest/download/module.zip",
-  "readme": "https://github.com/joel-fmjr/naruto-d20/blob/master/README.md",
+  "manifest": "https://github.com/joel-fmjr/naruto-d20/releases/download/foundry-v13/module.json",
+  "download": "https://github.com/joel-fmjr/naruto-d20/releases/download/foundry-v13/module.zip",
+  "readme": "https://github.com/joel-fmjr/naruto-d20/blob/2.x/README.md",
   "bugs": "https://github.com/joel-fmjr/naruto-d20/issues",
   "license": "LICENSE",
   "relationships": {
@@ -30,7 +31,7 @@
       {
         "id": "pf1",
         "type": "system",
-        "manifest": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/releases/permalink/latest/downloads/system.json",
+        "manifest": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/releases/v11.11/downloads/system.json",
         "compatibility": {
           "minimum": "11.11"
         }

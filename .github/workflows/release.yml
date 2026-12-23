@@ -1,9 +1,10 @@
 name: Release
 
-# Publishes a Foundry VTT module release whenever a version tag is pushed.
+# Publishes a 2.x (Foundry 13) module release whenever a v2.* tag is pushed.
+# The 3.x line (Foundry 14) is released from master.
 #
-#   git tag v1.2.3
-#   git push origin v1.2.3
+#   git tag v2.5.2
+#   git push origin v2.5.2
 #
 # Produces a GitHub Release with two assets:
 #   - module.json  (with version + download URL stamped to this tag)
@@ -17,13 +18,14 @@ name: Release
 #   - recompiles the source-backed compendia (techniques, technique-buffs, feats)
 #     from packs/_source so the zip never ships stale LevelDB packs
 #
-# The manifest URL in module.json points at releases/latest/download/module.json,
-# so Foundry can detect and install updates automatically.
+# releases/latest belongs to 3.x, so 2.x releases are never marked as latest. The
+# manifest URL in module.json points at the fixed foundry-v13 release instead; the
+# last step refreshes its files so Foundry 13 can detect and install updates.
 
 on:
   push:
     tags:
-      - "v*"
+      - "v2.*"
 
 permissions:
   contents: write
@@ -127,6 +129,25 @@ jobs:
         with:
           name: ${{ github.ref_name }}
           body_path: release-notes.md
+          make_latest: false
           files: |
             module.json
             module.zip
+
+      # The foundry-v13 tag is created on the default branch: GITHUB_TOKEN may not
+      # create a tag on a commit whose workflow files differ from it. Only the
+      # uploaded files matter here.
+      - name: Update the Foundry 13 update channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view foundry-v13 > /dev/null 2>&1; then
+            gh release create foundry-v13 \
+              --latest=false \
+              --title "Foundry 13 (2.x) update channel" \
+              --notes "Always holds the module.json and module.zip of the newest 2.x release. Ignore the source code archives. See the v2.* releases for the changelog."
+          fi
+          # The zip goes first, so a failed upload never announces a new version.
+          gh release upload foundry-v13 module.zip --clobber
+          gh release upload foundry-v13 module.json --clobber
