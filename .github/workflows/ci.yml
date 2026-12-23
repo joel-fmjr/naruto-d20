@@ -1,0 +1,65 @@
+name: CI
+
+# Runs the same checks a contributor runs before each commit. Every check runs
+# even if an earlier one fails, so one run shows everything that is broken.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - "2.x"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        id: install
+        run: npm ci
+
+      - name: Tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm test
+
+      - name: Validate imports
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run validate:imports
+
+      - name: Validate module manifest
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run validate:manifest
+
+      - name: Validate compendium source JSON
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run validate:compendia
+
+      - name: Lint JS
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint:js
+
+      - name: Lint CSS
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint:css
+
+      - name: Check formatting
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint:format
