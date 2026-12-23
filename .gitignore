@@ -23,5 +23,8 @@ classes/*.json
 test-results/
 playwright-report/
 
+# Saved browser sessions (contain login cookies)
+.auth/
+
 # Claude Code project config (local only)
 .claude/
