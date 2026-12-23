@@ -5,7 +5,11 @@ import {
   registerWeaponConfig,
   sortBuffTargets,
 } from "../core/pf1-config.mjs";
-import { guardSkillCache, keepImplicitCriticals } from "../core/pf1-workarounds.mjs";
+import {
+  guardSkillCache,
+  keepCustomSubskills,
+  keepImplicitCriticals,
+} from "../core/pf1-workarounds.mjs";
 import { runSteps } from "../core/run-steps.mjs";
 import { preselectSkillPreset, registerSkillPresets } from "../features/actor-stats/skills.mjs";
 import { installTechniqueSaveDCPatch } from "../features/techniques/save-dc.mjs";
@@ -21,6 +25,10 @@ export function registerPf1InitHook() {
     runSteps("pf1.init", {
       skillCacheGuard: () => guardSkillCache(pf1.utils.packs),
       implicitCriticals: () => keepImplicitCriticals(pf1.models.item.abstract.ActionItemModel),
+      customSubskills: () =>
+        keepCustomSubskills(pf1.models.actor.abstract.BaseCharacterModel, (id) =>
+          pf1.utils.createTag(id, { camelCase: true, allowUpperCase: true }),
+        ),
       buffTargets: () => registerBuffTargets(pf1.config),
       bonusTypes: () => registerBonusTypes(pf1.config),
       weaponConfig: () => registerWeaponConfig(pf1.config),

@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { guardSkillCache, keepImplicitCriticals } from "../scripts/core/pf1-workarounds.mjs";
+import {
+  guardSkillCache,
+  keepCustomSubskills,
+  keepImplicitCriticals,
+} from "../scripts/core/pf1-workarounds.mjs";
 
 /** PF1e 12.1's cache: once generated, a cleared cache is never rebuilt. */
 function makePacks() {
@@ -123,5 +127,60 @@ describe("keepImplicitCriticals", () => {
     keepImplicitCriticals(ActionItemModel);
     assert.equal(WeaponModel.migrateData({ actions: [] }).migratedBy, "WeaponModel");
     assert.equal(WeaponModel.migrateData({}).migratedBy, "WeaponModel");
+  });
+});
+
+describe("keepCustomSubskills", () => {
+  /** PF1e 12.1 drops a skill whose ID is not its own slug; `slug` stands in for that check. */
+  const slug = (id) => id.replace(/[^\w]/g, "").replace(/^[A-Z]/, (c) => c.toLowerCase());
+  function convert(skills) {
+    class BaseCharacterModel {
+      static migrateData(source) {
+        if (source.skills) source._pending = { skills: source.skills };
+        source.migratedBy = this.name;
+        return source;
+      }
+    }
+    class NPCModel extends BaseCharacterModel {}
+    keepCustomSubskills(BaseCharacterModel, slug);
+    const source = NPCModel.migrateData(skills === undefined ? {} : { skills });
+    assert.equal(source.migratedBy, "NPCModel");
+    return source._pending?.skills;
+  }
+
+  it("gives a subskill whose ID starts with a capital one that PF1e accepts", () => {
+    const ninja = { name: "Profession (Ninja)", rank: 6, ability: "wis" };
+    const { pro } = convert({ pro: { rank: 0, subSkills: { ProfessionNinja: ninja } } });
+    assert.deepEqual(pro.subSkills, { professionNinja: ninja });
+  });
+
+  it("keeps valid IDs, their order and the other subskills", () => {
+    const subSkills = { crf1: { rank: 1 }, Smith: { rank: 2 }, wind_inst: { rank: 3 } };
+    const { crf } = convert({ crf: { subSkills } });
+    assert.deepEqual(Object.entries(crf.subSkills), [
+      ["crf1", { rank: 1 }],
+      ["smith", { rank: 2 }],
+      ["wind_inst", { rank: 3 }],
+    ]);
+  });
+
+  it("never merges two subskills into one", () => {
+    const { pro } = convert({
+      pro: { subSkills: { Ninja: { rank: 1 }, ninja: { rank: 2 }, 忍者: { rank: 3 } } },
+    });
+    assert.deepEqual(pro.subSkills, {
+      ninja2: { rank: 1 },
+      ninja: { rank: 2 },
+      custom: { rank: 3 },
+    });
+  });
+
+  it("accepts actors without skills, empty skills and updates that remove one", () => {
+    assert.equal(convert(undefined), undefined);
+    assert.deepEqual(convert({ pro: null, per: { rank: 1 }, crf: { subSkills: { Gone: null } } }), {
+      pro: null,
+      per: { rank: 1 },
+      crf: { subSkills: { gone: null } },
+    });
   });
 });

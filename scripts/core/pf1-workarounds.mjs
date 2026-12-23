@@ -102,3 +102,39 @@ export function fillThreatRange(action) {
   if (!ATTACK_TYPES.has(action?.actionType) || action.ability?.critRange !== undefined) return;
   action.ability = { ...action.ability, critRange: 20 };
 }
+
+/**
+ * Keep custom subskills that PF1e's migration would drop.
+ *
+ * v11 accepted any ID for a subskill. PF1e 12.1 reuses it as the new skill
+ * item's identifier, refuses one that is not a slug ("Ninja"), and goes on
+ * without the skill. Only v11 stores skills on the actor itself, so an actor
+ * that has been converted is never touched.
+ *
+ * @param {typeof BaseCharacterModel} CharacterModel - Shared by characters and NPCs.
+ * @param {(id: string) => string} toSlug - The slug PF1e would accept for an ID.
+ */
+export function keepCustomSubskills(CharacterModel, toSlug) {
+  const migrateData = CharacterModel.migrateData;
+  CharacterModel.migrateData = function (source, ...args) {
+    for (const skill of Object.values(source.skills ?? {})) {
+      if (skill?.subSkills) skill.subSkills = withValidIds(skill.subSkills, toSlug);
+    }
+    return migrateData.call(this, source, ...args);
+  };
+}
+
+function withValidIds(subSkills, toSlug) {
+  const ids = Object.keys(subSkills);
+  const taken = new Set(ids.filter((id) => toSlug(id) === id));
+  if (taken.size === ids.length) return subSkills;
+  const rename = (id) => {
+    if (taken.has(id)) return id;
+    const slug = toSlug(id) || "custom";
+    let next = slug;
+    for (let n = 2; taken.has(next); n++) next = `${slug}${n}`;
+    taken.add(next);
+    return next;
+  };
+  return Object.fromEntries(ids.map((id) => [rename(id), subSkills[id]]));
+}
