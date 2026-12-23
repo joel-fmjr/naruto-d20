@@ -36,9 +36,17 @@ Before each commit, all of these must pass: `npm test`, `npm run validate:import
 
 ## Branch merge policy
 
-- Create feature branches off `master`.
-- Open pull requests against `master` (do **not** target `develop`).
+| Branch | Versions | Foundry / PF1e | Tags |
+|---|---|---|---|
+| `2.x` | 2.x | 13 / 11.11 | `v2.*` |
+| `master` | 3.x | 14 / 12.1 | `v3.*` |
+
+This checkout is the **`master`** line.
+
+- Create feature branches off `master` and open pull requests against `master`.
 - Always merge into `master` using **squash merge**, then delete the merged branch afterward.
+- Never merge `2.x` into `master` or the reverse: the PF1e APIs differ. To bring a fix over, use
+  `git cherry-pick -x <commit>` on a new branch, adapt it to this line's API, and open a separate pull request.
 
 ## PF1e version pinning — IMPORTANT
 

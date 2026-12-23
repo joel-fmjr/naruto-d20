@@ -202,9 +202,12 @@ Cada versão publicada gera uma GitHub Release com `module.json` e `module.zip` 
 artefatos de runtime). Uma nova versão é lançada empurrando uma tag de versão:
 
 ```bash
-git tag v1.2.3
-git push origin v1.2.3
+git tag v3.1.1
+git push origin v3.1.1
 ```
+
+A `master` lança só a 3.x. As versões 2.x, para Foundry 13, saem da branch
+[`2.x`](https://github.com/joel-fmjr/naruto-d20/tree/2.x), com tags `v2.*`.
 
 O Foundry detecta atualizações automaticamente quando o módulo é instalado pela manifest URL.
 
