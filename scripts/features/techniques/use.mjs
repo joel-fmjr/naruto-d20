@@ -6,7 +6,7 @@ import {
   calculateChakraSpend,
   canPayChakra,
 } from "../chakra/spend.mjs";
-import { askDialog } from "../../ui/dialogs.mjs";
+import { askDialog, closingWindowsGone } from "../../ui/dialogs.mjs";
 import { skipRollDialog } from "../chat/d20-check.mjs";
 import { applyChatVisibility, chatVisibilityFrom } from "../chat/visibility.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
@@ -193,6 +193,9 @@ export async function performTechnique(item, actionId, event = null, context = {
       token: context.token ?? null,
     });
     if (!useResult || useResult.error) return;
+
+    // Everything below updates the actor, which would freeze the attack dialog halfway closed.
+    await closingWindowsGone();
 
     let spend = null;
     if (upkeepFree) {

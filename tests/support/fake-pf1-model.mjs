@@ -128,6 +128,8 @@ export function installFakePf1() {
     data: { fields, operators: { ForcedReplacement } },
     utils: { ...originals.foundry?.utils, randomID: (length = 16) => "x".repeat(length) },
     applications: {
+      ...originals.foundry?.applications,
+      instances: new Map(),
       handlebars: {
         renderTemplate: async (_path, data) => `<header>${data.chatcard === true}</header>`,
       },

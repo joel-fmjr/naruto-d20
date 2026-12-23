@@ -182,7 +182,11 @@ deprecated", ao abrir um dos dois browsers.
     Resultado esperado: dano, save e bonus da tecnica sao os mesmos de um uso sem
     interrupcao.
 
-17. Use uma tecnica so a distancia com dano de Strength.
+17. Com um ator grande, ataque com uma arma e depois com uma tecnica `weaponAttack`.
+    Resultado esperado: o dialog de ataque encolhe ate sumir nos dois casos, sem
+    ficar vazio e parado.
+
+18. Use uma tecnica so a distancia com dano de Strength.
     Resultado esperado: o dialog mostra o multiplicador x1.
 
 ## Auto-buffs

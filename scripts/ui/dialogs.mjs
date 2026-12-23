@@ -30,6 +30,35 @@ export async function askDialog({ title, content, buttons, dismissed = null }) {
   return answer ? answer.value : dismissed;
 }
 
+/** Longer than Foundry itself waits for the closing animation. */
+const CLOSING_TIMEOUT = 1500;
+
+/**
+ * Wait for the windows being closed to finish their animation.
+ *
+ * Updating an actor makes PF1e prepare all of its data again. On a large actor that
+ * blocks the page for longer than the animation lasts, so a window closing at that
+ * moment freezes, already empty, and then vanishes.
+ */
+export async function closingWindowsGone() {
+  const { api, instances } = foundry.applications;
+  const closing = [...instances.values()].filter(
+    (app) => app.state === api.ApplicationV2.RENDER_STATES.CLOSING,
+  );
+  if (!closing.length) return;
+
+  let timer;
+  await Promise.race([
+    Promise.all(
+      closing.map(
+        (app) => new Promise((resolve) => app.addEventListener("close", resolve, { once: true })),
+      ),
+    ),
+    new Promise((resolve) => (timer = setTimeout(resolve, CLOSING_TIMEOUT))),
+  ]);
+  clearTimeout(timer);
+}
+
 /**
  * Show an actor's window of one kind, reusing the one already open so two of
  * them never fight over an element id.

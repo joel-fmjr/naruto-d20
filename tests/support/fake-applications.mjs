@@ -5,6 +5,7 @@
  */
 
 class ApplicationV2 {
+  static RENDER_STATES = { CLOSING: -2, CLOSED: -1, RENDERED: 2 };
   rendered = false;
   async close() {
     this.closed = true;
@@ -22,6 +23,7 @@ globalThis.Application ??= class {
 };
 globalThis.foundry ??= {};
 globalThis.foundry.applications ??= {};
+globalThis.foundry.applications.instances ??= new Map();
 globalThis.foundry.applications.api ??= {
   ApplicationV2,
   HandlebarsApplicationMixin: (Base) => class extends Base {},

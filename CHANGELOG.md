@@ -35,6 +35,7 @@
 ### Fixed
 
 - Fixed **first stance choice**: closing the dialog no longer deletes the technique.
+- Fixed **attack dialog of techniques**: it closes as smoothly as a normal attack's, instead of freezing empty for a moment.
 - Fixed **four save feats**: Great Fortitude, Iron Will, Lightning Reflexes and Headstrong now give their bonus.
 - Fixed **Paragon classes**: the six classes now grant proficiency with Nin Weapons. On characters that already have one, add Nin Weapons to its weapon proficiencies.
 - Fixed **weapon properties**: eight weapons, such as Naginata and Hooksword, now have the reach, trip, disarm and double properties PF1e recognizes. Drag them again from the compendium to update a character's copy.

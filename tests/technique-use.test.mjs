@@ -131,6 +131,26 @@ describe("using a technique", () => {
     assert.equal(cards.length, 1);
   });
 
+  it("updates the actor only once the attack dialog has finished closing", async () => {
+    const { RENDER_STATES } = globalThis.foundry.applications.api.ApplicationV2;
+    const dialog = Object.assign(new EventTarget(), { state: RENDER_STATES.CLOSING });
+    const open = Object.assign(new EventTarget(), { state: RENDER_STATES.RENDERED });
+    const { actor, item } = setup({
+      roll: rolled(13),
+      used: () => {
+        globalThis.foundry.applications.instances.set("sheet", open).set("dialog", dialog);
+        return { shared: {} };
+      },
+    });
+    const performed = performTechnique(item, "action1");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.deepEqual(actor.updates, []);
+
+    dialog.dispatchEvent(new Event("close"));
+    await performed;
+    assert.equal(poolAfter(actor), 15);
+  });
+
   it("posts the outcome as privately as the roll", async () => {
     const { item } = setup({ roll: rolled(13) });
     await performTechnique(item, "action1");
