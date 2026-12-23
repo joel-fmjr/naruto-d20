@@ -1,3 +1,4 @@
+import { fillThreatRange } from "../../core/pf1-workarounds.mjs";
 import { normalizeActionIds } from "./action-ids.mjs";
 
 /** Foundry's CONST.SORT_INTEGER_DENSITY, which PF1e spaces its actions by. */
@@ -36,6 +37,7 @@ export function convertTechniqueSource(source) {
 
 /** Only actions have a `sort` in PF1e; other rows keep the record's order. */
 function toRecord(rows, { sorted }) {
+  if (sorted) rows.forEach(fillThreatRange);
   const { actions: identified } = normalizeActionIds(
     rows.filter((row) => row && typeof row === "object"),
   );

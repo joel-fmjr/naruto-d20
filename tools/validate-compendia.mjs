@@ -64,6 +64,7 @@ const COMPLEXITIES = new Set([
 
 const AUTOMATION_TARGET_MODES = new Set(["auto", "self", "selected"]);
 const EMPOWER_MODES = new Set(["damageBonus"]);
+const ATTACK_TYPES = new Set(["mwak", "rwak", "twak", "msak", "rsak"]);
 const DAMAGE_TYPES = new Set([
   "acid",
   "bludgeoning",
@@ -322,6 +323,9 @@ function validateActions(
     const prefix = `system.actions.${id}`;
     if (!validateRow(packName, filename, prefix, id, action)) continue;
     if (!ACTION_ID_RE.test(id)) error(packName, filename, `invalid action ID "${id}"`);
+    if (ATTACK_TYPES.has(action.actionType) && action.ability?.critRange === undefined) {
+      error(packName, filename, `${prefix} attack needs ability.critRange (20 if it has no other)`);
+    }
     if (technique)
       validateTechniqueAction(packName, filename, prefix, action, range, suppressedAbilityDamage);
   }

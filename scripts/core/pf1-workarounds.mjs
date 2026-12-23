@@ -76,3 +76,29 @@ export function restoreManualAttackBonuses(actionUse) {
     return generated;
   };
 }
+
+/**
+ * Keep criticals that PF1e v11 data leaves out.
+ *
+ * v11 read a missing threat range as 20. PF1e 12.1 reads it as "cannot crit",
+ * and drops the multiplier stored next to it when it saves. Only v11 keeps an
+ * item's actions in a list, so filling the range in before PF1e converts that
+ * list happens once per item and never overrides a later choice.
+ *
+ * @param {typeof ActionItemModel} ActionItemModel - `pf1.models.item.abstract.ActionItemModel`
+ */
+export function keepImplicitCriticals(ActionItemModel) {
+  const migrateData = ActionItemModel.migrateData;
+  ActionItemModel.migrateData = function (source, ...args) {
+    if (Array.isArray(source.actions)) source.actions.forEach(fillThreatRange);
+    return migrateData.call(this, source, ...args);
+  };
+}
+
+const ATTACK_TYPES = new Set(["mwak", "rwak", "twak", "msak", "rsak", "mcman", "rcman"]);
+
+/** Write down, in place, the threat range v11 assumed for an attack that stores none. */
+export function fillThreatRange(action) {
+  if (!ATTACK_TYPES.has(action?.actionType) || action.ability?.critRange !== undefined) return;
+  action.ability = { ...action.ability, critRange: 20 };
+}

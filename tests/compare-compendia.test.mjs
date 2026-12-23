@@ -63,6 +63,7 @@ const action = (_id, formula = "1d8") => ({
   _id,
   name: "Use",
   actionType: "rwak",
+  ability: { critRange: 20 },
   damage: { parts: [{ formula, types: ["fire"] }] },
 });
 
@@ -126,7 +127,16 @@ describe("compareCompendia", () => {
     const now = (ability) => v12Doc({ system: { actions: { a: attack(ability) } } });
     assertReported(now({}), /actions/, old({ critMult: 3 }));
     assert.deepEqual(diff(now({ critRange: 20, critMult: 3 }), old({ critMult: 3 })), []);
-    assert.deepEqual(diff(now({}), old({ critRange: 20, critMult: 2 })), []);
+    assert.deepEqual(diff(now({ critRange: 20 }), old({})), []);
+  });
+
+  it("reports an attack that no longer threatens, because v12 reads a missing range as none", () => {
+    const attack = (ability) => ({ _id: "a", name: "Attack", actionType: "mwak", ability });
+    const old = (ability) => v11Doc({ system: { actions: [attack(ability)] } });
+    const now = (ability) => v12Doc({ system: { actions: { a: attack(ability) } } });
+    assertReported(now({}), /actions/, old({ critRange: 20, critMult: 2 }));
+    assertReported(now({}), /actions/, old({}));
+    assert.deepEqual(diff(now({}), old({ critRange: null })), []);
   });
 
   it("reports a weapon that lost v11's implicit simple category", () => {

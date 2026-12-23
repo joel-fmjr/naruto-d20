@@ -103,7 +103,11 @@ function compareDocument(before, after) {
   if (ownsIds && !isDeepStrictEqual(actionIds(old), actionIds(now))) {
     check("action IDs", actionIds(old), actionIds(now));
   } else {
-    check("actions", rows(old.actions).map(toAction), rows(now.actions).map(toAction));
+    check(
+      "actions",
+      rows(old.actions).map((row) => toAction(row, isV12(before))),
+      rows(now.actions).map((row) => toAction(row, isV12(after))),
+    );
   }
 
   if (sameVersion) {
@@ -202,13 +206,11 @@ const toScript = (row) => ({
   hidden: row.hidden ?? false,
 });
 const ATTACK_TYPES = new Set(["mwak", "rwak", "twak"]);
-const toAction = (row) => ({
+const isV12 = (doc) => parseInt(doc._stats?.systemVersion) >= 12;
+const toAction = (row, v12) => ({
   name: row.name ?? "",
   actionType: row.actionType || "other",
-  // Both versions fall back to 20/×2.
-  critical: ATTACK_TYPES.has(row.actionType)
-    ? `${row.ability?.critRange ?? 20}/${row.ability?.critMult ?? 2}`
-    : null,
+  critical: ATTACK_TYPES.has(row.actionType) ? toCritical(row.ability, v12) : null,
   damage: ["parts", "critParts", "nonCritParts"].map((key) =>
     rows(row.damage?.[key]).map((part) => ({
       formula: part.formula ?? "",
@@ -216,6 +218,12 @@ const toAction = (row) => ({
     })),
   ),
 });
+
+/** A missing threat range meant 20 in v11 and means "cannot crit" in v12. */
+function toCritical(ability, v12) {
+  const { critRange = v12 ? null : 20, critMult } = ability ?? {};
+  return critRange ? `${critRange}/${critMult ?? 2}` : "none";
+}
 
 /** v11 stored `{ acr: true }`; v12 stores a list. */
 function skillIds(classSkills) {

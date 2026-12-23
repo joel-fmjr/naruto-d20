@@ -100,4 +100,17 @@ describe("convertTechniqueSource", () => {
       assert.deepEqual(convertTechniqueSource(clone(source)), source);
     }
   });
+
+  it("keeps v11's threat range of 20 on attacks that stored none", () => {
+    const { actions } = convertTechniqueSource({
+      actions: [
+        row("strike", { actionType: "mwak", ability: { critMult: 3 } }),
+        row("nocrit", { actionType: "rwak", ability: { critRange: null } }),
+        row("ward", { actionType: "save" }),
+      ],
+    });
+    assert.deepEqual(actions.strike.ability, { critMult: 3, critRange: 20 });
+    assert.deepEqual(actions.nocrit.ability, { critRange: null });
+    assert.equal(actions.ward.ability, undefined);
+  });
 });

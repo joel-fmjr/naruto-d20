@@ -158,4 +158,16 @@ describe("validateCompendia on PF1e v12 data", () => {
       [],
     );
   });
+
+  it("requires a threat range on attacks, which PF1e 12 otherwise never lets crit", () => {
+    const attack = (ability, actionType = "mwak") => ({
+      actions: { a1: { _id: "a1", name: "Attack", actionType, ability } },
+    });
+    const weapon = (system) => item("weapon", { subType: "simple", ...system });
+    assertRejected(errorsFor("equipments", weapon(attack({ damage: "str" }))), /critRange/);
+    assertRejected(errorsFor("equipments", weapon(attack(undefined, "twak"))), /critRange/);
+    assert.deepEqual(errorsFor("equipments", weapon(attack({ critRange: 20 }))), []);
+    assert.deepEqual(errorsFor("equipments", weapon(attack({ critRange: null }))), []);
+    assert.deepEqual(errorsFor("equipments", weapon(attack(undefined, "save"))), []);
+  });
 });
