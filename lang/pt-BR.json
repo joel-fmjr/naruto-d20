@@ -602,8 +602,12 @@
       "TapReserves": "Drenar Reservas",
       "BrowseTechniques": "Procurar Técnicas",
       "LearnWithEmpathy": "Aprender com Pontos de Empatia",
-      "LearnWithEmpathyTooltip": "Aprende esta técnica — gasta Pontos de Empatia iguais ao seu Custo de Empatia (exibido)",
       "BrowseFeats": "Procurar Talentos Naruto",
+      "Browser": {
+        "Special": "Especial",
+        "AbilityType": "Tipo de Habilidade",
+        "LearnForEmpathy": "Aprender por Pontos de Empatia"
+      },
       "RemoveTechnique": "Remover Técnica",
       "RemoveTechniqueConfirm": "Remover <strong>{name}</strong> deste personagem?",
       "ChooseLearnDiscipline": "Escolher disciplina de aprendizado - {name}",

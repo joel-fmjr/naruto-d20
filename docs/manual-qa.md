@@ -24,8 +24,7 @@ grande ou alteracao de regra. O alvo de referencia e Foundry VTT 14 com PF1e
 
 Resultado esperado geral: o mundo carrega sem erro de console bloqueante, a aba
 Chakra aparece na ficha e os packs `Techniques`, `Technique Buffs` e `Naruto
-Feats` abrem. O unico aviso esperado do modulo e "The V1 Application framework is
-deprecated", ao abrir um dos dois browsers.
+Feats` abrem, sem nenhum aviso de janela V1 do modulo.
 
 ## Chakra
 
@@ -317,7 +316,8 @@ feature.
    Resultado esperado: a janela abre com layout PF1e, busca, filtros e grupos.
 
 2. Abra pelo header de um rank especifico.
-   Resultado esperado: o browser inicia filtrado pelo rank clicado.
+   Resultado esperado: o browser inicia filtrado pelo rank clicado. Com ele aberto
+   e um texto na busca, clicar em outro rank limpa a busca e troca o filtro.
 
 3. Use busca por nome, filtro por disciplina, rank, complexity, componentes e
    flags especiais.
@@ -334,6 +334,14 @@ feature.
 6. Abra o Naruto Feat Browser pela aba Features.
    Resultado esperado: busca/filtros funcionam e drag-and-drop cria o feat no
    ator.
+
+7. Role a lista de tecnicas ate passar de 100 linhas e troque entre grade e lista.
+   Resultado esperado: novas linhas aparecem com rank e disciplina.
+
+8. Abra o aprendizado por Empathy pela aba Chakra e clique no custo de uma tecnica,
+   tambem em uma linha que so apareceu ao rolar.
+   Resultado esperado: a tecnica e aprendida e os Empathy Points sao gastos; clicar
+   no resto da linha abre a ficha da tecnica.
 
 ## Descanso
 

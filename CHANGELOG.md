@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.1.0 - unreleased
+
+- The **technique and feat browsers** now use Pathfinder 1e's own browser window: sorting, grid and list views, import from the right-click menu, and a search that tolerates typos. Foundry's deprecation warning is gone.
+- Opening a browser from another rank or feat section reuses the open window, with a clean search.
+
 ## v3.0.0 - 2026-12-23
 
 **Requires Foundry 14.371+ and Pathfinder 1e 12.1+.** It does not run on Foundry 13: stay on [2.5.1](https://github.com/joel-fmjr/naruto-d20/releases/download/v2.5.1/module.json) there, and do not update the module.

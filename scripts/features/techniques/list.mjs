@@ -5,7 +5,7 @@ import { performTechnique } from "./use.mjs";
 import { askDialog } from "../../ui/dialogs.mjs";
 import { onActorSheetPart } from "../../ui/actor-sheet-parts.mjs";
 import { resolveDroppedItem } from "../../utils/drag-drop.mjs";
-import { TechniqueCompendiumBrowser } from "./browser.mjs";
+import { openEmpathyBrowser, openTechniqueBrowser } from "./browser.mjs";
 
 /**
  * Wire the technique list inside the Chakra tab: discipline filter chips,
@@ -170,14 +170,14 @@ function registerBrowserListeners(chakraTab) {
   chakraTab.find(".technique-browse").on("click", (ev) => {
     ev.preventDefault();
     const rank = ev.currentTarget.dataset.rank;
-    new TechniqueCompendiumBrowser({ rank }).render(true);
+    openTechniqueBrowser({ rank });
   });
 }
 
 function registerEmpathyLearnListener(chakraTab, actor) {
   chakraTab.find(".empathy-learn-open").on("click", (ev) => {
     ev.preventDefault();
-    new TechniqueCompendiumBrowser({ empathyMode: true, actor }).render(true);
+    openEmpathyBrowser(actor);
   });
 }
 

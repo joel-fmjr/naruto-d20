@@ -78,8 +78,9 @@ New windows extend `foundry.applications.api.HandlebarsApplicationMixin(Applicat
 the user go through `askDialog` (`scripts/ui/dialogs.mjs`), which wraps `DialogV2`. PF1e's own sheets and
 windows are V2.
 
-The two compendium browsers (`features/techniques/browser.mjs`, `ui/feat-browser.mjs`) still extend
-`Application` (V1). Foundry warns about it once; moving them is planned for 3.1. Do not add new V1 windows.
+The two compendium browsers (`features/techniques/browser.mjs`, `ui/feat-browser.mjs`) extend PF1e's own
+`CompendiumBrowser` through the factories in `ui/browser-shared.mjs`, limited to one pack each. Do not add V1
+windows.
 
 ## Hook lifecycle (execution order)
 
