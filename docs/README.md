@@ -7,6 +7,7 @@ as convenções de contribuição, veja [`AGENTS.md`](../AGENTS.md) e [`CLAUDE.m
 | Documento | Para quê |
 |---|---|
 | [`manual-qa.md`](manual-qa.md) | Checklist de QA manual por feature — rode antes de um release ou PR grande. |
+| [`world-migration-v3.md`](world-migration-v3.md) | Roteiro para levar um mundo do Foundry 13 / PF1e 11 para o Foundry 14 / PF1e 12.1. |
 | [`compendium-source-packing.md`](compendium-source-packing.md) | Fluxo de empacotamento dos compêndios: source JSON ↔ LevelDB (`npm run pack` / `unpack`). |
 | [`class-implementation.md`](class-implementation.md) | Criação de classes PF1e: progressões, skills, changes, features, packing e QA. |
 | [`pf1-buff-changes-reference.md`](pf1-buff-changes-reference.md) | Referência dos buff *changes* do PF1e ao escrever automações de técnica. |
