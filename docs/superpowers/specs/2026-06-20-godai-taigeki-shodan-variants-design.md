@@ -1,5 +1,8 @@
 # Design: GODAI TAIGEKI: SHODAN JUTSU — Configuração dos 6 variantes
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 ## Contexto
 
 GODAI TAIGEKI: SHODAN JUTSU é uma técnica-coleção. Os 6 variantes existem como itens separados no compêndio, mas estão sem dano nem automação de empower configurados.

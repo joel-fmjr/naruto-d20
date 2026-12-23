@@ -1,5 +1,8 @@
 # Real-duration Maintenance Buffs with Per-turn Upkeep — Implementation Plan
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Let finite-duration maintenance techniques (Gates) carry their real multi-round duration and still take per-turn upkeep, ending automatically when the duration runs out.

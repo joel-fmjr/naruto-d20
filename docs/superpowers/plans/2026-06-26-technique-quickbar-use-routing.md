@@ -1,5 +1,8 @@
 # Technique Quickbar Use Routing Implementation Plan
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make Naruto d20 technique quickbar, Token HUD, and hotbar/action-macro uses route through the same `performTechnique()` flow as the Chakra tab and technique sheet.

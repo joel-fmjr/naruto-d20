@@ -1,5 +1,8 @@
 # Chakra-Damage Upkeep + Kyu-Mon Kai (Heal Gate) automation
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 **Date:** 2026-06-13
 **Status:** Approved (design)
 **Scope:** Build the reusable `chakraDamage` turn-maintenance primitive and fully

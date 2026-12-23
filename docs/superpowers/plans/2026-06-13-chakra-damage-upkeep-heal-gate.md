@@ -1,5 +1,8 @@
 # Chakra-Damage Upkeep + Heal Gate Implementation Plan
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add a reusable `chakraDamage` start-of-turn maintenance primitive and fully wire Kyu-Mon Kai (Heal Gate Release) to use it, including per-turn Fast Healing and clearing fatigue/exhaustion.

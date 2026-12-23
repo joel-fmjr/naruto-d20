@@ -1,5 +1,8 @@
 # Technique Bonus Suppression Design
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 ## Goal
 
 Add generic technique metadata that can suppress selected native PF1e attack

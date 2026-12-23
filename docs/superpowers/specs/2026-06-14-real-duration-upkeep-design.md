@@ -1,5 +1,8 @@
 # Design: Real-duration maintenance buffs with per-turn upkeep
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 Date: 2026-06-14
 Status: Approved (design); implementation plan pending
 Branch: `feat-real-duration-upkeep`

@@ -26,9 +26,9 @@ no módulo é:
       "instructions": ""
     },
     "subType": "base",
+    "tag": "exampleClass",
     "level": 1,
     "hd": 8,
-    "hp": null,
     "bab": "med",
     "skillsPerLevel": 4,
     "savingThrows": {
@@ -36,26 +36,23 @@ no módulo é:
       "ref": { "value": "high" },
       "will": { "value": "low" }
     },
-    "changes": [],
-    "classSkills": {},
+    "changes": {},
+    "classSkills": ["climb", "knowledge.arcana", "tai"],
     "armorProf": [],
     "weaponProf": [],
-    "links": {
-      "children": [],
-      "classAssociations": []
-    },
-    "customHD": "",
-    "casting": { "type": "" },
     "sources": []
   },
   "_key": "!items!ID_UNICO_DE_16_CARACTERES"
 }
 ```
 
-Preserve também os blocos estruturais existentes no item usado como modelo,
-como `changeFlags`, `contextNotes`, `flags`, `scriptCalls`, `fc`, `ownership` e
-`_stats`. Ao copiar um item, gere novos IDs para o documento e para entradas de
-`changes` ou `scriptCalls`.
+`system.tag` é obrigatório e único: sem ele o PF1e 12.1 deixa a classe fora das
+listas. `system.changes` e `system.scriptCalls` são registros cuja chave é o `_id` da
+entrada, não listas. Campos vazios podem ser omitidos.
+
+Preserve também os blocos existentes no item usado como modelo, como `scriptCalls`,
+`flags`, `ownership` e `_stats`. Ao copiar um item, gere novos IDs para o documento e
+para entradas de `changes` ou `scriptCalls`, e uma nova `tag`.
 
 ## Tipo e pasta
 
@@ -83,7 +80,7 @@ da classe antes de decidir entre `base` e `prestige`.
 - `system.hd` é o tamanho do dado de vida: `6`, `8`, `10`, etc.
 - `system.customHD` fica vazio quando a classe concede um Hit Die por nível.
   Use uma fórmula somente quando a classe possuir uma progressão especial de HD.
-- Para novos sources, prefira `system.hp: null`. Assim, a configuração de saúde
+- Para novos sources, omita `system.hp`. Assim, a configuração de saúde
   do mundo calcula HP automaticamente.
 - Use HP numérico apenas quando a classe representar deliberadamente um estado
   já avançado com HP manual acumulado. Esse valor não é o tamanho do dado de
@@ -159,10 +156,11 @@ já usado nas classes Ninja:
 | 7 + Int | 6 |
 | 9 + Int | 8 |
 
-`system.classSkills` é um mapa `skillKey -> boolean`. O PF1e percorre esse mapa
-e marca como class skill toda chave com valor `true`. Para skills PF1e, copie as
-chaves de uma classe existente ou confirme a chave em `actor.system.skills`;
-não invente abreviações.
+`system.classSkills` é uma lista de IDs de perícia. Use os IDs do PF1e 12.1, como
+`acrobatics`, `perception` e `knowledge.arcana`. As abreviações do v11 (`acr`, `per`,
+`kar`) não funcionam mais: a conversão está em `scripts/data/skill-ids.mjs`, e
+`npm run validate:compendia` recusa IDs antigos. Não invente IDs; confira em uma classe
+existente ou em `actor.system.skills`.
 
 As disciplinas canônicas adicionadas pelo módulo são:
 
@@ -173,10 +171,6 @@ As disciplinas canônicas adicionadas pelo módulo são:
 | Genjutsu | `gnj` |
 | Ninjutsu | `nin` |
 | Taijutsu | `tai` |
-
-As chaves curtas são as que afetam efetivamente a ficha. Alguns sources antigos
-contêm aliases descritivos ou resíduos como `newSkill`; não replique essas
-chaves em conteúdo novo sem uma necessidade comprovada.
 
 ### Conversão de skills do D20 Modern
 
@@ -261,8 +255,7 @@ Ao aplicar a tabela:
 - O atributo exibido no texto antigo não altera a skill PF1e. Por exemplo,
   `Spot (Int)` continua sendo convertido para Perception com o atributo definido
   pelo PF1e.
-- Use as chaves canônicas do PF1e e do módulo, nunca nomes completos, aliases
-  descritivos ou entradas `newSkill`.
+- Use os IDs do PF1e e do módulo, nunca nomes completos ou aliases descritivos.
 
 ## Proficiências
 
@@ -287,13 +280,13 @@ Recursos de classe que alteram estatísticas são implementados em
 PF1e `ac`:
 
 ```json
-{
-  "type": "untyped",
-  "_id": "ID_ALFANUMERICO",
-  "operator": "add",
-  "priority": 0,
-  "target": "ac",
-  "formula": "floor((@item.level + 1) / 2)"
+"changes": {
+  "5zcIjj7usECXakrn": {
+    "_id": "5zcIjj7usECXakrn",
+    "type": "untyped",
+    "target": "ac",
+    "formula": "floor((@item.level + 1) / 2)"
+  }
 }
 ```
 
@@ -311,24 +304,20 @@ O módulo registra targets extras para classes que concedem Chakra:
 Exemplo:
 
 ```json
-[
-  {
+"changes": {
+  "POOLID0000000001": {
+    "_id": "POOLID0000000001",
     "type": "untyped",
-    "_id": "POOLID01",
-    "operator": "add",
-    "priority": 0,
     "target": "chakraPool",
     "formula": "floor(@item.level / 2)"
   },
-  {
+  "RESERVE000000001": {
+    "_id": "RESERVE000000001",
     "type": "untyped",
-    "_id": "RESERVE1",
-    "operator": "add",
-    "priority": 0,
     "target": "chakraReserve",
     "formula": "@item.level"
   }
-]
+}
 ```
 
 Consulte [`pf1-buff-changes-reference.md`](pf1-buff-changes-reference.md) antes
@@ -337,24 +326,20 @@ devem permanecer na descrição em vez de ganhar uma automação parcial.
 
 ## Features e associações
 
-`system.links.classAssociations` pode conceder automaticamente feats ou class
-features em níveis específicos:
+`system.links.supplements` concede automaticamente feats ou class features em níveis
+específicos. (No v11 era `classAssociations`.)
 
 ```json
-"classAssociations": [
-  {
-    "uuid": "Compendium.pf1.feats.Item.WKIVfdosc5SqYzmP",
-    "level": 1
-  }
-]
+"links": {
+  "supplements": [
+    { "uuid": "Compendium.pf1.feats.Item.WKIVfdosc5SqYzmP", "level": 1 }
+  ]
+}
 ```
 
 O `uuid` deve apontar para um documento existente e `level` define quando ele é
-concedido. Nos sources, deixe `flags.pf1.links.classAssociations` vazio. Esse
-flag armazena os IDs dos itens concedidos no ator e é preenchido pelo PF1e
-quando a classe cria as associações. A forma mais segura de criar associações
-complexas é configurá-las na ficha da classe no Foundry, exportar com
-`npm run unpack:classes` e revisar o diff.
+concedido. A forma mais segura de criar associações complexas é configurá-las na ficha
+da classe no Foundry, exportar com `npm run unpack:classes` e revisar o diff.
 
 Não crie associações para talentos escolhidos pelo jogador. Associe apenas
 features fixas concedidas automaticamente pela tabela.
@@ -369,9 +354,9 @@ features fixas concedidas automaticamente pela tabela.
 - `_id` deve ser único no pack e `_key` deve ser `!items!<ID>`.
 - IDs de changes, script calls e componentes relacionados devem ser
   alfanuméricos.
-- `system.casting.type` fica vazio para classes sem spellcasting PF1e. Antes de
-  preencher casting, use uma classe oficial equivalente como referência e
-  confirme os campos no PF1e v11.11.
+- Omita `system.casting` em classes sem spellcasting PF1e. Antes de preenchê-lo, use uma
+  classe oficial equivalente como referência e confirme os campos no código-fonte do
+  PF1e 12.1 (`module/models/item/class-model.mjs`).
 
 ## Escolha de um item-base
 
@@ -447,6 +432,11 @@ O gerador lê a declaração `advanced class` ou `prestige class` do próprio
 Markdown e falha quando ela não está presente. Não adicione bonus feats
 escolhidos pelo jogador em `%associations`.
 
+> **O gerador ainda escreve no formato do PF1e v11** (`changes` como lista, `classSkills` como mapa,
+> `classAssociations`, sem `tag`). Não o rode sobre os sources atuais: ele desfaria a conversão das 31 classes que
+> conhece, e por isso `--check` hoje acusa diferença em todas. Para uma classe nova, use outro `--output-dir` com
+> `--template`, e passe o resultado para o formato descrito em "Modelo de dados".
+
 Primeiro valide a conversão sem escrever:
 
 ```sh
@@ -500,9 +490,8 @@ done
 npm run validate:compendia
 ```
 
-Atualmente esse comando valida techniques, feats e technique buffs, mas não faz
-validação semântica completa de classes. O parse com `jq`, a revisão das
-progressões e o pack continuam obrigatórios.
+Nas classes, esse comando confere a estrutura, a `tag` e os IDs das perícias. Ele não
+confere progressões: a revisão delas e o pack continuam obrigatórios.
 
 9. Pare o Foundry antes de reconstruir o LevelDB. Um Foundry aberto pode manter
    `packs/classes/` bloqueado e causar `LEVEL_ITERATOR_NOT_OPEN`.
@@ -520,7 +509,7 @@ Foundry. Esse comando sobrescreve os JSONs atuais; revise o diff imediatamente.
 
 ## QA manual
 
-1. Abra `Naruto Classes` e confirme pasta, nome, imagem e descrição.
+1. Abra o compêndio `Classes` do módulo e confirme pasta, nome, imagem e descrição.
 2. Arraste a classe para um ator de teste.
 3. Aumente o item por todos os níveis definidos na tabela.
 4. Em cada nível, compare BAB, Fort, Ref, Will, AC e Chakra.

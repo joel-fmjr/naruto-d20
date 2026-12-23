@@ -1,5 +1,8 @@
 # GODAI TAIGEKI: NIDAN JUTSU — Configuração dos 6 variantes
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Adicionar dano base (3d6 do elemento correto), automação de empower, e cone area com measureTemplate dinâmico nos 6 variantes de GODAI TAIGEKI: NIDAN JUTSU.

@@ -1,34 +1,37 @@
 # PF1 Buff Changes Reference
 
-Esta referencia lista os `Changes` que um item `buff` do PF1e v11.11 pode aplicar.
-Ela foi verificada contra a instalacao local em
-`Data/systems/pf1` (`system.json` versao `11.11`) e contra os targets extras
-registrados por este modulo em `scripts/flag-paths.mjs`.
+Esta referencia lista os `Changes` que um item `buff` do PF1e 12.1 pode aplicar.
+Ela foi verificada no codigo-fonte da 12.1 (`module/config.mjs`, veja
+[`CLAUDE.md`](../CLAUDE.md)) e contra os targets extras registrados por este
+modulo em `scripts/core/flag-paths.mjs` e `scripts/core/pf1-config.mjs`.
 
 No JSON do item, cada change fica em `item.system.changes`, um registro cuja chave é o `_id`
 (no PF1e v11 era uma lista):
 
 ```json
-{
-  "_id": "randomid",
-  "formula": "2",
-  "operator": "add",
-  "target": "ac",
-  "type": "deflection",
-  "priority": 0
+"changes": {
+  "Od4s2Z7fj3uMq2wn": {
+    "_id": "Od4s2Z7fj3uMq2wn",
+    "formula": "2",
+    "target": "ac",
+    "type": "deflection"
+  }
 }
 ```
+
+A chave e o `_id` precisam ser iguais.
 
 ## Campos
 
 | Campo | Valores | Uso |
 | --- | --- | --- |
-| `operator` | `add`, `set` | `add` soma ao alvo; `set` substitui o valor do alvo. |
+| `operator` | `add` (padrao), `set` | `add` soma ao alvo; `set` substitui o valor do alvo. |
 | `target` | uma chave das tabelas abaixo | Define qual estatistica do actor sera afetada. |
 | `type` | uma chave de bonus type | Controla stacking. |
 | `formula` | formula PF1/Foundry | Pode usar roll data, como `@abilities.wis.mod`. |
 | `priority` | numero, padrao `0` | PF1 processa prioridades maiores mais cedo; negativas rodam mais tarde. |
-| `continuous` | boolean opcional | Reaplica o change continuamente durante a preparacao de dados. |
+
+O campo `continuous` do v11 nao e mais gravado no item.
 
 Tipos que empilham entre si: `untyped`, `untypedPerm`, `dodge`, `racial`,
 `circumstance`. Os demais usam o maior bonus positivo do mesmo tipo. Penalidades
@@ -58,6 +61,8 @@ negativas normalmente acumulam por diferenca aplicada pelo engine.
 | `competence` | Competence |
 | `circumstance` | Circumstance |
 | `alchemical` | Alchemical |
+
+Este modulo acrescenta `feat`, `synergy` e `aptitude`.
 
 ## Core PF1 Targets
 
@@ -101,11 +106,10 @@ tipo de bonus; `simple` roda antes do roll data completo existir.
 | `rattack` | Ranged Attack Rolls | roll/deferred |
 | `tattack` | Thrown Attack Rolls | roll/deferred |
 | `critConfirm` | Critical Confirmation | roll/deferred |
-| `cmb` | Combat Maneuver Bonus | prepared |
+| `cmb` | Combat Maneuver Bonus | roll/deferred |
 
-PF1 also defines hidden target `~attackCore`, which writes to
-`system.attributes.attack.shared`. Hidden targets are filtered out of the picker
-and are normally reserved for PF1 internals such as wound-threshold handling.
+`cmb.<maneuver>` afeta uma manobra so. O target interno `~attackCore` escreve em
+`system.attributes.attack.shared` e nao aparece no seletor.
 
 ### Damage
 
@@ -164,10 +168,6 @@ and are normally reserved for PF1 internals such as wound-threshold handling.
 | `wounds` | Wounds | prepared |
 | `vigor` | Vigor | prepared |
 
-PF1's `getChangeFlat` also recognizes `woundThreshold`, which writes to
-`system.attributes.wounds.threshold`. It is not part of the normal buff target
-selector in v11.11.
-
 ### Skills
 
 | Target | Label PF1 | Aplicacao |
@@ -182,50 +182,55 @@ selector in v11.11.
 | `chaSkills` | Charisma Skills | roll/deferred |
 | `bonusSkillRanks` | Bonus Skill Ranks | prepared |
 
-Specific skills use `skill.<skillKey>`. On actors with subskills, PF1 also
-accepts `skill.<skillKey>.<subSkillKey>`. A target starting with
-`skill.~<skillKey>` affects only the parent skill and does not spread to
-subskills.
+Uma pericia especifica usa `skill.<id>`; com subpericia,
+`skill.<id>.<subId>`. `skill.~<id>` afeta so a pericia, sem passar para as
+subpericias do grupo. As pericias sao itens, e o `<id>` e o `system.identifier`
+dele: os Knowledge sao subpericias, como `knowledge.arcana`. As abreviacoes do v11
+(`acr`, `per`, `kar`) nao funcionam mais; a conversao esta em
+`scripts/data/skill-ids.mjs`.
+
+As disciplinas do modulo usam `skill.ckc`, `skill.fui`, `skill.gnj`, `skill.nin` e
+`skill.tai`. Athletics e `skill.athletics`.
 
 | Target | Label PF1 |
 | --- | --- |
-| `skill.acr` | Acrobatics |
-| `skill.apr` | Appraise |
-| `skill.art` | Artistry |
-| `skill.blf` | Bluff |
-| `skill.clm` | Climb |
-| `skill.crf` | Craft |
-| `skill.dip` | Diplomacy |
-| `skill.dev` | Disable Device |
-| `skill.dis` | Disguise |
-| `skill.esc` | Escape Artist |
+| `skill.acrobatics` | Acrobatics |
+| `skill.appraise` | Appraise |
+| `skill.artistry` | Artistry |
+| `skill.bluff` | Bluff |
+| `skill.climb` | Climb |
+| `skill.craft` | Craft |
+| `skill.diplomacy` | Diplomacy |
+| `skill.disableDevice` | Disable Device |
+| `skill.disguise` | Disguise |
+| `skill.escapeArtist` | Escape Artist |
 | `skill.fly` | Fly |
-| `skill.han` | Handle Animal |
-| `skill.hea` | Heal |
-| `skill.int` | Intimidate |
-| `skill.kar` | Knowledge (Arcana) |
-| `skill.kdu` | Knowledge (Dungeoneering) |
-| `skill.ken` | Knowledge (Engineering) |
-| `skill.kge` | Knowledge (Geography) |
-| `skill.khi` | Knowledge (History) |
-| `skill.klo` | Knowledge (Local) |
-| `skill.kna` | Knowledge (Nature) |
-| `skill.kno` | Knowledge (Nobility) |
-| `skill.kpl` | Knowledge (Planes) |
-| `skill.kre` | Knowledge (Religion) |
-| `skill.lin` | Linguistics |
-| `skill.lor` | Lore |
-| `skill.per` | Perception |
-| `skill.prf` | Perform |
-| `skill.pro` | Profession |
-| `skill.rid` | Ride |
-| `skill.sen` | Sense Motive |
-| `skill.slt` | Sleight of Hand |
-| `skill.spl` | Spellcraft |
-| `skill.ste` | Stealth |
-| `skill.sur` | Survival |
-| `skill.swm` | Swim |
-| `skill.umd` | Use Magic Device |
+| `skill.handleAnimal` | Handle Animal |
+| `skill.heal` | Heal |
+| `skill.intimidate` | Intimidate |
+| `skill.knowledge.arcana` | Knowledge (Arcana) |
+| `skill.knowledge.dungeoneering` | Knowledge (Dungeoneering) |
+| `skill.knowledge.engineering` | Knowledge (Engineering) |
+| `skill.knowledge.geography` | Knowledge (Geography) |
+| `skill.knowledge.history` | Knowledge (History) |
+| `skill.knowledge.local` | Knowledge (Local) |
+| `skill.knowledge.nature` | Knowledge (Nature) |
+| `skill.knowledge.nobility` | Knowledge (Nobility) |
+| `skill.knowledge.planes` | Knowledge (Planes) |
+| `skill.knowledge.religion` | Knowledge (Religion) |
+| `skill.linguistics` | Linguistics |
+| `skill.lore` | Lore |
+| `skill.perception` | Perception |
+| `skill.perform` | Perform |
+| `skill.profession` | Profession |
+| `skill.ride` | Ride |
+| `skill.senseMotive` | Sense Motive |
+| `skill.sleightOfHand` | Sleight of Hand |
+| `skill.spellcraft` | Spellcraft |
+| `skill.stealth` | Stealth |
+| `skill.survival` | Survival |
+| `skill.swim` | Swim |
+| `skill.useMagicDevice` | Use Magic Device |
 
 ### Speed
 
@@ -236,6 +241,7 @@ subskills.
 | `swimSpeed` | Swim | prepared |
 | `burrowSpeed` | Burrow | prepared |
 | `flySpeed` | Fly | prepared |
+| `flyManeuverability` | Fly Maneuverability | prepared |
 | `allSpeeds` | All Speeds | prepared |
 
 ### Spells
@@ -245,13 +251,15 @@ subskills.
 | `concentration` | Concentration | roll/deferred |
 | `cl` | Caster Level | prepared |
 | `dc` | Spell DC | prepared |
+| `asf` | Arcane Spell Failure | prepared |
 
 Dynamic spell targets:
 
 | Target pattern | Effect |
 | --- | --- |
-| `concn.<bookId>` | Concentration for one spellbook. Common book ids: `primary`, `secondary`, `tertiary`, `spelllike`. |
-| `cl.book.<bookId>` | Caster level bonus for one spellbook. |
+| `concentration.profile.<profileId>` | Concentration for one spellbook. Common ids: `primary`, `secondary`, `tertiary`, `spelllike`. |
+| `cl.profile.<profileId>` | Caster level bonus for one spellbook. |
+| `asf.<profileId>` | Arcane spell failure for one spellbook. |
 | `dc.school.<schoolId>` | Spell DC for one school. |
 | `cl.school.<schoolId>` | Caster level for one school. |
 
@@ -292,6 +300,7 @@ School ids:
 
 | Target | Label PF1 | Aplicacao |
 | --- | --- | --- |
+| `senselv` | Vision | prepared |
 | `sensedv` | Darkvision | prepared |
 | `sensets` | Tremorsense | prepared |
 | `sensebse` | Blindsense | prepared |
@@ -299,47 +308,54 @@ School ids:
 | `sensels` | Lifesense | prepared |
 | `sensesc` | Scent | prepared |
 | `sensetr` | True seeing | prepared |
+| `senseths` | Thoughtsense | prepared |
 
 ## Naruto D20 Module Targets
 
-Este modulo registra os targets abaixo no hook `pf1PostInit` e mapeia cada um
-para uma flag no hook `pf1GetChangeFlat`. Eles aparecem no mesmo seletor de
-Changes de buffs PF1.
+Este modulo registra os targets abaixo no hook `pf1.init` e mapeia cada um
+para uma flag no hook `pf1.change.targets`. Eles aparecem no mesmo seletor de
+Changes de buffs PF1. `<Disc>` e `Ckc`, `Fui`, `Gnj`, `Nin` ou `Tai`; `<disc>` e a
+mesma chave em minusculas.
 
 | Target | Categoria | Label | Caminho escrito pelo PF1 |
 | --- | --- | --- | --- |
 | `chakraPool` | Chakra | Chakra Pool Max | `flags.naruto-d20.chakra.pool.maxBonus` |
 | `chakraReserve` | Chakra | Chakra Reserve Max | `flags.naruto-d20.chakra.reserve.maxBonus` |
+| `temporaryChakra` | Chakra | Temporary Chakra | `flags.naruto-d20.chakra.pool.tempBonus` |
 | `tapReserves` | Chakra | Tap Reserves | `flags.naruto-d20.chakra.tapReserves.buffBonus` |
-| `learnCkc` | Technique | Learn: Chakra Control | `flags.naruto-d20.learn.ckc.buffBonus` |
-| `learnGnj` | Technique | Learn: Genjutsu | `flags.naruto-d20.learn.gnj.buffBonus` |
-| `learnNin` | Technique | Learn: Ninjutsu | `flags.naruto-d20.learn.nin.buffBonus` |
-| `learnTai` | Technique | Learn: Taijutsu | `flags.naruto-d20.learn.tai.buffBonus` |
-| `learnFui` | Technique | Learn: Fuinjutsu | `flags.naruto-d20.learn.fui.buffBonus` |
+| `learn<Disc>` | Technique | Learn: ... | `flags.naruto-d20.learn.<disc>.buffBonus` |
+| `learnRank<Disc>` | Technique | Maximum Learn Rank: ... | `flags.naruto-d20.learn.<disc>.rankBonus` |
+| `learnAttempts<Disc>` | Technique | Extra Learn Attempts: ... | `flags.naruto-d20.learn.<disc>.attemptsBonus` |
+| `performThreshold<Disc>` | Technique | Effective Perform Skill Threshold: ... | `flags.naruto-d20.learn.<disc>.performThresholdBonus` |
 | `techDcAll` | Technique | Technique DC (All) | `flags.naruto-d20.techniqueDC.all.buffBonus` |
-| `techDcCkc` | Technique | Technique DC: Chakra Control | `flags.naruto-d20.techniqueDC.ckc.buffBonus` |
-| `techDcFui` | Technique | Technique DC: Fuinjutsu | `flags.naruto-d20.techniqueDC.fui.buffBonus` |
-| `techDcGnj` | Technique | Technique DC: Genjutsu | `flags.naruto-d20.techniqueDC.gnj.buffBonus` |
-| `techDcNin` | Technique | Technique DC: Ninjutsu | `flags.naruto-d20.techniqueDC.nin.buffBonus` |
-| `techDcTai` | Technique | Technique DC: Taijutsu | `flags.naruto-d20.techniqueDC.tai.buffBonus` |
+| `techDc<Disc>` | Technique | Technique DC: ... | `flags.naruto-d20.techniqueDC.<disc>.buffBonus` |
+
+Tres targets nao escrevem em lugar nenhum. O modulo soma o valor deles na hora da
+rolagem de ataque ou dano:
+
+| Target | Label | Uso |
+| --- | --- | --- |
+| `strRankCombat` | Strength Rank Combat | Bonus de combate do Strength Rank. |
+| `speedRankAttack` | Speed Rank Attack | Bonus de ataque do Speed Rank. |
+| `attackNoManeuver` | Attack (excl. maneuvers) | Ataque, sem afetar manobras de combate. |
+
+Use-os em vez de `attack` quando o bonus nao deve ir para o CMB.
 
 ## Manual/Internal Targets
 
-The following targets are recognized by PF1's `getChangeFlat`, but are not
-normal entries in `CONFIG.PF1.buffTargets` and may not appear in the change
-selector:
+Estes targets sao internos do PF1e e nao aparecem no seletor:
 
 | Target | Effect |
 | --- | --- |
 | `woundThreshold` | Writes `system.attributes.wounds.threshold`. |
-| `vehicleSave` | Writes `system.attributes.savingThrows.save.total`. |
-| `~attackCore` | Writes `system.attributes.attack.shared`; hidden from the selector because the key starts with `~`. |
+| `vehicleSave` | Save dos veiculos. |
+| `~attackCore` | Writes `system.attributes.attack.shared`. |
 
 ## Change Flags
 
-Buffs tambem podem marcar flags booleanas em `item.system.changeFlags`.
-Elas nao usam `system.changes[]`, mas fazem parte da mesma aba de Changes do
-item PF1.
+Buffs tambem podem marcar flags em `item.system.changeFlags`, uma lista de IDs
+(no v11 era um mapa de booleanos): `["loseDexToAC"]`. Fazem parte da mesma aba de
+Changes do item PF1. No codigo, `actor.changeFlags` e um `Set`.
 
 | Flag | Label PF1 |
 | --- | --- |
@@ -352,10 +368,21 @@ item PF1.
 | `noHeavyEncumbrance` | Unaffected by Heavy Encumbrance |
 | `mediumArmorFullSpeed` | Full Speed in Medium Armor |
 | `heavyArmorFullSpeed` | Full Speed in Heavy Armor |
+| `noAblScore.<ability>` | No Strength Score, etc. (`str`, `dex`, `con`, `int`, `wis`, `cha`) |
+| `haste` | Haste |
+| `powerAttack` | Power Attack |
+| `piranhaStrike` | Piranha Strike |
+| `deadlyAim` | Deadly Aim |
+| `pointBlankShot` | Point-Blank Shot |
+| `rapidShot` | Rapid Shot |
+| `manyshot` | Manyshot |
+| `doubleSlice` | Double Slice |
+| `weaponFinesse` | Weapon Finesse |
 
 ## Context Note Targets
 
-Context notes ficam em `item.system.contextNotes[]`. Elas nao alteram numeros;
+Context notes ficam em `item.system.contextNotes`, um registro com chave igual ao
+`_id`, como os changes. Elas nao alteram numeros;
 apenas adicionam texto contextual em rolagens ou estatisticas apropriadas.
 
 | Target | Label PF1 | Categoria |
@@ -412,4 +439,4 @@ apenas adicionam texto contextual em rolagens ou estatisticas apropriadas.
 - `ac` tambem pode afetar CMD dependendo do tipo de bonus; `dodge`/`haste`
   afetam CMD normal, e varios tipos defensivos afetam CMD normal e flat-footed.
 - Os targets do Naruto D20 escrevem em flags, sao zerados em
-  `pf1PrepareBaseActorData` e usados em `pf1PrepareDerivedActorData`.
+  `pf1.actor.prepareBaseData` e usados em `pf1.actor.prepareDerivedData`.

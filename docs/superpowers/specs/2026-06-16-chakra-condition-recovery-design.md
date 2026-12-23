@@ -1,5 +1,8 @@
 # Chakra Condition Recovery Design
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 ## Goal
 
 Bring Chakra condition automation closer to `chakra_recovery_og.md` for two rules:

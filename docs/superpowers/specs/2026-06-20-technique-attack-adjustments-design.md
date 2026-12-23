@@ -1,5 +1,8 @@
 # Technique Attack Adjustments Design
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 ## Summary
 
 Add a generic technique-level attack-adjustment model that can express attack-only combat tweaks independently of whether the technique rolls its own PF1e action or delegates to a selected weapon/unarmed attack via `weaponAttack.*`.

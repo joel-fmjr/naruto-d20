@@ -1,5 +1,8 @@
 # Plan: Fix KOUSOKU Penalty Implementation (post-review)
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 Review source: `docs/speed-rank-penalties-review.md`  
 Reviewed commits: `2b0392f`, `ac86488`
 

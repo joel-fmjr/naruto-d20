@@ -1,5 +1,8 @@
 # Weapon-attack Model Migration Implementation Plan
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Move technique weapon-attack automation config out of PF1e's generic `system.flags.dictionary` into a first-class typed `system.weaponAttack` SchemaField on `TechniqueDataModel`, eliminating the dotted-key/`mergeObject` write fragility behind the "single change resets the sheet" bug.

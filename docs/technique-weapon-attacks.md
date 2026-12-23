@@ -5,20 +5,27 @@ or attack item instead of rolling the technique item directly. This is used when
 the technique text says to make a normal weapon, ranged, or unarmed attack, and
 the roll must inherit all bonuses that PF1e applies to that attack item.
 
-The feature is configured on technique source JSON under
-`system.flags.dictionary.weaponAttack.*`:
+The feature is configured on the technique, in `system.weaponAttack` (Automation tab of the sheet):
 
 ```json
-"weaponAttack.mode": "selected",
-"weaponAttack.filter": "unarmedOnly",
-"weaponAttack.damageMode": "replace"
+"weaponAttack": {
+  "enabled": true,
+  "filter": "unarmedOnly",
+  "damageMode": "replace"
+}
 ```
 
-Supported filters are implemented in
-`scripts/ui/technique-weapon-attack.mjs`:
+The other fields are `held`, `charge`, `iteratives`, `attackBonus`, `extraAttacks`, `damageParts`,
+`nonCritDamageParts`, `suppressNaturalAttack`, `suppressAbilityDamage` and `suppressDamageBonuses`. The old
+`weaponAttack.*` keys in the item's flags dictionary are converted by
+`scripts/features/techniques/weapon-attack-migrate.mjs`.
+
+Supported filters (`WEAPON_ATTACK_FILTER_CHOICES`), implemented in
+`scripts/features/techniques/weapon-attack.mjs`:
 
 - `meleeWeapon`: equipped melee weapons and weapon-derived attack items.
 - `rangedWeapon`: equipped ranged weapons and weapon-derived attack items.
+- `thrownWeapon`: thrown attacks only.
 - `unarmedOnly`: natural/unarmed attack items only.
 - `meleeOrUnarmed`: both melee weapons and unarmed attack items.
 
@@ -28,57 +35,32 @@ Historically this meant damage replacement only; it now also preserves range,
 target, and effect-note data from the technique action. Saves are propagated
 whenever the technique action defines one, regardless of the damage mode.
 
-## PF1e Flow Analyzed
+## PF1e flow
 
-The relevant PF1e v11.11 source was checked in the installed readable source at:
+Checked in the PF1e 12.1 source, `module/components/action-use.mjs`:
 
-`/Users/joelfmjr/foundrydata/Data/modules/foundryvtt-pathfinder1-v11.11`
-
-The key file is:
-
-`module/action-use/action-use.mjs`
-
-Important PF1e behavior:
-
-- `ActionUse.process()` calls `Hooks.callAll("pf1CreateActionUse", this)` after
-  `getRollData()` and before generating attacks.
-- The hook is early enough to mutate `actionUse.shared.action` and
-  `actionUse.shared.rollData.action` before attack rolls, damage rolls, saves,
-  effect notes, and range are calculated.
-- `ActionUse.item`, `ActionUse.action`, `ActionUse.actor`, and
-  `ActionUse.shared` are installed with `Object.defineProperties()`. The direct
-  `item` and `action` properties are not writable, so the module cannot simply
-  replace `actionUse.item` with the technique item.
-- `ActionUse.finalizeAttack()` copies save information from
-  `shared.action.save.type` and `shared.action.getDC(shared.rollData)` into
-  `shared.save` and `shared.saveDC`.
-- `ActionUse.getMessageData()` builds the chat card from `this.item.getChatData`
-  and `this.shared.action`. If the selected unarmed attack item is left as-is,
-  the resulting card shows the unarmed attack item name, description, and
-  properties instead of the technique.
-- `ActionUse.postMessage()` renders
-  `systems/pf1/templates/chat/attack-roll.hbs` from `shared.templateData`.
-  The template displays `name`, `description`, `actionDescription`,
-  `properties`, `rangeLabel`, `hasSave`, and `save`.
-
-PF1e chat templates checked:
-
-- `public/templates/chat/attack-roll.hbs`
-- `public/templates/chat/parts/attack-roll-header.hbs`
-- `public/templates/chat/parts/attack-roll-footer.hbs`
+- `ActionUse.process()` calls `Hooks.callAll("pf1.action.init", this)` after the roll data is ready and
+  before it generates the attacks and shows the dialog. That is early enough to change
+  `actionUse.shared.action` and `actionUse.shared.rollData.action`.
+- `actionUse.item`, `actionUse.action` and `actionUse.shared` are not writable, so the module cannot replace
+  `actionUse.item` with the technique.
+- PF1e sets `shared.saveDC` from `action.getDC(rollData)`.
+- `ActionUse.getMessageData()` builds the chat card from the item and `shared.action`. Left alone, the
+  card shows the selected attack's name, description and properties instead of the technique's.
+- `ActionUse.postMessage()` renders the card from `shared.templateData`.
 
 ## Naruto d20 Implementation
 
 The Naruto d20 integration lives in:
 
-`scripts/ui/technique-weapon-attack.mjs`
+`scripts/features/techniques/weapon-attack.mjs`
 
 When a technique has a valid `weaponAttack` config, `performTechnique()` routes
 the use through `rollSelectedWeaponAttackWithTechnique()`. That function:
 
 1. Opens a selector listing valid actor weapon/attack actions.
 2. Calls `selection.item.use()` so PF1e rolls through the selected attack item.
-3. Installs a temporary `pf1CreateActionUse` hook for that one selected item and
+3. Installs a temporary `pf1.action.init` hook for that one selected item and
    action.
 
 Inside the hook and message wrapper, the module handles three separate concerns.
@@ -87,7 +69,7 @@ Inside the hook and message wrapper, the module handles three separate concerns.
 
 When the technique action defines a save, `applyTechniqueSave()` copies its
 save data into both the selected action and the cloned roll-data action. A
-temporary Technique DC context makes `ItemAction#getDC()` use the technique's
+temporary Technique DC context makes `Action#getDC()` use the technique's
 rank, governing ability, action offset, and Technique DC buffs even though PF1e
 is rolling an action owned by the selected weapon.
 
@@ -128,7 +110,7 @@ the card as if the selected attack item was used. To fix that, the integration
 wraps `actionUse.getMessageData()` for the current use only.
 
 After PF1e prepares its normal card data, `applyTechniqueChatData()` calls
-`technique.getChatData({ actionId, chatcard: true, rollData })` and rewrites the
+`technique.system.getChatData({ actionId, chatcard: true, rollData })` and rewrites the
 display fields in `actionUse.shared.templateData`:
 
 - card name
@@ -138,8 +120,8 @@ display fields in `actionUse.shared.templateData`:
 - header image
 - common info properties
 
-It also updates `actionUse.shared.chatData.system.item` and
-`actionUse.shared.chatData.system.action` so the stored chat metadata points back
+It also updates `actionUse.shared.messageData.system.item` and
+`actionUse.shared.messageData.system.action` so the stored chat metadata points back
 to the technique rather than only the selected attack item.
 
 The result is a hybrid use:
@@ -153,9 +135,7 @@ The result is a hybrid use:
 `HEKIDEN NO JUTSU (ELECTRICAL SPLIT TECHNIQUE)` now uses:
 
 ```json
-"weaponAttack.mode": "selected",
-"weaponAttack.filter": "unarmedOnly",
-"weaponAttack.damageMode": "replace"
+"weaponAttack": { "enabled": true, "filter": "unarmedOnly", "damageMode": "replace" }
 ```
 
 This matches the attack-roll behavior needed from `RAITE NO JUTSU`: Hekiden is
@@ -178,7 +158,7 @@ that save propagation is independent from `damageMode: "replace"`.
 
 ## Manual QA
 
-In Foundry VTT 13 with PF1e v11.11+:
+In Foundry VTT 14 with PF1e 12.1:
 
 1. Import or refresh Hekiden on an actor.
 2. Ensure the actor has a natural/unarmed attack item with visible attack

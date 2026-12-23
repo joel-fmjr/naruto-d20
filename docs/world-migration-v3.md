@@ -23,7 +23,8 @@ MUNDO=kaihou                 # nome da pasta do mundo
    mkdir -p ~/backup-foundry && tar -czf ~/backup-foundry/$MUNDO-v13.tgz -C "$V13/worlds" "$MUNDO"
    ```
 
-4. Instale na v14 o PF1e 12.1 e o naruto-d20 3.0. **O naruto-d20 precisa estar instalado antes da
+4. Instale na v14 o PF1e 12.1 e o naruto-d20 3.0, pela tela de setup, como diz o
+   [README](../README.md#instalação). **O naruto-d20 precisa estar instalado antes da
    primeira abertura, e ligado no mundo da v13.** Ele contorna falhas da migração do PF1e 12.1. Sem ele, a maioria dos atores
    não é convertida, armas com crítico 20 deixam de dar crítico e algumas perícias personalizadas somem.
 
@@ -77,11 +78,12 @@ compêndio destrancado no mundo da v13.
 ## 4. Conferir
 
 1. Antes de mudar qualquer coisa, volte para a tela de setup e compare os dois mundos.
-   A ferramenta não vem na instalação pelo Foundry: rode de um clone do repositório, com Node 22 ou mais
-   novo.
+   A ferramenta não vem na instalação pelo Foundry. Baixe o repositório em uma pasta fora do Foundry, com
+   Git e Node 22 ou mais novo instalados:
 
    ```bash
-   cd "$V14/modules/naruto-d20" && npm install    # ou a pasta do seu clone
+   git clone https://github.com/joel-fmjr/naruto-d20.git ~/naruto-d20-ferramentas
+   cd ~/naruto-d20-ferramentas && npm install
    node tools/compare-worlds.mjs "$V13/worlds/$MUNDO" "$V14/worlds/$MUNDO"
    ```
 
