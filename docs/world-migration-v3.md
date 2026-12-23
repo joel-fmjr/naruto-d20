@@ -9,8 +9,11 @@ Os comandos usam estes nomes. Ajuste as três linhas e rode tudo no mesmo termin
 ```bash
 V13=~/foundrydata/Data       # pasta Data do Foundry 13
 V14=~/foundrydatav14/Data    # pasta Data do Foundry 14
-MUNDO=kaihou                 # nome da pasta do mundo
+MUNDO=meu-mundo              # nome da pasta do mundo
 ```
+
+Eles são para macOS e Linux. No Windows, copie as pastas pelo Explorador de Arquivos e guarde o backup em um
+`.zip`: o que importa é o que cada passo copia e para onde.
 
 ## 1. Preparar
 
@@ -44,13 +47,14 @@ MUNDO=kaihou                 # nome da pasta do mundo
    [ -e "$V14/worlds/$MUNDO" ] && echo "A pasta já existe" || cp -R "$V13/worlds/$MUNDO" "$V14/worlds/$MUNDO"
    ```
 
-4. Copie as imagens que o mundo usa e que ficam fora da pasta dele. No `kaihou` são duas pastas, com
-   símbolos de clã e ícones de itens. Só as imagens importam: não instale o módulo nem o sistema.
+4. Copie as imagens que o mundo usa e que ficam fora da pasta dele. Se você as guarda em pastas suas dentro
+   de `Data`, copie essas pastas para o mesmo lugar na v14. Um mundo também pode usar imagens de um módulo
+   ou de um sistema que não está na v14: elas aparecem quebradas, e o caminho no console (F12) diz qual
+   pasta falta. Nesse caso copie só as imagens, sem instalar o módulo ou o sistema. Exemplo com um módulo:
 
    ```bash
-   mkdir -p "$V14/modules/naruto-d20-kaihou" "$V14/systems/pf2e"
-   cp -R "$V13/modules/naruto-d20-kaihou/assets" "$V14/modules/naruto-d20-kaihou/"
-   cp -R "$V13/systems/pf2e/icons" "$V14/systems/pf2e/"
+   mkdir -p "$V14/modules/NOME-DO-MODULO"
+   cp -R "$V13/modules/NOME-DO-MODULO/assets" "$V14/modules/NOME-DO-MODULO/"
    ```
 
 ## 3. Abrir pela primeira vez
@@ -119,6 +123,10 @@ Se a comparação terminou em zero, nada do que ela confere em atores, itens e e
 
 Fórmulas que já davam erro na v13 continuam dando na v14, como `a > b ? x : y` e `Roll(1,6)`. Escreva
 `max(a - b, 0)` e `1d6`.
+
+Fórmulas de ações, notas e macros que citam `@skills.ath` perdem esse bônus sem aviso: troque por
+`@skills.athletics`. O mesmo vale para uma perícia personalizada cujo ID tinha espaço ou letra maiúscula. Os
+IDs antigos do próprio PF1e, como `@skills.per`, continuam funcionando.
 
 ## Se precisar voltar
 

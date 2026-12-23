@@ -346,4 +346,8 @@ only read, and its files are byte for byte the same.
   on the character, asked to replace it). A technique used from the sheet spent chakra and applied its buff.
   This was a manual install: installing through the manifest can only be tested after the release.
 - **Found, not fixed:** `tools/generate-prestige-classes.pl` still writes PF1e v11 data. Its document says so.
+- **Found by the final review:** eight weapons used property names PF1e does not know (`reach` for `rch`), and
+  six Paragon classes granted "Nin Weapon" as free text, which gives no proficiency. Both are older than
+  this work. Fixed in the compendiums, and the validator now rejects them. Copies already on characters keep
+  the old values.
 - **After 3.0 is published**, `releases/latest` serves 3.0. Foundry 13 users need the 2.5.1 link in the README.

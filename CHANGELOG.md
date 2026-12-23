@@ -30,12 +30,14 @@
 - **Athletics** takes the armor check penalty.
 - Helpless, Dying and Unconscious no longer lower Dexterity to 0.
 - Roll breakdowns show a buff's full name. The short Japanese labels of 53 buffs are gone, because PF1e no longer stores them.
-- Skill IDs changed (`per` is now `perception`, `ath` is `athletics`). The migration updates changes; formulas you wrote that cite an old ID (`@skills.per.mod`) may need editing.
+- Skill IDs changed (`per` is now `perception`, `ath` is `athletics`). PF1e still understands its own old IDs in formulas. Edit by hand any formula in an action, note or macro that cites `@skills.ath`, or a custom skill whose ID had spaces or capital letters: it silently loses that bonus.
 
 ### Fixed
 
 - Fixed **first stance choice**: closing the dialog no longer deletes the technique.
 - Fixed **four save feats**: Great Fortitude, Iron Will, Lightning Reflexes and Headstrong now give their bonus.
+- Fixed **Paragon classes**: the six classes now grant proficiency with Nin Weapons. On characters that already have one, add Nin Weapons to its weapon proficiencies.
+- Fixed **weapon properties**: eight weapons, such as Naginata and Hooksword, now have the reach, trip, disarm and double properties PF1e recognizes. Drag them again from the compendium to update a character's copy.
 
 ### Known issues
 

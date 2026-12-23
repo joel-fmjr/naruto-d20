@@ -142,15 +142,16 @@ PF1e needs both `pf1.config.weaponTypes` and `pf1.config.weaponProficiencies`.
 
 ### `system.properties`
 
-A list of IDs, such as `["reach", "trip"]`:
+A list of IDs from `pf1.config.weaponProperties`, such as `["rch", "trp"]`:
 
 | ID | Meaning |
 |------|---------|
-| `"double"` | Double weapon (two ends, two attacks) |
-| `"trip"` | Trip weapon |
-| `"disarm"` | Disarm weapon |
-| `"brace"` | Brace (readied action vs. charge) |
-| `"reach"` | Reach weapon |
+| `"dbl"` | Double weapon (two ends, two attacks) |
+| `"fin"` | Finessable (can use Dex for attack) |
+| `"trp"` | Trip weapon |
+| `"dis"` | Disarm weapon |
+| `"brc"` | Brace (readied action vs. charge) |
+| `"rch"` | Reach weapon |
 
 ## Step 3 — Action Definitions
 

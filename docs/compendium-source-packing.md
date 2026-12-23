@@ -75,23 +75,8 @@ ability that techniques don't have. Non-attack actions use
 
 ### Technique weapon attacks
 
-Some techniques use an actor's existing weapon or attack item instead of
-rolling the technique action directly. Configure this with
-`system.flags.dictionary.weaponAttack.*`:
-
-- `weaponAttack.mode: "selected"` opens the selector.
-- `weaponAttack.filter` is `meleeWeapon`, `rangedWeapon`, `unarmedOnly`, or
-  `meleeOrUnarmed` (`meleeWeapon` default).
-- `weaponAttack.damageMode` is `add` by default. Use `replace` when the selected
-  attack should provide the attack roll only and the technique action should
-  provide the damage.
-- `weaponAttack.attackBonus`, `damageBonus`, and `nonCritDamageBonus` add
-  technique-specific formulas to the selected action.
-- `weaponAttack.extraAttacks` adds semicolon-separated `formula|label` attack
-  entries, such as `-5|Second Attack;-10|Third Attack`.
-
-If the technique action defines `save.type`, the selected attack inherits that
-save and uses the Technique DC formula even when `damageMode` remains `add`.
+Some techniques roll through an actor's weapon or attack item. They are configured in
+`system.weaponAttack`: see [`technique-weapon-attacks.md`](technique-weapon-attacks.md).
 
 ### Damage transforms
 

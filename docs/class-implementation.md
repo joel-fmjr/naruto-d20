@@ -264,11 +264,13 @@ As proficiências ficam em:
 ```jsonc
 {
   "armorProf": ["lgt", "med", "hvy"],
-  "weaponProf": ["simple", "Nin Weapon"]
+  "weaponProf": ["simple", "ninWeapons"]
 }
 ```
 
-Valores comuns de armadura são `lgt`, `med` e `hvy`. As proficiências devem
+Valores comuns de armadura são `lgt`, `med` e `hvy`. Os de arma são `simple`, `martial` e os do módulo:
+`ninWeapons`, `archaicWeapons` e `exoticWeapons`. O validador recusa outros nomes, porque o PF1e os mostra na
+ficha mas não dá a proficiência. As proficiências devem
 refletir a regra escolhida para o compêndio, inclusive quando o livro apresenta
 uma regra opcional. Não herde proficiências de outra classe apenas porque ela
 possui HD ou BAB semelhante.
@@ -374,6 +376,11 @@ skills, proficiências, changes, associações, fonte, IDs e pasta.
 
 ## Gerador de classes Markdown
 
+> **O gerador ainda escreve no formato do PF1e v11** (`changes` como lista, `classSkills` como mapa,
+> `classAssociations`, sem `tag`). Não o rode sobre os sources atuais: ele desfaria a conversão das 31 classes que
+> conhece, e por isso `--check` hoje acusa diferença em todas. Para uma classe nova, use outro `--output-dir` com
+> `--template`, e passe o resultado para o formato descrito em "Modelo de dados".
+
 [`generate-prestige-classes.pl`](../tools/generate-prestige-classes.pl) converte
 um diretório de classes em Markdown para JSONs de classe. Ele foi criado para o
 lote em `classes/prestige/`, mas aceita outros diretórios e destinos.
@@ -432,11 +439,6 @@ O gerador lê a declaração `advanced class` ou `prestige class` do próprio
 Markdown e falha quando ela não está presente. Não adicione bonus feats
 escolhidos pelo jogador em `%associations`.
 
-> **O gerador ainda escreve no formato do PF1e v11** (`changes` como lista, `classSkills` como mapa,
-> `classAssociations`, sem `tag`). Não o rode sobre os sources atuais: ele desfaria a conversão das 31 classes que
-> conhece, e por isso `--check` hoje acusa diferença em todas. Para uma classe nova, use outro `--output-dir` com
-> `--template`, e passe o resultado para o formato descrito em "Modelo de dados".
-
 Primeiro valide a conversão sem escrever:
 
 ```sh
@@ -444,18 +446,15 @@ perl tools/generate-prestige-classes.pl --check
 ```
 
 O comando retorna status diferente de zero se um JSON estiver ausente ou se a
-saída gerada divergir do source existente. Para gerar ou atualizar os JSONs:
+saída gerada divergir do source existente.
 
-```sh
-perl tools/generate-prestige-classes.pl
-```
-
-Para outro lote, informe os caminhos e a pasta explicitamente:
+Para gerar um lote novo, informe os caminhos e a pasta explicitamente. Nunca rode o script sem
+argumentos:
 
 ```sh
 perl tools/generate-prestige-classes.pl \
   --source-dir classes/outro-lote \
-  --output-dir packs/_source/classes \
+  --output-dir pasta-temporaria \
   --template packs/_source/classes/classe-modelo-id.json \
   --folder-id id-da-pasta
 ```

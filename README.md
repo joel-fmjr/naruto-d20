@@ -44,6 +44,13 @@ A versão 3.0 não funciona no Foundry 13. A última que funciona é a **2.5.1**
 https://github.com/joel-fmjr/naruto-d20/releases/download/v2.5.1/module.json
 ```
 
+Ela precisa do pf1e 11.11. A versão mais nova do pf1e não serve para a v13, então instale o sistema antes do
+módulo, por esta URL:
+
+```
+https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/releases/v11.11/downloads/system.json
+```
+
 Quem já tem a 2.x instalada na v13 não deve atualizar o módulo pelo Foundry: a atualização é a 3.0.
 
 ### Levar um mundo da v13 para a v14
