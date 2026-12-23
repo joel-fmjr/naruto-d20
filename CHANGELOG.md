@@ -4,6 +4,8 @@
 
 - The **technique and feat browsers** now use Pathfinder 1e's own browser window: sorting, grid and list views, import from the right-click menu, and a search that tolerates typos. Foundry's deprecation warning is gone.
 - Opening a browser from another rank or feat section reuses the open window, with a clean search.
+- Removed the **discipline filter of the feat browser**: no feat has a discipline set, so it never found anything.
+- Fixed the missing icon of **Sacred Flurry**.
 
 ## v3.0.0 - 2026-12-23
 

@@ -1,8 +1,7 @@
-import { MAIN_DISCIPLINES, MODULE_ID } from "../core/constants.mjs";
+import { MODULE_ID } from "../core/constants.mjs";
 import { checkPack, createChoiceFilter, createPackBrowser } from "./browser-shared.mjs";
 
 const PACK_ID = `${MODULE_ID}.feats`;
-const DISCIPLINE_LABEL = "NarutoD20.Technique.Type.Label";
 
 /** Our feat browser, built once `pf1` exists. */
 function createFeatBrowser() {
@@ -16,13 +15,6 @@ function createFeatBrowser() {
   }) {
     static filterClasses = [
       feat.FeatTypeFilter,
-      createChoiceFilter({
-        id: "discipline",
-        type: "feat",
-        label: DISCIPLINE_LABEL,
-        field: `flags.${MODULE_ID}.discipline`,
-        choices: () => Object.fromEntries(MAIN_DISCIPLINES.map((name) => [name, name])),
-      }),
       createChoiceFilter({
         id: "abilityType",
         type: "feat",
@@ -45,10 +37,6 @@ function createFeatBrowser() {
         label: "PF1.Type",
         value: pf1.config.featTypes[subType] ?? subType,
       });
-      const discipline = result.flags?.[MODULE_ID]?.discipline;
-      if (discipline) {
-        result.details.push({ id: "discipline", label: DISCIPLINE_LABEL, value: discipline });
-      }
       return result;
     }
   };

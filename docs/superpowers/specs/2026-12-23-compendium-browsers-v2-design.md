@@ -22,8 +22,8 @@ instead of a second implementation of the same window.
 ## What stays
 
 - Opening from a rank header or a feat section starts filtered by that rank or type, with an empty search.
-- Filters: discipline, rank, complexity, special and components for techniques; type, discipline and
-  ability type for feats. Choices inside a group combine with OR, groups combine with AND.
+- Filters: discipline, rank, complexity, special and components for techniques; type and ability
+  type for feats. The feats' discipline filter was dropped: no feat has that field filled. Choices inside a group combine with OR, groups combine with AND.
 - Rows drag to the sheet as `{ type: "Item", uuid }`, and clicking one opens its sheet.
 - Empathy mode shows the cost of each technique and a control that learns it for the actor.
 - Only our own pack is listed, even if PF1e's settings hide it. A missing pack shows the current warning.
@@ -38,7 +38,7 @@ instead of a second implementation of the same window.
 - **Shared base:** accepts one pack (`isPackIncluded`), yields no world items (`generateWorldIndex`), and
   ignores the world's default source filter, which our browsers do not have (`_applyFilterOptions`). CSS
   hides the "include world content" box, which would do nothing.
-- **Rows:** rank and discipline, or feat type and discipline, go in the `details` that PF1e's row already
+- **Rows:** rank and discipline, or feat type, go in the `details` that PF1e's row already
   renders. No template of ours.
 - **Opening:** one window each for techniques and feats. Opening again resets search and filters and applies
   the new ones.

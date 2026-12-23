@@ -7,12 +7,7 @@ import { Collection, fakeCompendiumBrowser } from "./support/fake-compendium-bro
 const TECHNIQUES = "naruto-d20.techniques";
 const FEATS = "naruto-d20.feats";
 const technique = (name, system) => ({ name, type: "naruto-d20.technique", system });
-const feat = (name, system, flags = {}) => ({
-  name,
-  type: "feat",
-  system,
-  flags: { "naruto-d20": flags },
-});
+const feat = (name, system) => ({ name, type: "feat", system });
 
 let warnings, load;
 const originals = {};
@@ -145,16 +140,14 @@ describe("feat browser", () => {
     ({ openFeatBrowser: open } = await load("../scripts/ui/feat-browser.mjs"));
   });
 
-  it("opens filtered by a type and filters by discipline and ability type", async () => {
+  it("opens filtered by a type and by an ability type", async () => {
     const app = await open({ subType: "trait" });
     assert.equal(matches(app, feat("a", { subType: "trait" })), true);
     assert.equal(matches(app, feat("b", { subType: "feat" })), false);
 
-    app.filters.get("discipline").choices.get("Ninjutsu").active = true;
     app.filters.get("abilityType").choices.get("su").active = true;
-    const system = { subType: "trait", abilityType: "su" };
-    assert.equal(matches(app, feat("c", system, { discipline: "Ninjutsu" })), true);
-    assert.equal(matches(app, feat("d", system)), false);
+    assert.equal(matches(app, feat("c", { subType: "trait", abilityType: "su" })), true);
+    assert.equal(matches(app, feat("d", { subType: "trait", abilityType: "ex" })), false);
     assert.equal(app.filters.get("abilityType").choices.has("na"), false);
   });
 
@@ -163,13 +156,11 @@ describe("feat browser", () => {
     assert.equal(matches(app, feat("a", { subType: "feat" })), true);
   });
 
-  it("shows type and discipline on the row", async () => {
-    const app = await open();
-    const values = (entry) => app.constructor._mapEntry(entry, {}).details.map((d) => d.value);
-    assert.deepEqual(values(feat("a", { subType: "feat" }, { discipline: "Ninjutsu" })), [
-      "Feat",
-      "Ninjutsu",
-    ]);
-    assert.deepEqual(values(feat("b", { subType: "feat" })), ["Feat"]);
+  it("shows the type on the row", async () => {
+    const { details } = (await open()).constructor._mapEntry(feat("a", { subType: "feat" }), {});
+    assert.deepEqual(
+      details.map(({ value }) => value),
+      ["Feat"],
+    );
   });
 });
