@@ -30,8 +30,8 @@
       "Iwagakure Kinjutsu",
       "Kinjutsu"
     ],
-    "rank": 6,
-    "complexity": "Epic",
+    "rank": 5,
+    "complexity": "SS-Class",
     "chakraCost": 0,
     "activation": "minute",
     "range": "Touch or Personal",
@@ -111,7 +111,7 @@
     "mastery": 0
   },
   "effects": [],
-  "folder": "c0muyEGyCeY26cWy",
+  "folder": "Ss6sEWui4m2KO0ag",
   "sort": 0,
   "ownership": {
     "default": 0

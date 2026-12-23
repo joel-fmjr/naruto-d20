@@ -30,8 +30,8 @@
       "Lost Hijutsu",
       "Hijutsu"
     ],
-    "rank": 1,
-    "complexity": "A-Class",
+    "rank": 5,
+    "complexity": "C-Class",
     "chakraCost": 5,
     "activation": "immediate",
     "range": "Melee",
@@ -117,7 +117,7 @@
     "mastery": 0
   },
   "effects": [],
-  "folder": "8cyAIs6keIieeOIE",
+  "folder": "Y6G2KygqCgmo0wgw",
   "sort": 0,
   "ownership": {
     "default": 0

@@ -30,7 +30,7 @@
       "Wind"
     ],
     "rank": 10,
-    "complexity": "C-Class",
+    "complexity": "B-Class",
     "chakraCost": 8,
     "activation": "attack",
     "range": "60 ft.",

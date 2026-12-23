@@ -29,8 +29,8 @@
     "descriptors": [
       "Ice"
     ],
-    "rank": 3,
-    "complexity": "A-Class",
+    "rank": 6,
+    "complexity": "B-Class",
     "chakraCost": 0,
     "activation": "attack",
     "range": "Close (10 ft. + 5 ft./2 levels)",
@@ -108,7 +108,7 @@
     "mastery": 0
   },
   "effects": [],
-  "folder": "iqWYAqCk8acIOqms",
+  "folder": "8EYeO2GOSK2QOgWs",
   "sort": 0,
   "ownership": {
     "default": 0

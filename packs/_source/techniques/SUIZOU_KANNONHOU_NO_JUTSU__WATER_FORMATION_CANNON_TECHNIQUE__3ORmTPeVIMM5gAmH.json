@@ -29,8 +29,8 @@
     "descriptors": [
       "Water"
     ],
-    "rank": 6,
-    "complexity": "B-Class",
+    "rank": 5,
+    "complexity": "C-Class",
     "chakraCost": 6,
     "activation": "attack",
     "range": "Close (10 ft. + 5 ft./2 levels)",
@@ -125,7 +125,7 @@
     "mastery": 0
   },
   "effects": [],
-  "folder": "okYyKEAuqIQs6g6y",
+  "folder": "E4W4cQEYAyqw6Wmy",
   "sort": 0,
   "ownership": {
     "default": 0

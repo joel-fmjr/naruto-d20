@@ -27,7 +27,7 @@
     "discipline": "Taijutsu",
     "subtype": "",
     "descriptors": [],
-    "rank": 4,
+    "rank": 3,
     "complexity": "C-Class",
     "chakraCost": 1,
     "activation": "attack",
@@ -120,7 +120,7 @@
     "mastery": 0
   },
   "effects": [],
-  "folder": "AWgE88aYiEo2a2MY",
+  "folder": "2c9b2697e5db0cbb",
   "sort": 0,
   "ownership": {
     "default": 0

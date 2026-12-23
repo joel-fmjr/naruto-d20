@@ -27,8 +27,8 @@
     "discipline": "Chakra Control",
     "subtype": "Spirit",
     "descriptors": [],
-    "rank": 1,
-    "complexity": "A-Class",
+    "rank": 5,
+    "complexity": "E-Class",
     "chakraCost": 0,
     "activation": "attack",
     "range": "Personal",
@@ -105,7 +105,7 @@
     "compExpendable": false
   },
   "effects": [],
-  "folder": "eOMwcaUk26K4G0m6",
+  "folder": "4weoeg4uaUOIYY6o",
   "sort": 0,
   "ownership": {
     "default": 0
