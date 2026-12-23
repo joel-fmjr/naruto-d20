@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
 import { runModuleMigrations } from "../scripts/migrations/index.mjs";
-import { planAthleticsReferences, planSkillMigration } from "../scripts/migrations/skills.mjs";
+import { planSkillReferences, planSkillMigration } from "../scripts/migrations/skills.mjs";
 import { countPending } from "../scripts/migrations/verify.mjs";
 
 const packSkill = (identifier, name, ability, extra = {}) => ({
@@ -174,10 +174,10 @@ describe("planSkillMigration", () => {
   });
 });
 
-describe("planAthleticsReferences", () => {
+describe("planSkillReferences", () => {
   it("retargets ath changes and notes only", () => {
     assert.deepEqual(
-      planAthleticsReferences({
+      planSkillReferences({
         changes: { c1: { target: "skill.ath" }, c2: { target: "skill.acrobatics" } },
         contextNotes: { n1: { target: "skill.ath" } },
       }),
@@ -190,7 +190,7 @@ describe("planAthleticsReferences", () => {
 
   it("keeps Athletics a class skill and its ranks readable in formulas", () => {
     assert.deepEqual(
-      planAthleticsReferences({
+      planSkillReferences({
         classSkills: ["ath", "climb", "athletics"],
         changes: { c1: { target: "ac", formula: "@skills.ath.rank + @skills.athx.rank" } },
       }),
@@ -201,9 +201,30 @@ describe("planAthleticsReferences", () => {
     );
   });
 
+  it("retargets every v11 skill, which PF1e forgets on the items of unlinked tokens", () => {
+    assert.deepEqual(
+      planSkillReferences({
+        classSkills: ["dip", "nin", "kpl"],
+        changes: {
+          c1: { target: "skill.acr" },
+          c2: { target: "skill.crf.alchemy" },
+          c3: { target: "skill.nin" },
+          c4: { target: "ac" },
+        },
+        contextNotes: { n1: { target: "skill.kpl" } },
+      }),
+      {
+        "system.changes.c1.target": "skill.acrobatics",
+        "system.changes.c2.target": "skill.craft.alchemy",
+        "system.contextNotes.n1.target": "skill.knowledge.planes",
+        "system.classSkills": ["diplomacy", "nin", "knowledge.planes"],
+      },
+    );
+  });
+
   it("returns null when there is nothing to change", () => {
-    assert.equal(planAthleticsReferences({ changes: { c: { target: "ac" } } }), null);
-    assert.equal(planAthleticsReferences({}), null);
+    assert.equal(planSkillReferences({ changes: { c: { target: "ac" } } }), null);
+    assert.equal(planSkillReferences({}), null);
   });
 });
 

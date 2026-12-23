@@ -1,7 +1,7 @@
 import { MODULE_ID, TECHNIQUE_ITEM_TYPE } from "../core/constants.mjs";
 import { runMaintenanceMigrations } from "../data/maintenance-migration.mjs";
 import { SKILL_PACK_ID } from "../features/actor-stats/skills.mjs";
-import { planAthleticsReferences, planSkillMigration } from "./skills.mjs";
+import { planSkillReferences, planSkillMigration } from "./skills.mjs";
 import { planTechniqueUpdate } from "./techniques.mjs";
 import { countPending, isPending } from "./verify.mjs";
 
@@ -147,7 +147,7 @@ function hasOnlyEmptyCharges(item) {
 async function migrateItem(item, { needsSkills }) {
   if (needsSkills) {
     if (hasOnlyEmptyCharges(item)) await item.update({ "system._pending": globalThis._del });
-    const update = athleticsUpdate(item);
+    const update = skillReferenceUpdate(item);
     if (update) await item.update(update);
   }
   const update = planTechniqueUpdate(item);
@@ -166,7 +166,7 @@ function plan(items, planItem) {
 
 /** Fix the skills PF1e created on an actor, and the items that point at Athletics. */
 export async function migrateActorSkills(actor, packSkills, { inherited } = {}) {
-  const itemUpdates = plan(actor.items, athleticsUpdate);
+  const itemUpdates = plan(actor.items, skillReferenceUpdate);
   if (itemUpdates.length) await actor.updateEmbeddedDocuments("Item", itemUpdates);
 
   if (!packSkills || !["character", "npc"].includes(actor.type)) return;
@@ -180,7 +180,7 @@ export async function migrateActorSkills(actor, packSkills, { inherited } = {}) 
   if (skills.delete.length) await actor.deleteEmbeddedDocuments("Item", skills.delete);
 }
 
-function athleticsUpdate(item) {
+function skillReferenceUpdate(item) {
   if (item.type === TECHNIQUE_ITEM_TYPE || isPending(item)) return null;
-  return planAthleticsReferences(item.toObject().system);
+  return planSkillReferences(item.toObject().system);
 }

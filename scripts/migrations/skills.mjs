@@ -1,3 +1,5 @@
+import { renameSkill } from "../data/skill-ids.mjs";
+
 const LEGACY_ATHLETICS = "ath";
 const ATHLETICS = "athletics";
 
@@ -58,29 +60,32 @@ export function planSkillMigration(skillItems, packSkills, { hasChakra, inherite
 }
 
 /**
- * Point an item's changes, context notes, class skills and change formulas at
- * PF1e's Athletics.
+ * Point an item's changes, context notes and class skills at PF1e v12's skill
+ * IDs, and its change formulas at PF1e's Athletics.
+ *
+ * PF1e 12.1 renames its own skills on actors and world items, but not on the
+ * items of unlinked tokens, where the bonus would silently stop working. Other
+ * formulas need no change: PF1e's roll data still answers to its old IDs.
  *
  * @param {object} system - Item system data with record-shaped collections.
  * @returns {object|null} Flat update data, or null if unchanged.
  */
-export function planAthleticsReferences(system) {
+export function planSkillReferences(system) {
   const update = {};
   for (const field of ["changes", "contextNotes"]) {
     for (const [id, entry] of Object.entries(system[field] ?? {})) {
-      if (entry.target === `skill.${LEGACY_ATHLETICS}`) {
-        update[`system.${field}.${id}.target`] = `skill.${ATHLETICS}`;
-      }
+      if (!entry.target?.startsWith("skill.")) continue;
+      const target = `skill.${renameSkill(entry.target.slice("skill.".length))}`;
+      if (target !== entry.target) update[`system.${field}.${id}.target`] = target;
     }
   }
   for (const [id, { formula }] of Object.entries(system.changes ?? {})) {
     const next = String(formula ?? "").replace(/@skills\.ath\b/g, `@skills.${ATHLETICS}`);
     if (formula && next !== String(formula)) update[`system.changes.${id}.formula`] = next;
   }
-  if (system.classSkills?.includes(LEGACY_ATHLETICS)) {
-    update["system.classSkills"] = [
-      ...new Set(system.classSkills.map((id) => (id === LEGACY_ATHLETICS ? ATHLETICS : id))),
-    ];
+  const classSkills = system.classSkills?.map(renameSkill);
+  if (classSkills?.some((id, i) => id !== system.classSkills[i])) {
+    update["system.classSkills"] = [...new Set(classSkills)];
   }
   return Object.keys(update).length ? update : null;
 }

@@ -16,7 +16,7 @@
 import { MODULE_ID, TECHNIQUE_ITEM_TYPE } from "../core/constants.mjs";
 import { SKILL_PACK_ID } from "../features/actor-stats/skills.mjs";
 import { migrateActorSkills } from "../migrations/index.mjs";
-import { planAthleticsReferences } from "../migrations/skills.mjs";
+import { planSkillReferences } from "../migrations/skills.mjs";
 import { planTechniqueUpdate } from "../migrations/techniques.mjs";
 import { countPending, isPending } from "../migrations/verify.mjs";
 import { TARGET_RENAMES } from "./v11-ids.mjs";
@@ -93,7 +93,7 @@ function planItem(item) {
   if (isPending(item)) return null;
 
   const { system } = item.toObject();
-  const update = { ...planAthleticsReferences(system) };
+  const update = { ...planSkillReferences(system) };
   for (const [id, { target }] of Object.entries(system.changes ?? {})) {
     if (TARGET_RENAMES[target]) update[`system.changes.${id}.target`] = TARGET_RENAMES[target];
   }
