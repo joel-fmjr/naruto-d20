@@ -31,7 +31,8 @@
           }
         },
         "ability": {
-          "attack": "_default"
+          "attack": "_default",
+          "critRange": 20
         },
         "damage": {
           "parts": [

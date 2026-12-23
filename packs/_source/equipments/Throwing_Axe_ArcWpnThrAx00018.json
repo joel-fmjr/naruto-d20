@@ -30,7 +30,8 @@
         },
         "ability": {
           "attack": "_default",
-          "damage": "str"
+          "damage": "str",
+          "critRange": 20
         },
         "damage": {
           "parts": [
@@ -70,7 +71,8 @@
         },
         "ability": {
           "attack": "_default",
-          "damage": "str"
+          "damage": "str",
+          "critRange": 20
         },
         "damage": {
           "parts": [
