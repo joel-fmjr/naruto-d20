@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-blue-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092862,
+    "modifiedTime": 1797956092862,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user forms a dense 10-foot radius dome surrounding his person that is composed of purification chakra. The dome is impervious to melee and ranged attacks as well as techniques, and only those the user designates as purified allies may enter and exit freely. Designating purified allies is considered an instant action on the user's turn before the completion of the technique. Any undesignated creature standing within the technique's radius when the dome is formed is pushed back until it is no longer within the radius. However, this effect does not deal damage.<br><br>The user must fully concentrate in order to maintain this technique. He may not move, attack, or perform techniques. If the user stops concentrating for whatever reason, the technique immediately dispels.<br><br>On the user's next turn, while he's concentrating on the technique, he can spend a swift action and 8 points of chakra to enhance the dome for 1 round. The user and anyone else within the dome during that round gain 1d4+1 hit points and chakra. The user can use this ability once per round afterwards, but each subsequent use costs an additional 8 points of chakra.</p>\n\n<hr><p><b>Requires:</b> Purification Release (f)</p>\n<p><b>Effect:</b> Creates protective dome</p>\n",
+      "value": "<p>The user forms a dense 10-foot radius dome surrounding his person that is composed of purification chakra. The dome is impervious to melee and ranged attacks as well as techniques, and only those the user designates as purified allies may enter and exit freely. Designating purified allies is considered an instant action on the user's turn before the completion of the technique. Any undesignated creature standing within the technique's radius when the dome is formed is pushed back until it is no longer within the radius. However, this effect does not deal damage.<br><br>The user must fully concentrate in order to maintain this technique. He may not move, attack, or perform techniques. If the user stops concentrating for whatever reason, the technique immediately dispels.<br><br>On the user's next turn, while he's concentrating on the technique, he can spend a swift action and 8 points of chakra to enhance the dome for 1 round. The user and anyone else within the dome during that round gain 1d4+1 hit points and chakra. The user can use this ability once per round afterwards, but each subsequent use costs an additional 8 points of chakra.</p>\n\n<hr><p><b>Requires:</b> Purification Release (f)</p>\n<p><b>Effect:</b> Creates protective dome</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "3e8670900dbcfb37": {
         "_id": "3e8670900dbcfb37",
         "name": "Use",
         "actionType": "other",
@@ -66,10 +73,11 @@
         },
         "target": {
           "value": "You"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "RW8yZprYoIIxStdI",

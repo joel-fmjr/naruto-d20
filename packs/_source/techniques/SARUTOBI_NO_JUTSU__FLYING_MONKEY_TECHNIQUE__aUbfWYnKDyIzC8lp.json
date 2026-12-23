@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092849,
+    "modifiedTime": 1797956092849,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a sudden updraft to guide you into the air. Make a Jump check, gaining a +10 competence bonus to the roll and ignoring the need for a 10 ft move before jumping. This technique can be used a second time while mid-air from jumping, jumping even further, but you cannot use this technique while falling.</p>\n\n\n\n",
+      "value": "<p>You create a sudden updraft to guide you into the air. Make a Jump check, gaining a +10 competence bonus to the roll and ignoring the need for a 10 ft move before jumping. This technique can be used a second time while mid-air from jumping, jumping even further, but you cannot use this technique while falling.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "a1fe5d8bc65810d0": {
         "_id": "a1fe5d8bc65810d0",
         "name": "Use",
         "actionType": "other",
@@ -63,10 +70,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -75,7 +83,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -87,8 +95,16 @@
       }
     ],
     "automation": {
-      "enabled": true
-    }
+      "enabled": true,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "UaEyKq0gSU8CSesQ",

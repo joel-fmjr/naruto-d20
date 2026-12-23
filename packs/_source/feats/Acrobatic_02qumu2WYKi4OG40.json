@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/acrobatic.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095101,
+    "modifiedTime": 1797956095101,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +2 bonus on all Jump checks and Tumble checks.</p>\n<p><b>Special:</b> Remember that the Tumble skill can't be used untrained.</p>",
-      "summary": "The character gets a +2 bonus on all Jump checks and Tumble checks.",
-      "instructions": ""
+      "summary": "The character gets a +2 bonus on all Jump checks and Tumble checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "60SI8yWQMMK2omi4",
+    "changes": {
+      "ID4S8rVwJf3xGgrl": {
+        "_id": "ID4S8rVwJf3xGgrl",
         "formula": "2",
-        "target": "skill.acr",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.acrobatics",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

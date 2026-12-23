@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092857,
+    "modifiedTime": 1797956092857,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a cocoon of sand around yourself or a willing creature, protecting the held creature from attacks and area effects as though it had full cover.<br><br>The cocoon has a hardness of 8, 3 hit points per level, and is immune to earth damage. It can be attacked from within, or broken with a Break check (DC 35). If the cocoon suffers fire damage equal to half its hit points or more, it turns to glass, and becomes useless once the duration expires (though it is still destroyed if it suffers enough fire damage in one hit).</p>\n\n\n<p><b>Mastery:</b> Every step of Mastery after the first adds an additional use of this technique per day, and allows you to defend against attacks from a higher CR.<br><br>The first step of Mastery increases that CR to 5. Each additional step of Mastery increases the CR by an additional 5, but increases the cost of using the technique as a defensive maneuver by 1 while doing so.</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a) and Sabaku Kyuu (t)</p>\n",
+      "value": "<p>You create a cocoon of sand around yourself or a willing creature, protecting the held creature from attacks and area effects as though it had full cover.<br><br>The cocoon has a hardness of 8, 3 hit points per level, and is immune to earth damage. It can be attacked from within, or broken with a Break check (DC 35). If the cocoon suffers fire damage equal to half its hit points or more, it turns to glass, and becomes useless once the duration expires (though it is still destroyed if it suffers enough fire damage in one hit).</p>\n\n\n<p><b>Mastery:</b> Every step of Mastery after the first adds an additional use of this technique per day, and allows you to defend against attacks from a higher CR.<br><br>The first step of Mastery increases that CR to 5. Each additional step of Mastery increases the CR by an additional 5, but increases the cost of using the technique as a defensive maneuver by 1 while doing so.</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a) and Sabaku Kyuu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "fa3c22badb5f5c2b": {
         "_id": "fa3c22badb5f5c2b",
         "name": "Use",
         "actionType": "other",
@@ -66,10 +73,11 @@
         },
         "target": {
           "value": "One willing creature or You"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Wq8CiGKcqyqai6wK",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-acid-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092851,
+    "modifiedTime": 1797956092851,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make a melee attack with your held weapon, which deals an additional 3d6 damage. If hit, the target must make a save to avoid being knocked back 15 ft. If the target impacts a solid object, both it and the object suffer 1d6 damage for every 15 ft of the knockback effect, and the target falls @Condition[prone]{prone}.<br><br>Once used, your weapon flies from your grip and lands in the target's square. A Strength check (DC 20) lets it land in a square adjacent to you instead, and if you beat the DC by 5 or more you don't lose your grip on the weapon at all.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the additional damage by 1d6 and the knockback by 5 ft, up to 10d6 and 50 ft total.</p>\n<p><b>Mastery:</b> Each step grants you a +2 bonus to Strength checks made to maintain your grip on the weapon.</p>\n<hr><p><b>Requires:</b> Gatotsu: Isshiki (5), Gatotsu: Nishiki (5) and Gatotsu: Sanshiki (3)</p>\n",
+      "value": "<p>You make a melee attack with your held weapon, which deals an additional 3d6 damage. If hit, the target must make a save to avoid being knocked back 15 ft. If the target impacts a solid object, both it and the object suffer 1d6 damage for every 15 ft of the knockback effect, and the target falls @Condition[prone]{prone}.<br><br>Once used, your weapon flies from your grip and lands in the target's square. A Strength check (DC 20) lets it land in a square adjacent to you instead, and if you beat the DC by 5 or more you don't lose your grip on the weapon at all.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the additional damage by 1d6 and the knockback by 5 ft, up to 10d6 and 50 ft total.</p>\n<p><b>Mastery:</b> Each step grants you a +2 bonus to Strength checks made to maintain your grip on the weapon.</p>\n<hr><p><b>Requires:</b> Gatotsu: Isshiki (5), Gatotsu: Nishiki (5) and Gatotsu: Sanshiki (3)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "24ad703544359d4c": {
         "_id": "24ad703544359d4c",
         "name": "Use",
         "actionType": "mwak",
@@ -77,10 +84,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -111,7 +119,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -127,7 +135,12 @@
         "performIncreaseEvery": 0,
         "performIncreaseAmount": 0
       },
-      "enabled": false
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
     },
     "sources": [
       {
@@ -152,8 +165,12 @@
           "types": []
         }
       ],
-      "nonCritDamageParts": []
-    }
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yecyI4G0k4q2MY4a",

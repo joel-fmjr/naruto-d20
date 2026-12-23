@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/improved-feint.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095597,
+    "modifiedTime": 1797956095597,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Int 13, Combat Expertise.</p>\n<p><b>Benefit:</b> You can make a Bluff check to feint in combat as a move action rather than as an attack action.</p>",
-      "summary": "You can make a Bluff check to feint in combat as a move action rather than as an attack action.",
-      "instructions": ""
+      "summary": "You can make a Bluff check to feint in combat as a move action rather than as an attack action."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

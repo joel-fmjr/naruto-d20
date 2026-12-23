@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnDaikn00007",
-  "_key": "!items!NnjWpnDaikn00007",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102521,
+    "modifiedTime": 1797956102521,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Daikunai",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>You gain a +2 equipment bonus to resist being disarmed. Can be used as a melee weapon.</p>",
-      "unidentified": ""
+      "value": "<p>You gain a +2 equipment bonus to resist being disarmed. Can be used as a melee weapon.</p>"
     },
-    "actions": [
-      {
-        "_id": "DaiknActMwak0001",
+    "actions": {
+      "twRtru8mMIY3qJhh": {
+        "_id": "twRtru8mMIY3qJhh",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -36,30 +39,55 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 8, @size)",
-              "types": ["piercing"]
+              "types": [
+                "piercing"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "bladesHeavy"],
-    "weight": { "value": 4 },
-    "price": 11,
+    "weaponGroups": [
+      "ninWeapons",
+      "bladesHeavy"
+    ],
+    "weight": {
+      "value": 4
+    },
+    "price": {
+      "base": 11,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 5 }
+    "hp": {
+      "base": 5
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnDaikn00007"
 }

@@ -116,12 +116,11 @@ function normalizeDamagePartFormRows(rows) {
 }
 
 export function buildWeaponAttackFormData(item, options = {}) {
-  const wa = item.system?.weaponAttack;
-  if (!wa?.enabled) return { ...DEFAULT_FORM_DATA };
+  const wa = item.system?.weaponAttack ?? {};
   const damageTypeRegistry = options.damageTypeRegistry ?? null;
   return {
     ...DEFAULT_FORM_DATA,
-    enabled: true,
+    enabled: wa.enabled === true,
     filter: wa.filter || "meleeWeapon",
     damageMode: wa.damageMode || "add",
     attackBonus: String(wa.attackBonus ?? ""),

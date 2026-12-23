@@ -1,13 +1,15 @@
 {
   "_id": "ArcWpnKatan00011",
-  "_key": "!items!ArcWpnKatan00011",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102509,
+    "modifiedTime": 1797956102509,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Katana",
@@ -15,12 +17,11 @@
   "folder": "ArcWpnFolderD004",
   "system": {
     "description": {
-      "value": "<p>This weapon can be wielded as a one-handed weapon with the Exotic Weapons Proficiency feat.</p>",
-      "unidentified": ""
+      "value": "<p>This weapon can be wielded as a one-handed weapon with the Exotic Weapons Proficiency feat.</p>"
     },
-    "actions": [
-      {
-        "_id": "KatanActMwak0001",
+    "actions": {
+      "nauvZd23zz21BKgc": {
+        "_id": "nauvZd23zz21BKgc",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
@@ -55,10 +56,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "exoticWeapons",
     "weaponSubtype": "2h",
     "hands": 2,
@@ -69,20 +71,24 @@
     "weight": {
       "value": 6
     },
-    "price": 12,
+    "price": {
+      "base": 12,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 10
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnKatan00011"
 }

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/shielding-acid-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092871,
+    "modifiedTime": 1797956092871,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You carve glowing runes into your skin, dealing 3 damage to yourself even if you fail to perform this technique. The seal activates instinctively whenever anyone tries to apply a seal to you, such as by a sealing technique or a crafted item (exploding tag, sealing tag, etc). When activated, the seal deals 5 points of damage to the creature applying the seal (techniques) or the item applied (which most likely destroys the item before it can activate). If a technique was attempted, the attacker must make an opposed level check against you. If you succeed, the seal will not be applied. After the seal activates, it vanishes. You can concentrate for an attack action to suppress the seal's effects for one round.</p>\n\n<hr><p><b>Empower:</b> Spend 5 Chakra and deal yourself double damage to allow this seal to activate twice before it vanishes.</p>\n<hr><p><b>Requires:</b> Blood Mage (f) and 4 Ketsuyoujutsu techniques</p>\n",
+      "value": "<p>You carve glowing runes into your skin, dealing 3 damage to yourself even if you fail to perform this technique. The seal activates instinctively whenever anyone tries to apply a seal to you, such as by a sealing technique or a crafted item (exploding tag, sealing tag, etc). When activated, the seal deals 5 points of damage to the creature applying the seal (techniques) or the item applied (which most likely destroys the item before it can activate). If a technique was attempted, the attacker must make an opposed level check against you. If you succeed, the seal will not be applied. After the seal activates, it vanishes. You can concentrate for an attack action to suppress the seal's effects for one round.</p>\n\n<hr><p><b>Empower:</b> Spend 5 Chakra and deal yourself double damage to allow this seal to activate twice before it vanishes.</p>\n<hr><p><b>Requires:</b> Blood Mage (f) and 4 Ketsuyoujutsu techniques</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "pviE7RnrxwTwbWr1": {
         "_id": "pviE7RnrxwTwbWr1",
         "name": "Use",
         "actionType": "other",
@@ -65,10 +72,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oAC8mcu8WgQCkaSU",

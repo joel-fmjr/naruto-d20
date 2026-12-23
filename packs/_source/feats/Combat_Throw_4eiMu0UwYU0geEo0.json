@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/weapons/fist/claw-hooked-grey.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095113,
+    "modifiedTime": 1797956095113,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Defensive Martial Arts.</p>\n<p><b>Benefit:</b> The character gains a +2 bonus on opposed Strength and Dexterity checks any time the character attempts trip or grapple attacks, or when the character tries to avoid a trip or grapple attack made against him.</p>",
-      "summary": "The character gains a +2 bonus on opposed Strength and Dexterity checks any time the character attempts trip or…",
-      "instructions": ""
+      "summary": "The character gains a +2 bonus on opposed Strength and Dexterity checks any time the character attempts trip or…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

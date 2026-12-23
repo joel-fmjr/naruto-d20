@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_08.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092835,
+    "modifiedTime": 1797956092835,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>A technique similar to Shuugeki Tou Sei, Shouha Tou Sei gets power from a push of the user's other hand increasing the strength of this overhead slash. This technique acts like Shuugeki Tou Sei but the additional damage is 1d6 damage per 3 levels of the user (max 5d6, not multiplied on critical hit). Additionally, the attack has its critical multiplier increased by 1 (from x 2 to x3).</p>\n\n<hr><p><b>Requires:</b> : Watou Jutsu - Shuugeki Tou Sei (2)</p>\n<p><b>Mastery:</b> First, third and fifth step of mastery in this technique increase the cap of additional damage by 1d6 (up to a total of 8d6 at fifth step).<br><br>With the fourth step of mastery in this technique the user can use it as a part of a charge, but doing so increases Perform DC by 7, and Chakra Cost by 2. If the technique is used this way, the user cannot convert the cost to hit points.<br><br>Material Focus -The user's Wato, katana, double katana or hansori.</p>\n",
+      "value": "<p>A technique similar to Shuugeki Tou Sei, Shouha Tou Sei gets power from a push of the user's other hand increasing the strength of this overhead slash. This technique acts like Shuugeki Tou Sei but the additional damage is 1d6 damage per 3 levels of the user (max 5d6, not multiplied on critical hit). Additionally, the attack has its critical multiplier increased by 1 (from x 2 to x3).</p>\n\n<hr><p><b>Requires:</b> : Watou Jutsu - Shuugeki Tou Sei (2)</p>\n<p><b>Mastery:</b> First, third and fifth step of mastery in this technique increase the cap of additional damage by 1d6 (up to a total of 8d6 at fifth step).<br><br>With the fourth step of mastery in this technique the user can use it as a part of a charge, but doing so increases Perform DC by 7, and Chakra Cost by 2. If the technique is used this way, the user cannot convert the cost to hit points.<br><br>Material Focus -The user's Wato, katana, double katana or hansori.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -23,8 +30,8 @@
       "Lost Hijutsu",
       "Hijutsu"
     ],
-    "rank": 1,
-    "complexity": "S-Class",
+    "rank": 6,
+    "complexity": "B-Class",
     "chakraCost": 10,
     "activation": "attack",
     "range": "Melee",
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "d9a6221cb83509d3": {
         "_id": "d9a6221cb83509d3",
         "name": "Use",
         "actionType": "mwak",
@@ -83,10 +90,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -103,7 +111,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -115,11 +123,17 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
-  "folder": "8cyAIs6keIieeOIE",
+  "folder": "Oya4aCKe8kKAMKoa",
   "sort": 0,
   "ownership": {
     "default": 0

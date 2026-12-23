@@ -253,3 +253,28 @@ export function getRankMaintenanceFlag(item) {
   const flag = getMaintenanceBuffFlag(item);
   return flag && RANK_MAINTENANCE_KEYS.includes(flag.key) ? flag : null;
 }
+
+/**
+ * Wait until PF1e has removed an ended buff's tracking effect. PF1e 12 does not wait for it
+ * itself, and deleting or renewing the buff meanwhile collides with that removal.
+ */
+export async function trackingEffectRemoved(buff) {
+  for (let tries = 0; tries < 40 && buff.system?.effect && !buff.system.active; tries++) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
+/** Delete a buff from its actor. Someone else having deleted it already is fine. */
+export async function deleteBuff(actor, itemId) {
+  const buff = actor.items.get(itemId);
+  if (!buff) return;
+  await trackingEffectRemoved(buff);
+  if (!actor.items.has(itemId)) return;
+  try {
+    await actor.deleteEmbeddedDocuments("Item", [itemId]);
+  } catch (err) {
+    if (actor.items.has(itemId)) {
+      console.error(`naruto-d20 | failed to delete buff "${buff.name}":`, err);
+    }
+  }
+}

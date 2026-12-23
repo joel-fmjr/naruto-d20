@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092822,
+    "modifiedTime": 1797956092822,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a small but powerful sphere of spinning wind, ready to target either a creature or a thrown weapon. Either way, you must succeed at a ranged touch attack against the target.<br><br>If directed against a creature, the attack deals 2d6 wind damage, knocks the target back 5 ft and has it fall @Condition[prone]{prone}.<br><br>If directed against a thrown weapon, the technique must be made as a readied action to respond to the weapon being thrown. You can either hinder the weapon, throwing it 2d6x5 ft in a random direction from its intended target (thus making it miss), or aid the attack, having it gain a +4 bonus to the attack roll and having it deal 2d6 additional damage on hit (not multiplied on critical hits). If the touch attack misses the weapon, nothing happens.<br><br>You gain a +8 bonus to the touch attack if you are adjacent to the creature or throwing the weapon, or a +4 bonus if you are within 10 ft of them.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to either increase the knockback by 5 ft or to target two thrown weapons fired by the same creature, at the same target.</p>\n\n",
+      "value": "<p>You create a small but powerful sphere of spinning wind, ready to target either a creature or a thrown weapon. Either way, you must succeed at a ranged touch attack against the target.<br><br>If directed against a creature, the attack deals 2d6 wind damage, knocks the target back 5 ft and has it fall @Condition[prone]{prone}.<br><br>If directed against a thrown weapon, the technique must be made as a readied action to respond to the weapon being thrown. You can either hinder the weapon, throwing it 2d6x5 ft in a random direction from its intended target (thus making it miss), or aid the attack, having it gain a +4 bonus to the attack roll and having it deal 2d6 additional damage on hit (not multiplied on critical hits). If the touch attack misses the weapon, nothing happens.<br><br>You gain a +8 bonus to the touch attack if you are adjacent to the creature or throwing the weapon, or a +4 bonus if you are within 10 ft of them.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to either increase the knockback by 5 ft or to target two thrown weapons fired by the same creature, at the same target.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e024645f4d315e33": {
         "_id": "e024645f4d315e33",
         "name": "Use",
         "actionType": "rwak",
@@ -82,10 +89,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -106,8 +114,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "uyC4Yy4KmEYKSUcQ",

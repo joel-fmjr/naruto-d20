@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092858,
+    "modifiedTime": 1797956092858,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You send forth waves of Chakra through the ground, compressing and collapsing a large area of soft ground (such as loose dirt or sand). The technique's area reaches below the surface, up to 5 foot per level deep. Any creatures that are underground suffer 9d10 damage.</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a) and Sabaku Sousou (t)</p>\n",
+      "value": "<p>You send forth waves of Chakra through the ground, compressing and collapsing a large area of soft ground (such as loose dirt or sand). The technique's area reaches below the surface, up to 5 foot per level deep. Any creatures that are underground suffer 9d10 damage.</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a) and Sabaku Sousou (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "240ba64a9eb2283e": {
         "_id": "240ba64a9eb2283e",
         "name": "Use",
         "actionType": "spellsave",
@@ -63,10 +70,6 @@
           "units": "long"
         },
         "area": "50ft Spread *",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "50"
-        },
         "damage": {
           "parts": [
             {
@@ -78,10 +81,15 @@
         "save": {
           "type": "fort",
           "description": "Fortitude half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "50"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -110,8 +118,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "GQWMUs6eMWE00AQy",

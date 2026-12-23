@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092863,
+    "modifiedTime": 1797956092863,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You can control sand and make it float through the Sand Manipulation technique without needing to make Concentration checks, and reduce the cost to do so to 3 Chakra per 2 rounds. You will be @Condition[fatigued]{fatigued} once this technique expires. You cannot use this technique if you are controlled by Shukaku or under the effects of Shukaku Metamorphosis.</p>\n\n\n<p><b>Mastery:</b> The fifth step of Mastery allows you to make a Fortitude save (DC 15) to negate the fatigue.</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a)</p>\n",
+      "value": "<p>You can control sand and make it float through the Sand Manipulation technique without needing to make Concentration checks, and reduce the cost to do so to 3 Chakra per 2 rounds. You will be @Condition[fatigued]{fatigued} once this technique expires. You cannot use this technique if you are controlled by Shukaku or under the effects of Shukaku Metamorphosis.</p>\n\n\n<p><b>Mastery:</b> The fifth step of Mastery allows you to make a Fortitude save (DC 15) to negate the fatigue.</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "g70lmal9pOunonuz": {
         "_id": "g70lmal9pOunonuz",
         "name": "Use",
         "actionType": "other",
@@ -62,10 +69,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -74,7 +82,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -86,8 +94,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Wq8CiGKcqyqai6wK",

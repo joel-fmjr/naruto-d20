@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/weapons/guns/gun-blunderbuss-bronze.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099290,
+    "modifiedTime": 1797956099290,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Dexterity 13, Point Blank Shot.</p>\n<p><b>Benefit:</b> When using a semiautomatic firearm with at least two bullets loaded, the character may fire two bullets as a single attack against a single target. The character receives a -2 penalty on this attack, but deals +1 die of damage with a successful hit. Using this feat fires two bullets.</p>",
-      "summary": "When using a semiautomatic firearm with at least two bullets loaded, the character may fire two bullets as a single…",
-      "instructions": ""
+      "summary": "When using a semiautomatic firearm with at least two bullets loaded, the character may fire two bullets as a single…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

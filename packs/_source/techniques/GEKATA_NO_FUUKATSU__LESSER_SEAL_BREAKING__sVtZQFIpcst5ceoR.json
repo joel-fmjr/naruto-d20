@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092865,
+    "modifiedTime": 1797956092865,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You attempt to remove a single seal of Rank 5 or lower from the target, of which you must be aware. You make a Chakra Control check (DC 15), which is increased by the complexity rating of the technique that made the seal: E (+0), D (+1), C (+3), B (+5), A (+7), S (+10) or SS (+15).<br><br>Removing a seal requires one person using this technique simultaneously per seal slot it occupies on the target's body.</p>\n\n\n\n",
+      "value": "<p>You attempt to remove a single seal of Rank 5 or lower from the target, of which you must be aware. You make a Chakra Control check (DC 15), which is increased by the complexity rating of the technique that made the seal: E (+0), D (+1), C (+3), B (+5), A (+7), S (+10) or SS (+15).<br><br>Removing a seal requires one person using this technique simultaneously per seal slot it occupies on the target's body.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "zF9lRlKOKAag5t2a": {
         "_id": "zF9lRlKOKAag5t2a",
         "name": "Use",
         "actionType": "save",
@@ -72,10 +79,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

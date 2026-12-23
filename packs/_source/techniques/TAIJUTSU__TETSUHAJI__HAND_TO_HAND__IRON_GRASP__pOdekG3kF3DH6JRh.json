@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/deflect-arrows.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092862,
+    "modifiedTime": 1797956092862,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Make an unarmed attack against the target. If the attack hits, the target must make a Fortitude save. If the save succeeds, the attack deals normal damage, but you may apply your Strength modifier 1.5 times to the damage (instead of the usual 1 times). If the save fails, the attack deals double damage, and you may make a free grapple attempt against the target, which does not provoke an attack of opportunity.<br><br>Creatures immune to critical hits or sneak attacks will always take damage as though they had succeeded at their save, though you may still get the grapple attempt if the save was failed.</p>\n<hr><p><b>Requires:</b> Combat Martial Arts (f)</p>\n",
+      "value": "<p>Make an unarmed attack against the target. If the attack hits, the target must make a Fortitude save. If the save succeeds, the attack deals normal damage, but you may apply your Strength modifier 1.5 times to the damage (instead of the usual 1 times). If the save fails, the attack deals double damage, and you may make a free grapple attempt against the target, which does not provoke an attack of opportunity.<br><br>Creatures immune to critical hits or sneak attacks will always take damage as though they had succeeded at their save, though you may still get the grapple attempt if the save was failed.</p>\n<hr><p><b>Requires:</b> Combat Martial Arts (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "05c0e5b2e93f957c": {
         "_id": "05c0e5b2e93f957c",
         "name": "Use",
         "actionType": "mwak",
@@ -77,10 +84,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -97,7 +105,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -120,11 +128,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Oya4aCKe8kKAMKoa",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-red-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092861,
+    "modifiedTime": 1797956092861,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You form an invisible tear in spacetime within 10 ft of you, which links to a location within range. The first creature of Medium size or smaller that passes through is teleported immediately to the linked location (following the same rules as Mugen Ugoku no Jutsu).<br><br>Once the technique ends, you become @Condition[fatigued]{fatigued} and must make a Fortitude save (DC 25) to avoid becoming @Condition[exhausted]{exhausted} instead.</p>\n\n<hr><p><b>Empower:</b> Spend 6 Chakra to increase the number of creatures that can pass through the gate by 1 (maximum 1, +1 per 10 levels total)</p>\n<hr><p><b>Requires:</b> Chakra Control 21 ranks, Ninjutsu 21 ranks, Retrieval Expert (f), Mugen Ugoku no Jutsu (t) and 8 other Spacetime techniques</p>\n",
+      "value": "<p>You form an invisible tear in spacetime within 10 ft of you, which links to a location within range. The first creature of Medium size or smaller that passes through is teleported immediately to the linked location (following the same rules as Mugen Ugoku no Jutsu).<br><br>Once the technique ends, you become @Condition[fatigued]{fatigued} and must make a Fortitude save (DC 25) to avoid becoming @Condition[exhausted]{exhausted} instead.</p>\n\n<hr><p><b>Empower:</b> Spend 6 Chakra to increase the number of creatures that can pass through the gate by 1 (maximum 1, +1 per 10 levels total)</p>\n<hr><p><b>Requires:</b> Chakra Control 21 ranks, Ninjutsu 21 ranks, Retrieval Expert (f), Mugen Ugoku no Jutsu (t) and 8 other Spacetime techniques</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e65a1321be78df9a": {
         "_id": "e65a1321be78df9a",
         "name": "Use",
         "actionType": "other",
@@ -65,10 +72,11 @@
         "range": {
           "units": "ft",
           "value": "200"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Y2scCCQoiCAY0Y8Y",

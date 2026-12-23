@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092827,
+    "modifiedTime": 1797956092827,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>A gigantic narwhal of ice and snow emerges from the ground, impaling creatures in the cylinder with its horn to deal 8d6 damage (half piercing, half cold, Relex halves). Any creature taking damage is thrown upwards 2d6 x 5 ft. Any creature this technique was not specifically aimed at has a 20% chance to avoid being hit by this first half of the technique.<br><br>Afterward, you direct the narwhal to fall in any direction as it dissolves, causing any creature caught in the Line area (starting from the cylinder's center point) to suffer 8d6 cold damage (Reflex halves).</p>\n\n\n\n",
+      "value": "<p>A gigantic narwhal of ice and snow emerges from the ground, impaling creatures in the cylinder with its horn to deal 8d6 damage (half piercing, half cold, Relex halves). Any creature taking damage is thrown upwards 2d6 x 5 ft. Any creature this technique was not specifically aimed at has a 20% chance to avoid being hit by this first half of the technique.<br><br>Afterward, you direct the narwhal to fall in any direction as it dissolves, causing any creature caught in the Line area (starting from the cylinder's center point) to suffer 8d6 cold damage (Reflex halves).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "jgNmQvDSAvk9D10U": {
         "_id": "jgNmQvDSAvk9D10U",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "units": "close"
         },
         "area": "40ft wide, 100ft high Cylinder, then 40 ft. wide, 100 ft long Line *. Duration: Instant",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -87,10 +90,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "WgyIGsmUsiYK4MAY",

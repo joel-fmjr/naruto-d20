@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You form a whip out of water, holding it together with Chakra. It functions as a normal whip, with which you are automatically proficient. If you use Raite no Jutsu while holding a water whip, you can make its attack with the whip, adding the whip's damage and treating the attack as though the target were wearing metal armor (see Raite no Jutsu).<br><br>The whip immediately loses its form if it leaves your grasp.</p>\n\n\n\n",
+      "value": "<p>You form a whip out of water, holding it together with Chakra. It functions as a normal whip, with which you are automatically proficient. If you use Raite no Jutsu while holding a water whip, you can make its attack with the whip, adding the whip's damage and treating the attack as though the target were wearing metal armor (see Raite no Jutsu).<br><br>The whip immediately loses its form if it leaves your grasp.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "IMOzQDRA7rYPxaGO": {
         "_id": "IMOzQDRA7rYPxaGO",
         "name": "Use",
         "actionType": "other",
@@ -61,10 +68,11 @@
         "duration": {
           "units": "round",
           "value": "@cl"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -73,7 +81,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -85,8 +93,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YKs46qw0QmoMSkac",

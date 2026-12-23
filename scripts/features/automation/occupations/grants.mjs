@@ -18,6 +18,7 @@ import {
   findCompendiumItemByName,
   normalizeItemName,
 } from "../../../data/item-grants.mjs";
+import { renameSkill } from "../../../data/skill-ids.mjs";
 import { promptOccupationSelections } from "../../../ui/occupation-selector.mjs";
 
 const OCCUPATION_FLAG = "occupation";
@@ -49,8 +50,10 @@ export function fixedClassSkillKeys(occupation) {
   return (occupation.fixedClassSkills ?? []).map((option) => option.key).filter(Boolean);
 }
 
+/** The occupation's class skills by PF1e 12 ID; occupations name theirs by v11 ID. */
 export function mergedClassSkillKeys(occupation, selections) {
-  return [...new Set([...fixedClassSkillKeys(occupation), ...(selections?.classSkillKeys ?? [])])];
+  const keys = [...fixedClassSkillKeys(occupation), ...(selections?.classSkillKeys ?? [])];
+  return [...new Set(keys.map(renameSkill))];
 }
 
 export function planOccupationApplication(actor, occupation) {
@@ -74,10 +77,8 @@ export function buildOccupationItemUpdate(
   selections,
   { featDoc = null, techDoc = null, createdGrantIds = [], skippedExistingGrantNames = [] } = {},
 ) {
-  const classSkills = {};
-  for (const key of mergedClassSkillKeys(occupation, selections)) classSkills[key] = true;
   return {
-    "system.classSkills": classSkills,
+    "system.classSkills": mergedClassSkillKeys(occupation, selections),
     "system.links.supplements": [],
     [`flags.${MODULE_ID}.${OCCUPATION_GRANT_FLAG}`]: {
       applied: true,

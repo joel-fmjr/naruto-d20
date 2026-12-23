@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092836,
+    "modifiedTime": 1797956092836,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a body double of another creature, which will act as the original creature would, but will obey your orders without fail. The double has the same ability scores as its original, but its Intelligence, Wisdom and Charisma are reduced to 14 if they were higher than that. It has all of the original's feats, talents, templates, special abilities, class levels, etc.<br><br>The double has only half the original's HP and Chakra Pool, and suffers a -5 penalty to attack rolls, saves, Defense and skill checks. It counts as 5 levels lower as the original for any ability or technique whose effects (duration, range, damage, empowering, etc) depend on the user's level. All of these statistics are determined based on the original creature as it was at the time its blood sample was taken.<br><br>The double cannot gain experience.</p>\n\n\n\n",
+      "value": "<p>You create a body double of another creature, which will act as the original creature would, but will obey your orders without fail. The double has the same ability scores as its original, but its Intelligence, Wisdom and Charisma are reduced to 14 if they were higher than that. It has all of the original's feats, talents, templates, special abilities, class levels, etc.<br><br>The double has only half the original's HP and Chakra Pool, and suffers a -5 penalty to attack rolls, saves, Defense and skill checks. It counts as 5 levels lower as the original for any ability or technique whose effects (duration, range, damage, empowering, etc) depend on the user's level. All of these statistics are determined based on the original creature as it was at the time its blood sample was taken.<br><br>The double cannot gain experience.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "c357f3014e5c852a": {
         "_id": "c357f3014e5c852a",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "close"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -76,7 +84,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -88,8 +96,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0SCYq4q0c20wmIAe",

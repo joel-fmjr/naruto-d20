@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-acid-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092855,
+    "modifiedTime": 1797956092855,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique functions as Gouken: Taihouken, except as above, and the bonus damage becomes 3d6, plus 1d6 per 4 levels (up to 8d6 total bonus damage). On a failed save, the target is knocked back 20 ft and falls @Condition[prone]{prone}. You suffer a -4 penalty to Learn checks when learning this technique if you do not have the Gouken feat.</p>\n<hr><p><b>Requires:</b> Iwakuzu Taigeki (3) and Gouken: Taihouken (3)</p>\n",
+      "value": "<p>This technique functions as Gouken: Taihouken, except as above, and the bonus damage becomes 3d6, plus 1d6 per 4 levels (up to 8d6 total bonus damage). On a failed save, the target is knocked back 20 ft and falls @Condition[prone]{prone}. You suffer a -4 penalty to Learn checks when learning this technique if you do not have the Gouken feat.</p>\n<hr><p><b>Requires:</b> Iwakuzu Taigeki (3) and Gouken: Taihouken (3)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "gcuC6WTNhFvPDPdA": {
         "_id": "gcuC6WTNhFvPDPdA",
         "name": "Use",
         "actionType": "mwak",
@@ -66,10 +73,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,11 +124,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Eqy2qUyS0soSeisE",

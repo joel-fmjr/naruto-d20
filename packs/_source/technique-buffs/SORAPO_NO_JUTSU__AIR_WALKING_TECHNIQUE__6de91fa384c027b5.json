@@ -2,64 +2,23 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>+60 bonus to Jump checks. Air walking and the removed maximum jump height cap remain manual.</p>",
-      "instructions": ""
+      "value": "<p>+60 bonus to Jump checks. Air walking and the removed maximum jump height cap remain manual.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "0wARh8m4aIQLojgf": {
         "type": "untyped",
-        "_id": "sj001111",
-        "operator": "add",
-        "priority": 0,
+        "_id": "0wARh8m4aIQLojgf",
         "formula": "60",
-        "target": "skill.ath",
-        "flavor": "SORAPO NO JUTSU"
+        "target": "skill.athletics"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 7,
     "duration": {
       "value": "1",
       "units": "round",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "SORAPO NO JUTSU (AIR WALKING TECHNIQUE)",
   "img": "systems/pf1/icons/spells/enchant-blue-3.jpg",
@@ -73,12 +32,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780350000004,
-    "modifiedTime": 1780350000004,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094756,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "6de91fa384c027b5",
   "sort": 0,

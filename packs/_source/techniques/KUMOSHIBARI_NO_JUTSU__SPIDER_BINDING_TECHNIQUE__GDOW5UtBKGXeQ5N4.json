@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092829,
+    "modifiedTime": 1797956092829,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You fire a large concentration of webbing from your mouth, creating a web at the target square, which is treated as a web spun by a Monstrous Spider one size larger than you (see D20 Modern, p245) and lasts for 1d4 hours or until destroyed. Any creature caught in a cone between you and the target square (its width reaches only up to 10 ft) must save or be pushed back into the web.<br><br>To properly use this technique, the target square must be capable of supporting a web.</p>\n\n<hr><p><b>Empower:</b> Spend 7 Chakra and 1 additional kumonosu to increase the size of the web by 10 x 10 ft (and thus widen the cone), up to a total of a 50 ft squares.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>\n",
+      "value": "<p>You fire a large concentration of webbing from your mouth, creating a web at the target square, which is treated as a web spun by a Monstrous Spider one size larger than you (see D20 Modern, p245) and lasts for 1d4 hours or until destroyed. Any creature caught in a cone between you and the target square (its width reaches only up to 10 ft) must save or be pushed back into the web.<br><br>To properly use this technique, the target square must be capable of supporting a web.</p>\n\n<hr><p><b>Empower:</b> Spend 7 Chakra and 1 additional kumonosu to increase the size of the web by 10 x 10 ft (and thus widen the cone), up to a total of a 50 ft squares.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "oxCZ5n1mYFntA6Qj": {
         "_id": "oxCZ5n1mYFntA6Qj",
         "name": "Use",
         "actionType": "save",
@@ -70,17 +77,18 @@
           "value": "10 ft square *"
         },
         "area": "Cone *",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "save": {
           "type": "ref",
           "description": "Reflex negates"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -89,7 +97,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -101,8 +109,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "m8SwiwcAKa0gkEOK",

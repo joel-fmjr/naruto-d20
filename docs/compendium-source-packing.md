@@ -46,8 +46,10 @@ Two ways, both operating on `packs/_source/techniques/*.json`:
 
 ### Technique action shape
 
-Combat behaviour lives in `system.actions` (an array; techniques use a single
-entry). Relevant fields:
+PF1e v12 stores `actions`, `changes`, `contextNotes` and `scriptCalls` as
+records keyed by row ID, never as lists. Combat behaviour lives in
+`system.actions` (techniques use a single entry, under its own `_id`). Never
+change an action ID: macros and chat cards point at it. Relevant fields:
 
 ```jsonc
 {
@@ -73,23 +75,8 @@ ability that techniques don't have. Non-attack actions use
 
 ### Technique weapon attacks
 
-Some techniques use an actor's existing weapon or attack item instead of
-rolling the technique action directly. Configure this with
-`system.flags.dictionary.weaponAttack.*`:
-
-- `weaponAttack.mode: "selected"` opens the selector.
-- `weaponAttack.filter` is `meleeWeapon`, `rangedWeapon`, `unarmedOnly`, or
-  `meleeOrUnarmed` (`meleeWeapon` default).
-- `weaponAttack.damageMode` is `add` by default. Use `replace` when the selected
-  attack should provide the attack roll only and the technique action should
-  provide the damage.
-- `weaponAttack.attackBonus`, `damageBonus`, and `nonCritDamageBonus` add
-  technique-specific formulas to the selected action.
-- `weaponAttack.extraAttacks` adds semicolon-separated `formula|label` attack
-  entries, such as `-5|Second Attack;-10|Third Attack`.
-
-If the technique action defines `save.type`, the selected attack inherits that
-save and uses the Technique DC formula even when `damageMode` remains `add`.
+Some techniques roll through an actor's weapon or attack item. They are configured in
+`system.weaponAttack`: see [`technique-weapon-attacks.md`](technique-weapon-attacks.md).
 
 ### Damage transforms
 
@@ -116,10 +103,31 @@ configured `damageType`, but is not duplicated.
 
 | Script | npm alias | Purpose |
 |---|---|---|
-| `add-actions.mjs` | `npm run add-actions` | Generates `system.actions[0]` for techniques from their flat fields (range, save, damage in description, …). **Skips** any technique that already has actions (use `--force` to override, `--dry-run` to preview). |
-| `fix-action-ids.mjs` | `npm run fix-action-ids` | Rewrites invalid/non-alphanumeric `system.actions[*]._id` values so PF1e can resolve the action reliably. `--dry-run` to preview. |
-| `fix-spell-attacks.mjs` | `npm run fix-spell-attacks` | One-off cleanup: rewrites any `actionType: "rsak" → "rwak"` and `"msak" → "mwak"`, attaching the DEX/STR `ability` block. Idempotent — only touches matching action types. `--dry-run` to preview. |
-| `validate-compendia.mjs` | `npm run validate:compendia` | Validates source JSON structure for techniques, feats and technique buffs: item types, IDs, action/change/link shape, technique rank/complexity/discipline, `weaponAttack` config and automation buff matches. Use `-- --strict-warnings` to fail on warnings too. |
+| `add-actions.mjs` | `npm run add-actions` | Generates one entry in `system.actions` for techniques from their flat fields (range, save, damage in description, …). **Skips** any technique that already has actions (use `--force` to override, `--dry-run` to preview). |
+| `validate-compendia.mjs` | `npm run validate:compendia` | Validates the source of every pack: item types, IDs, action/change/link shape, technique rank/complexity/discipline, `weaponAttack` config and automation buff matches. It also rejects v11 data: lists where v12 has records, `_pending`, old skill IDs (`skill.per`), `sav.*` targets and classes without `system.tag`. Use `-- --strict-warnings` to fail on warnings too. |
+| `compare-compendia.mjs` | — | `node tools/compare-compendia.mjs [revision]` lists what changed in the source since a commit. Documents saved by the same PF1e version are compared in full, so run it after any bulk change. Across a PF1e conversion it checks only the fields listed at the top of the file. |
+
+### Converting old data
+
+`scripts/dev/convert-packs.mjs` converts packs that still hold v11 data. It runs
+inside Foundry because PF1e's own migration does most of the work:
+
+1. Open a disposable world, in English, with only this module enabled.
+2. Run in the browser console, as GM, and check that `pending` is 0 everywhere:
+   ```js
+   const { convertModulePacks } = await import("/modules/naruto-d20/scripts/dev/convert-packs.mjs");
+   await convertModulePacks();
+   ```
+3. Return to the setup screen, so Foundry releases the packs.
+4. Run `npm run unpack:all`. It names files after the current document names, so
+   delete the leftover file of any document that now appears twice.
+5. Run `node tools/compare-compendia.mjs` and fix what it lists. PF1e 12.1 is known
+   to drop a critical multiplier stored without `critRange` (write both, `20` and
+   `3`), and to break up free text in an actor's energy resistance.
+6. Run `npm run validate:compendia` and `npm run pack:all`.
+
+Foundry rewrites files under `packs/` whenever a world is open. Commit only what
+`npm run pack:all` wrote with Foundry back on the setup screen.
 
 Convention for new transforms: scan `packs/_source/techniques/`, only rewrite a
 file when something actually changed, support `--dry-run`, and print a summary.

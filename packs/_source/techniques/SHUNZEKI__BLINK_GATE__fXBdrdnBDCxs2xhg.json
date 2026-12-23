@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/vines-jade-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092854,
+    "modifiedTime": 1797956092854,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You instantly relocate to a location within range, using the same rules as Mugen Ugoku no Jutsu (p184). You may, at your choice, leave an afterimage that remains completely still, which disappears on your next turn. If you arrive at a square adjacent to another creature, but outside of its line of sight, you can make a Hide check even without cover, which will not hide you from creatures that have an unobscured line of sight to you.<br><br>Avoiding an Attack (1/day): Minimum DC 31. This technique may also be used to avoid a technique that allows a Reflex save for half or no damage. Using the technique this way increases the Cost to 9. If you succeed, you may use the technique as normal, though its range is halved.<br><br>The effective Kawarimi Defense of an attack is lowered by 1 when determining if you can use Shunzeki to avoid an attack. There is no maximum CR.</p>\n\n\n<p><b>Mastery:</b> Each step allows you to use the technique to avoid an attack an additional time per day.</p>\n<hr><p><b>Requires:</b> Chakra Control and Ninjutsu 14 ranks, Retrieval Expert (f) and at least 4 other Spacetime techniques</p>\n",
+      "value": "<p>You instantly relocate to a location within range, using the same rules as Mugen Ugoku no Jutsu (p184). You may, at your choice, leave an afterimage that remains completely still, which disappears on your next turn. If you arrive at a square adjacent to another creature, but outside of its line of sight, you can make a Hide check even without cover, which will not hide you from creatures that have an unobscured line of sight to you.<br><br>Avoiding an Attack (1/day): Minimum DC 31. This technique may also be used to avoid a technique that allows a Reflex save for half or no damage. Using the technique this way increases the Cost to 9. If you succeed, you may use the technique as normal, though its range is halved.<br><br>The effective Kawarimi Defense of an attack is lowered by 1 when determining if you can use Shunzeki to avoid an attack. There is no maximum CR.</p>\n\n\n<p><b>Mastery:</b> Each step allows you to use the technique to avoid an attack an additional time per day.</p>\n<hr><p><b>Requires:</b> Chakra Control and Ninjutsu 14 ranks, Retrieval Expert (f) and at least 4 other Spacetime techniques</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "RwiC5dD9OkIFuzgM": {
         "_id": "RwiC5dD9OkIFuzgM",
         "name": "Use",
         "actionType": "other",
@@ -63,10 +70,11 @@
         },
         "range": {
           "units": "long"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,8 +103,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "8YakA6qiAo2Ke0ku",

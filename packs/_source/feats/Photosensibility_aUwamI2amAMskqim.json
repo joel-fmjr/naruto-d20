@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/light/beam-deflect-path-yellow.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098219,
+    "modifiedTime": 1797956098219,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Must not be a race that already has light sensitivity, and must not have the Daylight Adaptation feat.</p>\n<p><b>Benefit:</b> You are dazzled in areas of bright light, such as within bright sunlight or within the radius of a daylight effect.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "You are dazzled in areas of bright light, such as within bright sunlight or within the radius of a daylight effect. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "You are dazzled in areas of bright light, such as within bright sunlight or within the radius of a daylight effect. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "4RfHW6Pbek2vY3ta": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "aGA2cKSaccOCMaw8"
+        "_id": "4RfHW6Pbek2vY3ta"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

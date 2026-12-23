@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092871,
+    "modifiedTime": 1797956092871,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You use your own blood to close an ally's wounds. You take 1 point of Constitution damage and the target heals 1 Hit Point for each character level they have. At any time before either of you rest, you may forcefully regain your blood, the target loses Hit Points equal to the amount of HP this technique restored them, and you regain the Constitution damage dealt to you by this technique.</p>\n\n<hr><p><b>Requires:</b> Blood Mage (f), Gift of Blood (a)</p>\n<p><b>Empower:</b> You may spend an additional 5 chakra and 1 point of Constitution to heal the target for an additional 1 HP per character level.</p>\n",
+      "value": "<p>You use your own blood to close an ally's wounds. You take 1 point of Constitution damage and the target heals 1 Hit Point for each character level they have. At any time before either of you rest, you may forcefully regain your blood, the target loses Hit Points equal to the amount of HP this technique restored them, and you regain the Constitution damage dealt to you by this technique.</p>\n\n<hr><p><b>Requires:</b> Blood Mage (f), Gift of Blood (a)</p>\n<p><b>Empower:</b> You may spend an additional 5 chakra and 1 point of Constitution to heal the target for an additional 1 HP per character level.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "abd76cf8b40d1094": {
         "_id": "abd76cf8b40d1094",
         "name": "Use",
         "actionType": "mwak",
@@ -73,10 +80,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "EeeukQUgESYoeOI6",

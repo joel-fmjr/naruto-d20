@@ -63,7 +63,7 @@ const RANKS = Array.from({ length: 15 }, (_, i) => String(i + 1));
  * styles, and button appearance as the native Spell Browser.
  *
  * Rows are draggable with `{ type: "Item", uuid }` drag data, which the Chakra
- * tab drop zone (technique-list.mjs → resolveDroppedItem) already accepts.
+ * tab drop zone (list.mjs → resolveDroppedItem) already accepts.
  */
 export class TechniqueCompendiumBrowser extends Application {
   static get defaultOptions() {

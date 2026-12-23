@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/fire/beam-jet-stream-yellow.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097707,
+    "modifiedTime": 1797956097707,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Blood Mage, Knowledge (ninja lore) 9 ranks, Fuinjutsu 9 ranks, Con 15.</p>\n<p><b>Benefit:</b> As a swift action, you can spend a metaChakra charge to gain Fire Resistance 5 for 3 rounds. This feat is also required to learn Path of the Fiendfire techniques (p346), and you may do so without penalties (even if they are Fuinjutsu).</p>",
-      "summary": "As a swift action, you can spend a metaChakra charge to gain Fire Resistance 5 for 3 rounds. This feat is also…",
-      "instructions": ""
+      "summary": "As a swift action, you can spend a metaChakra charge to gain Fire Resistance 5 for 3 rounds. This feat is also…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

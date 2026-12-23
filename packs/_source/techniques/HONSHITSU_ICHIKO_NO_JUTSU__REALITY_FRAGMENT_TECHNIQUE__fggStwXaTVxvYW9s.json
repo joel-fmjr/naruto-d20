@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092854,
+    "modifiedTime": 1797956092854,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user holds his mirror against his targets, and fires a projectile made of light against him. The user makes a ranged attack roll at his maximum attack bonus for each shard. Said shard deal 1d4+1 points of slashing damage to the target; the user may target different creature for each shard, as long as they are within range. If the user creates more than 2 shards using this technique, he can shoot them against an Area 5-ft.-radius burst instead a target. Each shard deals 1d4+1, and reflex halves the damage.</p>\n\n<hr><p><b>Requires:</b> Mirror Arts (f)</p>\n<p><b>Material Focus:</b> One Mirror</p>\n<p><b>Empower:</b> The user can fire an additional sphere at the cost of 2 additional points of chakra (maximum 1 every 2 levels).</p>\n",
+      "value": "<p>The user holds his mirror against his targets, and fires a projectile made of light against him. The user makes a ranged attack roll at his maximum attack bonus for each shard. Said shard deal 1d4+1 points of slashing damage to the target; the user may target different creature for each shard, as long as they are within range. If the user creates more than 2 shards using this technique, he can shoot them against an Area 5-ft.-radius burst instead a target. Each shard deals 1d4+1, and reflex halves the damage.</p>\n\n<hr><p><b>Requires:</b> Mirror Arts (f)</p>\n<p><b>Material Focus:</b> One Mirror</p>\n<p><b>Empower:</b> The user can fire an additional sphere at the cost of 2 additional points of chakra (maximum 1 every 2 levels).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "84eb602bf49355b7": {
         "_id": "84eb602bf49355b7",
         "name": "Use",
         "actionType": "rwak",
@@ -84,10 +91,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -104,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,8 +124,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "qYmtGqqXVLhEWy4l",

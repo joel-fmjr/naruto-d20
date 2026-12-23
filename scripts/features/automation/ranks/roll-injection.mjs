@@ -5,7 +5,7 @@
  * (e.g. `strRankCombat`, `speedRankAttack`) that map to no actor data path, so
  * PF1e's data-prep changes engine never writes them anywhere — they cannot leak
  * into CMB, CMD, ability checks, or the static attack bonus. Instead we read them
- * off `actor.changes` inside the `pf1PreAttackRoll`/`pf1PreDamageRoll` hooks and
+ * off `actor.changes` inside the attack and damage `configure` hooks and
  * push pre-computed copies retargeted to `attack`/`damage` into that roll only.
  */
 
@@ -45,8 +45,11 @@ export function injectDeferredChanges(
  */
 export function resolveDeferredValue(change) {
   const RollPF = globalThis.pf1?.dice?.RollPF;
-  if (RollPF?.safeRollSync && typeof change?.parent?.getRollData === "function") {
-    const rollData = change.parent.getRollData({ refresh: true });
+  // The item, not `change.parent`: PF1e 12's parent is the item's data model, whose own
+  // roll data skips the `pf1.rollData` hook that fills in the rank values.
+  const item = change?.document;
+  if (RollPF?.safeRollSync && typeof item?.getRollData === "function") {
+    const rollData = item.getRollData({ refresh: true });
     return Math.floor(RollPF.safeRollSync(change.formula, rollData).total ?? 0);
   }
   const numeric = Number(change?.formula);

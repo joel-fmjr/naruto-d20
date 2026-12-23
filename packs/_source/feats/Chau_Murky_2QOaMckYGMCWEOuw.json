@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/perception/eye-slit-pink.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095107,
+    "modifiedTime": 1797956095107,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Poison Use.</p>\n<p><b>Benefit:</b> You gain a +2 competence bonus on Craft checks to prepare and identify poisons, and a +2 competence bonus to Treat Injury checks to treat poison. Additionally, if you are ever poisoned because of a botched roll, you may spend an action point to re-roll the failure.</p>",
-      "summary": "You gain a +2 competence bonus on Craft checks to prepare and identify poisons, and a +2 competence bonus to Treat…",
-      "instructions": ""
+      "summary": "You gain a +2 competence bonus on Craft checks to prepare and identify poisons, and a +2 competence bonus to Treat…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

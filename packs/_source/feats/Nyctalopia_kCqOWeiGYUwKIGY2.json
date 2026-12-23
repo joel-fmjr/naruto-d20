@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/perception/eye-slit-pink.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099288,
+    "modifiedTime": 1797956099288,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Must have functional eyes.</p>\n<p><b>Benefit:</b> You treat shadowy lighting as dark lighting. You can never benefit from darkvision or low-light vision.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "You treat shadowy lighting as dark lighting. You can never benefit from darkvision or low-light vision. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "You treat shadowy lighting as dark lighting. You can never benefit from darkvision or low-light vision. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "L8x3Vqajw2vaAeop": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "uG8AWgE8O80Um6yC"
+        "_id": "L8x3Vqajw2vaAeop"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

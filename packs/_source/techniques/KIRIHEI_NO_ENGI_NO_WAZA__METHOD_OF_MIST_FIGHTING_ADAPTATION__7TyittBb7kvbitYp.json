@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/combat-casting.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092822,
+    "modifiedTime": 1797956092822,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>While in thick mist or smoke, you suffer no miss chance due to concealment against targets within 5 ft of you, and can see clearly for that distance.</p>\n\n\n<p><b>Mastery:</b> The second step requires ECL 5 or higher and increases the range at which you can see through mist or fog to 10 ft. The fourth step requires ECL 10 or higher, and increases that range to 15 ft. Neither step increases the range at which you can ignore concealment.</p>\n<hr><p><b>Requires:</b> Spot 5 ranks</p>\n",
+      "value": "<p>While in thick mist or smoke, you suffer no miss chance due to concealment against targets within 5 ft of you, and can see clearly for that distance.</p>\n\n\n<p><b>Mastery:</b> The second step requires ECL 5 or higher and increases the range at which you can see through mist or fog to 10 ft. The fourth step requires ECL 10 or higher, and increases that range to 15 ft. Neither step increases the range at which you can ignore concealment.</p>\n<hr><p><b>Requires:</b> Spot 5 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "8ecb46bd5f4930a3": {
         "_id": "8ecb46bd5f4930a3",
         "name": "Use",
         "actionType": "other",
@@ -58,10 +65,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -70,7 +78,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -82,8 +90,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "wsKQ2eG0GiSsE82w",

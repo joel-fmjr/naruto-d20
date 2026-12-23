@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/shadow_10.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092845,
+    "modifiedTime": 1797956092845,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You look the target in the eye and attempt to send it such horrifying visions that it suffers a short mental breakdown. The subject falls @Condition[prone]{prone} and starts laughing in a manic, humorlous manner for 1d4 rounds, unable to take any action or think about anything. A creature incapable of laughter will simply make random sounds or speak gibberish.<br><br>For 2 rounds after this behavior fades, the subject becomes @Condition[shaken]{shaken}.</p>\n\n\n\n",
+      "value": "<p>You look the target in the eye and attempt to send it such horrifying visions that it suffers a short mental breakdown. The subject falls @Condition[prone]{prone} and starts laughing in a manic, humorlous manner for 1d4 rounds, unable to take any action or think about anything. A creature incapable of laughter will simply make random sounds or speak gibberish.<br><br>For 2 rounds after this behavior fades, the subject becomes @Condition[shaken]{shaken}.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "wpHV8bI5vTDfkStM": {
         "_id": "wpHV8bI5vTDfkStM",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "q6UasisqMsG6GiOS",

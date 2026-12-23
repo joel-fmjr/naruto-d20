@@ -1,22 +1,17 @@
 {
   "_id": "0b0c87460e64e544",
-  "_key": "!items!0b0c87460e64e544",
   "name": "Phenom",
   "type": "feat",
   "system": {
     "subType": "trait",
     "description": {
-      "value": "<p>From birth, you were gifted with incredible potential. You quickly set yourself apart from your peers as a prodigy and gained instant recognition; your very actions can influence the course of life around you. They say everyone gets their fifteen minutes of fame, but you got more. You are a prodigy, the product of extraordinary union or perhaps simply an astonishing happenstance; when people say &#x27;one in every generation,&#x27; they&#x27;re referring to you. Though your looks may be deceiving, you have been dealt an incredible hand, and have all the tools one could ever hope for to become a legendary ninja.</p><p><b>Source:</b> Mechanics/Character_Options/Occupations/Phenom.md</p><p><b>Category:</b> Core</p><p><b>Prerequisite:</b> Age 5+ and one ability score 15 or higher. The Phenom&#x27;s age requirement is not subject to being reduced by the Genius Ninja feat, but he does not suffer ability score penalties from being a child</p><p><b>Class Skills:</b> Select 2 from Acrobatics, Appraise, Bluff, Chakra Control, Climb, Craft Armor, Diplomacy, Disable Device, Disguise, Escape Artist, Fly, Fuinjutsu, Genjutsu, Handle Animal, Heal, Intimidate, Knowledge Arcana, Knowledge Dungeoneering, Knowledge Engineering, Knowledge History, Knowledge Local, Knowledge Nature, Knowledge Ninja Lore, Knowledge Nobility, Knowledge Planes, Knowledge Religion, Linguistics, Ninjutsu, Perception, Perform, Profession, Ride, Sense Motive, Sleight Of Hand, Spellcraft, Stealth, Survival, Swim, Taijutsu, Use Magic Device.</p><p><b>Feat:</b> Select one from Genius Ninja.</p><p><b>Reputation Bonus Increase:</b> +2</p>"
+      "value": "<p>From birth, you were gifted with incredible potential. You quickly set yourself apart from your peers as a prodigy and gained instant recognition; your very actions can influence the course of life around you. They say everyone gets their fifteen minutes of fame, but you got more. You are a prodigy, the product of extraordinary union or perhaps simply an astonishing happenstance; when people say 'one in every generation,' they're referring to you. Though your looks may be deceiving, you have been dealt an incredible hand, and have all the tools one could ever hope for to become a legendary ninja.</p><p><b>Source:</b> Mechanics/Character_Options/Occupations/Phenom.md</p><p><b>Category:</b> Core</p><p><b>Prerequisite:</b> Age 5+ and one ability score 15 or higher. The Phenom's age requirement is not subject to being reduced by the Genius Ninja feat, but he does not suffer ability score penalties from being a child</p><p><b>Class Skills:</b> Select 2 from Acrobatics, Appraise, Bluff, Chakra Control, Climb, Craft Armor, Diplomacy, Disable Device, Disguise, Escape Artist, Fly, Fuinjutsu, Genjutsu, Handle Animal, Heal, Intimidate, Knowledge Arcana, Knowledge Dungeoneering, Knowledge Engineering, Knowledge History, Knowledge Local, Knowledge Nature, Knowledge Ninja Lore, Knowledge Nobility, Knowledge Planes, Knowledge Religion, Linguistics, Ninjutsu, Perception, Perform, Profession, Ride, Sense Motive, Sleight Of Hand, Spellcraft, Stealth, Survival, Swim, Taijutsu, Use Magic Device.</p><p><b>Feat:</b> Select one from Genius Ninja.</p><p><b>Reputation Bonus Increase:</b> +2</p>"
     },
     "tags": [
       "Occupation",
       "Core"
     ],
-    "classSkills": {},
-    "changes": [],
-    "links": {
-      "supplements": []
-    }
+    "alignments": {}
   },
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "flags": {
@@ -235,5 +230,23 @@
         "manualFeatOptions": []
       }
     }
-  }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956102891,
+    "modifiedTime": 1797956102891,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!0b0c87460e64e544"
 }

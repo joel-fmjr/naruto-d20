@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_03.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092852,
+    "modifiedTime": 1797956092852,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique functions the same as Gatotsu: Isshiki except as above, and if the attack hits, the target must make a save to avoid falling @Condition[prone]{prone} and taking 1d6 additional damage. This technique can be used once per encounter, and cannot be used on creatures that are not flying, swimming or moving underground.</p>\n\n\n<p><b>Mastery:</b> The first, third and fifth step increase the number of uses per encounter by one each.</p>\n<hr><p><b>Requires:</b> Gatotsu: Isshiki (t)</p>\n",
+      "value": "<p>This technique functions the same as Gatotsu: Isshiki except as above, and if the attack hits, the target must make a save to avoid falling @Condition[prone]{prone} and taking 1d6 additional damage. This technique can be used once per encounter, and cannot be used on creatures that are not flying, swimming or moving underground.</p>\n\n\n<p><b>Mastery:</b> The first, third and fifth step increase the number of uses per encounter by one each.</p>\n<hr><p><b>Requires:</b> Gatotsu: Isshiki (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "mB6pRMZAEv7fK0lY": {
         "_id": "mB6pRMZAEv7fK0lY",
         "name": "Use",
         "actionType": "mwak",
@@ -73,10 +80,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,7 +112,12 @@
         "multiplier": 2,
         "damageType": "piercing"
       },
-      "enabled": false
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
     },
     "sources": [
       {
@@ -124,8 +137,12 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
-    }
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Y6G2KygqCgmo0wgw",

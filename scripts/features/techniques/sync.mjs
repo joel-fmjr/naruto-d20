@@ -1,6 +1,6 @@
 import { MODULE_ID, TECHNIQUE_ITEM_TYPE } from "../../core/constants.mjs";
-import { normalizeActionIds } from "./action-ids.mjs";
 import { applyTechniqueSystemDefaults } from "./defaults.mjs";
+import { convertTechniqueSource } from "./source-conversion.mjs";
 import { migrateLegacyWeaponAttack } from "./weapon-attack-migrate.mjs";
 
 /**
@@ -98,13 +98,16 @@ function deepEqual(a, b) {
   return a === b;
 }
 
-/** Recursively drop every `_id` key — identifiers are not semantic content. */
+/**
+ * Recursively drop every `_id` key — identifiers are not semantic content — and
+ * keys without a value: PF1e v12 leaves those on actor items only.
+ */
 function stripIds(value) {
   if (Array.isArray(value)) return value.map(stripIds);
   if (value && typeof value === "object") {
     const out = {};
     for (const [k, v] of Object.entries(value)) {
-      if (k === "_id") continue;
+      if (k === "_id" || v === undefined) continue;
       out[k] = stripIds(v);
     }
     return out;
@@ -131,7 +134,7 @@ function canonicalizeHtml(s) {
  * Normalize a `system` object for comparison. Callers pass `doc.toObject().system`
  * (always available — `item.system.toObject()` can throw on a mistyped item).
  * Removes the noise that the system introduces but the user never edits:
- *  - `_id`s inside actions/changes/links (randomized on import),
+ *  - IDs of actions/changes/script calls/links (randomized on import),
  *  - `system.tag` (pf1 auto-derives it from the name when empty),
  *  - actor-owned progression fields (`system.learning`, `system.mastery`,
  *    `system.masteryLearning`),
@@ -143,7 +146,11 @@ function canonicalizeHtml(s) {
 export function normalizeSystem(system) {
   const cloned = foundry.utils.deepClone(system);
   migrateLegacyWeaponAttack(cloned);
+  convertTechniqueSource(cloned);
   const out = applyTechniqueSystemDefaults(cloned, { collectionType: "array" });
+  for (const field of ["actions", "changes", "scriptCalls"]) out[field] = Object.values(out[field]);
+  out.sources ??= [];
+  delete out._pending;
   delete out.tag;
   delete out.learning;
   delete out.mastery;
@@ -161,14 +168,7 @@ export function diffTechnique(embeddedSystem, sourceSystem) {
 }
 
 function hasLimitedUseConfig(uses) {
-  return Boolean(
-    uses &&
-    ((uses.max !== null && uses.max !== undefined) ||
-      uses.maxFormula ||
-      uses.per ||
-      uses.autoDeductChargesCost ||
-      uses.rechargeFormula),
-  );
+  return Boolean(uses && (uses.maxFormula || uses.per || uses.cost || uses.rechargeFormula));
 }
 
 function describe(item, status) {
@@ -211,12 +211,12 @@ export async function analyzeActor(actor) {
 /**
  * Overwrite an embedded technique's data with the compendium source, preserving
  * the embedded item's own `_id` and flags (mirrors chris-premades'
- * `ItemSynckit.update` with `{diff:false}`). Action `_id`s are re-normalized.
+ * `ItemSynckit.update` with `{diff:false}`). The data replaces everything, so a
+ * source still marked as pending arrives finished.
  */
 export async function syncTechnique(item, sourceDoc) {
   const src = sourceDoc.toObject();
-  const { actions, changed } = normalizeActionIds(src.system?.actions);
-  if (changed) src.system.actions = actions;
+  delete src.system._pending;
   const embeddedSystem = item.toObject().system ?? {};
   src.system.mastery = embeddedSystem.mastery ?? item.system?.mastery ?? 0;
   src.system.learning = foundry.utils.deepClone(

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/symbols/cog-glowing-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096105,
+    "modifiedTime": 1797956096105,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Wis 13, Improved Sunder, Brawl.</p>\n<p><b>Benefit:</b> When you make an unarmed strike against an object, you may add your Wisdom bonus to the damage dealt to the object.</p>",
-      "summary": "When you make an unarmed strike against an object, you may add your Wisdom bonus to the damage dealt to the object.",
-      "instructions": ""
+      "summary": "When you make an unarmed strike against an object, you may add your Wisdom bonus to the damage dealt to the object."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

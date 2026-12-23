@@ -17,8 +17,8 @@ export function setTechniqueSaveDCContext(action, item, sourceAction) {
 }
 
 export function installTechniqueSaveDCPatch() {
-  const proto = pf1.components.ItemAction?.prototype;
-  if (!proto || proto[PATCH_KEY]) return;
+  const proto = pf1.models.components.Action.prototype;
+  if (proto[PATCH_KEY]) return;
 
   const _original = proto.getDC;
 

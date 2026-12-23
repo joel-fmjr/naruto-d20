@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092866,
+    "modifiedTime": 1797956092866,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This unique summoning technique calls forth a white weasel, carrying a Gargantuan-size kama, with which it will rush forward and spin viciously. You may swing a tessen or war fan to ignore the hand seal component. The weasel makes a single attack against each creature in the area, at a +16 attack bonus. These attacks deal 2d8+10 slashing damage, and have a critical of (20, x2).</p>\n<hr><p><b>Requires:</b> Kamaitachi no Jutsu (t)</p>\n",
+      "value": "<p>This unique summoning technique calls forth a white weasel, carrying a Gargantuan-size kama, with which it will rush forward and spin viciously. You may swing a tessen or war fan to ignore the hand seal component. The weasel makes a single attack against each creature in the area, at a +16 attack bonus. These attacks deal 2d8+10 slashing damage, and have a critical of (20, x2).</p>\n<hr><p><b>Requires:</b> Kamaitachi no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "tbU7Whh9f3TezJFl": {
         "_id": "tbU7Whh9f3TezJFl",
         "name": "Use",
         "actionType": "rwak",
@@ -65,10 +72,6 @@
           "units": "medium"
         },
         "area": "Cone",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -84,10 +87,15 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -104,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,8 +124,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "6uoGaGYGO0kOGeKS",

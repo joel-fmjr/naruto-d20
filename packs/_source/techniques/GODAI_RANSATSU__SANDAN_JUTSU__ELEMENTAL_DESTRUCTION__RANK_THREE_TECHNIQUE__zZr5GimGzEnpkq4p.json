@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092872,
+    "modifiedTime": 1797956092872,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, except you fire a devastating elemental attack, dealing 10d6 damage of the appropriate type. This technique has the following variants, each of which requires you have learned at least 6 techniques of its subtype.<br><br>- Chimetsu Daigeki (Doton) [Earth]: Material Focus At least 500 lbs of earth, stone or mud nearby.<br>- Hyoumetsudan (Hyouton) [Cold]: Material Focus At least 500 cubic ft of snow or ice nearby.<br>- Kougeki no Jutsu (Raiton) [Electric]<br>- Kuusetsu no Jutsu (Fuuton) [Wind]<br>- Shinryuudan no Jutsu (Katon) [Fire]<br>- Tsunami no Jutsu (Suiton) [Water]: Material Focus At least 500 liters of water nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 24d6 (whichever is lower).</p>\n\n",
+      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, except you fire a devastating elemental attack, dealing 10d6 damage of the appropriate type. This technique has the following variants, each of which requires you have learned at least 6 techniques of its subtype.<br><br>- Chimetsu Daigeki (Doton) [Earth]: Material Focus At least 500 lbs of earth, stone or mud nearby.<br>- Hyoumetsudan (Hyouton) [Cold]: Material Focus At least 500 cubic ft of snow or ice nearby.<br>- Kougeki no Jutsu (Raiton) [Electric]<br>- Kuusetsu no Jutsu (Fuuton) [Wind]<br>- Shinryuudan no Jutsu (Katon) [Fire]<br>- Tsunami no Jutsu (Suiton) [Water]: Material Focus At least 500 liters of water nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or 24d6 (whichever is lower).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "y25SCvrJWD1o1gzD": {
         "_id": "y25SCvrJWD1o1gzD",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "long"
         },
         "area": "40 ft. Burst",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "40"
-        },
         "damage": {
           "parts": [
             {
@@ -80,10 +83,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "40"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0SCYq4q0c20wmIAe",

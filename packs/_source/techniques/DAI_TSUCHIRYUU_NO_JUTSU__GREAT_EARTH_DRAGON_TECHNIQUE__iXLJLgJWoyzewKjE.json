@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092856,
+    "modifiedTime": 1797956092856,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create an earthen dragon that dives towards a primary target within the area, then surges toward up to one secondary target per 2 levels within the area, maximum 10 secondary targets total, dealing half the primary damage to each of them. The damage and cost depend on the size of the dragon:<br><br>- Small (8 Chakra): 6d6 earth damage.<br>- Medium (12 Chakra): 9d6 earth damage.<br>- Large (17 Chakra): 12d6 earth damage.</p>\n<hr><p><b>Requires:</b> Ninjutsu 15 ranks and Chakra Control 15 ranks</p>\n",
+      "value": "<p>You create an earthen dragon that dives towards a primary target within the area, then surges toward up to one secondary target per 2 levels within the area, maximum 10 secondary targets total, dealing half the primary damage to each of them. The damage and cost depend on the size of the dragon:<br><br>- Small (8 Chakra): 6d6 earth damage.<br>- Medium (12 Chakra): 9d6 earth damage.<br>- Large (17 Chakra): 12d6 earth damage.</p>\n<hr><p><b>Requires:</b> Ninjutsu 15 ranks and Chakra Control 15 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "ec478dcfe59d72c0": {
         "_id": "ec478dcfe59d72c0",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "long"
         },
         "area": "15 ft Burst *",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "15"
-        },
         "damage": {
           "parts": [
             {
@@ -94,10 +97,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "15"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -106,7 +114,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -119,8 +127,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "GQWMUs6eMWE00AQy",

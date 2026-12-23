@@ -4,52 +4,38 @@
   "type": "feat",
   "img": "icons/skills/movement/feet-winged-boots-brown.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097165,
+    "modifiedTime": 1797956097165,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +2 bonus on all Escape Artist checks and Sleight of Hand checks.</p>\n<p><b>Special:</b> Remember that the Sleight of Hand skill can't be used untrained.</p>",
-      "summary": "The character gets a +2 bonus on all Escape Artist checks and Sleight of Hand checks.",
-      "instructions": ""
+      "summary": "The character gets a +2 bonus on all Escape Artist checks and Sleight of Hand checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "aOAucSmeS6U8aAuk",
+    "changes": {
+      "Vr1wDUwnNkjfLfNU": {
+        "_id": "Vr1wDUwnNkjfLfNU",
         "formula": "2",
-        "target": "skill.slt",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.sleightOfHand",
+        "type": "feat"
       },
-      {
-        "_id": "cggUOUC6eGaayasC",
+      "ykHdB5PfA9J6TeIh": {
+        "_id": "ykHdB5PfA9J6TeIh",
         "formula": "2",
-        "target": "skill.esc",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.escapeArtist",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

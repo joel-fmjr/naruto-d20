@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/tools/laboratory/bowl-herbs-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097159,
+    "modifiedTime": 1797956097159,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +2 bonus on all Craft (pharmaceutical) checks and Treat Injury checks.</p>\n<p><b>Special:</b> Remember that the Craft (pharmaceutical) skill can't be used untrained.</p>",
-      "summary": "The character gets a +2 bonus on all Craft (pharmaceutical) checks and Treat Injury checks.",
-      "instructions": ""
+      "summary": "The character gets a +2 bonus on all Craft (pharmaceutical) checks and Treat Injury checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "GsiYE4OeY4e6cume",
+    "changes": {
+      "nP6dfOFYjwIlUJjp": {
+        "_id": "nP6dfOFYjwIlUJjp",
         "formula": "2",
-        "target": "skill.hea",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.heal",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

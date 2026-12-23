@@ -1,6 +1,5 @@
 {
   "_id": "44a0ef2bcf8182c3",
-  "_key": "!items!44a0ef2bcf8182c3",
   "name": "Kuiarasu Clan",
   "type": "feat",
   "system": {
@@ -12,11 +11,7 @@
       "Occupation",
       "Community Compendium"
     ],
-    "classSkills": {},
-    "changes": [],
-    "links": {
-      "supplements": []
-    }
+    "alignments": {}
   },
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "flags": {
@@ -102,5 +97,23 @@
         "manualFeatOptions": []
       }
     }
-  }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956102976,
+    "modifiedTime": 1797956102976,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!44a0ef2bcf8182c3"
 }

@@ -1,26 +1,25 @@
 {
   "_id": "ArcWpnDgger00002",
-  "_key": "!items!ArcWpnDgger00002",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102506,
+    "modifiedTime": 1797956102506,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Dagger",
   "img": "systems/pf1/icons/items/weapons/dagger.PNG",
   "folder": "ArcWpnFolderD004",
   "system": {
-    "description": {
-      "value": "",
-      "unidentified": ""
-    },
-    "actions": [
-      {
-        "_id": "DggerActMwak0001",
+    "description": {},
+    "actions": {
+      "qJ6FxkTvF5NiifEG": {
+        "_id": "qJ6FxkTvF5NiifEG",
         "name": "Melee",
         "actionType": "mwak",
         "activation": {
@@ -55,11 +54,12 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       },
-      {
-        "_id": "DggerActTwak0002",
+      "tixnKsfwNUgB8gYl": {
+        "_id": "tixnKsfwNUgB8gYl",
         "name": "Throw",
         "actionType": "twak",
         "activation": {
@@ -95,10 +95,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 100000
       }
-    ],
+    },
     "weaponSubtype": "1h",
     "weaponGroups": [
       "bladesLight",
@@ -107,21 +108,25 @@
     "weight": {
       "value": 1
     },
-    "price": 3,
+    "price": {
+      "base": 3,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 2
     },
-    "subType": "archaicWeapons"
+    "subType": "archaicWeapons",
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnDgger00002"
 }

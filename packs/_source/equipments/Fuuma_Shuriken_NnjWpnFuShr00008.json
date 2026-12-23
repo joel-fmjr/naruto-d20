@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnFuShr00008",
-  "_key": "!items!NnjWpnFuShr00008",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102521,
+    "modifiedTime": 1797956102521,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Fuuma Shuriken",
@@ -15,27 +17,31 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>Can be collapsed, reducing its size by one step and allowing it to be used as a melee weapon. Doing so reduces its damage die accordingly, and incurs a −4 penalty to attack rolls made with it.</p>",
-      "unidentified": ""
+      "value": "<p>Can be collapsed, reducing its size by one step and allowing it to be used as a melee weapon. Doing so reduces its damage die accordingly, and incurs a −4 penalty to attack rolls made with it.</p>"
     },
-    "actions": [
-      {
-        "_id": "FuShrActTwak0001",
+    "actions": {
+      "KQTtnEnyvfnyF4gO": {
+        "_id": "KQTtnEnyvfnyF4gO",
         "name": "Throw",
         "actionType": "twak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
-          "damage": "str"
+          "damage": "str",
+          "critRange": 20
         },
         "damage": {
           "parts": [
             {
               "formula": "sizeRoll(1, 8, @size)",
-              "types": ["slashing"]
+              "types": [
+                "slashing"
+              ]
             }
           ]
         },
@@ -44,51 +50,86 @@
           "value": "10",
           "maxIncrements": 5
         },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       },
-      {
-        "_id": "FuShrActMwak0002",
+      "OWgp1tadw7RrT14H": {
+        "_id": "OWgp1tadw7RrT14H",
         "name": "Melee (Collapsed, −4)",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
-          "damage": "str"
+          "damage": "str",
+          "critRange": 20
         },
         "attackBonus": "-4",
         "damage": {
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["slashing"]
+              "types": [
+                "slashing"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 100000
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "thrown"],
-    "weight": { "value": 2 },
-    "price": 5,
+    "weaponGroups": [
+      "ninWeapons",
+      "thrown"
+    ],
+    "weight": {
+      "value": 2
+    },
+    "price": {
+      "base": 5,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 5 }
+    "hp": {
+      "base": 5
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnFuShr00008"
 }

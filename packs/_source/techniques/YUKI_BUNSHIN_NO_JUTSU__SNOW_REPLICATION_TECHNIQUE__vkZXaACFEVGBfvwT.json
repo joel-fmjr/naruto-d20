@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092868,
+    "modifiedTime": 1797956092868,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This forbidden technique creates a clone made of snow and/or ice, appearing on or adjacent to the source it is created from.<br><br>Appearance: Snow clones look like vicious, clawed snowmen with only a very crude resemblance to their creator (or humans in general). To those sensing Chakra, the strength of a snow clone's Chakra Signature is calculated based on half your current Chakra Pool.<br><br>Statistics: Snow clones apply the following:<br><br>- Their maximum HP equals ½ your character level<br>- They take a -4 penalty to attack rolls<br>- They take a -5 penalty to Defense<br>- They take a -2 penalty to saving throws<br>- They have cold resistance 15<br>- They take +50% fire damage<br>- They have two natural claw attacks, dealing damage as humanoids of their size category (1d4 if Medium)<br><br>Snow clones suffer a -1 penalty to attack rolls and skill checks when moved further than 100 feet from the source of snow or ice that created them.<br><br>Combat: Snow clones cannot make more than two attacks per round.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra per clone to create additional clones. You can control a maximum of one snow clone per three character levels.</p>\n<p><b>Mastery:</b> The fifth step improves the clones' claw attack damage, as if the clone were two size categories larger than it really is.</p>\n",
+      "value": "<p>This forbidden technique creates a clone made of snow and/or ice, appearing on or adjacent to the source it is created from.<br><br>Appearance: Snow clones look like vicious, clawed snowmen with only a very crude resemblance to their creator (or humans in general). To those sensing Chakra, the strength of a snow clone's Chakra Signature is calculated based on half your current Chakra Pool.<br><br>Statistics: Snow clones apply the following:<br><br>- Their maximum HP equals ½ your character level<br>- They take a -4 penalty to attack rolls<br>- They take a -5 penalty to Defense<br>- They take a -2 penalty to saving throws<br>- They have cold resistance 15<br>- They take +50% fire damage<br>- They have two natural claw attacks, dealing damage as humanoids of their size category (1d4 if Medium)<br><br>Snow clones suffer a -1 penalty to attack rolls and skill checks when moved further than 100 feet from the source of snow or ice that created them.<br><br>Combat: Snow clones cannot make more than two attacks per round.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra per clone to create additional clones. You can control a maximum of one snow clone per three character levels.</p>\n<p><b>Mastery:</b> The fifth step improves the clones' claw attack damage, as if the clone were two size categories larger than it really is.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "536293fa4eb4c6be": {
         "_id": "536293fa4eb4c6be",
         "name": "Use",
         "actionType": "other",
@@ -67,10 +74,11 @@
         "range": {
           "units": "ft",
           "value": "50"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -79,7 +87,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -91,8 +99,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "y6sceKuCKOaik4aW",

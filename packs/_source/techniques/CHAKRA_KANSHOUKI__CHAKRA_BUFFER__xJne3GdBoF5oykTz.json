@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/link-blue-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092869,
+    "modifiedTime": 1797956092869,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You channel up to 1 Chakra per level to linger around you as a buffer, able to grant various benefits. Each round, you can channel another 5 Chakra into the buffer as a free action, increasing the duration by 1 round. If your Chakra would be drained or drawn from by an outside source (such as a Kage Bunshin or a Chakra Vampire), the Chakra in the buffer is expended first (does not include Chakra damage).<br><br>Projectiles: As a full-round action, you can fire one projectile of light per 2 Chakra spent from the buffer. Each projectile requires a ranged touch attack, and deals 1d4 force damage.<br><br>Shield: As an instant action, you can gain DR 1/-, energy resistance 1 against a specific type of energy or negate 1 die of fall damage per 2 Chakra spent from the buffer (up to 20 Chakra).<br><br>Technique: The Chakra can be used to perform a Chakra Control, Genjutsu or Ninjutsu technique. The technique's Perform Time is reduced by 1 step (techniques requiring more than one round are unaffected) and its Cost is increased by 50% (rounded up), but is (partially) paid for by the buffer.<br><br>If the buffer is empty at the end of your turn or when its duration ends, the technique ends and any remaining Chakra dissipates.</p>\n\n\n\n",
+      "value": "<p>You channel up to 1 Chakra per level to linger around you as a buffer, able to grant various benefits. Each round, you can channel another 5 Chakra into the buffer as a free action, increasing the duration by 1 round. If your Chakra would be drained or drawn from by an outside source (such as a Kage Bunshin or a Chakra Vampire), the Chakra in the buffer is expended first (does not include Chakra damage).<br><br>Projectiles: As a full-round action, you can fire one projectile of light per 2 Chakra spent from the buffer. Each projectile requires a ranged touch attack, and deals 1d4 force damage.<br><br>Shield: As an instant action, you can gain DR 1/-, energy resistance 1 against a specific type of energy or negate 1 die of fall damage per 2 Chakra spent from the buffer (up to 20 Chakra).<br><br>Technique: The Chakra can be used to perform a Chakra Control, Genjutsu or Ninjutsu technique. The technique's Perform Time is reduced by 1 step (techniques requiring more than one round are unaffected) and its Cost is increased by 50% (rounded up), but is (partially) paid for by the buffer.<br><br>If the buffer is empty at the end of your turn or when its duration ends, the technique ends and any remaining Chakra dissipates.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "NTs3aAU95AUEHTVM": {
         "_id": "NTs3aAU95AUEHTVM",
         "name": "Use",
         "actionType": "other",
@@ -73,10 +80,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "E4KqOOQ6eQu0GA26",

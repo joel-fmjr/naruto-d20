@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092821,
+    "modifiedTime": 1797956092821,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You breathe out a gust of freezing air that deals 3d6 cold damage. Each creature in the area also suffers 1d4 temporary Strength damage (Fortitude negates). If used in very cold environments, the damage is reduced to<br><br>2d6 cold. A strong wind may, at your GM's discretion, nullify this technique. Creatures immune to cold are also immune to the Strength damage.</p>\n\n\n\n",
+      "value": "<p>You breathe out a gust of freezing air that deals 3d6 cold damage. Each creature in the area also suffers 1d4 temporary Strength damage (Fortitude negates). If used in very cold environments, the damage is reduced to<br><br>2d6 cold. A strong wind may, at your GM's discretion, nullify this technique. Creatures immune to cold are also immune to the Strength damage.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "74a79b0aadbdedd9": {
         "_id": "74a79b0aadbdedd9",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "value": "10"
         },
         "area": "Cone",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -83,10 +86,15 @@
         "save": {
           "type": "fort",
           "description": "Forti- tude partial"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -108,8 +116,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "syCauYY0GW402SiA",

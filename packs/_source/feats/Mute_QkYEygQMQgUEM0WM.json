@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/sonic/explosion-shock-sound-wave.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097164,
+    "modifiedTime": 1797956097164,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Must be able to speak intelligently.</p>\n<p><b>Benefit:</b> You cannot speak. Any benefits from Speak Language are limited to reading and writing. Furthermore, you take a -8 penalty to all Diplomacy, Bluff and Intimidate checks.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "You cannot speak. Any benefits from Speak Language are limited to reading and writing. Furthermore, you take a -8…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "You cannot speak. Any benefits from Speak Language are limited to reading and writing. Furthermore, you take a -8…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "fVTcX87gjtrXzLuq": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "E0IMCQiWQoQCoqoq"
+        "_id": "fVTcX87gjtrXzLuq"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

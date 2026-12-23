@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092823,
+    "modifiedTime": 1797956092823,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>After blowing dozens of bubbles towards his targets, the user for the precise time to snap his fingers and cause the bubbles to explode.<br><br>Using this technique, the user is able to create exploding bubbles and blow them at his foes in the form of a deadly cone attack. Every creature caught in the cone-shaped burst suffers 7d6 points of water damage, which can be halved with a successful reflex save. In addition, any creature that fails the aforementioned reflex save must make a fortitude save or else be knocked prone from the explosive power.</p>\n\n<hr><p><b>Empower:</b> The user may spend an additional 1 point of chakra to increase the damage by 1 die, up to 1d6 per level or 15d6.</p>\n",
+      "value": "<p>After blowing dozens of bubbles towards his targets, the user for the precise time to snap his fingers and cause the bubbles to explode.<br><br>Using this technique, the user is able to create exploding bubbles and blow them at his foes in the form of a deadly cone attack. Every creature caught in the cone-shaped burst suffers 7d6 points of water damage, which can be halved with a successful reflex save. In addition, any creature that fails the aforementioned reflex save must make a fortitude save or else be knocked prone from the explosive power.</p>\n\n<hr><p><b>Empower:</b> The user may spend an additional 1 point of chakra to increase the damage by 1 die, up to 1d6 per level or 15d6.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "7cfb6ba8de51405e": {
         "_id": "7cfb6ba8de51405e",
         "name": "Use",
         "actionType": "spellsave",
@@ -68,10 +75,6 @@
           "units": "medium"
         },
         "area": "Cone-shaped burst",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -85,10 +88,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half, Fortitude partial"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -97,7 +105,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -109,8 +117,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "E4W4cQEYAyqw6Wmy",

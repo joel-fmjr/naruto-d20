@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/link-spirit-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092836,
+    "modifiedTime": 1797956092836,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You throw an advanced seal at your target, which transforms into a shard of ice mid-throw. Make a ranged attack roll with a +1 bonus. The shard deals 1d4+2 cold damage on hit.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to throw an extra seal, up to 1 per level total. Each seal requires an attack roll.</p>\n\n",
+      "value": "<p>You throw an advanced seal at your target, which transforms into a shard of ice mid-throw. Make a ranged attack roll with a +1 bonus. The shard deals 1d4+2 cold damage on hit.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to throw an extra seal, up to 1 per level total. Each seal requires an attack roll.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "LuTfgFcjTP2dZl8C": {
         "_id": "LuTfgFcjTP2dZl8C",
         "name": "Use",
         "actionType": "other",
@@ -73,10 +80,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "2K8O6AIE2EkiuEuM",

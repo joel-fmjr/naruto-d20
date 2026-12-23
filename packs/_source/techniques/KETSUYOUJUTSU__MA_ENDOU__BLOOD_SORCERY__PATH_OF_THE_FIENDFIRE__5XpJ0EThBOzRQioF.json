@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092820,
+    "modifiedTime": 1797956092820,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique can only be used on a fire elemental that would grant you XP when defeated, whose current HP is below half its maximum and whose CP is higher than 30. You seal the target's essence in a special mixture, which must be consumed within 3 rounds. When consumed, you suffer 5 negative levels for 1 week, and are @Condition[exhausted]{exhausted} while they last, in addition to suffering from a blazing fever that causes a -4 penalty to Intelligence-, Wisdom- and Charisma-based checks, as well as Concentration checks, and you are unable to think clearly. Once the exhaustion clears, so does the fever. In addition, you are unable to take any action for 1d4 minutes after consuming the mixture as searing pain cripples your mind and body.<br><br>Once all the effects above subside, you lose all elemental affinities, gain the Ignis Vitae subtype (p345) and can no longer gain elemental affinities from any source other than the Ignis Vitae subtype.<br><br>Up to four empty void seals (from Ketsuyoujutsu: Kuuin) can be used to absorb the shock, reducing the negative levels by 1 per empty seal. Any creature that isn't you can consume the mixture, but doing so has no effects (other than ingesting an exceptionally awfultasting gruel)<br><br>This technique, leads to Path of the Fiendfire, an offensive branch of Blood Sorcery which grants access to powerful techniques (p346).</p>\n<hr><p><b>Requires:</b> Blood Mage (f), Path of the Fiendfire (f) and 5 Ketsuyoujutsu techniques</p>\n",
+      "value": "<p>This technique can only be used on a fire elemental that would grant you XP when defeated, whose current HP is below half its maximum and whose CP is higher than 30. You seal the target's essence in a special mixture, which must be consumed within 3 rounds. When consumed, you suffer 5 negative levels for 1 week, and are @Condition[exhausted]{exhausted} while they last, in addition to suffering from a blazing fever that causes a -4 penalty to Intelligence-, Wisdom- and Charisma-based checks, as well as Concentration checks, and you are unable to think clearly. Once the exhaustion clears, so does the fever. In addition, you are unable to take any action for 1d4 minutes after consuming the mixture as searing pain cripples your mind and body.<br><br>Once all the effects above subside, you lose all elemental affinities, gain the Ignis Vitae subtype (p345) and can no longer gain elemental affinities from any source other than the Ignis Vitae subtype.<br><br>Up to four empty void seals (from Ketsuyoujutsu: Kuuin) can be used to absorb the shock, reducing the negative levels by 1 per empty seal. Any creature that isn't you can consume the mixture, but doing so has no effects (other than ingesting an exceptionally awfultasting gruel)<br><br>This technique, leads to Path of the Fiendfire, an offensive branch of Blood Sorcery which grants access to powerful techniques (p346).</p>\n<hr><p><b>Requires:</b> Blood Mage (f), Path of the Fiendfire (f) and 5 Ketsuyoujutsu techniques</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "17ec2f131f44f03d": {
         "_id": "17ec2f131f44f03d",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,8 +119,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "gQmkKQwAy2iSO4kq",

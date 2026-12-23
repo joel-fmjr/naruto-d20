@@ -1,5 +1,8 @@
 # Ranks Temporários e Bônus de Rank (KOUSOKU / JOURYOKU)
 
+> **Documento histórico.** Descreve o módulo como era quando foi escrito (PF1e 11.11, 2.x). Caminhos, hooks e
+> nomes de API podem não existir mais.
+
 ## Context
 
 NarutoD20 tem três formas de obter Speed/Strength Ranks:

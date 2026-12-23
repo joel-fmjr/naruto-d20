@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/skills/wounds/blood-cells-vessel-red-orange.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096609,
+    "modifiedTime": 1797956096609,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You take a -6 to Fortitude penalty saves made to overcome the effects of low temperatures. Cold-based effects deal an additional 2 points of cold damage to you, per die of damage if applicable.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "You take a -6 to Fortitude penalty saves made to overcome the effects of low temperatures. Cold-based effects deal an…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "You take a -6 to Fortitude penalty saves made to overcome the effects of low temperatures. Cold-based effects deal an…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "wu7KCLi1Ykl1BJPb": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "a4qWMWkisSQ0s26G"
+        "_id": "wu7KCLi1Ykl1BJPb"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

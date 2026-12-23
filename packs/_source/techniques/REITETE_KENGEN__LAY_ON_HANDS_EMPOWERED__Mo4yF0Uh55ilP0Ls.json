@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/enchant-blue-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092835,
+    "modifiedTime": 1797956092835,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is an advanced form of the Reiki technique, allowing the user to funnel more chakra into the subject's chakra coils.<br><br>The subject gains 10 points of chakra, divided at the user's discretion between the subject's chakra pool and reserves. The user can prevent chakra depletion in the subject if this technique is used within 5 minutes of suffering the condition. This technique can only be used on a single creature at a time, and can be used no more than 2 times per day. A character with 5 or more levels in Elementalist (Doton) class can reverse petrification from a creature by using this technique.<br><br>While using Reitete no Jutsu, the user can perform this technique while possessing a target creature to transfer chakra to said target.</p>\n\n<hr><p><b>Requires:</b> Chakra Control 14 ranks</p>\n<p><b>Mastery:</b> The fifth step of mastery in this technique allows the user to double the amount of chakra he can provide the subject, but at triple the chakra cost. It can only be attained at ECL 16 or higher.<br><br>SEIREI HENKOU: KINZOKU MANE NO J UTSU (SOUL MODIFICATION: METAL MIMICRY TECHNIQUE)<br><br>Chakra Control (Spirit) (Requires Seireiha (3)) Rank: 3 (C); Learn DC: 18; 2 successes; Perform: 5 (DC 16); Time: 1 move action; Components: C; Range: Personal; Effect: Modifies 1 Soul Edge; Duration: 1 Round/level; Save: None; Cost: 2.<br><br>Most Soul Edges are said to be shapeless and formed by the concentration of chakra; however, few who master the Soul Edge Technique are able to change its own form and simulate different substances. With the Kinzoku Mane no Jutsu the user may select any type of special substance for his Soul Edge to simulate.<br><br>The Soul Edge remains weightless and considered Chakra-enhanced, but the technique also allows it to bypass certain damage reduction depending on substance chosen. Substances may include Silver, Adamantine, Cold Iron, Darkwood, etc. Certain substances may be disa llowed due to DM's discretion.</p>\n",
+      "value": "<p>This technique is an advanced form of the Reiki technique, allowing the user to funnel more chakra into the subject's chakra coils.<br><br>The subject gains 10 points of chakra, divided at the user's discretion between the subject's chakra pool and reserves. The user can prevent chakra depletion in the subject if this technique is used within 5 minutes of suffering the condition. This technique can only be used on a single creature at a time, and can be used no more than 2 times per day. A character with 5 or more levels in Elementalist (Doton) class can reverse petrification from a creature by using this technique.<br><br>While using Reitete no Jutsu, the user can perform this technique while possessing a target creature to transfer chakra to said target.</p>\n\n<hr><p><b>Requires:</b> Chakra Control 14 ranks</p>\n<p><b>Mastery:</b> The fifth step of mastery in this technique allows the user to double the amount of chakra he can provide the subject, but at triple the chakra cost. It can only be attained at ECL 16 or higher.<br><br>SEIREI HENKOU: KINZOKU MANE NO J UTSU (SOUL MODIFICATION: METAL MIMICRY TECHNIQUE)<br><br>Chakra Control (Spirit) (Requires Seireiha (3)) Rank: 3 (C); Learn DC: 18; 2 successes; Perform: 5 (DC 16); Time: 1 move action; Components: C; Range: Personal; Effect: Modifies 1 Soul Edge; Duration: 1 Round/level; Save: None; Cost: 2.<br><br>Most Soul Edges are said to be shapeless and formed by the concentration of chakra; however, few who master the Soul Edge Technique are able to change its own form and simulate different substances. With the Kinzoku Mane no Jutsu the user may select any type of special substance for his Soul Edge to simulate.<br><br>The Soul Edge remains weightless and considered Chakra-enhanced, but the technique also allows it to bypass certain damage reduction depending on substance chosen. Substances may include Silver, Adamantine, Cold Iron, Darkwood, etc. Certain substances may be disa llowed due to DM's discretion.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "7ca0cf7d4812b6b2": {
         "_id": "7ca0cf7d4812b6b2",
         "name": "Use",
         "actionType": "save",
@@ -74,10 +81,11 @@
           "type": "will",
           "description": "Will negates",
           "harmless": true
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "CyScE8Q2WMIgaII8",

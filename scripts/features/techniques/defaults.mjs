@@ -3,7 +3,7 @@ import {
   normalizeDamagePartDraftRows,
 } from "./weapon-attack-damage-parts.mjs";
 
-const LEGACY_MAINTENANCE_KEYS = [
+export const LEGACY_MAINTENANCE_KEYS = [
   "stanceMode",
   "stanceUpkeep",
   "elementChoice",
@@ -43,7 +43,7 @@ export function applyTechniqueSystemDefaults(system, { collectionType = "array" 
   system.description.instructions ??= "";
 
   system.flags ??= {};
-  system.flags.boolean ??= {};
+  system.flags.boolean ??= [];
   system.flags.dictionary ??= {};
 
   system.links ??= {};
@@ -53,14 +53,14 @@ export function applyTechniqueSystemDefaults(system, { collectionType = "array" 
 
   system.tags = normalizeCollection(system.tags, collectionType);
   system.descriptors = normalizeCollection(system.descriptors, collectionType);
-  system.changes ??= [];
-  system.actions ??= [];
+  system.changes ??= {};
+  system.scriptCalls ??= {};
+  system.actions ??= {};
   system.uses ??= {};
   system.uses.value ??= null;
-  system.uses.max ??= null;
   system.uses.maxFormula ??= "";
   system.uses.per ??= "";
-  system.uses.autoDeductChargesCost ??= "";
+  system.uses.cost ??= "";
   system.uses.rechargeFormula ??= "";
 
   addDescriptorFlag(system, "isHijutsu", "Hijutsu");

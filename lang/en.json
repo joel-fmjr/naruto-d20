@@ -20,8 +20,20 @@
       "fui": "Fuinjutsu",
       "gnj": "Genjutsu",
       "tai": "Taijutsu",
-      "ath": "Athletics",
       "nin": "Ninjutsu"
+    },
+    "Migration": {
+      "LockedPacks": "Naruto D20: these locked compendiums were not migrated: {packs}. Actors and items taken from them keep the old discipline and Athletics skills.",
+      "Incomplete": "Naruto D20: the migration did not finish. {count} document(s) still use old data. Do not play in this world yet: check the browser console (F12) and reload to try again."
+    },
+    "BonusTypes": {
+      "feat": "Feat",
+      "synergy": "Synergy",
+      "aptitude": "Aptitude"
+    },
+    "SkillPresets": {
+      "naruto": "Naruto D20",
+      "narutoBackground": "Naruto D20 + Background Skills"
     },
     "Item": {
       "TypeTechnique": "Technique"
@@ -32,7 +44,12 @@
       "Max": "Max",
       "Total": "Total",
       "Cancel": "Cancel",
-      "Confirm": "Confirm"
+      "Confirm": "Confirm",
+      "ActionPlural": "Actions",
+      "Charge": "Charge",
+      "DeleteItem": "Delete Item",
+      "Roll": "Roll",
+      "Use": "Use"
     },
     "ChakraNature": {
       "None": "None",
@@ -53,6 +70,7 @@
       "Label": "Wealth DC"
     },
     "ChakraTab": {
+      "Label": "Chakra",
       "ChakraPool": "Chakra Pool",
       "ChakraReserve": "Chakra Reserve",
       "RollTapReserves": "Roll Tap Reserves",
@@ -261,17 +279,14 @@
         "Insufficient": "Insufficient chakra to perform this technique."
       },
       "Active": "Active",
-      "ActiveHint": "Changes below apply to the bearer only while this technique is Active.",
+      "ActiveHint": "The flags, changes, notes and traits below apply to the bearer only while this technique is Active.",
       "AddChange": "Add Change",
-      "AddTagPlaceholder": "add tag, press enter",
       "AddFlagPlaceholder": "add flag, press enter",
       "AddDictFlag": "Add Dictionary Flag",
-      "IdentifierPlaceholder": "auto-derived from name",
       "DuplicateDictKey": "A dictionary flag with that key already exists.",
       "SummaryPlaceholder": "Brief one-line description…"
     },
     "Links": {
-      "DropHint": "Drop an item document here.",
       "OnlyItems": "Only items can be linked.",
       "Prerequisites": {
         "Label": "Prerequisites",
@@ -280,14 +295,6 @@
         "Mastery": "Min. mastery",
         "MasteryHint": "Minimum mastery required for a technique (0–5). Use 0 for feats.",
         "Missing": "Cannot learn {name}. Missing prerequisites: {prerequisites}."
-      },
-      "Supplements": {
-        "Label": "Supplements",
-        "Hint": "Related items that travel alongside this technique."
-      },
-      "Children": {
-        "Label": "Children",
-        "Hint": "Items granted by this technique when learned."
       }
     },
     "Settings": {
@@ -350,7 +357,7 @@
       },
       "SkillCheck": {
         "Label": "Roll a skill check on use",
-        "Hint": "PF1e skill id rolled after the technique succeeds (e.g. blf for Bluff). Leave empty for none."
+        "Hint": "PF1e skill id rolled after the technique succeeds (e.g. bluff for Bluff). Leave empty for none."
       },
       "DispelCheck": {
         "Label": "Roll a dispel check on use (d20 + Chakra Control ranks, trained bonus up to +3, technique cap on the total)"

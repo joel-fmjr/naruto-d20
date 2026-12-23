@@ -1,65 +1,22 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "wDqqByWIETCfcDjs": {
         "type": "untyped",
-        "_id": "ux4gzO8F",
-        "operator": "add",
-        "priority": 0,
+        "_id": "wDqqByWIETCfcDjs",
         "formula": "6",
-        "target": "aac",
-        "flavor": "INSUTANTO KE HARI KOUKENNIN"
+        "target": "aac"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 10,
     "duration": {
       "value": "1",
       "units": "round",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "INSUTANTO KE HARI KOUKENNIN (INSTANT HAIR NEEDLE GUARDIAN)",
   "img": "systems/pf1/icons/spells/fire-arrows-3.jpg",
@@ -73,12 +30,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780348642935,
-    "modifiedTime": 1780348642935,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094620,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "XkKGYsRHhMVhCI1E",
   "sort": 0,

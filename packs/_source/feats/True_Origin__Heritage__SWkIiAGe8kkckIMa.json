@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/perception/eye-ringed-glow-angry-large-teal.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097704,
+    "modifiedTime": 1797956097704,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Intimidate 4 ranks, Constitution 15. Can only be taken at 1st level; may not be chosen if the user has already selected the Advanced Bloodline feat.</p>\n<p><b>Benefit:</b> The user gains an inherent +4 bonus to their Chakra Pool. The character can manifest the Cursed Seal Level 1 ability for 1 round per level each day. After 10th level, the character can access the Cursed Seal Level 2 ability for 1 round per 3 levels each day. Each time the user activates either ability, they must succeed on a Will Save DC 15 or be enthralled by an unshakeable Rage for the duration. The user suffers 1 point of temporary Wisdom damage whenever they deactivate either ability.</p>",
-      "summary": "The user gains an inherent +4 bonus to their Chakra Pool. The character can manifest the Cursed Seal Level 1 ability…",
-      "instructions": ""
+      "summary": "The user gains an inherent +4 bonus to their Chakra Pool. The character can manifest the Cursed Seal Level 1 ability…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

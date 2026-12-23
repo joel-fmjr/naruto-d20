@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnSwdCn00021",
-  "_key": "!items!NnjWpnSwdCn00021",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102708,
+    "modifiedTime": 1797956102708,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Sword-Cane",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>A light sword concealed inside the shaft of a cane or umbrella (for example). The blade is automatically concealed (Spot DC 18), though the object serving as its sheath is not.</p>",
-      "unidentified": ""
+      "value": "<p>A light sword concealed inside the shaft of a cane or umbrella (for example). The blade is automatically concealed (Spot DC 18), though the object serving as its sheath is not.</p>"
     },
-    "actions": [
-      {
-        "_id": "SwdCnActMwak0001",
+    "actions": {
+      "N7l2aTfueUbBcNHv": {
+        "_id": "N7l2aTfueUbBcNHv",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -36,30 +39,55 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["piercing"]
+              "types": [
+                "piercing"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "bladesLight"],
-    "weight": { "value": 2 },
-    "price": 9,
+    "weaponGroups": [
+      "ninWeapons",
+      "bladesLight"
+    ],
+    "weight": {
+      "value": 2
+    },
+    "price": {
+      "base": 9,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 5 }
+    "hp": {
+      "base": 5
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnSwdCn00021"
 }

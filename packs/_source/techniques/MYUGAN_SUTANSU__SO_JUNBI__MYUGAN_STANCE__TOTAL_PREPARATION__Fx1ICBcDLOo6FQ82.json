@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_25.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092829,
+    "modifiedTime": 1797956092829,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This incredibly advanced martial stance was created by the Myugan Monk Order and is designed to ready the combatant for any scenario presented in an encounter without having to resort to physical violence.<br><br>The user spends a full-round action to enter this stance. The user can no longer attack or use any other techniques until this stance is broken or replaced. The user may only make swift actions and move actions each round after activation.<br><br>While in this stance, the user gains a +10 bonus to his defense and a +5 bonus to saves and skill checks. He cannot be caught flat-footed or be flanked.<br><br>If an opponent still succeeds on an attack roll against the user, the user may spend an instant action to perform a counterattack at his highest attack bonus. He still takes damage from the attack normally.</p>\n\n<hr><p><b>Requires:</b> Shitatchi (a)</p>\n",
+      "value": "<p>This incredibly advanced martial stance was created by the Myugan Monk Order and is designed to ready the combatant for any scenario presented in an encounter without having to resort to physical violence.<br><br>The user spends a full-round action to enter this stance. The user can no longer attack or use any other techniques until this stance is broken or replaced. The user may only make swift actions and move actions each round after activation.<br><br>While in this stance, the user gains a +10 bonus to his defense and a +5 bonus to saves and skill checks. He cannot be caught flat-footed or be flanked.<br><br>If an opponent still succeeds on an attack roll against the user, the user may spend an instant action to perform a counterattack at his highest attack bonus. He still takes damage from the attack normally.</p>\n\n<hr><p><b>Requires:</b> Shitatchi (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "52e3d8afa9e5663d": {
         "_id": "52e3d8afa9e5663d",
         "name": "Use",
         "actionType": "mwak",
@@ -69,10 +76,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -93,8 +101,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "WCGumIW68ugqqQYe",

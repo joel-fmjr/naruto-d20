@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/shatter-defenses.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092866,
+    "modifiedTime": 1797956092866,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique functions like Zankuusen. The maximum number of rays is 1 per 4 levels, and each ray deals 1d6+2 force damage. The knockback increases to 15 ft and the DC to avoid being @Condition[stunned]{stunned} increases to 14. You may have the rays pass through any organic matter (including creatures) on their way to their intended target(s), though each creature they pass through will apply a cumulative -1 penalty to the attack roll for that ray attack.</p>\n<hr><p><b>Requires:</b> Chakra Control 12 ranks and Sen: Zankuusen Kai (t)</p>\n",
+      "value": "<p>This technique functions like Zankuusen. The maximum number of rays is 1 per 4 levels, and each ray deals 1d6+2 force damage. The knockback increases to 15 ft and the DC to avoid being @Condition[stunned]{stunned} increases to 14. You may have the rays pass through any organic matter (including creatures) on their way to their intended target(s), though each creature they pass through will apply a cumulative -1 penalty to the attack roll for that ray attack.</p>\n<hr><p><b>Requires:</b> Chakra Control 12 ranks and Sen: Zankuusen Kai (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "42dc944704af6491": {
         "_id": "42dc944704af6491",
         "name": "Use",
         "actionType": "mwak",
@@ -83,10 +90,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -103,7 +111,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,8 +124,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yecyI4G0k4q2MY4a",

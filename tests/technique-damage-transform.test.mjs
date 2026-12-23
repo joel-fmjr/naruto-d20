@@ -100,11 +100,11 @@ describe("technique damage transforms", () => {
     const originalHooks = globalThis.Hooks;
     const originalLibWrapper = globalThis.libWrapper;
     const originalRollDamage = async () => ["base"];
-    class ItemAction {}
+    class Action {}
     const calls = [];
 
-    ItemAction.prototype.rollDamage = originalRollDamage;
-    globalThis.pf1 = { components: { ItemAction } };
+    Action.prototype.rollDamage = originalRollDamage;
+    globalThis.pf1 = { models: { components: { Action } } };
     globalThis.Hooks = { on: () => {} };
     globalThis.libWrapper = {
       MIXED: "MIXED",
@@ -119,10 +119,10 @@ describe("technique damage transforms", () => {
       globalThis.libWrapper = originalLibWrapper;
     }
 
-    assert.equal(ItemAction.prototype.rollDamage, originalRollDamage);
+    assert.equal(Action.prototype.rollDamage, originalRollDamage);
     assert.equal(calls.length, 1);
     assert.equal(calls[0][0], "naruto-d20");
-    assert.equal(calls[0][1], "pf1.components.ItemAction.prototype.rollDamage");
+    assert.equal(calls[0][1], "pf1.models.components.Action.prototype.rollDamage");
     assert.equal(calls[0][3], "MIXED");
   });
 

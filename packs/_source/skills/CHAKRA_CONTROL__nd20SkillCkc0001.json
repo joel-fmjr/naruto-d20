@@ -1,0 +1,20 @@
+{
+  "_id": "nd20SkillCkc0001",
+  "name": "Chakra Control",
+  "type": "skill",
+  "img": "icons/magic/control/energy-stream-link-spiral-blue.webp",
+  "system": {
+    "identifier": "ckc",
+    "ability": "wis",
+    "sets": [
+      "adventure"
+    ]
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1"
+  },
+  "effects": [],
+  "_key": "!items!nd20SkillCkc0001"
+}

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { registerPf1PostInitHook } from "../scripts/lifecycle/pf1-post-init.mjs";
+import { registerPf1InitHook } from "../scripts/lifecycle/pf1-init.mjs";
 
 function learnedStrengthRankTechnique() {
   return {
@@ -75,7 +75,8 @@ describe("training weight carry lifecycle", () => {
         PF1: {
           buffTargetCategories: {},
           buffTargets: {},
-          skills: {},
+          skillPresets: {},
+          bonusTypes: {},
           weaponGroups: {},
           weaponProficiencies: {},
           weaponTypes: {},
@@ -89,22 +90,25 @@ describe("training weight carry lifecycle", () => {
       globalThis.pf1 = {
         config: globalThis.CONFIG.PF1,
         components: {},
-        documents: { actor: { ActorPF } },
+        models: { components: { Action: class {} } },
+        documents: { ActorPF },
         registry: {
           scriptCalls: {
-            get: () => ({ itemTypes: [] }),
+            get: () => ({ itemTypes: new Set() }),
           },
           conditions: {
             register: () => {},
           },
         },
         utils: {
-          convertWeight: (value) => value,
+          packs: {},
+          // A metric world. PF1e 12 adds up carried weight in pounds and does not convert it.
+          convertWeight: (value) => value / 2,
         },
       };
 
-      registerPf1PostInitHook();
-      callbacks.pf1PostInit();
+      registerPf1InitHook();
+      callbacks["pf1.init"]();
 
       const actor = new ActorPF([learnedStrengthRankTechnique(), trainingWeight()]);
 

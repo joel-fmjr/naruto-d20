@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092858,
+    "modifiedTime": 1797956092858,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a fine web of silken threads, covering the surfaces around you. Any creature that is in direct contact with the ground or a connected surface within range is immediately detected and located by you. While concentrating, you remain aware of all such creatures 'caught' within the web. The technique ends if you move from the location where you used the technique.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>\n",
+      "value": "<p>You create a fine web of silken threads, covering the surfaces around you. Any creature that is in direct contact with the ground or a connected surface within range is immediately detected and located by you. While concentrating, you remain aware of all such creatures 'caught' within the web. The technique ends if you move from the location where you used the technique.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "yzg25Ktoht5naiGF": {
         "_id": "yzg25Ktoht5naiGF",
         "name": "Use",
         "actionType": "other",
@@ -63,13 +70,14 @@
           "units": "conc"
         },
         "area": "50 ft Emanation (S), centered on you",
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "50"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "iEiiWuCgYEeq6w6y",

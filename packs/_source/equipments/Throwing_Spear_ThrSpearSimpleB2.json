@@ -1,13 +1,15 @@
 {
   "_id": "ThrSpearSimpleB2",
-  "_key": "!items!ThrSpearSimpleB2",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102709,
+    "modifiedTime": 1797956102709,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Throwing Spear",
@@ -15,27 +17,31 @@
   "folder": "SmpWpnFolderB002",
   "system": {
     "description": {
-      "value": "<p>A light spear balanced for throwing. Can be used as a melee weapon, but at a -4 penalty.</p>",
-      "unidentified": ""
+      "value": "<p>A light spear balanced for throwing. Can be used as a melee weapon, but at a -4 penalty.</p>"
     },
-    "actions": [
-      {
-        "_id": "ThrSprActThrow01",
+    "actions": {
+      "oqkoFfDDLBk6Cdvu": {
+        "_id": "oqkoFfDDLBk6Cdvu",
         "name": "Throw",
         "actionType": "twak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
-          "damage": "str"
+          "damage": "str",
+          "critRange": 20
         },
         "damage": {
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["piercing"]
+              "types": [
+                "piercing"
+              ]
             }
           ]
         },
@@ -44,28 +50,40 @@
           "value": "30",
           "maxIncrements": 5
         },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       },
-      {
-        "_id": "ThrSprActMelee02",
+      "SkNLog8tOOSVZ4iG": {
+        "_id": "SkNLog8tOOSVZ4iG",
         "name": "Melee (−4)",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
-          "damage": "str"
+          "damage": "str",
+          "critRange": 20
         },
         "attackBonus": "-4",
         "damage": {
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["piercing"]
+              "types": [
+                "piercing"
+              ]
             }
           ]
         },
@@ -73,24 +91,45 @@
           "units": "melee",
           "value": "0"
         },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 100000
       }
-    ],
+    },
     "weaponSubtype": "1h",
-    "weaponGroups": ["spears", "thrown"],
-    "weight": { "value": 2 },
-    "price": 4,
+    "weaponGroups": [
+      "spears",
+      "thrown"
+    ],
+    "weight": {
+      "value": 2
+    },
+    "price": {
+      "base": 4,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 5,
-    "hp": { "base": 3 }
+    "hp": {
+      "base": 3
+    },
+    "subType": "simple",
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ThrSpearSimpleB2"
 }

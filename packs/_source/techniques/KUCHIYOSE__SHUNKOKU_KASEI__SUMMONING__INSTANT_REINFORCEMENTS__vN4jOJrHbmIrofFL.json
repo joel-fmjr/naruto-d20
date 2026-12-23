@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092868,
+    "modifiedTime": 1797956092868,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is a sister to Fuinjutsu: Keiyaku Houjin, and allows you to summon a creature marked by it if it is within range (determined by the Fuinjutsu: Keiyaku Houjin seal when it was made), which appears in a square adjacent to you. The technique costs 2 Chakra, plus half the level or HD of the summoned creature (minimum 6 Chakra).<br><br>A creature cannot be summoned by this technique more than once per week.</p>\n\n<hr><p><b>Empower:</b> You can summon up to one additional creature per 6 levels by spending the appropriate cost.</p>\n<hr><p><b>Requires:</b> Ninjutsu 12 ranks and Retrieval Expert (f)</p>\n",
+      "value": "<p>This technique is a sister to Fuinjutsu: Keiyaku Houjin, and allows you to summon a creature marked by it if it is within range (determined by the Fuinjutsu: Keiyaku Houjin seal when it was made), which appears in a square adjacent to you. The technique costs 2 Chakra, plus half the level or HD of the summoned creature (minimum 6 Chakra).<br><br>A creature cannot be summoned by this technique more than once per week.</p>\n\n<hr><p><b>Empower:</b> You can summon up to one additional creature per 6 levels by spending the appropriate cost.</p>\n<hr><p><b>Requires:</b> Ninjutsu 12 ranks and Retrieval Expert (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "7by7Fw0jXNADr1SR": {
         "_id": "7by7Fw0jXNADr1SR",
         "name": "Use",
         "actionType": "other",
@@ -61,10 +68,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -93,8 +101,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "G2UIK2uSWwG6uCGo",

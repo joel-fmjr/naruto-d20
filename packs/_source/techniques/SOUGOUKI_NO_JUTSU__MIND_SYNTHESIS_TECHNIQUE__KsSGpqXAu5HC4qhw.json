@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/horror-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092834,
+    "modifiedTime": 1797956092834,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You designate a single creature other than the target, which will become the subject's 'nemesis'. In the subject's experience, nothing they do against their nemesis seems effective, crushing their morale. Each time the subject takes an offensive action against its nemesis, it suffers a cumulative -1 morale penalty to skill checks, ability checks and attack rolls made against the nemesis (up to -10 total). Even if the action was successful, the subject believes its nemesis was completely unaffected.<br><br>In addition, each time this happens the subject must make a Will save to avoid suffering non-lethal damage equal to the damage the offensive action dealt or would have dealt (halved if using cumulative non-lethal damage rules, minimum 1).<br><br>This technique can be dispelled. When the illusion ends, the penalty incurred as well as any nonlethal damage dealt disappear.</p>\n\n\n\n",
+      "value": "<p>You designate a single creature other than the target, which will become the subject's 'nemesis'. In the subject's experience, nothing they do against their nemesis seems effective, crushing their morale. Each time the subject takes an offensive action against its nemesis, it suffers a cumulative -1 morale penalty to skill checks, ability checks and attack rolls made against the nemesis (up to -10 total). Even if the action was successful, the subject believes its nemesis was completely unaffected.<br><br>In addition, each time this happens the subject must make a Will save to avoid suffering non-lethal damage equal to the damage the offensive action dealt or would have dealt (halved if using cumulative non-lethal damage rules, minimum 1).<br><br>This technique can be dispelled. When the illusion ends, the penalty incurred as well as any nonlethal damage dealt disappear.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "3e4ca9daeb0c7ccc": {
         "_id": "3e4ca9daeb0c7ccc",
         "name": "Use",
         "actionType": "save",
@@ -74,10 +81,11 @@
         "save": {
           "type": "will",
           "description": "Will negates and partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "MQuwAEI0eG0Q6Esw",

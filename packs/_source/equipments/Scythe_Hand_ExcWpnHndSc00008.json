@@ -1,26 +1,25 @@
 {
   "_id": "ExcWpnHndSc00008",
-  "_key": "!items!ExcWpnHndSc00008",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102513,
+    "modifiedTime": 1797956102513,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Scythe, Hand",
   "img": "systems/pf1/icons/items/weapons/sickle.png",
   "folder": "ExcWpnFolderE005",
   "system": {
-    "description": {
-      "value": "",
-      "unidentified": ""
-    },
-    "actions": [
-      {
-        "_id": "HndScActMwak0001",
+    "description": {},
+    "actions": {
+      "MJJgEKMMUnFHPvE0": {
+        "_id": "MJJgEKMMUnFHPvE0",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
@@ -32,6 +31,7 @@
         "ability": {
           "attack": "_default",
           "damage": "str",
+          "critRange": 20,
           "critMult": 3
         },
         "damage": {
@@ -56,10 +56,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "exoticWeapons",
     "weaponSubtype": "1h",
     "weaponGroups": [
@@ -68,20 +69,24 @@
     "weight": {
       "value": 6
     },
-    "price": 13,
+    "price": {
+      "base": 13,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 5
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ExcWpnHndSc00008"
 }

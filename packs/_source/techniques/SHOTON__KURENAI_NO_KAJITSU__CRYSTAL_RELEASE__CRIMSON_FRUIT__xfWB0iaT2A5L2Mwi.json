@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>By way of this fairly simple technique, the user surrounds the target area with a crystal dome that can be used for protection. This dome has a hardness of 10, 30 hit points, Earth and Water resistance 5 but takes double damage from techniques or abilities with the Sonic descriptor.</p>\n\n<hr><p><b>Effect:</b> 10-ft. radius circle</p>\n",
+      "value": "<p>By way of this fairly simple technique, the user surrounds the target area with a crystal dome that can be used for protection. This dome has a hardness of 10, 30 hit points, Earth and Water resistance 5 but takes double damage from techniques or abilities with the Sonic descriptor.</p>\n\n<hr><p><b>Effect:</b> 10-ft. radius circle</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "12aebe5e770e813f": {
         "_id": "12aebe5e770e813f",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "close"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -76,7 +84,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -88,8 +96,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "4mApm0sFAM34k8x7",

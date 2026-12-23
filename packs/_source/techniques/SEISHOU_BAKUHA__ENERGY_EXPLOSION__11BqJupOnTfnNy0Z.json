@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/haste-royal-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092816,
+    "modifiedTime": 1797956092816,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You gather Chakra in a specific part of your body (like a fist or foot) and attack with the body part, pushing out the Chakra at the same time.<br><br>Make an unarmed attack against the target, gaining a +1 damage bonus of the appropriate type.</p>\n\n<hr><p><b>Empower:</b> Spend 1 additional Chakra to increase the damage bonus by +1, up to +1 per level or +6 total. Increase the Perform Requirements by 1 for every 2 Chakra spent to empower the technique.</p>\n<p><b>Mastery:</b> The fifth step grants an additional +1 damage to the attack, and increases the amount to which you can empower it by +1 as well.</p>\n",
+      "value": "<p>You gather Chakra in a specific part of your body (like a fist or foot) and attack with the body part, pushing out the Chakra at the same time.<br><br>Make an unarmed attack against the target, gaining a +1 damage bonus of the appropriate type.</p>\n\n<hr><p><b>Empower:</b> Spend 1 additional Chakra to increase the damage bonus by +1, up to +1 per level or +6 total. Increase the Perform Requirements by 1 for every 2 Chakra spent to empower the technique.</p>\n<p><b>Mastery:</b> The fifth step grants an additional +1 damage to the attack, and increases the amount to which you can empower it by +1 as well.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "LvTW5aXE9okikL6b": {
         "_id": "LvTW5aXE9okikL6b",
         "name": "Use",
         "actionType": "mwak",
@@ -73,10 +80,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "e4cY4Qyu82WwEoQA",

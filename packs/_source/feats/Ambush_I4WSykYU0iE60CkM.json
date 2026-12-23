@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/weapons/daggers/dagger-black.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096602,
+    "modifiedTime": 1797956096602,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Base attack bonus +4, Wis 13.</p>\n<p><b>Benefit:</b> When setting an ambush, you receive a +4 circumstance bonus to your Initiative check, and also in determining awareness to see if the enemy perceives you. The bonus applies to Hide or Move Silently rolls, or whatever the DM deems appropriate to the situation.</p>",
-      "summary": "When setting an ambush, you receive a +4 circumstance bonus to your Initiative check, and also in determining…",
-      "instructions": ""
+      "summary": "When setting an ambush, you receive a +4 circumstance bonus to your Initiative check, and also in determining…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

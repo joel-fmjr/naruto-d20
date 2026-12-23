@@ -2,17 +2,15 @@
  * Naruto D20 — Technique stat-block header
  *
  * Single source of truth for the auto-generated technique "stat block" rendered
- * from `templates/item/technique-header.hbs`. Used both above the description on
- * the technique item sheet (as `topDescription`) and prepended into the chat-card
- * description via the `getDescription` wrap in `render-patch.mjs` — mirroring how
- * PF1e's `ItemSpellPF.getDescription` prepends `spell-header.hbs`.
+ * from `templates/item/technique-header.hbs`. The model's `getDescription` puts it
+ * before the description, as PF1e does for spells, on the sheet and in chat.
  */
 
 import { MODULE_ID } from "../../core/constants.mjs";
 import { DISCIPLINE_SKILL_MAP } from "../actor-stats/skills.mjs";
 
 // Component flag → abbreviation label. Order matters for the rendered string.
-const COMPONENT_FIELDS = [
+export const COMPONENT_FIELDS = [
   ["compHandSeals", "NarutoD20.Technique.Components.HandSeals.Label"],
   ["compHalfSeals", "NarutoD20.Technique.Components.HalfSeals.Label"],
   ["compConcentration", "NarutoD20.Technique.Components.Concentration.Label"],

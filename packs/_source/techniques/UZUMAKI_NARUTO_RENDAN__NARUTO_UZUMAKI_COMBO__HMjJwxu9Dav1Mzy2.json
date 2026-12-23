@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/deadly-stroke.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092831,
+    "modifiedTime": 1797956092831,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must have four to eight physical clones adjacent to the target in order to use this technique, which will also require those clones to use their actions. Each of the clones make an unarmed attack at their highest attack bonus against the target, which deals normal damage and knocks the target up 5 ft per hit. Once the target is knocked off the ground, it loses its Dexterity bonus against further attacks. If the target is out of reach for a clone, the clone must make a Jump check (DC varies) to reach it and make its attack.<br><br>After the clones have attacked the target, you launch yourself at the target, gaining a +4 bonus to the Jump check for each clone used (maximum +20). If the check is sufficient to reach the target, you make an unarmed attack against them, which deals double damage and smashes the target down to the ground, causing it to suffer 2d6 fall damage, as if it had fallen 20 ft.<br><br>The target cannot be more than two size categories larger than you. If the target attempts to reduce or ne- gate fall damage with the Tumble skill, the DC to do so increases by 10 (Jump cannot reduce this fall damage).<br><br>If you are unable to reach the target, you will not attack it. It still suffers fall damage, though the DC to decrease fall damage is not increased.</p>\n<hr><p><b>Requires:</b> Kage Bunshin no Jutsu (t)</p>\n",
+      "value": "<p>You must have four to eight physical clones adjacent to the target in order to use this technique, which will also require those clones to use their actions. Each of the clones make an unarmed attack at their highest attack bonus against the target, which deals normal damage and knocks the target up 5 ft per hit. Once the target is knocked off the ground, it loses its Dexterity bonus against further attacks. If the target is out of reach for a clone, the clone must make a Jump check (DC varies) to reach it and make its attack.<br><br>After the clones have attacked the target, you launch yourself at the target, gaining a +4 bonus to the Jump check for each clone used (maximum +20). If the check is sufficient to reach the target, you make an unarmed attack against them, which deals double damage and smashes the target down to the ground, causing it to suffer 2d6 fall damage, as if it had fallen 20 ft.<br><br>The target cannot be more than two size categories larger than you. If the target attempts to reduce or ne- gate fall damage with the Tumble skill, the DC to do so increases by 10 (Jump cannot reduce this fall damage).<br><br>If you are unable to reach the target, you will not attack it. It still suffers fall damage, though the DC to decrease fall damage is not increased.</p>\n<hr><p><b>Requires:</b> Kage Bunshin no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "Q87ozHAlGR9sidIu": {
         "_id": "Q87ozHAlGR9sidIu",
         "name": "Use",
         "actionType": "mwak",
@@ -80,10 +87,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -100,7 +108,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Y6G2KygqCgmo0wgw",

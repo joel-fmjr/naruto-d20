@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You concentrate Chakra into your hand and touch a creature, forcing the Chakra into its body, curing one poison effect. It will not suffer any secondary damage from the poison, if it hasn't already. If you have 9 or more ranks in Craft (Pharmaceutical) and Knowledge (Earth and Life Sciences), you can extract a dose of the poison.<br><br>The dose must be used within 1 hour, or it becomes unusable, and can only be used to create an antidote.</p>\n<hr><p><b>Requires:</b> Chakra Control 8 ranks</p>\n",
+      "value": "<p>You concentrate Chakra into your hand and touch a creature, forcing the Chakra into its body, curing one poison effect. It will not suffer any secondary damage from the poison, if it hasn't already. If you have 9 or more ranks in Craft (Pharmaceutical) and Knowledge (Earth and Life Sciences), you can extract a dose of the poison.<br><br>The dose must be used within 1 hour, or it becomes unusable, and can only be used to create an antidote.</p>\n<hr><p><b>Requires:</b> Chakra Control 8 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "ZdfS8YQ0FFKQTpZs": {
         "_id": "ZdfS8YQ0FFKQTpZs",
         "name": "Use",
         "actionType": "save",
@@ -69,10 +76,11 @@
           "type": "fort",
           "description": "Fortitude negates",
           "harmless": true
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "uOIqGwmI2eaSIAUO",

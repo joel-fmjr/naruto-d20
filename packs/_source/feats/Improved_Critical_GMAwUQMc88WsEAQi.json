@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/improved-critical.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096106,
+    "modifiedTime": 1797956096106,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Base attack bonus +8, proficient with weapon.</p>\n<p><b>Benefit:</b> When using the weapon you selected, the weapon's normal threat range is doubled.</p>\n<p><b>Special:</b> You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon.</p>",
-      "summary": "When using the weapon you selected, the weapon's normal threat range is doubled.",
-      "instructions": ""
+      "summary": "When using the weapon you selected, the weapon's normal threat range is doubled."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092859,
+    "modifiedTime": 1797956092859,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You send a pack of snow wolves tearing through the area, dealing 6d8 cold damage (Reflex halves), as well as 4d8 slashing damage. Creatures of Large or smaller size are pushed back 1d6 x 5 ft (Fortitude negates). The technique's range only limits the point where you can have the line start. The line can go in any direction you choose.</p>\n\n\n\n",
+      "value": "<p>You send a pack of snow wolves tearing through the area, dealing 6d8 cold damage (Reflex halves), as well as 4d8 slashing damage. Creatures of Large or smaller size are pushed back 1d6 x 5 ft (Fortitude negates). The technique's range only limits the point where you can have the line start. The line can go in any direction you choose.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "9qiXvg9CVKr4byfT": {
         "_id": "9qiXvg9CVKr4byfT",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "close"
         },
         "area": "25 ft wide, 100 ft long Line",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -88,10 +91,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex and Fortitude partial"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -100,7 +108,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -113,8 +121,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "wAGAEuMeQ6cYQuYC",

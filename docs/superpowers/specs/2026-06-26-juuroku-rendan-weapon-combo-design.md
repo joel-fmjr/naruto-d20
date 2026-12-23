@@ -1,5 +1,8 @@
 # Juuroku Rendan — weapon-selected fixed 3-hit combo
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 **Date:** 2026-06-26
 **Technique:** `TAIJUTSU: JUUROKU RENDAN (HAND-TO-HAND: SIXTEEN HIT COMBO)`
 (`packs/_source/techniques/TAIJUTSU__JUUROKU_RENDAN__HAND_TO_HAND__SIXTEEN_HIT_COMBO__SRbVxeFEgnKX1MFI.json`, id `SRbVxeFEgnKX1MFI`)

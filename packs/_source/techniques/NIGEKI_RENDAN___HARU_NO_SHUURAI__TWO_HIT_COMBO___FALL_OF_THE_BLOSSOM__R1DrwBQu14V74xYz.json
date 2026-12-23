@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/combat-reflexes.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092842,
+    "modifiedTime": 1797956092842,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You charge a creature that failed its save against Nigeki Rendan - Hana on your previous turn. If you are not under the effects of the Kairiki technique or are unable to charge the target, you cannot use this technique. This technique can be used once per encounter.<br><br>Make an unarmed charge attack against the target. On hit, the attack deals an additional 5d6 damage and knocks the target @Condition[prone]{prone}.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to increase the damage by 2d6, up to 1d6 per level or 11d6 total.</p>\n<hr><p><b>Requires:</b> Nigeki Rendan - Hana (t)</p>\n",
+      "value": "<p>You charge a creature that failed its save against Nigeki Rendan - Hana on your previous turn. If you are not under the effects of the Kairiki technique or are unable to charge the target, you cannot use this technique. This technique can be used once per encounter.<br><br>Make an unarmed charge attack against the target. On hit, the attack deals an additional 5d6 damage and knocks the target @Condition[prone]{prone}.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to increase the damage by 2d6, up to 1d6 per level or 11d6 total.</p>\n<hr><p><b>Requires:</b> Nigeki Rendan - Hana (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "I8MkyNrIZp9uoEUR": {
         "_id": "I8MkyNrIZp9uoEUR",
         "name": "Use",
         "actionType": "mwak",
@@ -80,10 +87,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -100,7 +108,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Oya4aCKe8kKAMKoa",

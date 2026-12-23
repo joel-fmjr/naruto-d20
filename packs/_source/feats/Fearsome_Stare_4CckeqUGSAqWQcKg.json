@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/social/intimidation-impressing.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095110,
+    "modifiedTime": 1797956095110,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Genjutsu Adept, Intimidate 6 ranks.</p>\n<p><b>Benefit:</b> Whenever the character succeeds on Intimidating an opponent in combat, the user's next use of a Genjutsu with the Doujutsu descriptor against that same opponent has its DC raised by 1.</p>",
-      "summary": "Whenever the character succeeds on Intimidating an opponent in combat, the user's next use of a Genjutsu with the…",
-      "instructions": ""
+      "summary": "Whenever the character succeeds on Intimidating an opponent in combat, the user's next use of a Genjutsu with the…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

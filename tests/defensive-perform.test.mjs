@@ -26,7 +26,8 @@ test("recognizes defensive uses, including markup and spelling variants", () => 
 test("rolls the discipline skill with mastery and removes the temporary hook", async () => {
   let hook;
   globalThis.Hooks = {
-    on: (_name, callback) => {
+    on: (name, callback) => {
+      assert.equal(name, "pf1.roll.skill.configure");
       hook = callback;
     },
     off: (_name, callback) => {
@@ -35,13 +36,14 @@ test("rolls the discipline skill with mastery and removes the temporary hook", a
     },
   };
   globalThis.game = {
+    settings: { get: () => false },
     i18n: { localize: () => "Mastery", format: (_key, { name }) => `Defensive Perform: ${name}` },
   };
   const actor = {
     rollSkill: async (key, options) => {
       assert.equal(key, "nin");
       const rollOptions = { ...options, parts: [] };
-      hook(actor, rollOptions, key);
+      hook(actor, key, rollOptions);
       assert.deepEqual(rollOptions.parts, ["2[Mastery]"]);
       assert.equal(rollOptions.flavor, "Defensive Perform: Kawarimi");
       return null;

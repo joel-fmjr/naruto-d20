@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092854,
+    "modifiedTime": 1797956092854,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a globe of rapidly spinning winds around you, limiting your fall speed to 10 ft per round, and you will not suffer damage when landing. This technique can be used once per day, even while in mid-air, to slow your descent and land safely.</p>\n\n\n<p><b>Mastery:</b> The third and fifth steps each allow you to use this technique an additional time per day.</p>\n<hr><p><b>Requires:</b> Primary Affinity (Wind) and Sarutobi no Jutsu (2)</p>\n",
+      "value": "<p>You create a globe of rapidly spinning winds around you, limiting your fall speed to 10 ft per round, and you will not suffer damage when landing. This technique can be used once per day, even while in mid-air, to slow your descent and land safely.</p>\n\n\n<p><b>Mastery:</b> The third and fifth steps each allow you to use this technique an additional time per day.</p>\n<hr><p><b>Requires:</b> Primary Affinity (Wind) and Sarutobi no Jutsu (2)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "0429ad2af3ce9fa5": {
         "_id": "0429ad2af3ce9fa5",
         "name": "Use",
         "actionType": "other",
@@ -55,7 +62,7 @@
           "type": "immediate",
           "unchained": {
             "type": "reaction",
-            "cost": 0
+            "cost": 1
           }
         },
         "duration": {
@@ -63,10 +70,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,8 +103,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "uyC4Yy4KmEYKSUcQ",

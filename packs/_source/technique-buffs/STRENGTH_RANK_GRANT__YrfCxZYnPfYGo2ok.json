@@ -3,99 +3,47 @@
   "name": "STRENGTH RANK GRANT",
   "system": {
     "description": {
-      "value": "<p>Template for rank-granting abilities (e.g. the <strong>HIRAISHIN</strong> bloodline). Duplicate this buff onto the actor, rename it to the granting ability, and set its <strong>Level</strong> to the granted rank.</p><p><strong>Grant Mode</strong> (Details tab):</p><ul><li><em>Temporary Ranks</em> — full benefits, no chakra cost, does <strong>not</strong> stack with other ranks (the highest applies).</li><li><em>Rank Bonus</em> — stacks on top of your active rank (e.g. <strong>Order of Fujin</strong>), capped at Rank 10.</li></ul>",
-      "instructions": ""
+      "value": "<p>Template for rank-granting abilities (e.g. the <strong>HIRAISHIN</strong> bloodline). Duplicate this buff onto the actor, rename it to the granting ability, and set its <strong>Level</strong> to the granted rank.</p><p><strong>Grant Mode</strong> (Details tab):</p><ul><li><em>Temporary Ranks</em> — full benefits, no chakra cost, does <strong>not</strong> stack with other ranks (the highest applies).</li><li><em>Rank Bonus</em> — stacks on top of your active rank (e.g. <strong>Order of Fujin</strong>), capped at Rank 10.</li></ul>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "Bpeu14th3tGM38le": {
         "type": "untyped",
-        "_id": "YKdSsITe",
-        "operator": "add",
-        "priority": 0,
+        "_id": "Bpeu14th3tGM38le",
         "target": "strRankCombat",
-        "formula": "@item.strRank.combat",
-        "flavor": "STRENGTH RANK GRANT"
+        "formula": "@item.strRank.combat"
       },
-      {
+      "gDs8jGKK59yvcK8I": {
         "type": "untyped",
-        "operator": "add",
-        "priority": 0,
         "target": "strChecks",
         "formula": "@item.strRank.actions",
-        "_id": "Tset2222",
-        "flavor": "STRENGTH RANK GRANT"
+        "_id": "gDs8jGKK59yvcK8I"
       },
-      {
+      "mvzAIjGQ9hdamme5": {
         "type": "untyped",
-        "_id": "Sn9K4o9C",
-        "operator": "add",
-        "priority": 0,
+        "_id": "mvzAIjGQ9hdamme5",
         "formula": "@item.strRank.carryMult",
-        "target": "carryMult",
-        "flavor": "STRENGTH RANK GRANT"
+        "target": "carryMult"
       },
-      {
+      "bVYFgPpac1ZwfOF2": {
         "type": "untyped",
-        "_id": "vgeKDbL4",
-        "operator": "add",
-        "priority": 0,
+        "_id": "bVYFgPpac1ZwfOF2",
         "formula": "@item.strRank.actions",
-        "target": "cmb",
-        "flavor": "STRENGTH RANK GRANT"
+        "target": "cmb"
       },
-      {
+      "0pdpAbP4U6wnsuZm": {
         "type": "untyped",
-        "_id": "GpOlyjHo",
-        "operator": "add",
-        "priority": 0,
-        "target": "skill.ath",
-        "formula": "@item.strRank.actions",
-        "flavor": "STRENGTH RANK GRANT"
+        "_id": "0pdpAbP4U6wnsuZm",
+        "target": "skill.athletics",
+        "formula": "@item.strRank.actions"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "perm",
-    "active": false,
     "level": 1,
     "duration": {
       "value": "",
       "units": "",
-      "end": "turnStart",
-      "start": 0
+      "end": "turnStart"
     },
-    "conditions": [],
-    "hideFromToken": false,
     "showInQuickbar": true
   },
   "img": "systems/pf1/icons/spells/haste-fire-3.jpg",
@@ -112,12 +60,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1781052135695,
-    "modifiedTime": 1781052135695,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094756,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "ownership": {
     "default": 0

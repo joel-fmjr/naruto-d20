@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092843,
+    "modifiedTime": 1797956092843,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This advanced ninjutsu allows the user to apply a permanent set of special mouths on his hands and chest. This technique is highly dangerous to both the user and the subject, and as such has been deemed a forbidden jutsu.<br><br>The user may perform this technique on himself or a single willing, paralyzed or unconscious creature. Performing this technique on another creature requires that the user remain in constant physical contact for 10 minutes. If the user becomes distracted while concentrating on this technique, he must make a Concentration check (DC 20) to maintain contact and continue performing the technique. However, if the user takes damage or is unable to touch the creature before completion of the technique, then it dispels immediately.<br><br>Upon completion of this technique, the creature or user will gain two active mouths on each hand and one on the chest that is directly connected to the heart.<br><br>These mouths can be used to knead chakra into materials. They are especially useful for Kibaku Nendo techniques, as the mouths are able to knead multiple exploding clay sculptures. When performing Kibaku Nendo while possessing the mouth components, the user can increase the time to a full-round action to form up to 6 tiny sculptures, 4 small sculptures, or 2 medium sculptures (however the user can still only create one flying sculpture). The damage per sculpture is reduced by 4 die. The mouth components can also knead the user's chakra into other soft materials, such as cloth, paper, mud, soft earth, water, snow, and others (at the GM's disc retion).<br><br>However, the hands cannot knead harder materials such as wood or metal, and certainly not fully formed weapons.<br><br>After completing the technique, the user's chakra pool is reduced to 1, his reserves to 0, and he suffers chakra depletion. The subject 's hit points are reduced to 1 and he falls unconscious; if he was already unconscious he remains that way for an additional 1d4 hours. If the user is the subject of this technique, then he suffers both effects.<br><br>Special: The chest mouth component is directly connected to the heart, and thus the user's life force. It is terribly impractical to utilize this mouth's abilities other than as part of a suicidal last resort technique, such as Kyukyohu Geijutsu. However, the chest mouth will attempt to eat any materials within its reach, so it must remain covered, stitched up, or closed by some means at all times.</p>\n\n<hr><p><b>Effect:</b> Manifests mouth components on the creature's body</p>\n<p><b>XP Cost:</b> 5,000 XP.</p>\n",
+      "value": "<p>This advanced ninjutsu allows the user to apply a permanent set of special mouths on his hands and chest. This technique is highly dangerous to both the user and the subject, and as such has been deemed a forbidden jutsu.<br><br>The user may perform this technique on himself or a single willing, paralyzed or unconscious creature. Performing this technique on another creature requires that the user remain in constant physical contact for 10 minutes. If the user becomes distracted while concentrating on this technique, he must make a Concentration check (DC 20) to maintain contact and continue performing the technique. However, if the user takes damage or is unable to touch the creature before completion of the technique, then it dispels immediately.<br><br>Upon completion of this technique, the creature or user will gain two active mouths on each hand and one on the chest that is directly connected to the heart.<br><br>These mouths can be used to knead chakra into materials. They are especially useful for Kibaku Nendo techniques, as the mouths are able to knead multiple exploding clay sculptures. When performing Kibaku Nendo while possessing the mouth components, the user can increase the time to a full-round action to form up to 6 tiny sculptures, 4 small sculptures, or 2 medium sculptures (however the user can still only create one flying sculpture). The damage per sculpture is reduced by 4 die. The mouth components can also knead the user's chakra into other soft materials, such as cloth, paper, mud, soft earth, water, snow, and others (at the GM's disc retion).<br><br>However, the hands cannot knead harder materials such as wood or metal, and certainly not fully formed weapons.<br><br>After completing the technique, the user's chakra pool is reduced to 1, his reserves to 0, and he suffers chakra depletion. The subject 's hit points are reduced to 1 and he falls unconscious; if he was already unconscious he remains that way for an additional 1d4 hours. If the user is the subject of this technique, then he suffers both effects.<br><br>Special: The chest mouth component is directly connected to the heart, and thus the user's life force. It is terribly impractical to utilize this mouth's abilities other than as part of a suicidal last resort technique, such as Kyukyohu Geijutsu. However, the chest mouth will attempt to eat any materials within its reach, so it must remain covered, stitched up, or closed by some means at all times.</p>\n\n<hr><p><b>Effect:</b> Manifests mouth components on the creature's body</p>\n<p><b>XP Cost:</b> 5,000 XP.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -23,8 +30,8 @@
       "Iwagakure Kinjutsu",
       "Kinjutsu"
     ],
-    "rank": 6,
-    "complexity": "Epic",
+    "rank": 5,
+    "complexity": "SS-Class",
     "chakraCost": 0,
     "activation": "minute",
     "range": "Touch or Personal",
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "30c5258899ebf460": {
         "_id": "30c5258899ebf460",
         "name": "Use",
         "actionType": "other",
@@ -69,10 +76,11 @@
         },
         "target": {
           "value": "One living humanoid creature (You)"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -93,11 +101,17 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
-  "folder": "c0muyEGyCeY26cWy",
+  "folder": "Ss6sEWui4m2KO0ag",
   "sort": 0,
   "ownership": {
     "default": 0

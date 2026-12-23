@@ -1,83 +1,34 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "UHEb2CklSaZy65CG": {
         "type": "untyped",
-        "_id": "xDFCO0KF",
-        "operator": "add",
-        "priority": 0,
+        "_id": "UHEb2CklSaZy65CG",
         "formula": "-6",
-        "target": "skill.ckc",
-        "flavor": "CHACHA NO IN"
+        "target": "skill.ckc"
       },
-      {
+      "bC9DKAUST5XUVZTQ": {
         "type": "untyped",
-        "_id": "kIlry2iA",
-        "operator": "add",
-        "priority": 0,
+        "_id": "bC9DKAUST5XUVZTQ",
         "formula": "-6",
-        "target": "skill.gnj",
-        "flavor": "CHACHA NO IN"
+        "target": "skill.gnj"
       },
-      {
+      "udquBsaT1bXWJmzB": {
         "type": "untyped",
-        "_id": "GSGWpOxR",
-        "operator": "add",
-        "priority": 0,
+        "_id": "udquBsaT1bXWJmzB",
         "formula": "-6",
-        "target": "skill.nin",
-        "flavor": "CHACHA NO IN"
+        "target": "skill.nin"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 10,
     "duration": {
       "value": "",
       "units": "hour",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "CHACHA NO IN (DISRUPTION SEAL)",
   "img": "systems/pf1/icons/spells/runes-blue-1.jpg",
@@ -91,12 +42,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780120000004,
-    "modifiedTime": 1780120000004,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094709,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "eTcG8BXv1AKcfteq",
   "sort": 0,

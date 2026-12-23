@@ -20,8 +20,20 @@
       "fui": "Fuinjutsu",
       "gnj": "Genjutsu",
       "tai": "Taijutsu",
-      "ath": "Atletismo",
       "nin": "Ninjutsu"
+    },
+    "Migration": {
+      "LockedPacks": "Naruto D20: estes compêndios trancados não foram migrados: {packs}. Atores e itens tirados deles mantêm as skills antigas de disciplina e Atletismo.",
+      "Incomplete": "Naruto D20: a migração não terminou. {count} documento(s) ainda usam dados antigos. Não jogue neste mundo ainda: veja o console do navegador (F12) e recarregue para tentar de novo."
+    },
+    "BonusTypes": {
+      "feat": "Talento",
+      "synergy": "Sinergia",
+      "aptitude": "Aptidão"
+    },
+    "SkillPresets": {
+      "naruto": "Naruto D20",
+      "narutoBackground": "Naruto D20 + Perícias de Antecedente"
     },
     "Item": {
       "TypeTechnique": "Técnica"
@@ -32,7 +44,12 @@
       "Max": "Máx",
       "Total": "Total",
       "Cancel": "Cancelar",
-      "Confirm": "Confirmar"
+      "Confirm": "Confirmar",
+      "ActionPlural": "Ações",
+      "Charge": "Investida",
+      "DeleteItem": "Deletar Item",
+      "Roll": "Rolar",
+      "Use": "Usar"
     },
     "ChakraNature": {
       "None": "Nenhum",
@@ -53,6 +70,7 @@
       "Label": "CD de Riqueza"
     },
     "ChakraTab": {
+      "Label": "Chakra",
       "ChakraPool": "Chakra",
       "ChakraReserve": "Reserva de Chakra",
       "RollTapReserves": "Rolar Drenar Reservas",
@@ -261,17 +279,14 @@
         "Insufficient": "Chakra insuficiente para executar esta técnica."
       },
       "Active": "Ativo",
-      "ActiveHint": "As mudanças abaixo se aplicam ao portador somente enquanto esta técnica estiver Ativa.",
+      "ActiveHint": "As opções, mudanças, notas e características abaixo se aplicam ao portador somente enquanto esta técnica estiver Ativa.",
       "AddChange": "Adicionar Mudança",
-      "AddTagPlaceholder": "adicionar tag, pressione enter",
       "AddFlagPlaceholder": "adicionar flag, pressione enter",
       "AddDictFlag": "Adicionar Flag de Dicionário",
-      "IdentifierPlaceholder": "derivado automaticamente do nome",
       "DuplicateDictKey": "Já existe uma flag de dicionário com essa chave.",
       "SummaryPlaceholder": "Breve descrição de uma linha…"
     },
     "Links": {
-      "DropHint": "Solte um documento de item aqui.",
       "OnlyItems": "Apenas itens podem ser vinculados.",
       "Prerequisites": {
         "Label": "Pré-requisitos",
@@ -280,14 +295,6 @@
         "Mastery": "Maestria mín.",
         "MasteryHint": "Maestria mínima exigida para uma técnica (0–5). Use 0 para talentos.",
         "Missing": "Não é possível aprender {name}. Pré-requisitos não atendidos: {prerequisites}."
-      },
-      "Supplements": {
-        "Label": "Complementos",
-        "Hint": "Itens relacionados que acompanham esta técnica."
-      },
-      "Children": {
-        "Label": "Filhos",
-        "Hint": "Itens concedidos por esta técnica ao ser aprendida."
       }
     },
     "Settings": {
@@ -350,7 +357,7 @@
       },
       "SkillCheck": {
         "Label": "Rolar teste de perícia ao usar",
-        "Hint": "ID da perícia do PF1e rolada após a técnica ter sucesso (ex.: blf para Bluff). Deixe vazio para nenhuma."
+        "Hint": "ID da perícia do PF1e rolada após a técnica ter sucesso (ex.: bluff para Bluff). Deixe vazio para nenhuma."
       },
       "DispelCheck": {
         "Label": "Rolar teste de dispel ao usar (d20 + graduações de Chakra Control, bônus de treinado até +3, limite da técnica no total)"
@@ -690,7 +697,11 @@
       "UpkeepMessage": "{name} está ativo. Pague {formula} PV para manter, ou encerre.",
       "PayHp": "Pagar {formula} de PV",
       "HpCostFlavor": "Manutenção: {amount} PV perdidos.",
-      "UpkeepEnded": "{name} termina — o custo de manutenção te deixaria abaixo de 1 PV."
+      "ChakraDamageFlavor": "{name}: {amount} de dano de Chakra (reserva ativa {before}→{after})",
+      "ChakraDamageOverflow": " — e {hp} PV perdidos (excedente)",
+      "FastHealingFlavor": "{name}: Cura Acelerada {amount} (+{hp} PV)",
+      "UpkeepEnded": "{name} termina — o custo de manutenção te deixaria abaixo de 1 PV.",
+      "UpkeepExpired": "A duração de {name} acabou."
     },
     "MaintenanceElement": {
       "Title": "{name} — escolha o elemento",

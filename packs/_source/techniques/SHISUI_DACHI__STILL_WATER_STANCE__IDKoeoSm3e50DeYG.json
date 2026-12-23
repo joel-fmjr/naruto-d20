@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_09.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092831,
+    "modifiedTime": 1797956092831,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You take a -2 penalty to weapon damage rolls and are unable to run or charge. In return, when an opponent uses the Unbalance Opponent feat against you, you retain one-half of your Strength bonus to attack rolls against them.</p>\n\n\n\n",
+      "value": "<p>You take a -2 penalty to weapon damage rolls and are unable to run or charge. In return, when an opponent uses the Unbalance Opponent feat against you, you retain one-half of your Strength bonus to attack rolls against them.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "DaFFtDoMgu3m6tRD": {
         "_id": "DaFFtDoMgu3m6tRD",
         "name": "Use",
         "actionType": "mwak",
@@ -64,10 +71,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -76,7 +84,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -86,7 +94,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "226"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "WCGumIW68ugqqQYe",

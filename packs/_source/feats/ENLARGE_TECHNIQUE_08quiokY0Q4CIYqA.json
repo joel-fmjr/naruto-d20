@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/air/air-burst-spiral-large-pink.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095102,
+    "modifiedTime": 1797956095102,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> When applied to a technique, double the range it gains per two levels (For example, a technique with Long range gets a range of 30ft. + 30ft./two levels). If the technique has a maximum range, it is not increased. Increase the Perform Requirements by 2, and the Chakra Cost by 1 per 2 Ranks of the technique (rounded up).</p>",
-      "summary": "When applied to a technique, double the range it gains per two levels (For example, a technique with Long range gets…",
-      "instructions": ""
+      "summary": "When applied to a technique, double the range it gains per two levels (For example, a technique with Long range gets…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

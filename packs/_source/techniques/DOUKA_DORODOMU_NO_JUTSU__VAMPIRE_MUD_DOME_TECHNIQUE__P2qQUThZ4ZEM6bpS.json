@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092837,
+    "modifiedTime": 1797956092837,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make a dome of earth rise up from the ground, trapping targets within. Creatures take 1d3 Chakra damage per round while inside the dome, while you recover 1 Chakra each round you keep the technique active. The dome has a hardness of 8, 45 HP and is one foot thick. A Craft (Structural) (DC 15) or Spot (DC 20) check allows creatures to hit a weak point and deal double damage with their attacks. A Craft (Structural) (DC 20) or Spot (DC 25) check allows triple damage. This bonus can be shared with allies if it can be communicated to them. At the end of each round, the dome regenerates completely.<br><br>Chakra Resistance does not prevent a creature from being trapped in the dome, but can prevent the Chakra damage.</p>\n\n\n\n",
+      "value": "<p>You make a dome of earth rise up from the ground, trapping targets within. Creatures take 1d3 Chakra damage per round while inside the dome, while you recover 1 Chakra each round you keep the technique active. The dome has a hardness of 8, 45 HP and is one foot thick. A Craft (Structural) (DC 15) or Spot (DC 20) check allows creatures to hit a weak point and deal double damage with their attacks. A Craft (Structural) (DC 20) or Spot (DC 25) check allows triple damage. This bonus can be shared with allies if it can be communicated to them. At the end of each round, the dome regenerates completely.<br><br>Chakra Resistance does not prevent a creature from being trapped in the dome, but can prevent the Chakra damage.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "UqAhbDr8rCVbnQ5S": {
         "_id": "UqAhbDr8rCVbnQ5S",
         "name": "Use",
         "actionType": "rwak",
@@ -65,10 +72,6 @@
           "units": "close"
         },
         "area": "20ft Spread (S)",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "20"
-        },
         "damage": {
           "parts": [
             {
@@ -82,10 +85,15 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "GQWMUs6eMWE00AQy",

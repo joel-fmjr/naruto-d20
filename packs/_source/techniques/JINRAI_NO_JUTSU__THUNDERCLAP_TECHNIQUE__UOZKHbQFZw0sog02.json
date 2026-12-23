@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092844,
+    "modifiedTime": 1797956092844,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>6 You focus Chakra into your hands, generating one charge per 10 levels (minimum 1).<br><br>As an attack action that does not provoke attacks of opportunity, you can release a charge by clapping your hands together, creating a loud shockwave that leaves all creatures in a 30 ft Cone-shaped Spread @Condition[deaf]{deafened} for 1d4+1 minutes (Fortitude negates, CR applies).<br><br>If you wear a sound amplifier, the range of the Cone increases to 40 ft, and the duration of the deafening effect increases by 1 minute.</p>\n\n\n\n",
+      "value": "<p>6 You focus Chakra into your hands, generating one charge per 10 levels (minimum 1).<br><br>As an attack action that does not provoke attacks of opportunity, you can release a charge by clapping your hands together, creating a loud shockwave that leaves all creatures in a 30 ft Cone-shaped Spread @Condition[deaf]{deafened} for 1d4+1 minutes (Fortitude negates, CR applies).<br><br>If you wear a sound amplifier, the range of the Cone increases to 40 ft, and the duration of the deafening effect increases by 1 minute.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6jWQIzMnl1GFvlXx": {
         "_id": "6jWQIzMnl1GFvlXx",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "seeText"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -76,7 +84,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -88,8 +96,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YGUYa2qEmC68IsQm",

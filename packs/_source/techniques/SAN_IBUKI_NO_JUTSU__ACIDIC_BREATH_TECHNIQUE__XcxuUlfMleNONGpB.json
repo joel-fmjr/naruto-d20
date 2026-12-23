@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092847,
+    "modifiedTime": 1797956092847,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You expel a cloud of acid from your lungs, filling and adjacent 10 ft square. The cloud grows to a 15 ft square the second round, and a 20 ft square the third, and will disperse four rounds after that. A moderate wind (11+ mph) disperses it in three rounds, and a strong wind (21+ mph) disperses it in a single round. Creatures within the cloud take 3d8 acid damage each round they remain within.</p>\n\n\n\n",
+      "value": "<p>You expel a cloud of acid from your lungs, filling and adjacent 10 ft square. The cloud grows to a 15 ft square the second round, and a 20 ft square the third, and will disperse four rounds after that. A moderate wind (11+ mph) disperses it in three rounds, and a strong wind (21+ mph) disperses it in a single round. Creatures within the cloud take 3d8 acid damage each round they remain within.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "U5AlWQA1bi0jiU2s": {
         "_id": "U5AlWQA1bi0jiU2s",
         "name": "Use",
         "actionType": "spellsave",
@@ -75,10 +82,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

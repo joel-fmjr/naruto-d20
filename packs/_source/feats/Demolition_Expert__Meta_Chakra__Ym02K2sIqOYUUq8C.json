@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/symbols/cog-glowing-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098217,
+    "modifiedTime": 1797956098217,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Chakra Control 9 ranks, any other Meta-Chakra feat.</p>\n<p><b>Benefit:</b> The character is able to empower an exploding tag with extra power. To do so, he must spend 2 additional points of chakra per damage dice when charging the tag. When the tag explodes, it deals 50% extra damage and the blast radius increases by 10 feet. Every use expends a meta-chakra charge. The DC to detonate said tag also increases by 5.</p>",
-      "summary": "The character is able to empower an exploding tag with extra power. To do so, he must spend 2 additional points of…",
-      "instructions": ""
+      "summary": "The character is able to empower an exploding tag with extra power. To do so, he must spend 2 additional points of…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

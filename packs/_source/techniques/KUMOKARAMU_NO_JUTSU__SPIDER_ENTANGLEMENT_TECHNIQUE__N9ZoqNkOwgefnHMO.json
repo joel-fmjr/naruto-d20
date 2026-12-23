@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/vines-jade-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092835,
+    "modifiedTime": 1797956092835,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You fire a web of sticky spider silk to hinder or capture a foe. If a Small or smaller creature is hit by 1 or 2 webs, it becomes @Condition[entangled]{entangled} or immobilized, respectively. For Medium creatures, the same is true if hit by 2 or 4 webs. For Large, the numbers are 4 and 8. The entanglement lasts 2d4+1 rounds, and two consecutive Strength or Escape Artist checks (DC 15) can be made to break free. The immobilization lasts for 2d6 rounds, and three consecutive Strength or Escape Artist checks (DC 18) can be made to break free.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to fire an additional web, up to 1 per 3 levels. Each web can target the same or a different creature.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>\n",
+      "value": "<p>You fire a web of sticky spider silk to hinder or capture a foe. If a Small or smaller creature is hit by 1 or 2 webs, it becomes @Condition[entangled]{entangled} or immobilized, respectively. For Medium creatures, the same is true if hit by 2 or 4 webs. For Large, the numbers are 4 and 8. The entanglement lasts 2d4+1 rounds, and two consecutive Strength or Escape Artist checks (DC 15) can be made to break free. The immobilization lasts for 2d6 rounds, and three consecutive Strength or Escape Artist checks (DC 18) can be made to break free.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to fire an additional web, up to 1 per 3 levels. Each web can target the same or a different creature.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "vUf8p86k5wPyCJpk": {
         "_id": "vUf8p86k5wPyCJpk",
         "name": "Use",
         "actionType": "save",
@@ -70,10 +77,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -82,7 +90,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Ss6sEWui4m2KO0ag",

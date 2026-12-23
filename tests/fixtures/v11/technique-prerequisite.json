@@ -1,0 +1,116 @@
+{
+  "_id": "9iHFQV26SXixXfvJ",
+  "name": "ISHIMARU RYU: SANDAN DACHI (ISHIMARU STYLE: THIRD STANCE)",
+  "type": "naruto-d20.technique",
+  "img": "systems/pf1/icons/skills/weapon_04.jpg",
+  "_stats": {
+    "coreVersion": "13.350",
+    "systemId": "pf1",
+    "systemVersion": "11.11",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  },
+  "system": {
+    "description": {
+      "value": "<p>As Ishimaru Ryu: Nidan Dachi. You gain a +4 bonus to attack rolls made to confirm critical hits with unarmed attacks.</p>\n<hr><p><b>Requires:</b> Ishimaru Ryu: Shodan Dachi (3) and Ishimary Ryu: Nidan Dachi (t)</p>\n",
+      "summary": "",
+      "instructions": ""
+    },
+    "discipline": "Taijutsu",
+    "subtype": "Stance",
+    "descriptors": [
+      "Hijutsu"
+    ],
+    "rank": 5,
+    "complexity": "B-Class",
+    "chakraCost": 5,
+    "activation": "standard",
+    "range": "",
+    "target": "",
+    "area": "",
+    "duration": "",
+    "save": "",
+    "compHandSeals": false,
+    "compHalfSeals": false,
+    "compConcentration": false,
+    "compMobility": false,
+    "compFocus": false,
+    "compEmpower": false,
+    "compMastery": false,
+    "compPhysical": false,
+    "compXpCost": false,
+    "isHijutsu": true,
+    "isKinjutsu": false,
+    "isCombination": false,
+    "performMiscBonus": 0,
+    "active": false,
+    "changes": [],
+    "actions": [
+      {
+        "_id": "d033d566f48e4f4f",
+        "name": "Use",
+        "actionType": "mwak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "ability": {
+          "attack": "dex",
+          "damage": "str",
+          "critRange": 20,
+          "critMult": 2
+        }
+      }
+    ],
+    "scriptCalls": [],
+    "links": {
+      "prerequisites": [
+        {
+          "_id": "abd50efe",
+          "uuid": "Compendium.naruto-d20.techniques.Item.JrnkXzhTc9Lon2Lt",
+          "name": "ISHIMARU RYU: SHODAN DACHI (ISHIMARY STYLE: FIRST STANCE)",
+          "img": "systems/pf1/icons/feats/shatter-defenses.jpg",
+          "minimumMastery": 3
+        },
+        {
+          "_id": "0da52c8d",
+          "uuid": "Compendium.naruto-d20.techniques.Item.xvtN1Xnve6rI8Hic",
+          "name": "ISHIMARU RYU: NIDAN DACHI (ISHIMARU STYLE: SECOND STANCE)",
+          "img": "systems/pf1/icons/feats/greater-trip.jpg",
+          "minimumMastery": 0
+        }
+      ],
+      "supplements": [],
+      "children": []
+    },
+    "tag": "",
+    "tags": [],
+    "flags": {
+      "boolean": {},
+      "dictionary": {}
+    },
+    "showInQuickbar": false,
+    "showInCombat": false,
+    "sources": [
+      {
+        "title": "NarutoD20 Redux v1.3",
+        "pages": "282"
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "0aI00QakSe6yqCIe",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_key": "!items!9iHFQV26SXixXfvJ"
+}

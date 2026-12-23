@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/light-air-fire-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092861,
+    "modifiedTime": 1797956092861,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>As Sei-mon Kai, except as above, and you open the Harm Gate, improving the bonuses to +6 Strength and Dexterity, and +20 ft land speed. Your Chakra Signature increases by two steps, and the temporary Chakra gained increases to 12. In addition, you gain a +4 bonus to Initiative, as well as Balance, Climb, Jump, Swim and Tumble checks.<br><br>The damage you take increases to 5 damage per round, and the fatigue lasts for 10 minutes after the encounter ends. The save DC is unchanged (20), but even on a successful save you will be @Condition[fatigued]{fatigued} until the end of the encounter. If the Gate was open for more than 1 round, you take a cumulative -2 penalty to all ability scores for 24 hours after the Gate closes.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.<br><br>The fifth step reduces damage taken to 4 per round, limits the penalty to ability scores to -4, and you recover from the penalty to ability scores after 8 hours of rest.</p>\n<hr><p><b>Requires:</b> Sei-mon Kai (t)</p>\n",
+      "value": "<p>As Sei-mon Kai, except as above, and you open the Harm Gate, improving the bonuses to +6 Strength and Dexterity, and +20 ft land speed. Your Chakra Signature increases by two steps, and the temporary Chakra gained increases to 12. In addition, you gain a +4 bonus to Initiative, as well as Balance, Climb, Jump, Swim and Tumble checks.<br><br>The damage you take increases to 5 damage per round, and the fatigue lasts for 10 minutes after the encounter ends. The save DC is unchanged (20), but even on a successful save you will be @Condition[fatigued]{fatigued} until the end of the encounter. If the Gate was open for more than 1 round, you take a cumulative -2 penalty to all ability scores for 24 hours after the Gate closes.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.<br><br>The fifth step reduces damage taken to 4 per round, limits the penalty to ability scores to -4, and you recover from the penalty to ability scores after 8 hours of rest.</p>\n<hr><p><b>Requires:</b> Sei-mon Kai (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "d82df079eba9d40e": {
         "_id": "d82df079eba9d40e",
         "name": "Use",
         "actionType": "other",
@@ -61,10 +68,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -91,7 +99,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "240"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "AykkiuwQ0Eky4sEQ",

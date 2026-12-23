@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/slice-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092851,
+    "modifiedTime": 1797956092851,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user can summon any number of sharks to a maximum of one per two levels of the user. Each frilled shark in the school is proficient with whatever weapon it spawns with and has a 1d4 bite attack if disarmed. They can move 30 ft. in a round, have 6 HP, 12 AC, +1 to all saves, and +1 attack bonus with no other bonuses to speak of. They are small and can only perform basic movements and attacks, being fairly unintelligent and untrained in anything more advanced.<br><br>Each shark is summoned with a random weapon from the following chart:<br><br>Dagger<br><br>Kodachi<br><br>Kama<br><br>Knuckle Blade<br><br>Shortsword<br><br>Katana<br><br>Sabre<br><br>Hand Scythe</p>\n\n<hr><p><b>Requires:</b> Blood Pact (Sharks) (f) and Kuchiyose no Jutsu (t)</p>\n<p><b>Effect:</b> Up to 1 Summoned Shark per 2 levels</p>\n<p><b>Expendable Component:</b> Expendable Component -Some of the user's blood and a summoning scroll for the Shark blood pact.</p>\n<p><b>Mastery:</b> The third and fifth step of mastery grant a +1 bonus to the school of sharks' HP, AC, Saves, Attack, and Damage.</p>\n",
+      "value": "<p>The user can summon any number of sharks to a maximum of one per two levels of the user. Each frilled shark in the school is proficient with whatever weapon it spawns with and has a 1d4 bite attack if disarmed. They can move 30 ft. in a round, have 6 HP, 12 AC, +1 to all saves, and +1 attack bonus with no other bonuses to speak of. They are small and can only perform basic movements and attacks, being fairly unintelligent and untrained in anything more advanced.<br><br>Each shark is summoned with a random weapon from the following chart:<br><br>Dagger<br><br>Kodachi<br><br>Kama<br><br>Knuckle Blade<br><br>Shortsword<br><br>Katana<br><br>Sabre<br><br>Hand Scythe</p>\n\n<hr><p><b>Requires:</b> Blood Pact (Sharks) (f) and Kuchiyose no Jutsu (t)</p>\n<p><b>Effect:</b> Up to 1 Summoned Shark per 2 levels</p>\n<p><b>Expendable Component:</b> Expendable Component -Some of the user's blood and a summoning scroll for the Shark blood pact.</p>\n<p><b>Mastery:</b> The third and fifth step of mastery grant a +1 bonus to the school of sharks' HP, AC, Saves, Attack, and Damage.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -49,9 +56,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "75eb41ef87cdeba1": {
         "_id": "75eb41ef87cdeba1",
         "name": "Use",
         "actionType": "other",
@@ -68,10 +75,11 @@
         },
         "range": {
           "units": "close"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "QAKo8sWgAqkK8GyI",

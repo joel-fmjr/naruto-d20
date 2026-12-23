@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/violet_03.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092850,
+    "modifiedTime": 1797956092850,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>An illusionary field surrounds you, making you seem unimportant and unworthy of attention. Creatures automatically avert their gaze from you and subconsciously avoid contact with you. Creatures who are specifically looking for someone with your general appearance or creatures looking for any creature around them (such as someone on guard, does not count if in a crowd) suffer a -4 penalty to Spot checks made to detect you.<br><br>Creatures with an Intelligence score of 3 or lower and Ordinaries of level 10 or lower do not get a save.</p>\n\n\n\n",
+      "value": "<p>An illusionary field surrounds you, making you seem unimportant and unworthy of attention. Creatures automatically avert their gaze from you and subconsciously avoid contact with you. Creatures who are specifically looking for someone with your general appearance or creatures looking for any creature around them (such as someone on guard, does not count if in a crowd) suffer a -4 penalty to Spot checks made to detect you.<br><br>Creatures with an Intelligence score of 3 or lower and Ordinaries of level 10 or lower do not get a save.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "4DR0R7sdS3tFy8Be": {
         "_id": "4DR0R7sdS3tFy8Be",
         "name": "Use",
         "actionType": "save",
@@ -69,10 +76,11 @@
         "save": {
           "type": "will",
           "description": "Will disbelieves"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "OEi6E2UEAQkygEAY",

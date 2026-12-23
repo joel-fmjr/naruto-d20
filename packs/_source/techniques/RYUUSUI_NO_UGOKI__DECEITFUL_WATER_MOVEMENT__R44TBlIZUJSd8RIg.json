@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_04.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092842,
+    "modifiedTime": 1797956092842,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must have Speed Rank 1 or higher active to use this technique, and must target a creature no larger than Medium size. You move at high speed around the target, but it seems as though you are slowly circling it. This technique lasts for up to 3 rounds, but you must spend at least a move action each round to move through 4 or more squares adjacent to the target, and it ends as soon as you take an action other than moving.<br><br>While active, you provoke no attacks of opportunity from the target for moving through a threatened area, and other creatures take a -4 penalty to attacks of opportunity made against you. You gain total concealment from your target, and if the target tries to move away from you in any way, you can make an attack of opportunity against it that, if it hits, also prevents the target from moving.<br><br>The first attack or technique you use against the target counts as though you were @Condition[invisible]{invisible} to the target.<br><br>The target can make a Spot check (opposed by your Hide check, to which you gain a +10 bonus) to determine the square you are in, though it still suffers from the usual miss chance due to the concealment.</p>\n\n\n<p><b>Mastery:</b> The fifth step allows you to increase the Chakra cost by 3 to increase the maximum duration by 1 round.</p>\n<hr><p><b>Requires:</b> Speed Rank 1 (a)</p>\n",
+      "value": "<p>You must have Speed Rank 1 or higher active to use this technique, and must target a creature no larger than Medium size. You move at high speed around the target, but it seems as though you are slowly circling it. This technique lasts for up to 3 rounds, but you must spend at least a move action each round to move through 4 or more squares adjacent to the target, and it ends as soon as you take an action other than moving.<br><br>While active, you provoke no attacks of opportunity from the target for moving through a threatened area, and other creatures take a -4 penalty to attacks of opportunity made against you. You gain total concealment from your target, and if the target tries to move away from you in any way, you can make an attack of opportunity against it that, if it hits, also prevents the target from moving.<br><br>The first attack or technique you use against the target counts as though you were @Condition[invisible]{invisible} to the target.<br><br>The target can make a Spot check (opposed by your Hide check, to which you gain a +10 bonus) to determine the square you are in, though it still suffers from the usual miss chance due to the concealment.</p>\n\n\n<p><b>Mastery:</b> The fifth step allows you to increase the Chakra cost by 3 to increase the maximum duration by 1 round.</p>\n<hr><p><b>Requires:</b> Speed Rank 1 (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "qJdW2jzoj2KBJjB9": {
         "_id": "qJdW2jzoj2KBJjB9",
         "name": "Use",
         "actionType": "mwak",
@@ -70,10 +77,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YGCqOISA2WqWmSim",

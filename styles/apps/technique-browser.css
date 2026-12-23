@@ -1,3 +1,5 @@
+/* Technique and feat compendium browsers */
+
 /* Empathy-learn mode for the technique compendium browser */
 
 .naruto-technique-browser .directory-item.empathy-mode {
@@ -28,4 +30,134 @@
 
 .naruto-technique-browser .empathy-learn .empathy-cost {
   font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Layout of both browsers. PF1e 11 styled these V1 windows through
+ * `.app.pf1.compendium-browser`; PF1e 12's browser is another application and
+ * styles none of it.
+ */
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .compendium-browser-content {
+  display: flex;
+  flex-flow: row nowrap;
+  height: 100%;
+  overflow: hidden;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) aside.sidebar {
+  flex: 0 0 300px;
+  min-height: 0;
+  padding: 0.5rem;
+  border-right: 1px solid var(--color-border-light-tertiary, #7a7971);
+  font-size: var(--font-size-12);
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .entry-filter {
+  flex: 0;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 0.5rem;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .entry-filter i {
+  flex: 0;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .filter-container {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .filter {
+  position: relative;
+  margin: 0 4px 8px 0;
+  padding: 0 4px 4px;
+  border: 1px solid var(--color-border-light-tertiary, #7a7971);
+  border-radius: 4px;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .filter h3 {
+  margin: 4px 0;
+  border: none;
+  text-align: center;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .filter-count {
+  position: absolute;
+  right: 4px;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .filter-content.collapsed {
+  display: none;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .filter-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .filter-choice {
+  align-items: center;
+  margin: 0;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .sidebar .buttons {
+  flex: 0;
+  gap: 4px;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .directory-container {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .top {
+  flex: 0;
+  text-align: center;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .directory-list {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-auto-rows: max-content;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .directory-item {
+  align-items: center;
+  list-style: none;
+  border-bottom: 1px solid var(--color-border-light-tertiary, #7a7971);
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .directory-item img {
+  flex: 0;
+  width: 48px;
+  height: 48px;
+  margin: 2px;
+  border: none;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .directory-item .entry-name {
+  margin: 0 0 0 4px;
+  border: none;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .directory-item .entry-source {
+  margin-left: 4px;
+  font-size: var(--font-size-11);
+  opacity: 0.7;
+}
+
+:is(.naruto-technique-browser, .naruto-feat-browser) .directory-bottom {
+  visibility: hidden;
 }

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/slice-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092827,
+    "modifiedTime": 1797956092827,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You shoot a stream of searing flames from your mouth, taking shape as a nimble, fiery dragon that deals 4d10 fire damage. The range cannot exceed 60 ft.</p>\n\n\n\n",
+      "value": "<p>You shoot a stream of searing flames from your mouth, taking shape as a nimble, fiery dragon that deals 4d10 fire damage. The range cannot exceed 60 ft.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "s16CG33Zoo3WXYB1": {
         "_id": "s16CG33Zoo3WXYB1",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "medium"
         },
         "area": "5 ft wide Line (S)",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "5"
-        },
         "damage": {
           "parts": [
             {
@@ -82,10 +85,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "e4Om86qmcwwU4A2A",

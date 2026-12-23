@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_03.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique can only be used while you are affected by Baika no Jutsu. You roll yourself up like an armadillo and spin, crushing enemies in the area for 2d6 bludgeoning damage, plus double your Strength modifier. At the end of your turn, you become @Condition[nauseated]{nauseated} until the end of your next turn (Fortitude DC 14 negates).</p>\n\n\n<p><b>Mastery:</b> The first four steps increase the range by 5 ft each. The fifth step adds the Shapeable (S) effect to the area.</p>\n<hr><p><b>Requires:</b> Baika no Jutsu (t)</p>\n",
+      "value": "<p>This technique can only be used while you are affected by Baika no Jutsu. You roll yourself up like an armadillo and spin, crushing enemies in the area for 2d6 bludgeoning damage, plus double your Strength modifier. At the end of your turn, you become @Condition[nauseated]{nauseated} until the end of your next turn (Fortitude DC 14 negates).</p>\n\n\n<p><b>Mastery:</b> The first four steps increase the range by 5 ft each. The fifth step adds the Shapeable (S) effect to the area.</p>\n<hr><p><b>Requires:</b> Baika no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "79fc5bb66213deec": {
         "_id": "79fc5bb66213deec",
         "name": "Use",
         "actionType": "mwak",
@@ -66,10 +73,6 @@
           "value": "30"
         },
         "area": "10 ft wide Line",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "10"
-        },
         "damage": {
           "parts": [
             {
@@ -89,10 +92,15 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "10"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -109,7 +117,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -121,8 +129,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "iEw44g26KYEWeYcE",

@@ -23,11 +23,14 @@ export function registerStrengthRankCombat() {
     };
   }
 
-  Hooks.on("pf1PreAttackRoll", (action, _config, rollData, _rollOptions, _parts, changes) => {
-    applyStrengthRankCombatToAttack(action, changes, action?.item?.actor?.changes, rollData);
-  });
+  Hooks.on(
+    "pf1.action.attack.configure",
+    (action, _config, _rollOptions, { rollData, changes }) => {
+      applyStrengthRankCombatToAttack(action, changes, action?.item?.actor?.changes, rollData);
+    },
+  );
 
-  Hooks.on("pf1PreDamageRoll", (action, rollData, _parts, changes) => {
+  Hooks.on("pf1.action.damage.configure", (action, _options, { rollData, changes }) => {
     applyStrengthRankCombatToDamage(action, changes, action?.item?.actor?.changes, rollData);
   });
 }

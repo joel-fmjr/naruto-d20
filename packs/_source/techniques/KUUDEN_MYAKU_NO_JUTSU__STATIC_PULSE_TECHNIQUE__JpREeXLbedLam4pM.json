@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092833,
+    "modifiedTime": 1797956092833,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This highly versatile technique creates a short but powerful magnetic field, which can have various effects.<br><br>Immobilize (7 Chakra): Target a single creature to magnetically hold all metal-based equipment it has. It cannot wield any metal-based weapons, and cannot move if its armor is mostly metal. Lasts 1 round, Fortitude negates, CR applies.<br><br>Defensive Pulse (12 Chakra): You create an aura around yourself, making you immune to any metallic weapon of up to Large size, which are held in place before reaching you.<br><br>This pulse lasts 1 round, and during that time any metal-based weapons you try to use are also stopped by the aura.<br><br>Instant Defensive Pulse (3 Chakra): This is a defensive maneuver, which can be activated as an instant action no more than once per round against an attack made with a (mostly) metallic weapon. If successful, you suffer no damage from the attack. Using the technique this way requires Half Seals rather than Hand Seals.</p>\n\n\n\n",
+      "value": "<p>This highly versatile technique creates a short but powerful magnetic field, which can have various effects.<br><br>Immobilize (7 Chakra): Target a single creature to magnetically hold all metal-based equipment it has. It cannot wield any metal-based weapons, and cannot move if its armor is mostly metal. Lasts 1 round, Fortitude negates, CR applies.<br><br>Defensive Pulse (12 Chakra): You create an aura around yourself, making you immune to any metallic weapon of up to Large size, which are held in place before reaching you.<br><br>This pulse lasts 1 round, and during that time any metal-based weapons you try to use are also stopped by the aura.<br><br>Instant Defensive Pulse (3 Chakra): This is a defensive maneuver, which can be activated as an instant action no more than once per round against an attack made with a (mostly) metallic weapon. If successful, you suffer no damage from the attack. Using the technique this way requires Half Seals rather than Hand Seals.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e3f104de8f825c00": {
         "_id": "e3f104de8f825c00",
         "name": "Use",
         "actionType": "other",
@@ -66,10 +73,11 @@
         },
         "target": {
           "value": "*"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -91,8 +99,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "O8oWqKUyeKeQeGYQ",

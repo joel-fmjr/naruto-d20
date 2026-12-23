@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/protect-red-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092864,
+    "modifiedTime": 1797956092864,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create an invisible, indestructible barrier of force that hovers in the air as a horizontal or vertical barrier covering no more than 10 ft. by 10 ft. If its would-be surface is occupied by any creature or object, the barrier will avoid them. The barrier is solid, and blocks all material and ethereal objects, creatures and effects, though gaze attacks and teleportation techniques can easily pass though.<br><br>The barrier cannot be seen, but an advanced seal will seem to float at its center, on your side. If the seal is moved or destroyed, the barrier is dispelled.</p>\n\n\n\n",
+      "value": "<p>You create an invisible, indestructible barrier of force that hovers in the air as a horizontal or vertical barrier covering no more than 10 ft. by 10 ft. If its would-be surface is occupied by any creature or object, the barrier will avoid them. The barrier is solid, and blocks all material and ethereal objects, creatures and effects, though gaze attacks and teleportation techniques can easily pass though.<br><br>The barrier cannot be seen, but an advanced seal will seem to float at its center, on your side. If the seal is moved or destroyed, the barrier is dispelled.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "36PMv4GAvlQ7iKHa": {
         "_id": "36PMv4GAvlQ7iKHa",
         "name": "Use",
         "actionType": "other",
@@ -66,10 +73,11 @@
         "range": {
           "units": "ft",
           "value": "5"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sCSMMSw2uME0Cgy0",

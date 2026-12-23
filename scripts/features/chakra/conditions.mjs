@@ -39,34 +39,26 @@ const MODULE_CONDITION_STATUS_FLAG = "conditionStatus";
 // ── Condition registration ────────────────────────────────────────────────
 
 /**
- * Register the two naruto-d20 conditions with PF1e's condition registry.
- * Must be called during pf1PostInit (when pf1.registry is available).
+ * Register the two naruto-d20 conditions. Runs in `pf1.register.Conditions`,
+ * before PF1e builds CONFIG.statusEffects and before translations load, so it
+ * uses the registry it is given and raw translation keys.
  */
-export function registerChakraConditions() {
-  if (!pf1?.registry?.conditions) {
-    console.warn(
-      "naruto-d20 | pf1.registry.conditions unavailable — chakra conditions not registered.",
-    );
-    return;
-  }
-
-  pf1.registry.conditions.register(MODULE_ID, LOW_RESERVES_CONDITION_ID, {
-    name: game.i18n.localize("NarutoD20.Conditions.LowReserves.Name"),
+export function registerChakraConditions(registry) {
+  registry.register(MODULE_ID, LOW_RESERVES_CONDITION_ID, {
+    name: "NarutoD20.Conditions.LowReserves.Name",
     texture: "icons/svg/daze.svg",
     hud: { show: true },
     showInAction: false,
     showInDefense: false,
   });
 
-  pf1.registry.conditions.register(MODULE_ID, CHAKRA_DEPLETION_CONDITION_ID, {
-    name: game.i18n.localize("NarutoD20.Conditions.ChakraDepletion.Name"),
+  registry.register(MODULE_ID, CHAKRA_DEPLETION_CONDITION_ID, {
+    name: "NarutoD20.Conditions.ChakraDepletion.Name",
     texture: "icons/svg/skull.svg",
     hud: { show: true },
     showInAction: false,
     showInDefense: false,
   });
-
-  console.log("naruto-d20 | Chakra conditions registered.");
 }
 
 export function registerChakraConditionCombatHooks() {

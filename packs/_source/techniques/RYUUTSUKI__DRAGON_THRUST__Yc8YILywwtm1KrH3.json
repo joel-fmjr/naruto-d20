@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/combat-expertise.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092848,
+    "modifiedTime": 1797956092848,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You can only use this technique while wearing light or no armor. You make a charge attack against the target, gaining an additional +1 bonus to the attack roll and increasing your base speed by 10 ft for the duration of the charge.</p>\n\n\n\n",
+      "value": "<p>You can only use this technique while wearing light or no armor. You make a charge attack against the target, gaining an additional +1 bonus to the attack roll and increasing your base speed by 10 ft for the duration of the charge.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "urLLWrijc5a0dhlz": {
         "_id": "urLLWrijc5a0dhlz",
         "name": "Use",
         "actionType": "mwak",
@@ -70,10 +77,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -82,14 +90,18 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
     "showInCombat": false,
     "automation": {
       "targetMode": "self",
-      "enabled": false
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
     "sources": [
       {
@@ -109,8 +121,12 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
-    }
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yUI8Y6kUaMCw0mQw",

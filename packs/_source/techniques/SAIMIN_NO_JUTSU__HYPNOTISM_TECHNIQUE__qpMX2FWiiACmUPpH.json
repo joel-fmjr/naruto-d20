@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/evil-eye-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092863,
+    "modifiedTime": 1797956092863,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You instill an idea into the subject that you are not threatening to it. You make a Diplomacy check against the target to improve its attitude towards you, and gain a +15 bonus to Diplomacy checks against the subject to do so, and while its attitude is still improved. The improved attitude is shaky at best, and will be undone as soon as you take any action that will obviously affect the subject in a negative manner, provided it has an Intelligence of 3 or greater.</p>\n\n\n\n",
+      "value": "<p>You instill an idea into the subject that you are not threatening to it. You make a Diplomacy check against the target to improve its attitude towards you, and gain a +15 bonus to Diplomacy checks against the subject to do so, and while its attitude is still improved. The improved attitude is shaky at best, and will be undone as soon as you take any action that will obviously affect the subject in a negative manner, provided it has an Intelligence of 3 or greater.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "43P6y4GV1XhdwoEY": {
         "_id": "43P6y4GV1XhdwoEY",
         "name": "Use",
         "actionType": "save",
@@ -70,10 +77,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -82,7 +90,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,8 +103,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "gyoY80WeI0kOc6WA",

@@ -1,5 +1,8 @@
 # Plano: weaponAttack.extraAttacks — Ataques Extras via Técnica
 
+> **Documento histórico.** Descreve o módulo como era quando foi escrito (PF1e 11.11, 2.x). Caminhos, hooks e
+> nomes de API podem não existir mais.
+
 ## Contexto
 
 Técnicas como SANGEKI: NIGEKI (2 ataques, segundo com -5) e SANGEKI: SANGEKI (3 ataques, terceiro com -10)

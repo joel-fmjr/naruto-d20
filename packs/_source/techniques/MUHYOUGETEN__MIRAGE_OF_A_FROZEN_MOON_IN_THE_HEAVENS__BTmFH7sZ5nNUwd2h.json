@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092825,
+    "modifiedTime": 1797956092825,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You can use this technique without hand seals if you wield a melee weapon. If you do, the technique can only affect an area adjacent to you, performing the technique does not provoke attacks of opportunity, and the Perform Requirements are increased by 6. Creatures within the area are trapped in prisons of ice (as with Hyourou no Jutsu, p166) and suffer 5d8 cold damage. A Strength check (DC 40) can be made to break a single square of ice, breaking free any creature trapped inside of it.<br><br>As an instant action at any time, you can shatter one or more squares of the prison, freeing creatures held within those squares and dealing 6d8 cold damage to them (no save). The same thing happens when the technique ends. The ice prisons are immune to physical damage dealt by characters that don't have an active Strength Rank of 4 or higher, and have 200 HP each.</p>\n\n\n\n",
+      "value": "<p>You can use this technique without hand seals if you wield a melee weapon. If you do, the technique can only affect an area adjacent to you, performing the technique does not provoke attacks of opportunity, and the Perform Requirements are increased by 6. Creatures within the area are trapped in prisons of ice (as with Hyourou no Jutsu, p166) and suffer 5d8 cold damage. A Strength check (DC 40) can be made to break a single square of ice, breaking free any creature trapped inside of it.<br><br>As an instant action at any time, you can shatter one or more squares of the prison, freeing creatures held within those squares and dealing 6d8 cold damage to them (no save). The same thing happens when the technique ends. The ice prisons are immune to physical damage dealt by characters that don't have an active Strength Rank of 4 or higher, and have 200 HP each.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "185aa6b2191855ed": {
         "_id": "185aa6b2191855ed",
         "name": "Use",
         "actionType": "spellsave",
@@ -86,10 +93,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,8 +119,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "guu6kUeCEIe84gkY",

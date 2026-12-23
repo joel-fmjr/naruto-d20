@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/improved-trip.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092860,
+    "modifiedTime": 1797956092860,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The third stance coincides with normal the Champuru style and as such the user gains a +2 to tumble and trip checks and a +2 dodge bonus to defense. He must still move at least 10 feet every round, if movement is halted then the stance is broken.<br><br>While in this stance, the user becomes a master of improvisation. No longer does he take a -4 penalty to attack with improvised weapons, but instead gains a +2 to attack and damage when using them while coupled with the Champuru's normal erratic style.<br><br>He is in fact so truly masterful at improvisation that, when no items are within his grasps to be used, he may instead use his unarmed strikes to substitute his sword! Unarmed attacks while in this stance gain the above bonus to attack and damage and also are lethal, dealing slashing damage.<br><br>All attacks are modified by dexterity instead of strength.</p>\n\n<hr><p><b>Requires:</b> Champuru (f), Taijutsu Adept (f), Taijutsu 13 Ranks, Tumble 13 Ranks, BAB +10</p>\n<p><b>Mastery:</b> The third step in mastery of this technique allows the user to feint as a movement action.</p>\n",
+      "value": "<p>The third stance coincides with normal the Champuru style and as such the user gains a +2 to tumble and trip checks and a +2 dodge bonus to defense. He must still move at least 10 feet every round, if movement is halted then the stance is broken.<br><br>While in this stance, the user becomes a master of improvisation. No longer does he take a -4 penalty to attack with improvised weapons, but instead gains a +2 to attack and damage when using them while coupled with the Champuru's normal erratic style.<br><br>He is in fact so truly masterful at improvisation that, when no items are within his grasps to be used, he may instead use his unarmed strikes to substitute his sword! Unarmed attacks while in this stance gain the above bonus to attack and damage and also are lethal, dealing slashing damage.<br><br>All attacks are modified by dexterity instead of strength.</p>\n\n<hr><p><b>Requires:</b> Champuru (f), Taijutsu Adept (f), Taijutsu 13 Ranks, Tumble 13 Ranks, BAB +10</p>\n<p><b>Mastery:</b> The third step in mastery of this technique allows the user to feint as a movement action.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6e96af3012963aca": {
         "_id": "6e96af3012963aca",
         "name": "Use",
         "actionType": "mwak",
@@ -66,10 +73,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "2WqOQm4MMw48AMKy",

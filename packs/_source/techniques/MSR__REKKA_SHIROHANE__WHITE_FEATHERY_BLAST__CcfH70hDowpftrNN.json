@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092826,
+    "modifiedTime": 1797956092826,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You send a shimmering bird of silver fire to engulf the area in an inferno, dealing 9d6 fire damage. The blast damages unattended objects and sets fire to combustibles. You take 5d6 damage when performing this technique.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra and 1 HP to increase the damage by 1d6, up to 1d6 per level or 15d6 total.</p>\n<p><b>Mastery:</b> The third step allows you to ignore the base damage you suffer (but not the empower damage). The fifth step allows you to ignore the damage you would take when empowering this technique.</p>\n",
+      "value": "<p>You send a shimmering bird of silver fire to engulf the area in an inferno, dealing 9d6 fire damage. The blast damages unattended objects and sets fire to combustibles. You take 5d6 damage when performing this technique.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra and 1 HP to increase the damage by 1d6, up to 1d6 per level or 15d6 total.</p>\n<p><b>Mastery:</b> The third step allows you to ignore the base damage you suffer (but not the empower damage). The fifth step allows you to ignore the damage you would take when empowering this technique.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "5c25c977e484c782": {
         "_id": "5c25c977e484c782",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "units": "medium"
         },
         "area": "30ft Burst",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -87,10 +90,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4iwUu60SKyioiU4W",

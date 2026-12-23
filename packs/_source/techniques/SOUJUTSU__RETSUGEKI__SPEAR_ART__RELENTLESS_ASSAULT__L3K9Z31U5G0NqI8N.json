@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_14.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092834,
+    "modifiedTime": 1797956092834,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Make a single attack with your held projectile weapon. If the attack hits, it deals normal damage and pushes the target back 5 ft. If the target is pushed back, you may immediately make a 5 ft step towards the target for free. A Samurai with at least 2 class levels may substi- tute this technique for a normal attack when they make a Full Attack (using the same attack bonus as the substituted attack), but only if they chose the Soujutsu path. If you substitute the technique this way, it cannot be empowered and the Perform Requirements are automatically met.</p>\n\n<hr><p><b>Empower:</b> Spend 4 Chakra to have the attack deal 1d6 bonus damage, plus 1d6 per 4 levels (up to 5d6).</p>\n\n",
+      "value": "<p>Make a single attack with your held projectile weapon. If the attack hits, it deals normal damage and pushes the target back 5 ft. If the target is pushed back, you may immediately make a 5 ft step towards the target for free. A Samurai with at least 2 class levels may substi- tute this technique for a normal attack when they make a Full Attack (using the same attack bonus as the substituted attack), but only if they chose the Soujutsu path. If you substitute the technique this way, it cannot be empowered and the Perform Requirements are automatically met.</p>\n\n<hr><p><b>Empower:</b> Spend 4 Chakra to have the attack deal 1d6 bonus damage, plus 1d6 per 4 levels (up to 5d6).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "2a47d282d6c8cce4": {
         "_id": "2a47d282d6c8cce4",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,11 +115,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oMc6oOOISUkEMAUa",

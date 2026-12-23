@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092828,
+    "modifiedTime": 1797956092828,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user creates a gate between an original point (a mirror) and a bonded mirror. The character walks through the surface, and any creature of the same size or small can walk too, leading outside from the bonded mirror. If the user has more than one bonded mirror, he can choose one to be the destination.<br><br>You need a medium mirror to a medium creature enter and exit, a larger mirror to a large creature enter and exit, and so on.</p>\n\n<hr><p><b>Requires:</b> Mirror Arts (f), Retrieval Expert (f), Advanced Seal: Kagami Shasai (t)</p>\n<p><b>Effect:</b> Creates a teleportation point</p>\n<p><b>Material Focus:</b> One Mirror that can handle the user's size.</p>\n",
+      "value": "<p>The user creates a gate between an original point (a mirror) and a bonded mirror. The character walks through the surface, and any creature of the same size or small can walk too, leading outside from the bonded mirror. If the user has more than one bonded mirror, he can choose one to be the destination.<br><br>You need a medium mirror to a medium creature enter and exit, a larger mirror to a large creature enter and exit, and so on.</p>\n\n<hr><p><b>Requires:</b> Mirror Arts (f), Retrieval Expert (f), Advanced Seal: Kagami Shasai (t)</p>\n<p><b>Effect:</b> Creates a teleportation point</p>\n<p><b>Material Focus:</b> One Mirror that can handle the user's size.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "c71fc6058f875ed9": {
         "_id": "c71fc6058f875ed9",
         "name": "Use",
         "actionType": "save",
@@ -64,10 +71,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -110,8 +118,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "qeSC2qqo8CqyuQWo",

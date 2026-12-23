@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092852,
+    "modifiedTime": 1797956092852,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You throw a weapon at the target, immediately followed by a Reppushou to enhance its effectiveness, granting the attack 2d6 bonus damage (not multiplied on critical hits), as well as a +1 damage bonus, and its range increment increases by 50% (stacks with the Far Shot feat).</p>\n<hr><p><b>Requires:</b> BaB +3, Reppushou (2) and Shurikenjutsu - Nageriki (1)</p>\n",
+      "value": "<p>You throw a weapon at the target, immediately followed by a Reppushou to enhance its effectiveness, granting the attack 2d6 bonus damage (not multiplied on critical hits), as well as a +1 damage bonus, and its range increment increases by 50% (stacks with the Far Shot feat).</p>\n<hr><p><b>Requires:</b> BaB +3, Reppushou (2) and Shurikenjutsu - Nageriki (1)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -25,7 +32,7 @@
       "Combination"
     ],
     "rank": 4,
-    "complexity": "SS-Class",
+    "complexity": "C-Class",
     "chakraCost": 4,
     "activation": "full",
     "range": "Thrown weapon",
@@ -47,9 +54,9 @@
     "isCombination": true,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "b2de47bbc278ad63": {
         "_id": "b2de47bbc278ad63",
         "name": "Use",
         "actionType": "other",
@@ -68,10 +75,11 @@
         },
         "target": {
           "value": "One creature"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0GCs6ew28oe8SoCQ",

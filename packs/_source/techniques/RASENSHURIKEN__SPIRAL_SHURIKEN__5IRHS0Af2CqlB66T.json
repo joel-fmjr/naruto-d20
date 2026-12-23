@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-blue-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092820,
+    "modifiedTime": 1797956092820,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique takes the base form of a Rasengan and infuses it with potent wind Chakra, creating a spiraling sphere emitting a high-pitched scream, circled by a white blade of wind. The technique functions as Rasengan, but its empowerment is altered and it does not include a knockback.<br><br>If not used before the duration expires, the Rasenshuriken fades into nothingness.<br><br>Creatures who fail their save are knocked back 2d6 x 5 feet and are trapped in a vortex of microscropic needles of wind. While trapped, the target is unable to act, and suffers 3d6 wind damage as well as 1d6 permanent Chakra coil damage each round. Creatures within a 10ft Burst radius of the target also suffer 2d6 wind damage each round until they move out of the vortex.<br><br>If the attack hits, you suffer 4d6 temporary Chakra Coil damage (Fortitude DC 25 halves) and 1d10 Strength damage (Fortitude DC 20 halves). If at least half the technique's cost was paid with senjutsu Chakra (see the Sage's Handbook supplement),  these drawbacks are negated.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d8, up to 40d8 total (not limited by level). The Perform Requirements do not increase.</p>\n<p><b>Mastery:</b> The first, third and fifth steps increase the duration of the vortex by 1 round each, though no chakra coil damage is dealt after the second round.<br><br>Note: This technique is extremely powerful and should be denied to player characters.</p>\n<hr><p><b>Requires:</b> Chakra Control 20 ranks, Ninjutsu 20 ranks, Wind Affinity (primary), Oodama Rasengan (5) and Rasengan (5)</p>\n",
+      "value": "<p>This technique takes the base form of a Rasengan and infuses it with potent wind Chakra, creating a spiraling sphere emitting a high-pitched scream, circled by a white blade of wind. The technique functions as Rasengan, but its empowerment is altered and it does not include a knockback.<br><br>If not used before the duration expires, the Rasenshuriken fades into nothingness.<br><br>Creatures who fail their save are knocked back 2d6 x 5 feet and are trapped in a vortex of microscropic needles of wind. While trapped, the target is unable to act, and suffers 3d6 wind damage as well as 1d6 permanent Chakra coil damage each round. Creatures within a 10ft Burst radius of the target also suffer 2d6 wind damage each round until they move out of the vortex.<br><br>If the attack hits, you suffer 4d6 temporary Chakra Coil damage (Fortitude DC 25 halves) and 1d10 Strength damage (Fortitude DC 20 halves). If at least half the technique's cost was paid with senjutsu Chakra (see the Sage's Handbook supplement),  these drawbacks are negated.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d8, up to 40d8 total (not limited by level). The Perform Requirements do not increase.</p>\n<p><b>Mastery:</b> The first, third and fifth steps increase the duration of the vortex by 1 round each, though no chakra coil damage is dealt after the second round.<br><br>Note: This technique is extremely powerful and should be denied to player characters.</p>\n<hr><p><b>Requires:</b> Chakra Control 20 ranks, Ninjutsu 20 ranks, Wind Affinity (primary), Oodama Rasengan (5) and Rasengan (5)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "559e3081b59668f4": {
         "_id": "559e3081b59668f4",
         "name": "Use",
         "actionType": "spellsave",
@@ -89,10 +96,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -116,7 +124,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -128,8 +136,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YiWw06CoyAoGYsEE",

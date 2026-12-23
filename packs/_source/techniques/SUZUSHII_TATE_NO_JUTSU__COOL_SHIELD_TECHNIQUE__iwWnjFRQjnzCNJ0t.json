@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/enchant-blue-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092857,
+    "modifiedTime": 1797956092857,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Using this technique, the user creates a thin layer of cooling chakra on his body that shield him against the effects of hot weather. For the duration of this technique, the user will keep himself cool and as though he was under moderate weather if the temperature is above 90°F, but below 110°F. Above 110°F, the technique does not function.</p>\n\n<hr><p><b>Requires:</b> Ryokujun no Jutsu (t)</p>\n<p><b>Mastery:</b> Every step of mastery in this technique allows the technique to be used 2°F higher, up to a<br><br>a maximum of 120°F.</p>\n",
+      "value": "<p>Using this technique, the user creates a thin layer of cooling chakra on his body that shield him against the effects of hot weather. For the duration of this technique, the user will keep himself cool and as though he was under moderate weather if the temperature is above 90°F, but below 110°F. Above 110°F, the technique does not function.</p>\n\n<hr><p><b>Requires:</b> Ryokujun no Jutsu (t)</p>\n<p><b>Mastery:</b> Every step of mastery in this technique allows the technique to be used 2°F higher, up to a<br><br>a maximum of 120°F.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "451fa0fafdcb139a": {
         "_id": "451fa0fafdcb139a",
         "name": "Use",
         "actionType": "other",
@@ -67,10 +74,11 @@
         },
         "target": {
           "value": "You"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "acGq4KogWGgwEsYI",

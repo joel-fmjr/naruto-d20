@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/perception/eye-ringed-glow-angry-large-teal.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097161,
+    "modifiedTime": 1797956097161,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Advanced Bloodline (Byakugan), Byakugan +2, Keen Sight +2, Telescopic Eye.</p>\n<p><b>Benefit:</b> While your Byakugan is active, you ignore distance penalties to Spot checks for the first 50 feet. While using Telescopic Eye, you ignore Spot penalties for an additional 100 feet, and distance penalties become -1 for every 50 feet beyond that instead of their usual value.</p>",
-      "summary": "While your Byakugan is active, you ignore distance penalties to Spot checks for the first 50 feet. While using…",
-      "instructions": ""
+      "summary": "While your Byakugan is active, you ignore distance penalties to Spot checks for the first 50 feet. While using…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

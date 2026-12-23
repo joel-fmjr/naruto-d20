@@ -2,82 +2,35 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>+4 bonus to Escape Artist checks, CMB to break free of grapples, and CMD against grapple.</p>",
-      "instructions": ""
+      "value": "<p>+4 bonus to Escape Artist checks, CMB to break free of grapples, and CMD against grapple.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "t0mUh3Lj6dlIeVBj": {
         "type": "untyped",
-        "_id": "kb001111",
-        "operator": "add",
-        "priority": 0,
+        "_id": "t0mUh3Lj6dlIeVBj",
         "formula": "4",
-        "target": "skill.esc",
-        "flavor": "KATSUTAI NO JUTSU"
+        "target": "skill.escapeArtist"
       },
-      {
+      "lCG9SDn6Zytvn8Oi": {
         "type": "untyped",
-        "_id": "kb002222",
-        "operator": "add",
-        "priority": 0,
+        "_id": "lCG9SDn6Zytvn8Oi",
         "formula": "4",
-        "target": "cmb",
-        "flavor": "KATSUTAI NO JUTSU"
+        "target": "cmb"
       },
-      {
+      "DOS3MZH42uEdaKmZ": {
         "type": "untyped",
-        "_id": "kb003333",
-        "operator": "add",
-        "priority": 0,
+        "_id": "DOS3MZH42uEdaKmZ",
         "formula": "4",
-        "target": "cmd",
-        "flavor": "KATSUTAI NO JUTSU"
+        "target": "cmd"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 1,
     "duration": {
       "value": "1",
       "units": "round",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "KATSUTAI NO JUTSU (SLIPPERY BODY TECHNIQUE)",
   "img": "systems/pf1/icons/spells/fireball-red-3.jpg",
@@ -91,12 +44,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1748736000000,
-    "modifiedTime": 1748736000000,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094710,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "fc757769Yx3Kpq8T",
   "sort": 0,

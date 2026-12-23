@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_17.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092842,
+    "modifiedTime": 1797956092842,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make a melee attack against the target with your held weapon, suffering a -4 penalty to attack and damage rolls. You may take a 5 ft step before or after the attack. This can be done even if you've already moved this turn, and will not prevent you from moving normally this turn.<br><br>Once per round, if an opponent misses you with a melee attack, this technique can be used as an instant action to counter-attack. Doing so works as above, but the penalties are halves. This attack counts as an attack of opportunity (and so cannot be used if you have none remaining this round).<br><br>You cannot use both this technique and an avoid an attack or defensive maneuver technique in response to the same attack.</p>\n\n\n<p><b>Mastery:</b> The fifth step reduces the normal penalties to -2 (and thus, the instant action penalties to -1).</p>\n<hr><p><b>Requires:</b> Tumble 6 ranks</p>\n",
+      "value": "<p>You make a melee attack against the target with your held weapon, suffering a -4 penalty to attack and damage rolls. You may take a 5 ft step before or after the attack. This can be done even if you've already moved this turn, and will not prevent you from moving normally this turn.<br><br>Once per round, if an opponent misses you with a melee attack, this technique can be used as an instant action to counter-attack. Doing so works as above, but the penalties are halves. This attack counts as an attack of opportunity (and so cannot be used if you have none remaining this round).<br><br>You cannot use both this technique and an avoid an attack or defensive maneuver technique in response to the same attack.</p>\n\n\n<p><b>Mastery:</b> The fifth step reduces the normal penalties to -2 (and thus, the instant action penalties to -1).</p>\n<hr><p><b>Requires:</b> Tumble 6 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "f2811a73c2919b4b": {
         "_id": "f2811a73c2919b4b",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,11 +120,20 @@
           "types": []
         }
       ],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Oya4aCKe8kKAMKoa",

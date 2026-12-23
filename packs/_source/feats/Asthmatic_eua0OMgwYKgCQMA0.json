@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/skills/wounds/blood-cells-vessel-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098734,
+    "modifiedTime": 1797956098734,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> Asthmatic characters cannot take the feat Endurance, nor any feat requiring Endurance as a prerequisite. You take -2 to Climb, Jump and Swim.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "Asthmatic characters cannot take the feat Endurance, nor any feat requiring Endurance as a prerequisite. You take -2…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "Asthmatic characters cannot take the feat Endurance, nor any feat requiring Endurance as a prerequisite. You take -2…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "yMiey39oGms22xGF": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "0284ECE4cuAc6i0g"
+        "_id": "yMiey39oGms22xGF"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

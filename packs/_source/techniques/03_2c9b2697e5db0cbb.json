@@ -1,0 +1,24 @@
+{
+  "_id": "2c9b2697e5db0cbb",
+  "name": "03",
+  "type": "Item",
+  "description": "",
+  "folder": "4QY6ckkKAAawgCcG",
+  "sorting": "a",
+  "color": null,
+  "sort": 0,
+  "_stats": {
+    "coreVersion": "13.350",
+    "systemId": "pf1",
+    "systemVersion": "11.11",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  },
+  "system": {
+    "automation": {
+      "enabled": false
+    }
+  },
+  "_key": "!folders!2c9b2697e5db0cbb"
+}

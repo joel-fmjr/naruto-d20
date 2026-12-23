@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092869,
+    "modifiedTime": 1797956092869,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>To begin this technique, the user must designate which creatures in a 30-foot radius will be considered purified allies. Afterwards the user forms the proper hand seals, upon which the user's body glows brightly with purification chakra. In a sudden eruption of bright energy, the chakra bursts from the user in all directions, dealing 25d8 holy damage to all undesignated creatures within the burst radius, of which can be halved with a successful Fortitude save. Demonic or evil creatures suffer an additional 5d8 damage.<br><br>This technique is very taxing on the user, and thus should only be used once per day. Attempting to use this technique a second time in one day increases the perform requirements by 5 and, if successfully performed, results in the user becoming exhausted upon completion of the technique. A third attempt increases the perform requirements by an additional 5 and, if successfully performed, resu lts in the user's chakra pool being reduced to 0 and he suffers 1d4 points of temporary Constitution damage.</p>\n\n<hr><p><b>Requires:</b> Purification Release (f)</p>\n<p><b>Empower:</b> The user can spend an additional 10 chakra to double the burst radius (60-foot burst radius).</p>\n",
+      "value": "<p>To begin this technique, the user must designate which creatures in a 30-foot radius will be considered purified allies. Afterwards the user forms the proper hand seals, upon which the user's body glows brightly with purification chakra. In a sudden eruption of bright energy, the chakra bursts from the user in all directions, dealing 25d8 holy damage to all undesignated creatures within the burst radius, of which can be halved with a successful Fortitude save. Demonic or evil creatures suffer an additional 5d8 damage.<br><br>This technique is very taxing on the user, and thus should only be used once per day. Attempting to use this technique a second time in one day increases the perform requirements by 5 and, if successfully performed, results in the user becoming exhausted upon completion of the technique. A third attempt increases the perform requirements by an additional 5 and, if successfully performed, resu lts in the user's chakra pool being reduced to 0 and he suffers 1d4 points of temporary Constitution damage.</p>\n\n<hr><p><b>Requires:</b> Purification Release (f)</p>\n<p><b>Empower:</b> The user can spend an additional 10 chakra to double the burst radius (60-foot burst radius).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -23,7 +30,7 @@
       "Good",
       "Kinjutsu"
     ],
-    "rank": 15,
+    "rank": 14,
     "complexity": "SS-Class",
     "chakraCost": 25,
     "activation": "full",
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "0e396d16ea1a823e": {
         "_id": "0e396d16ea1a823e",
         "name": "Use",
         "actionType": "spellsave",
@@ -82,10 +89,11 @@
         "save": {
           "type": "fort",
           "description": "Fort half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -106,11 +114,17 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
-  "folder": "HTEI4WH8piLaYjnp",
+  "folder": "9db6cf0fee4c2927",
   "sort": 0,
   "ownership": {
     "default": 0

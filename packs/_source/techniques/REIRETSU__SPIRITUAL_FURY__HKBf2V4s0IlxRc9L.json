@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/light-royal-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092831,
+    "modifiedTime": 1797956092831,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You push out a mass of wild Chakra, knocking back all creatures 1d4+1 x 5ft away from you and having them fall @Condition[prone]{prone}. This technique registers as a Strong Chakra activity for those sensing Chakra.</p>\n\n<hr><p><b>Empower:</b> Spend 4 Chakra once to deal 2d6 force damage to all creatures in the area (no save).</p>\n\n",
+      "value": "<p>You push out a mass of wild Chakra, knocking back all creatures 1d4+1 x 5ft away from you and having them fall @Condition[prone]{prone}. This technique registers as a Strong Chakra activity for those sensing Chakra.</p>\n\n<hr><p><b>Empower:</b> Spend 4 Chakra once to deal 2d6 force damage to all creatures in the area (no save).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "l2O6TIOZC9l2GIG4": {
         "_id": "l2O6TIOZC9l2GIG4",
         "name": "Use",
         "actionType": "spellsave",
@@ -60,10 +67,6 @@
           "units": "inst"
         },
         "area": "10ft Burst centered on you",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "10"
-        },
         "damage": {
           "parts": [
             {
@@ -77,10 +80,15 @@
         "save": {
           "type": "fort",
           "description": "Fortitude negates"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "10"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -89,7 +97,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0cuQ6WY4gQaAWQos",

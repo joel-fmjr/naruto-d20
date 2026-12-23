@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092857,
+    "modifiedTime": 1797956092857,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You can choose to trap a creature, or a creature's limb. A creature whose limb is trapped is @Condition[entangled]{Entangled}, while a creature who is entirely trapped becomes immobilized. A creature so held is a viable target for the Sabaku Sousou technique (further below). Creatures can attempt to free themselves by spending a full-round action making a Break check (DC 35).</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a)</p>\n",
+      "value": "<p>You can choose to trap a creature, or a creature's limb. A creature whose limb is trapped is @Condition[entangled]{Entangled}, while a creature who is entirely trapped becomes immobilized. A creature so held is a viable target for the Sabaku Sousou technique (further below). Creatures can attempt to free themselves by spending a full-round action making a Break check (DC 35).</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "LPDkmeY5WpXheYgk": {
         "_id": "LPDkmeY5WpXheYgk",
         "name": "Use",
         "actionType": "save",
@@ -68,10 +75,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -80,7 +88,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -92,8 +100,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "gyoESygouuMEMioc",

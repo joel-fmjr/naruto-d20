@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/creatures/fish/fish-shark-swimming.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097712,
+    "modifiedTime": 1797956097712,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Survival 4, Swim 4. To sign a blood pact, you must find the appropriate Contract. See Chapter 9 for details on obtaining contracts and the various summon tribes.</p>\n<p><b>Benefit:</b> You can summon creatures of the Shark tribe, and gain a +4 bonus to Charisma-based skill checks used on such creatures. While within 50 feet of a summoned Shark, you gain the ability to smell blood in the air up to 200 feet.</p>",
-      "summary": "Summon Shark tribe; +4 Cha skill checks vs. Sharks; the ability to smell blood in the air up to 200 feet within 50 ft of summon.",
-      "instructions": ""
+      "summary": "Summon Shark tribe; +4 Cha skill checks vs. Sharks; the ability to smell blood in the air up to 200 feet within 50 ft of summon."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

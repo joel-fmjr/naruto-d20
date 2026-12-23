@@ -4,37 +4,23 @@
   "type": "feat",
   "img": "icons/creatures/abilities/paw-print-orange.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096100,
+    "modifiedTime": 1797956096100,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
-      "value": "<p><b>Prerequisite:</b> Handle Animal 6 ranks, Moujuu Aishou. Benefit: Your effective level for the purpose of determining your animal companion's strength increases by 1. An animal companion can never have more HD than you.</p>",
-      "summary": "",
-      "instructions": ""
+      "value": "<p><b>Prerequisite:</b> Handle Animal 6 ranks, Moujuu Aishou. Benefit: Your effective level for the purpose of determining your animal companion's strength increases by 1. An animal companion can never have more HD than you.</p>"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

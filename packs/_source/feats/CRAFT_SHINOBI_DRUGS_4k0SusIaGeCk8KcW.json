@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/toxins/cauldron-bubbles-overflow-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095588,
+    "modifiedTime": 1797956095588,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You can craft new shinobi drugs (see the new uses for Craft (Pharmaceutical)), and gain a +2 bonus to saves to resist the initial and secondary damage of such drugs.</p>",
-      "summary": "You can craft new shinobi drugs (see the new uses for Craft (Pharmaceutical)), and gain a +2 bonus to saves to resist…",
-      "instructions": ""
+      "summary": "You can craft new shinobi drugs (see the new uses for Craft (Pharmaceutical)), and gain a +2 bonus to saves to resist…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/lunge.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092849,
+    "modifiedTime": 1797956092849,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This stance serves to quicken and improve the capabilities of a kusari-gama. The stance focuses on constant spinning motions instead of targeted sweeps and is able to use the weapon in a much deadlier fashion.<br><br>In the hands of a Rokkingu Buryaku user a kusari-gama is a whirling dance of death, locking in and entrapping nearby foes.<br><br>While the user maintains this stance the Kusari-gama ignores the normal listed mechanics for the weapon in favor of the mechanics listed here. In the Kusari Rokkingu Buryaku stance the Kusari-gama is treated as a thrown weapon with a range increment of 10' and a maximum range of 10' allowing the weapon to benefit from some shuriken expert Class Features. In addition, the user must choose one end each round to attack with, either the blade or the chain, not both. The weapon may still perform special attacks (i.e. trip, disarm) at range and make full round attacks with the kusari-gama at range, recovering the thrown weapon at the end of each round as a free action as mentioned in the kusari-gama style feat.<br><br>In addition, the Kusari-gama is still treated as a reach 10' weapon for the sake of threatening attacks of opportunity on opponents and gains +2 on attacks of opportunity.</p>\n\n<hr><p><b>Requires:</b> Kusari-gama Style</p>\n<p><b>Material Focus:</b> The user's Kusari-gama.</p>\n<p><b>Mastery:</b> With the first step of mastery, the user gains a bonus to special attack types that stacks with the natural bonuses of the weapon equal to +2 (i.e. disarm, trip, etc.).<br><br>With the third step of mastery, the user gains +1 to Attack &amp; Damage with the kusari-gama.<br><br>With the fifth step of mastery, the user is treated as having improved trip for the chain end of the kusarigama.</p>\n",
+      "value": "<p>This stance serves to quicken and improve the capabilities of a kusari-gama. The stance focuses on constant spinning motions instead of targeted sweeps and is able to use the weapon in a much deadlier fashion.<br><br>In the hands of a Rokkingu Buryaku user a kusari-gama is a whirling dance of death, locking in and entrapping nearby foes.<br><br>While the user maintains this stance the Kusari-gama ignores the normal listed mechanics for the weapon in favor of the mechanics listed here. In the Kusari Rokkingu Buryaku stance the Kusari-gama is treated as a thrown weapon with a range increment of 10' and a maximum range of 10' allowing the weapon to benefit from some shuriken expert Class Features. In addition, the user must choose one end each round to attack with, either the blade or the chain, not both. The weapon may still perform special attacks (i.e. trip, disarm) at range and make full round attacks with the kusari-gama at range, recovering the thrown weapon at the end of each round as a free action as mentioned in the kusari-gama style feat.<br><br>In addition, the Kusari-gama is still treated as a reach 10' weapon for the sake of threatening attacks of opportunity on opponents and gains +2 on attacks of opportunity.</p>\n\n<hr><p><b>Requires:</b> Kusari-gama Style</p>\n<p><b>Material Focus:</b> The user's Kusari-gama.</p>\n<p><b>Mastery:</b> With the first step of mastery, the user gains a bonus to special attack types that stacks with the natural bonuses of the weapon equal to +2 (i.e. disarm, trip, etc.).<br><br>With the third step of mastery, the user gains +1 to Attack &amp; Damage with the kusari-gama.<br><br>With the fifth step of mastery, the user is treated as having improved trip for the chain end of the kusarigama.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1e8a7f9be8a81b85": {
         "_id": "1e8a7f9be8a81b85",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "QyK6EcaOmKW2q2ye",

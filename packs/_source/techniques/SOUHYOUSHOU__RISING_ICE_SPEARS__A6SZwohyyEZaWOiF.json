@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092824,
+    "modifiedTime": 1797956092824,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You freeze moisture from the air, forming thin blades of ice that spin around you at high speed, dealing 3d6 cold and 2d6 wind damage to other creatures within the area.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the wind or cold damage by 1d6 (up to 7d6 per damage type or 1d6 per level total, whichever is lower).</p>\n<hr><p><b>Requires:</b> Hyouma (a)</p>\n",
+      "value": "<p>You freeze moisture from the air, forming thin blades of ice that spin around you at high speed, dealing 3d6 cold and 2d6 wind damage to other creatures within the area.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to increase the wind or cold damage by 1d6 (up to 7d6 per damage type or 1d6 per level total, whichever is lower).</p>\n<hr><p><b>Requires:</b> Hyouma (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "oekNyVqUM8KvfYAK": {
         "_id": "oekNyVqUM8KvfYAK",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "units": "personal"
         },
         "area": "20 ft Burst",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "20"
-        },
         "damage": {
           "parts": [
             {
@@ -83,10 +86,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -108,8 +116,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "IMEg8kceaCY42IOA",

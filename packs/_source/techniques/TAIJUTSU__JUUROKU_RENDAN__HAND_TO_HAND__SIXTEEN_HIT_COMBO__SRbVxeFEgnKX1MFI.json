@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_07.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092843,
+    "modifiedTime": 1797956092843,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique has you make a series of quick, consecutive attacks that can leave a foe reeling. Make three unarmed attacks at a -5 penalty. Each attack deals 2d6 damage, plus your Strength modifier, on hit. If at least one attack hits, the target is @Condition[stunned]{stunned} for 1d4 rounds (Fortitude negates).<br><br>This technique can only be used if you've caught the target with Taijutsu: Ougi - Rendan Kidouki.</p>\n<hr><p><b>Requires:</b> Taijutsu: Ougi Rendan Kidouki (t)</p>\n",
+      "value": "<p>This technique has you make a series of quick, consecutive attacks that can leave a foe reeling. Make three unarmed attacks at a -5 penalty. Each attack deals 2d6 damage, plus your Strength modifier, on hit. If at least one attack hits, the target is @Condition[stunned]{stunned} for 1d4 rounds (Fortitude negates).<br><br>This technique can only be used if you've caught the target with Taijutsu: Ougi - Rendan Kidouki.</p>\n<hr><p><b>Requires:</b> Taijutsu: Ougi Rendan Kidouki (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "r8Sg3ELHXJH0G2l3": {
         "_id": "r8Sg3ELHXJH0G2l3",
         "name": "Use",
         "actionType": "mwak",
@@ -86,10 +93,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -106,7 +114,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -142,8 +150,16 @@
       "nonCritDamageParts": []
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Y6G2KygqCgmo0wgw",

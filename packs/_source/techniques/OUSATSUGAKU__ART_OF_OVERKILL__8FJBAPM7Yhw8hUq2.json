@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092823,
+    "modifiedTime": 1797956092823,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is identical to Keirigan Jutsu: Hissatsugaku, except as above.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to affect another target creature, up to 1 target per 4 levels total.</p>\n<hr><p><b>Requires:</b> Hissatsugaku (5), Keirigan +4 (a) and Executioner's Mark (a)</p>\n",
+      "value": "<p>This technique is identical to Keirigan Jutsu: Hissatsugaku, except as above.</p>\n\n<hr><p><b>Empower:</b> Spend 3 Chakra to affect another target creature, up to 1 target per 4 levels total.</p>\n<hr><p><b>Requires:</b> Hissatsugaku (5), Keirigan +4 (a) and Executioner's Mark (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "kuuKxStta7VC2rYb": {
         "_id": "kuuKxStta7VC2rYb",
         "name": "Use",
         "actionType": "other",
@@ -60,10 +67,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -80,7 +88,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -92,8 +100,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "auugoyGu4ewiQgm0",

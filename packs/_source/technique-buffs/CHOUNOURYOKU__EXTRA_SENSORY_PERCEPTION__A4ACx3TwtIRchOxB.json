@@ -1,65 +1,22 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "YCH3j2WMRSiG1JIX": {
         "type": "competence",
-        "_id": "fa1GDWer",
-        "operator": "add",
-        "priority": 0,
+        "_id": "YCH3j2WMRSiG1JIX",
         "formula": "2",
-        "target": "skill.sen",
-        "flavor": "CHOUNOURYOKU"
+        "target": "skill.senseMotive"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 8,
     "duration": {
       "value": "",
       "units": "conc",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "CHOUNOURYOKU (EXTRA-SENSORY PERCEPTION)",
   "img": "systems/pf1/icons/spells/enchant-royal-3.jpg",
@@ -73,12 +30,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780120000009,
-    "modifiedTime": 1780120000009,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094617,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "A4ACx3TwtIRchOxB",
   "sort": 0,

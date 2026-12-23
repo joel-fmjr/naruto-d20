@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092823,
+    "modifiedTime": 1797956092823,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You send forth seven water dragons as you swing your weapon. Make seven melee attacks with your held weapon, taking a -5 penalty to hit. The attacks can be divided among up to seven creatures within range, deal half weapon damage as water damage and cannot score a critical hit. A creature hit by one or more dragons suffers 1d6 water damage for each dragon that hit it (Fortitude negates).<br><br>You can deal 5d6 damage to ignore the water part of the material focus, instead creating dragons of blood, which deal 1d6 additional damage, changes all damage dealt to acid damage and adds the Acid descriptor.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage dealt to each creature hit by one or more dragons by 1d6, up to 1d6 per 2 levels or 10d6 total. If the dragons are blood dragons, you deal yourself 1 additional die of damage per point of Chakra spent on empowering them.</p>\n<p><b>Mastery:</b> The third step allows you to take no damage when creating blood dragons.<br><br>The fifth step allows you to ignore the damage you would take when empowering this technique.</p>\n",
+      "value": "<p>You send forth seven water dragons as you swing your weapon. Make seven melee attacks with your held weapon, taking a -5 penalty to hit. The attacks can be divided among up to seven creatures within range, deal half weapon damage as water damage and cannot score a critical hit. A creature hit by one or more dragons suffers 1d6 water damage for each dragon that hit it (Fortitude negates).<br><br>You can deal 5d6 damage to ignore the water part of the material focus, instead creating dragons of blood, which deal 1d6 additional damage, changes all damage dealt to acid damage and adds the Acid descriptor.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage dealt to each creature hit by one or more dragons by 1d6, up to 1d6 per 2 levels or 10d6 total. If the dragons are blood dragons, you deal yourself 1 additional die of damage per point of Chakra spent on empowering them.</p>\n<p><b>Mastery:</b> The third step allows you to take no damage when creating blood dragons.<br><br>The fifth step allows you to ignore the damage you would take when empowering this technique.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "AHdPoV64oekmNetz": {
         "_id": "AHdPoV64oekmNetz",
         "name": "Use",
         "actionType": "spellsave",
@@ -85,10 +92,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -97,7 +105,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -109,8 +117,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sQyMqQ8wSw8cSCkc",

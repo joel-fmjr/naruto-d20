@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/alertness.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095595,
+    "modifiedTime": 1797956095595,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +2 bonus on all Listen checks and Spot checks.</p>",
-      "summary": "The character gets a +2 bonus on all Listen checks and Spot checks.",
-      "instructions": ""
+      "summary": "The character gets a +2 bonus on all Listen checks and Spot checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "my8Ie8KQAkyeyy2e",
+    "changes": {
+      "A6K4WTA9T6rBJDQM": {
+        "_id": "A6K4WTA9T6rBJDQM",
         "formula": "2",
-        "target": "skill.per",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.perception",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/air-burst-air-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092862,
+    "modifiedTime": 1797956092862,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a clone of yourself, which appears by your side and cannot move further than 100 ft. from you. The clone is a perfect copy, but cannot speak or physically interact with anything or anyone, though it does make noise when moving and carries your scent. Clones have a Defense of 10 + your size modifier + your Dex modifier + half your class bonus. If damaged, touched or violently shaken, they disappear in a puff of smoke. Clones cannot perform actions requiring concentration and cannot perform techniques. If an enemy cannot distinguish you from your clones and tries to attack you while you stand among your clones, randomly determine whether they hit you or a clone.<br><br>The Cost increases by 1 Chakra for each clone you create beyond the first (up to 2 + 2 per level total).</p>\n\n\n\n",
+      "value": "<p>You create a clone of yourself, which appears by your side and cannot move further than 100 ft. from you. The clone is a perfect copy, but cannot speak or physically interact with anything or anyone, though it does make noise when moving and carries your scent. Clones have a Defense of 10 + your size modifier + your Dex modifier + half your class bonus. If damaged, touched or violently shaken, they disappear in a puff of smoke. Clones cannot perform actions requiring concentration and cannot perform techniques. If an enemy cannot distinguish you from your clones and tries to attack you while you stand among your clones, randomly determine whether they hit you or a clone.<br><br>The Cost increases by 1 Chakra for each clone you create beyond the first (up to 2 + 2 per level total).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "m0Qza4dxOuBnQhJ1": {
         "_id": "m0Qza4dxOuBnQhJ1",
         "name": "Use",
         "actionType": "other",
@@ -62,10 +69,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -74,7 +82,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -84,7 +92,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "150"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "2Ko0GQKcWOy66OCy",

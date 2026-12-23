@@ -1,3 +1,4 @@
+import { rollD20Check } from "../chat/d20-check.mjs";
 import { buildNarutoRerollMessageData } from "../chat/rerolls.mjs";
 
 const DISPEL_SKILL = "ckc";
@@ -62,16 +63,17 @@ export function dispelCheckModifiers(actor, cap = DISPEL_BONUS_CAP) {
 }
 
 /**
- * Roll the dispel check (d20 + Chakra Control ranks, trained bonus up to +3, max +10 total) through
- * PF1e's d20Roll so the native dialog (situational bonus, DC, roll mode) and chat card are
+ * Roll the dispel check (d20 + Chakra Control ranks, trained bonus up to +3, max +10 total) with
+ * PF1e's dialog so the native dialog (situational bonus, DC, roll mode) and chat card are
  * used. The caller types the target DC (the dispelled effect's save DC + 2) in the dialog.
  */
-export async function rollDispelCheck(actor, item) {
+export async function rollDispelCheck(actor, item, event = null) {
   const parts = dispelCheckModifiers(actor, dispelCheckCap(item)).map(
     ({ value, labelKey }) => `${value}[${game.i18n.localize(labelKey)}]`,
   );
 
-  return pf1.dice.d20Roll({
+  return rollD20Check({
+    event,
     flavor: game.i18n.format("NarutoD20.DispelCheck.Flavor", { name: item.name }),
     parts,
     rollData: actor.getRollData?.() ?? {},

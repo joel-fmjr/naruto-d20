@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092847,
+    "modifiedTime": 1797956092847,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Calling on the deep curse of the snake god, Cybele focuses her energy into her eyes and releases it as a wave of petrifying chakra. Anything caught in the area of effect must make a Fortitude saving throw or be petrified instantly. Objects caught in the area of effect are petrified without saving throws.<br><br>A petrified creature cannot interact with the world and is considered helpless. A petrified creature is not dead, and may not be resurrected by any technique intended to resurrect the dead. A petrified creature is treated as having permanent Strength and Dexterity damage equal to its Strength and Dexterity scores. Once this damage is healed, a petrified creature is restored to flesh. This ability damage does not heal naturally, and can only be restored via Medical techniques.<br><br>Using this ability is both mentally and physically exhausting, as well as life-threatening. Each usage of this technique deals a point of Constitution and Wisdom damage to the user. On top of that, the user's Effective Age increases by 2 years with each use.</p>\n\n<hr><p><b>Requires:</b> Petrifying Glare(a), Medusa Eye 4d6</p>\n",
+      "value": "<p>Calling on the deep curse of the snake god, Cybele focuses her energy into her eyes and releases it as a wave of petrifying chakra. Anything caught in the area of effect must make a Fortitude saving throw or be petrified instantly. Objects caught in the area of effect are petrified without saving throws.<br><br>A petrified creature cannot interact with the world and is considered helpless. A petrified creature is not dead, and may not be resurrected by any technique intended to resurrect the dead. A petrified creature is treated as having permanent Strength and Dexterity damage equal to its Strength and Dexterity scores. Once this damage is healed, a petrified creature is restored to flesh. This ability damage does not heal naturally, and can only be restored via Medical techniques.<br><br>Using this ability is both mentally and physically exhausting, as well as life-threatening. Each usage of this technique deals a point of Constitution and Wisdom damage to the user. On top of that, the user's Effective Age increases by 2 years with each use.</p>\n\n<hr><p><b>Requires:</b> Petrifying Glare(a), Medusa Eye 4d6</p>",
       "summary": "",
       "instructions": ""
     },
@@ -49,9 +56,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e02c193cf8d78191": {
         "_id": "e02c193cf8d78191",
         "name": "Use",
         "actionType": "save",
@@ -66,17 +73,18 @@
           "units": "inst"
         },
         "area": "30ft Cone",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "save": {
           "type": "fort",
           "description": "Fortitude Negates"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "2U4cVC5ZhDXL4lWt",

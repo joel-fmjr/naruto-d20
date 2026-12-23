@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/environment/settlement/abandoned-pier.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096610,
+    "modifiedTime": 1797956096610,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +2 bonus on all Navigate checks and Survival checks.</p>",
-      "summary": "The character gets a +2 bonus on all Navigate checks and Survival checks.",
-      "instructions": ""
+      "summary": "The character gets a +2 bonus on all Navigate checks and Survival checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "OsckeU4sK8m6OQ4U",
+    "changes": {
+      "qep6KQKXePtOEr5f": {
+        "_id": "qep6KQKXePtOEr5f",
         "formula": "2",
-        "target": "skill.sur",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.survival",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

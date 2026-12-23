@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/symbols/question-stone-yellow.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099899,
+    "modifiedTime": 1797956099899,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You take a -4 penalty to all Concentration, Disguise, Gather Information, and Knowledge checks.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "You take a -4 penalty to all Concentration, Disguise, Gather Information, and Knowledge checks. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "You take a -4 penalty to all Concentration, Disguise, Gather Information, and Knowledge checks. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "wgZT7fyhQf02L4Xz": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "EWe4WiEeiQQMSA2q"
+        "_id": "wgZT7fyhQf02L4Xz"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-royal-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092864,
+    "modifiedTime": 1797956092864,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>As Kai-mon Kai, except as above, and you open the Life Gate, improving the bonuses to +4 Strength and Dexterity, and +15 ft land speed. Your Chakra Signa-ture increases by one step, and you gain 8 temporary Chakra. Each use halves the Chakra gained from opening any further Gates within the next 24 hours. The damage you take increases to 4 damage per round, and the fatigue lasts for 5 minutes after the encounter ends, with the save DC to negate it increasing to 20.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.<br><br>The fifth step reduces damage taken to 3 per round.</p>\n<hr><p><b>Requires:</b> Kyu-mon Kai (t)</p>\n",
+      "value": "<p>As Kai-mon Kai, except as above, and you open the Life Gate, improving the bonuses to +4 Strength and Dexterity, and +15 ft land speed. Your Chakra Signa-ture increases by one step, and you gain 8 temporary Chakra. Each use halves the Chakra gained from opening any further Gates within the next 24 hours. The damage you take increases to 4 damage per round, and the fatigue lasts for 5 minutes after the encounter ends, with the save DC to negate it increasing to 20.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.<br><br>The fifth step reduces damage taken to 3 per round.</p>\n<hr><p><b>Requires:</b> Kyu-mon Kai (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -57,12 +64,19 @@
         "freeRounds": 5,
         "choice": "",
         "element": false,
-        "elementDoubleStep": 5
-      }
+        "elementDoubleStep": 5,
+        "allowStanceStacking": false,
+        "heal": "",
+        "clearConditions": ""
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "EdIssSaOwbxiIn4H": {
         "_id": "EdIssSaOwbxiIn4H",
         "name": "Use",
         "actionType": "other",
@@ -79,10 +93,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -99,7 +114,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -109,7 +124,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "240"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "gkyUEcSIqCy0QoC4",

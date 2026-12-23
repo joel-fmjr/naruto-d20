@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/sundries/books/book-embossed-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098220,
+    "modifiedTime": 1797956098220,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You gain two talents from an advanced or prestige class in which you already have levels. Classes that offer a recurring same-named benefit with different options qualify (such as the Exarch's Exarch Arcana). You must still qualify for the abilities you select. The restrictions for those classes still apply.</p>\n<p><b>Special:</b> This does not apply to bloodline classes. Talents that grant bonus feats instead of special abilities cannot be selected. You may select this feat multiple times.</p>",
-      "summary": "You gain two talents from an advanced or prestige class in which you already have levels. Classes that offer a…",
-      "instructions": ""
+      "summary": "You gain two talents from an advanced or prestige class in which you already have levels. Classes that offer a…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/life/heart-cross-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099900,
+    "modifiedTime": 1797956099900,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Base Fortitude save bonus +5.</p>\n<p><b>Benefit:</b> You recover 2 hit points per character level per rest period (8 hours of sleep). If you undergo complete bed rest, you recover 4 hit points per character level per day. Ability damage returns at 2 points for resting 8 hours, or 4 points per day with complete bed rest.</p>",
-      "summary": "You recover 2 hit points per character level per rest period (8 hours of sleep). If you undergo complete bed rest,…",
-      "instructions": ""
+      "summary": "You recover 2 hit points per character level per rest period (8 hours of sleep). If you undergo complete bed rest,…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

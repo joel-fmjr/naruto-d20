@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092852,
+    "modifiedTime": 1797956092852,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique allows the user control over a mass of paper at his disposal. The swarm occupies a 5 ft. wide by 10 ft. long space. It moves at the user's will within the technique's range at a flying speed of 50 feet with Perfect maneuverability. If it flies through a square occupied by a creature(s), said creature suffers 2d6 points of slashing damage, and is allowed a reflex save to take only half damage.<br><br>The swarm is completely unaffected by attacks that target a single creature, has a Defense of 18 and 10 hit points. It cannot be caught flat-footed, entangled, stunned, poisoned, suffer ability drain or damage or affected by any effect requiring a will or fortitude save. It shares the user's Reflex save, however, and evasion or improved evasion if he has it.<br><br>The swarm will continue to move according to the user's will until it is either destroyed, leaves the technique's range, the user dies or stop concentrating.<br><br>This technique cannot solidify more than one Chakrabearing object (like an exploding tag or advanced seal) among the objects it affects. If such an object hits a creature, they have a -4 Reflex save against the object, unless it is removed before it activates.</p>\n\n<hr><p><b>Requires:</b> 7 ranks Craft (Visual Arts)</p>\n<p><b>Material Focus:</b> 25 pages of paper.</p>\n",
+      "value": "<p>This technique allows the user control over a mass of paper at his disposal. The swarm occupies a 5 ft. wide by 10 ft. long space. It moves at the user's will within the technique's range at a flying speed of 50 feet with Perfect maneuverability. If it flies through a square occupied by a creature(s), said creature suffers 2d6 points of slashing damage, and is allowed a reflex save to take only half damage.<br><br>The swarm is completely unaffected by attacks that target a single creature, has a Defense of 18 and 10 hit points. It cannot be caught flat-footed, entangled, stunned, poisoned, suffer ability drain or damage or affected by any effect requiring a will or fortitude save. It shares the user's Reflex save, however, and evasion or improved evasion if he has it.<br><br>The swarm will continue to move according to the user's will until it is either destroyed, leaves the technique's range, the user dies or stop concentrating.<br><br>This technique cannot solidify more than one Chakrabearing object (like an exploding tag or advanced seal) among the objects it affects. If such an object hits a creature, they have a -4 Reflex save against the object, unless it is removed before it activates.</p>\n\n<hr><p><b>Requires:</b> 7 ranks Craft (Visual Arts)</p>\n<p><b>Material Focus:</b> 25 pages of paper.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "61bc8e31249f570c": {
         "_id": "61bc8e31249f570c",
         "name": "Use",
         "actionType": "spellsave",
@@ -79,10 +86,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex half, Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -91,7 +99,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -103,8 +111,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "i0rnLBkIQmXIMCMu",

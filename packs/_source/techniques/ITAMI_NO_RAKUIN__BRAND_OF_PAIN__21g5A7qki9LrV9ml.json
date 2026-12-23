@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/protect-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092817,
+    "modifiedTime": 1797956092817,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This powerful seal is used by the main house of the Hyuuga clan, to brand those of the branch house, serving to keep them in check by allowing a sufficiently skilled member of the main house to use Rakuinshou no Kizu to cause pain or even death. Upon completion, the target is @Condition[fatigued]{fatigued} for 2d6+2 hours.<br><br>The seal takes up a seal slot, and can only be removed by someone with the same Chakra signature as the one who placed it. If the subject dies, its bloodline and templates (if any) become sealed, making it look as though they had no bloodline or template(s) at all.</p>\n\n\n\n",
+      "value": "<p>This powerful seal is used by the main house of the Hyuuga clan, to brand those of the branch house, serving to keep them in check by allowing a sufficiently skilled member of the main house to use Rakuinshou no Kizu to cause pain or even death. Upon completion, the target is @Condition[fatigued]{fatigued} for 2d6+2 hours.<br><br>The seal takes up a seal slot, and can only be removed by someone with the same Chakra signature as the one who placed it. If the subject dies, its bloodline and templates (if any) become sealed, making it look as though they had no bloodline or template(s) at all.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "DK67zDBpt776X0lz": {
         "_id": "DK67zDBpt776X0lz",
         "name": "Use",
         "actionType": "save",
@@ -72,10 +79,11 @@
         "save": {
           "type": "will",
           "description": "Will negatesCR: Yes"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "CkMEyyYMC46gi4WA",

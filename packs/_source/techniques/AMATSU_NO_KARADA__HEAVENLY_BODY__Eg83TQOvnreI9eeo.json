@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_02.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092828,
+    "modifiedTime": 1797956092828,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Choose an element: cold, earth, electricity, fire, water or wind. Your body glows with a faint hue with a color according to your element, and your hands are covered by elemental energy, allowing you to make touch attacks that deal 2d6 damage of the chosen energy type, which benefits from damage bonuses to unarmed attacks or elemental damage you may have (though attack bonuses to unarmed attacks do not apply). While in this stance, you apply your Dexterity bonus to attack rolls instead of your Strength modifier.<br><br>Entering this stance in melee provokes attacks of opportunity, and you suffer 1d4 damage each round while the stance is active.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to ignore taking damage from this stance each round.<br><br>The fifth step allows you to deal 1d6 of two chosen elements instead of 2d6 of a single element.</p>\n<hr><p><b>Requires:</b> Ninjutsu 8 ranks</p>\n",
+      "value": "<p>Choose an element: cold, earth, electricity, fire, water or wind. Your body glows with a faint hue with a color according to your element, and your hands are covered by elemental energy, allowing you to make touch attacks that deal 2d6 damage of the chosen energy type, which benefits from damage bonuses to unarmed attacks or elemental damage you may have (though attack bonuses to unarmed attacks do not apply). While in this stance, you apply your Dexterity bonus to attack rolls instead of your Strength modifier.<br><br>Entering this stance in melee provokes attacks of opportunity, and you suffer 1d4 damage each round while the stance is active.</p>\n\n\n<p><b>Mastery:</b> The second step allows you to ignore taking damage from this stance each round.<br><br>The fifth step allows you to deal 1d6 of two chosen elements instead of 2d6 of a single element.</p>\n<hr><p><b>Requires:</b> Ninjutsu 8 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "9a4c090e0caa6c07": {
         "_id": "9a4c090e0caa6c07",
         "name": "Use",
         "actionType": "mwak",
@@ -74,9 +81,10 @@
           "damage": "",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
+    },
     "automation": {
       "enabled": true,
       "targetMode": "self",
@@ -91,10 +99,17 @@
         "freeRounds": 5,
         "choice": "",
         "element": true,
-        "elementDoubleStep": 5
-      }
+        "elementDoubleStep": 5,
+        "allowStanceStacking": false,
+        "heal": "",
+        "clearConditions": ""
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
-    "scriptCalls": [],
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -103,7 +118,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -126,8 +141,12 @@
       "suppressNaturalAttack": true,
       "suppressAbilityDamage": true,
       "damageParts": [],
-      "nonCritDamageParts": []
-    }
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "6iy2kCwwaWYcUoA0",

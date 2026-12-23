@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/fire/beam-jet-stream-embers.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097163,
+    "modifiedTime": 1797956097163,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Must be a race that requires eating regularly.</p>\n<p><b>Benefit:</b> You require twice the amount of daily food for a creature of your size (2 pounds for a Medium creature) and begin to feel the effects of starvation in half the time a normal creature would (1.5 days).</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "You require twice the amount of daily food for a creature of your size (2 pounds for a Medium creature) and begin to…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "You require twice the amount of daily food for a creature of your size (2 pounds for a Medium creature) and begin to…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "B5EmlqHFk9XnH5pt": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "CGGCsac6qygW8AMy"
+        "_id": "B5EmlqHFk9XnH5pt"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

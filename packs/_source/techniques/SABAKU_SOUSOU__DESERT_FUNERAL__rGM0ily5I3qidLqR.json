@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092864,
+    "modifiedTime": 1797956092864,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique can be used on a target held by Sabaku Kyuu or Sabaku Rou, and immediately dispels it after this technique finishes.<br><br>If the target is entangled by Sabaku Kyuu, it suffers 6d6 damage, and the affected limb becomes unusable until regenerated or healed by the likes of Iryou Ninjutsu: Hiken - Nikuteki Taisha. If it's immobilized by Sabaku Kyuu or held by Sabaku Rou, it suffers 6d10 damage instead, and must make a save against massive damage. In either case, a successful save halves the damage.<br><br>If the target is held within a sphere created by Sabaku Rou, you can perform this technique without meeting its Perform Requirements, and can empower it for 1 additional die of damage at the cost of 2 Chakra (maximum 12 total dice). A target held by Sabaku Rou counts as though immobilized by sand.<br><br>If the target is @Condition[disabled]{disabled} or starts dying due to this technique, it suffers 2d6 Strength damage (Fortitude halves).</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a) and Sabaku Kyuu (t)</p>\n",
+      "value": "<p>This technique can be used on a target held by Sabaku Kyuu or Sabaku Rou, and immediately dispels it after this technique finishes.<br><br>If the target is entangled by Sabaku Kyuu, it suffers 6d6 damage, and the affected limb becomes unusable until regenerated or healed by the likes of Iryou Ninjutsu: Hiken - Nikuteki Taisha. If it's immobilized by Sabaku Kyuu or held by Sabaku Rou, it suffers 6d10 damage instead, and must make a save against massive damage. In either case, a successful save halves the damage.<br><br>If the target is held within a sphere created by Sabaku Rou, you can perform this technique without meeting its Perform Requirements, and can empower it for 1 additional die of damage at the cost of 2 Chakra (maximum 12 total dice). A target held by Sabaku Rou counts as though immobilized by sand.<br><br>If the target is @Condition[disabled]{disabled} or starts dying due to this technique, it suffers 2d6 Strength damage (Fortitude halves).</p>\n<hr><p><b>Requires:</b> Sand Manipulation (a) and Sabaku Kyuu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "rY9ocp5GbKKgGkhp": {
         "_id": "rY9ocp5GbKKgGkhp",
         "name": "Use",
         "actionType": "spellsave",
@@ -84,10 +91,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -104,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,8 +124,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "QiWAyYyMi6Os0U0y",

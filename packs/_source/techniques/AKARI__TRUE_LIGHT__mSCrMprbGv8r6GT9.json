@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/light-royal-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092860,
+    "modifiedTime": 1797956092860,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You cause a touched body part or object to shine like a torch, shedding bright light in a 30 ft. radius, and dim light for 20 ft. after that.</p>\n\n\n\n",
+      "value": "<p>You cause a touched body part or object to shine like a torch, shedding bright light in a 30 ft. radius, and dim light for 20 ft. after that.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -21,7 +28,7 @@
     "subtype": "Spirit",
     "descriptors": [],
     "rank": 3,
-    "complexity": "D-Class",
+    "complexity": "C-Class",
     "chakraCost": 1,
     "activation": "attack",
     "range": "Touch",
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "XpIagJzt8o035PjS": {
         "_id": "XpIagJzt8o035PjS",
         "name": "Use",
         "actionType": "mwak",
@@ -71,10 +78,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,8 +103,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yee0A0CCEuIUYEao",

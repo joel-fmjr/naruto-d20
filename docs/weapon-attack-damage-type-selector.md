@@ -42,17 +42,11 @@ stored array before rendering:
   damage IDs.
 - `damage.custom` contains unrecognized custom damage labels.
 
-The visible type control in `templates/item/technique-sheet.hbs` now renders
+The visible type control in `templates/item/technique-sheet/damage-part.hbs` renders
 PF1e's `damage-type-visual.hbs` partial instead of a text input. Clicking the
 visual control opens `pf1.applications.DamageTypeSelector`. Before opening the
-selector, the sheet submits pending edits with `preventRender: true`, so formula
-changes in the same row are not lost. The selector is opened with the row path
-for PF1e's own window identity, such as:
-
-```js
-system.weaponAttack.damageParts.0.types
-system.weaponAttack.nonCritDamageParts.0.types
-```
+selector, the sheet submits pending edits (`this.submit()`), so formula changes in
+the same row are not lost.
 
 The callback writes the full `damageParts` or `nonCritDamageParts` array back to
 the technique item after replacing only the selected row's `types`. This avoids
@@ -64,7 +58,7 @@ start with the PF1e undefined damage label.
 
 ## Damage Type IDs
 
-PF1e v11.11's electricity damage type ID is `electric`, even though its label is
+PF1e 12.1's electricity damage type ID is `electric`, even though its label is
 "Electricity" and Naruto d20 rules text often says "electricity". The shared
 weapon attack damage-part helper canonicalizes the legacy/user-facing
 `electricity` alias into `electric`.
@@ -87,8 +81,8 @@ in the damage card.
   prepares PF1e-compatible visual data for the sheet template.
 - `scripts/features/techniques/sheet.mjs`
   wires the visual control to `DamageTypeSelector` and updates row paths.
-- `templates/item/technique-sheet.hbs`
-  renders the PF1e damage type visual partial for normal and non-multiplying
+- `templates/item/technique-sheet/damage-part.hbs` and `damage-parts.hbs`
+  render the PF1e damage type visual partial for normal and non-multiplying
   damage rows.
 - `styles/item/technique-sheet.css`
   sizes the visual selector to fit the compact technique automation layout.

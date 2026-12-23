@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wild-eerie-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092815,
+    "modifiedTime": 1797956092815,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This potent technique encourages the feral instinct of man and beast alike, requiring them to succeed at a save or be overcome by bloodlust and attack their nearest enemy without regard for their own safety. If no enemies are nearby, they will attack the nearest creature instead. The subject(s) continue attacking until the object of their rage is dead or this technique's duration expires.<br><br>Subjects also receive a +2 enhancement bonus to Strength and Dexterity, a +2 morale bonus to Will saves, and become unable to use spells, powers, spelllike abilities or techniques, as well as any Charisma-, Dexterity- and Intelligence-based skills (except Balance, Escape Artist, Intimidate and Ride), as well as being unable to use the Chakra Control and Concentration skills, or actions requiring patience or concentrations. Creatures with an Intelligence of 3 or less do not get a save to resist the technique.</p>\n\n\n\n",
+      "value": "<p>This potent technique encourages the feral instinct of man and beast alike, requiring them to succeed at a save or be overcome by bloodlust and attack their nearest enemy without regard for their own safety. If no enemies are nearby, they will attack the nearest creature instead. The subject(s) continue attacking until the object of their rage is dead or this technique's duration expires.<br><br>Subjects also receive a +2 enhancement bonus to Strength and Dexterity, a +2 morale bonus to Will saves, and become unable to use spells, powers, spelllike abilities or techniques, as well as any Charisma-, Dexterity- and Intelligence-based skills (except Balance, Escape Artist, Intimidate and Ride), as well as being unable to use the Chakra Control and Concentration skills, or actions requiring patience or concentrations. Creatures with an Intelligence of 3 or less do not get a save to resist the technique.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "CiQuzY8NeoAejmbJ": {
         "_id": "CiQuzY8NeoAejmbJ",
         "name": "Use",
         "actionType": "save",
@@ -66,17 +73,18 @@
           "units": "close"
         },
         "area": "30 ft. Emanation (S)",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "30"
-        },
         "save": {
           "type": "will",
           "description": "Will negates"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "OEi6E2UEAQkygEAY",

@@ -1,5 +1,8 @@
 # PR 140 Occupation Fixes Implementation Plan
 
+> **Documento histórico.** Descreve o módulo como era quando foi escrito (PF1e 11.11, 2.x). Caminhos, hooks e
+> nomes de API podem não existir mais.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Corrigir os bloqueios encontrados na revisão do PR 140 antes de mergear o sistema de Occupations.

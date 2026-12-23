@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/greater-grapple.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092856,
+    "modifiedTime": 1797956092856,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You release a specific pressure point on the target, granting them a +2 bonus to Chakra Control checks and increasing their natural Chakra recovery rate by 50% if it chooses to rest. This technique cannot be used on yourself.</p>\n<hr><p><b>Requires:</b> Byakugan (a) and Hyuuga Ryu: Jyuuken - Shodan Dachi (t)</p>\n",
+      "value": "<p>You release a specific pressure point on the target, granting them a +2 bonus to Chakra Control checks and increasing their natural Chakra recovery rate by 50% if it chooses to rest. This technique cannot be used on yourself.</p>\n<hr><p><b>Requires:</b> Byakugan (a) and Hyuuga Ryu: Jyuuken - Shodan Dachi (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e298wbrjTDq80Zbs": {
         "_id": "e298wbrjTDq80Zbs",
         "name": "Use",
         "actionType": "mwak",
@@ -73,10 +80,11 @@
           "damage": "",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -93,7 +101,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,8 +124,12 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
-    }
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Oya4aCKe8kKAMKoa",

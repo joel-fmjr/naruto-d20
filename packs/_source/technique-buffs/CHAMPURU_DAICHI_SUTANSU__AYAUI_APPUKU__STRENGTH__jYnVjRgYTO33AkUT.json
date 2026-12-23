@@ -2,78 +2,34 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>Champuru stance — <b>Strength</b> mode. Attacks are modified by Strength; +2 to damage and CMB (trip) checks this round. Only while wielding a sword.</p>",
-      "instructions": ""
+      "value": "<p>Champuru stance — <b>Strength</b> mode. Attacks are modified by Strength; +2 to damage and CMB (trip) checks this round. Only while wielding a sword.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "evMB2Lc0RRxsPGga": {
         "type": "untyped",
-        "_id": "champstra",
-        "operator": "add",
-        "priority": 0,
+        "_id": "evMB2Lc0RRxsPGga",
         "target": "damage",
-        "formula": "2",
-        "flavor": "CHAMPURU DAICHI SUTANSU -AYAUI APPUKU"
+        "formula": "2"
       },
-      {
+      "QKNYZzAbblhL2wJJ": {
         "type": "untyped",
-        "_id": "champstrb",
-        "operator": "add",
-        "priority": 0,
+        "_id": "QKNYZzAbblhL2wJJ",
         "target": "cmb",
-        "formula": "2",
-        "flavor": "CHAMPURU DAICHI SUTANSU -AYAUI APPUKU"
+        "formula": "2"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [
-      {
+    "contextNotes": {
+      "jnFhECpfAmbVpiEA": {
         "text": "+2 dodge bonus to AC against attacks of opportunity (move at least 10 ft this round or the stance breaks).",
         "target": "ac"
       }
-    ],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
     },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
-    "level": 0,
     "duration": {
       "value": "1",
       "units": "round",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "CHAMPURU DAICHI SUTANSU -AYAUI APPUKU (CHAMPURU FIRST STANCE -ERRATICALLY OVERPOWER) (Strength)",
   "img": "systems/pf1/icons/skills/weapon_08.jpg",
@@ -87,12 +43,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780120000011,
-    "modifiedTime": 1780120000011,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094710,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "jYnVjRgYTO33AkUT",
   "sort": 0,

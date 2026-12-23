@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/link-spirit-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092816,
+    "modifiedTime": 1797956092816,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make a bite-like touch attack against the target (a nonproficiency penalty may apply), forcing a cursed seal onto its body and granting it the Cursed Seal template with you as its origin, and the Cursed Seal Level 1 ability (p342). Ths subject is initially unwilling, and will gain a level adjustment (see template). The subject must make one Fortitude save (DC 15) per day for ten days. If they fail two in a row, they die.<br><br>You suffer 2 negative levels and must make a Fortitude save (DC 23) after 24 hours. If it succeeds, the negative levels are cured. If not, they become permanent. Once per day per subject, you can use a gaze attack against subjects carrying 'your' cursed seal to have various effects (see Cursed Seal Template).</p>\n\n\n\n",
+      "value": "<p>You make a bite-like touch attack against the target (a nonproficiency penalty may apply), forcing a cursed seal onto its body and granting it the Cursed Seal template with you as its origin, and the Cursed Seal Level 1 ability (p342). Ths subject is initially unwilling, and will gain a level adjustment (see template). The subject must make one Fortitude save (DC 15) per day for ten days. If they fail two in a row, they die.<br><br>You suffer 2 negative levels and must make a Fortitude save (DC 23) after 24 hours. If it succeeds, the negative levels are cured. If not, they become permanent. Once per day per subject, you can use a gaze attack against subjects carrying 'your' cursed seal to have various effects (see Cursed Seal Template).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1d23045314995569": {
         "_id": "1d23045314995569",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "IyI6SaQ4YeCUiO6A",

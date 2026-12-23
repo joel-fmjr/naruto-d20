@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092832,
+    "modifiedTime": 1797956092832,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user spends a move-equivalent action to turn his arm into a size category large wooden mallet with a 10foot reach that he is proficient with. This provokes an attack of opportunity. The mallet deals 2d8 bludgeoning damage that adds the user's strength modifier to damage rolls. When the technique is dispelled or the duration has completed, the wood mallet seemingly recedes back into the user's bo dy similarly to its creation.</p>\n\n<hr><p><b>Requires:</b> Kantoku no Jutsu (t)</p>\n",
+      "value": "<p>The user spends a move-equivalent action to turn his arm into a size category large wooden mallet with a 10foot reach that he is proficient with. This provokes an attack of opportunity. The mallet deals 2d8 bludgeoning damage that adds the user's strength modifier to damage rolls. When the technique is dispelled or the duration has completed, the wood mallet seemingly recedes back into the user's bo dy similarly to its creation.</p>\n\n<hr><p><b>Requires:</b> Kantoku no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -49,9 +56,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "a3683427db9e2718": {
         "_id": "a3683427db9e2718",
         "name": "Use",
         "actionType": "other",
@@ -77,10 +84,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -97,7 +105,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -109,8 +117,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "n4LVveTYu3ueajYg",

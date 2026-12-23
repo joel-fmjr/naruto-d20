@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092837,
+    "modifiedTime": 1797956092837,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You gather Chakra in your mouth, generating a huge amount of saliva that you spit out as an oily substance. The subject will be covered by the oily saliva. If they come into contact with fire, they will catch fire for<br><br>1d6+1 rounds.<br><br>Alternatively, you can spit onto a 10 ft square, creating a slippery surface. Any creature that is in the area or steps on it must make a Reflex save to avoid becoming @Condition[prone]{prone} and suffering 1d4 nonlethal damage.<br><br>The saliva will dry after 1 hour, losing any of its special effects.</p>\n\n\n\n",
+      "value": "<p>You gather Chakra in your mouth, generating a huge amount of saliva that you spit out as an oily substance. The subject will be covered by the oily saliva. If they come into contact with fire, they will catch fire for<br><br>1d6+1 rounds.<br><br>Alternatively, you can spit onto a 10 ft square, creating a slippery surface. Any creature that is in the area or steps on it must make a Reflex save to avoid becoming @Condition[prone]{prone} and suffering 1d4 nonlethal damage.<br><br>The saliva will dry after 1 hour, losing any of its special effects.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "UrqhGt9ZZzjNzit7": {
         "_id": "UrqhGt9ZZzjNzit7",
         "name": "Use",
         "actionType": "spellsave",
@@ -79,10 +86,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -91,7 +99,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -103,8 +111,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YKs46qw0QmoMSkac",

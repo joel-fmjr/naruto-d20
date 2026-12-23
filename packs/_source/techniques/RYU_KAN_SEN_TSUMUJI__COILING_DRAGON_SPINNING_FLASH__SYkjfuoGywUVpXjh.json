@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/mobility.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092843,
+    "modifiedTime": 1797956092843,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>While based on Ryu Kan Sen, this technique is not a counter-attack, but simply a powerful offensive attack. If you are moving at a Speed Rank lower than 2, you take a -5 penalty to meet the Perform Requirements per Speed Rank you are below 2. You initiate a basic charge attack, but when you reach the target you spin rapidly and make a Kenjutsu: Iaido attack (with any charge bonuses), which deals 1d6 additional damage per 3 levels (maximum 4d6). In addition, if the target is hit it will be thrown upward 1d4 x 5 ft.<br><br>You cannot deal non-lethal damage with this technique.</p>\n\n\n<p><b>Mastery:</b> The second, fourth and fifth steps grant a +1, +2 and +3 bonus (respectively) to the attack roll made for this technique.</p>\n<hr><p><b>Requires:</b> Speed Rank 2 (a), Ryu Kan Sen (3) and Kenjutsu: Iaido (3)</p>\n",
+      "value": "<p>While based on Ryu Kan Sen, this technique is not a counter-attack, but simply a powerful offensive attack. If you are moving at a Speed Rank lower than 2, you take a -5 penalty to meet the Perform Requirements per Speed Rank you are below 2. You initiate a basic charge attack, but when you reach the target you spin rapidly and make a Kenjutsu: Iaido attack (with any charge bonuses), which deals 1d6 additional damage per 3 levels (maximum 4d6). In addition, if the target is hit it will be thrown upward 1d4 x 5 ft.<br><br>You cannot deal non-lethal damage with this technique.</p>\n\n\n<p><b>Mastery:</b> The second, fourth and fifth steps grant a +1, +2 and +3 bonus (respectively) to the attack roll made for this technique.</p>\n<hr><p><b>Requires:</b> Speed Rank 2 (a), Ryu Kan Sen (3) and Kenjutsu: Iaido (3)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "80de995c098cb05c": {
         "_id": "80de995c098cb05c",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -106,7 +114,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -134,11 +142,20 @@
           "types": []
         }
       ],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4iI06mcCswMk060w",

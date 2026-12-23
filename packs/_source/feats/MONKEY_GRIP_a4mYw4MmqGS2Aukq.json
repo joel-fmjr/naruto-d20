@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/weapons/fist/claw-gauntlet-gray.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098218,
+    "modifiedTime": 1797956098218,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Str 13, base attack bonus +1.</p>\n<p><b>Benefit:</b> You can wield one-handed and two-handed weapons one size larger than you as a one-handed or two-handed weapon (respectively), though you still suffer the -2 penalty for wielding a weapon one size too large. In addition, you can perform techniques with a half seal component or cast spells with somatic components while wielding a two-handed weapon, as you temporarily free one of your hands.</p>",
-      "summary": "You can wield one-handed and two-handed weapons one size larger than you as a one-handed or two-handed weapon…",
-      "instructions": ""
+      "summary": "You can wield one-handed and two-handed weapons one size larger than you as a one-handed or two-handed weapon…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

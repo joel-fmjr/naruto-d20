@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/sundries/books/book-backed-silver-gold.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097160,
+    "modifiedTime": 1797956097160,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Wis 13, can only be taken at first level.</p>\n<p><b>Benefit:</b> You are incapable of learning and performing Chakra Control, Genjutsu, Fuinjutsu and Ninjutsu techniques, though you can still identify them. You cannot Sense Chakra, but can still Suppress Chakra if you know how. Techniques gained by the Harmony and/or Innate Control feats ignore this limitation, as do the Hachimon Tonkou techniques, if you are otherwise capable of learning and using them.\n\nYou gain a +4 bonus to learn Taijutsu techniques if you take one-half again the normal time to learn it (before any time reduction from beating the DC by enough), and a +4 bonus to perform and identify Taijutsu techniques. In addition, the save DC of your Taijutsu techniques increases by 2.\n\nLastly, you gain a +2 bonus to Will saves against fear.</p>",
-      "summary": "You are incapable of learning and performing Chakra Control, Genjutsu, Fuinjutsu and Ninjutsu techniques, though you…",
-      "instructions": ""
+      "summary": "You are incapable of learning and performing Chakra Control, Genjutsu, Fuinjutsu and Ninjutsu techniques, though you…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

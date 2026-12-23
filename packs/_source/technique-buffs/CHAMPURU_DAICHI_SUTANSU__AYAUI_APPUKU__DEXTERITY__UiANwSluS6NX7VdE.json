@@ -2,78 +2,34 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>Champuru stance — <b>Dexterity</b> mode. Attacks are modified by Dexterity; +2 to attack rolls and Acrobatics (tumble) checks this round. Only while wielding a sword.</p>",
-      "instructions": ""
+      "value": "<p>Champuru stance — <b>Dexterity</b> mode. Attacks are modified by Dexterity; +2 to attack rolls and Acrobatics (tumble) checks this round. Only while wielding a sword.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "XoLB3PfPIBKuuS1y": {
         "type": "untyped",
-        "_id": "champdexa",
-        "operator": "add",
-        "priority": 0,
+        "_id": "XoLB3PfPIBKuuS1y",
         "target": "attackNoManeuver",
-        "formula": "2",
-        "flavor": "CHAMPURU DAICHI SUTANSU -AYAUI APPUKU"
+        "formula": "2"
       },
-      {
+      "xXRH67If6jc7MPjx": {
         "type": "untyped",
-        "_id": "champdexb",
-        "operator": "add",
-        "priority": 0,
-        "target": "skill.acr",
-        "formula": "2",
-        "flavor": "CHAMPURU DAICHI SUTANSU -AYAUI APPUKU"
+        "_id": "xXRH67If6jc7MPjx",
+        "target": "skill.acrobatics",
+        "formula": "2"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [
-      {
+    "contextNotes": {
+      "RFIBYtiWntq7aqxJ": {
         "text": "+2 dodge bonus to AC against attacks of opportunity (move at least 10 ft this round or the stance breaks).",
         "target": "ac"
       }
-    ],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
     },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
-    "level": 0,
     "duration": {
       "value": "1",
       "units": "round",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "CHAMPURU DAICHI SUTANSU -AYAUI APPUKU (CHAMPURU FIRST STANCE -ERRATICALLY OVERPOWER) (Dexterity)",
   "img": "systems/pf1/icons/skills/weapon_08.jpg",
@@ -87,12 +43,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780120000010,
-    "modifiedTime": 1780120000010,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094620,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "UiANwSluS6NX7VdE",
   "sort": 0,

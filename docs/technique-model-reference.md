@@ -25,14 +25,14 @@ Este documento resume o que fica salvo no `system` da technique, o que é calcul
 | Sidebar da ficha | bloco de mastery `step → nextStep` | `mastery.step` / `mastery.nextStep` | Sim | `mastery.step` vem de `system.mastery`; `nextStep` é calculado. |
 | Sidebar da ficha | mastery `progress / targetProgress` | `mastery.progress` / `mastery.targetProgress` | Parcial | Progresso salvo; alvo derivado ou override. |
 | Sidebar da ficha | mastery `attempts`, `insight`, `trainingBlocks`, `chakraSpent`, `AP` | `mastery.*` | Não | São campos salvos em `system.masteryLearning`. |
-| Sidebar da ficha | `hasComponents` | combinação de `system.comp*` | Sim | A UI decide a lista de componentes com base nos booleanos salvos. |
+| Sidebar da ficha | lista de componentes | combinação de `system.comp*` | Sim | A UI decide a lista de componentes com base nos booleanos salvos. |
 | Sidebar da ficha | `discipline`, `rank`, `complexity` | `system.discipline`, `system.rank`, `system.complexity` | Não | São dados base do item. |
 | Sidebar da ficha | `descriptors` | `system.descriptors` | Não | Persistido; também influencia o cálculo de `derived`. |
 | Sidebar da ficha | `chakraCost` | `system.chakraCost` | Não | Persistido. |
 | Sidebar da ficha | componentes (`Hand Seals`, `Focus`, etc.) | `system.compHandSeals`, `system.compFocus`, etc. | Não | Persistidos e mostrados diretamente. |
 | Browser do compendium | filtros `discipline`, `rank`, `complexity` | índice do pack (`system.discipline`, `system.rank`, `system.complexity`) | Não | O browser consulta só o índice compacto, não a ficha completa. |
 | Browser do compendium | filtros `Special` e `Components` | índice do pack (`system.isHijutsu`, `system.comp*`) | Não | O filtro é feito com flags e componentes já indexados. |
-| Browser do compendium | `threshold` em empathy mode | `computeSkillThreshold(system)` | Sim | Calculado localmente no browser para mostrar o custo em Empathy Points. |
+| Browser do compendium | `threshold` em empathy mode | `computeTechniqueDerived(system).empathyCost` | Sim | Calculado localmente no browser para mostrar o custo em Empathy Points. |
 | Browser do compendium | nome, imagem e disciplina/rank | `entry.name`, `entry.img`, `entry.system.*` | Não | Vêm do índice do pack carregado com `pack.getIndex(...)`. |
 
 ## O que é salvo no `system`
@@ -84,9 +84,9 @@ Além disso:
 
 ## Arquivos de referência
 
-- [`scripts/data/technique-model.mjs`](../scripts/data/technique-model.mjs)
-- [`scripts/data/technique-defaults.mjs`](../scripts/data/technique-defaults.mjs)
-- [`scripts/ui/technique-sheet.mjs`](../scripts/ui/technique-sheet.mjs)
-- [`scripts/ui/technique-browser.mjs`](../scripts/ui/technique-browser.mjs)
-- [`scripts/learn-technique.mjs`](../scripts/learn-technique.mjs)
-- [`scripts/master-technique.mjs`](../scripts/master-technique.mjs)
+- [`scripts/features/techniques/model.mjs`](../scripts/features/techniques/model.mjs)
+- [`scripts/features/techniques/defaults.mjs`](../scripts/features/techniques/defaults.mjs)
+- [`scripts/features/techniques/sheet.mjs`](../scripts/features/techniques/sheet.mjs)
+- [`scripts/features/techniques/browser.mjs`](../scripts/features/techniques/browser.mjs)
+- [`scripts/features/techniques/learn.mjs`](../scripts/features/techniques/learn.mjs)
+- [`scripts/features/techniques/master.mjs`](../scripts/features/techniques/master.mjs)

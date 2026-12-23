@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092825,
+    "modifiedTime": 1797956092825,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You raise many pillars of ice to encase the area, trapping all creatures within the area in an icy prison. When the prison is created, it deals 2d6 damage (half cold, half piercing. Reflex DC 15 halves) to all creatures adjacent to and outside of the prison. Creatures trapped within the prison take 1d6 cold damage every minute, which can be prevented by any item or effect that protects against cold weather.<br><br>The prison consists of 40 pillars of ice, which project your image to those inside the prison, and each pillar has the following statistics:<br><br>- 5 HP.<br>- Fire, electric and wind resistance 15.<br>- Immunity to cold and water damage.<br>- Immunity to rays and thrown weapons, which are reflected back to their origin (the creature will apply the attack roll/effects against itself).<br>- If destroyed by a melee attack, the attacker takes 1d4 cold damage.<br><br>Any cone or line attack used against the pillar(s) will also reflect back up to 10 ft with the same (Line) or maximum (Cone) possible width of the effect used. Such attacks still damage the pillar(s) normally. Once at least 15 adjacent pillars are destroyed, the prison crumbles. If you fall unconscious or die, the prison immediately collapses (no ill effects).</p>\n\n\n\n",
+      "value": "<p>You raise many pillars of ice to encase the area, trapping all creatures within the area in an icy prison. When the prison is created, it deals 2d6 damage (half cold, half piercing. Reflex DC 15 halves) to all creatures adjacent to and outside of the prison. Creatures trapped within the prison take 1d6 cold damage every minute, which can be prevented by any item or effect that protects against cold weather.<br><br>The prison consists of 40 pillars of ice, which project your image to those inside the prison, and each pillar has the following statistics:<br><br>- 5 HP.<br>- Fire, electric and wind resistance 15.<br>- Immunity to cold and water damage.<br>- Immunity to rays and thrown weapons, which are reflected back to their origin (the creature will apply the attack roll/effects against itself).<br>- If destroyed by a melee attack, the attacker takes 1d4 cold damage.<br><br>Any cone or line attack used against the pillar(s) will also reflect back up to 10 ft with the same (Line) or maximum (Cone) possible width of the effect used. Such attacks still damage the pillar(s) normally. Once at least 15 adjacent pillars are destroyed, the prison crumbles. If you fall unconscious or die, the prison immediately collapses (no ill effects).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "eWx5k5SGsfEr9Rvg": {
         "_id": "eWx5k5SGsfEr9Rvg",
         "name": "Use",
         "actionType": "rwak",
@@ -93,10 +100,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -105,7 +113,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -118,8 +126,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "wAGAEuMeQ6cYQuYC",

@@ -1,13 +1,15 @@
 {
   "_id": "QrtrstfSimpleA01",
-  "_key": "!items!QrtrstfSimpleA01",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102709,
+    "modifiedTime": 1797956102709,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Quarterstaff",
@@ -15,27 +17,31 @@
   "folder": "SmpWpnFolderB002",
   "system": {
     "description": {
-      "value": "<p>A simple wooden staff, usually about 5 feet long. Can be used as a double weapon, counting as though fighting with a light weapon in your off-hand.</p>",
-      "unidentified": ""
+      "value": "<p>A simple wooden staff, usually about 5 feet long. Can be used as a double weapon, counting as though fighting with a light weapon in your off-hand.</p>"
     },
-    "actions": [
-      {
-        "_id": "QrtStfActMain001",
+    "actions": {
+      "zER3AVmay72AFAv5": {
+        "_id": "zER3AVmay72AFAv5",
         "name": "Attack (Main)",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
-          "damage": "str"
+          "damage": "str",
+          "critRange": 20
         },
         "damage": {
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["bludgeoning"]
+              "types": [
+                "bludgeoning"
+              ]
             }
           ]
         },
@@ -43,27 +49,39 @@
           "units": "melee",
           "value": "0"
         },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       },
-      {
-        "_id": "QrtStfActOffH002",
+      "iWTHMTNf7R2wQLQI": {
+        "_id": "iWTHMTNf7R2wQLQI",
         "name": "Attack (Off-Hand)",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
-          "damage": "str"
+          "damage": "str",
+          "critRange": 20
         },
         "damage": {
           "parts": [
             {
               "formula": "sizeRoll(1, 6, @size)",
-              "types": ["bludgeoning"]
+              "types": [
+                "bludgeoning"
+              ]
             }
           ]
         },
@@ -71,29 +89,50 @@
           "units": "melee",
           "value": "0"
         },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 100000
       }
-    ],
+    },
     "weaponSubtype": "2h",
     "hands": 2,
     "held": "2h",
-    "properties": {
-      "double": true
+    "properties": [
+      "dbl"
+    ],
+    "weaponGroups": [
+      "staves",
+      "double"
+    ],
+    "weight": {
+      "value": 4
     },
-    "weaponGroups": ["staves", "double"],
-    "weight": { "value": 4 },
-    "price": 3,
+    "price": {
+      "base": 3,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 5,
-    "hp": { "base": 5 }
+    "hp": {
+      "base": 5
+    },
+    "subType": "simple",
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!QrtrstfSimpleA01"
 }

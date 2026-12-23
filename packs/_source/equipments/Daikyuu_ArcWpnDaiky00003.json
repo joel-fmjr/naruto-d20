@@ -1,13 +1,15 @@
 {
   "_id": "ArcWpnDaiky00003",
-  "_key": "!items!ArcWpnDaiky00003",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102505,
+    "modifiedTime": 1797956102505,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Daikyuu",
@@ -15,12 +17,11 @@
   "folder": "ArcWpnFolderD004",
   "system": {
     "description": {
-      "value": "<p>You can apply your Strength bonus to attacks made with this weapon (max +4). The Daikyuu has a Single rate of fire — it can only fire once per round.</p>",
-      "unidentified": ""
+      "value": "<p>You can apply your Strength bonus to attacks made with this weapon (max +4). The Daikyuu has a Single rate of fire — it can only fire once per round.</p>"
     },
-    "actions": [
-      {
-        "_id": "DaikyActRwak0001",
+    "actions": {
+      "8lCellWh4FEkGLYL": {
+        "_id": "8lCellWh4FEkGLYL",
         "name": "Attack",
         "actionType": "rwak",
         "activation": {
@@ -31,6 +32,7 @@
         },
         "ability": {
           "attack": "_default",
+          "critRange": 20,
           "critMult": 3
         },
         "damage": {
@@ -55,10 +57,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "exoticWeapons",
     "weaponSubtype": "ranged",
     "hands": 2,
@@ -69,20 +72,24 @@
     "weight": {
       "value": 3
     },
-    "price": 14,
+    "price": {
+      "base": 14,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 5,
     "hp": {
       "base": 5
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnDaiky00003"
 }

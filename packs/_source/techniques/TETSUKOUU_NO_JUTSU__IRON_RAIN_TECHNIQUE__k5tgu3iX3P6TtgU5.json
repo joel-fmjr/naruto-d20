@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-blue-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092858,
+    "modifiedTime": 1797956092858,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Rainfall within the area turns to iron for a short time, dealing 6d8 damage to all creatures and structures in the area (if there is no rain, nothing happens). Structures cannot make a save for half damage, and they take double damage if their entire width is encompassed by the area.</p>\n\n\n\n",
+      "value": "<p>Rainfall within the area turns to iron for a short time, dealing 6d8 damage to all creatures and structures in the area (if there is no rain, nothing happens). Structures cannot make a save for half damage, and they take double damage if their entire width is encompassed by the area.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "de259e4ca2b8efb4": {
         "_id": "de259e4ca2b8efb4",
         "name": "Use",
         "actionType": "spellsave",
@@ -77,10 +84,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -89,7 +97,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -101,8 +109,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "ysA04wWAyAwaoIyK",

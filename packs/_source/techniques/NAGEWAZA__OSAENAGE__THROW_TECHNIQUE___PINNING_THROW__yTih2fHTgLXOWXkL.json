@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/scorpion-style.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>To use this technique, the target must be of a size category no larger than you, and must have made an armed melee attack against you since your last turn. You must also have both hands free. Initiate a grapple attempt against the target, which does not provoke an attack of opportunity. If successful, you may immediately make a second grapple check to pin the target.</p>\n\n\n<p><b>Mastery:</b> The first step allows you to use this technique even if the target has not recently attacked you.<br><br>The third step allows you to use the technique with only a single hand free.<br><br>The fourth step allows you to reduce to perform time to an attack action once per day.<br><br>The fifth step allows you to use this technique against creatures up to one size category larger than you.</p>\n<hr><p><b>Requires:</b> Base Attack Bonus +6 and Combat Throw (f)</p>\n",
+      "value": "<p>To use this technique, the target must be of a size category no larger than you, and must have made an armed melee attack against you since your last turn. You must also have both hands free. Initiate a grapple attempt against the target, which does not provoke an attack of opportunity. If successful, you may immediately make a second grapple check to pin the target.</p>\n\n\n<p><b>Mastery:</b> The first step allows you to use this technique even if the target has not recently attacked you.<br><br>The third step allows you to use the technique with only a single hand free.<br><br>The fourth step allows you to reduce to perform time to an attack action once per day.<br><br>The fifth step allows you to use this technique against creatures up to one size category larger than you.</p>\n<hr><p><b>Requires:</b> Base Attack Bonus +6 and Combat Throw (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "b4df9fa644e8639c": {
         "_id": "b4df9fa644e8639c",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -115,11 +123,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Y6G2KygqCgmo0wgw",

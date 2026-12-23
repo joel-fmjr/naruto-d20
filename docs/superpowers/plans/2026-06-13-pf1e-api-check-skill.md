@@ -1,5 +1,8 @@
 # pf1e-api-check Self-Growing API Skill — Implementation Plan
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Create a project-level `pf1e-api-check` skill with two auto-growing reference caches, sourced from the verified v11.11 source tree, and correct `CLAUDE.md` to match.

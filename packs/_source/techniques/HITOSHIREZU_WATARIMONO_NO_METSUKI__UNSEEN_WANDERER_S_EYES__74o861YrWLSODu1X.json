@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092822,
+    "modifiedTime": 1797956092822,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>While under the effects of this technique, the character's pupils seemingly dissolve and form into a misty haze that wildly circles amongst his eyes. It is impossible to tell what the character is looking at and in turn, much harder to catch him with Doujutsu techniques whilst he adverts his eyes. When doing so, the character gains an additional 10% to be unaffected by Doujutsu.<br><br>Master -Each step of mastery grants another +2% bonus to be unaffected by Doujutsu.</p>\n\n<hr><p><b>Requires:</b> Fukurougan (t)</p>\n",
+      "value": "<p>While under the effects of this technique, the character's pupils seemingly dissolve and form into a misty haze that wildly circles amongst his eyes. It is impossible to tell what the character is looking at and in turn, much harder to catch him with Doujutsu techniques whilst he adverts his eyes. When doing so, the character gains an additional 10% to be unaffected by Doujutsu.<br><br>Master -Each step of mastery grants another +2% bonus to be unaffected by Doujutsu.</p>\n\n<hr><p><b>Requires:</b> Fukurougan (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "193adbcc8c2900f9": {
         "_id": "193adbcc8c2900f9",
         "name": "Use",
         "actionType": "other",
@@ -67,10 +74,11 @@
         },
         "target": {
           "value": "You"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "Ss6sEWui4m2KO0ag",

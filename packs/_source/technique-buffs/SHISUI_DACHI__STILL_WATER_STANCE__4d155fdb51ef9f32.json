@@ -1,65 +1,22 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "iBJGP2EMh35Kx9sp": {
         "type": "untyped",
-        "_id": "6fe82630",
-        "operator": "add",
-        "priority": 0,
+        "_id": "iBJGP2EMh35Kx9sp",
         "formula": "-2",
-        "target": "wdamage",
-        "flavor": "SHISUI DACHI"
+        "target": "wdamage"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 8,
     "duration": {
       "value": "",
       "units": "perm",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "SHISUI DACHI (STILL WATER STANCE)",
   "img": "systems/pf1/icons/skills/blue_13.jpg",
@@ -73,12 +30,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780348642934,
-    "modifiedTime": 1780348642934,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094613,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "4d155fdb51ef9f32",
   "sort": 0,

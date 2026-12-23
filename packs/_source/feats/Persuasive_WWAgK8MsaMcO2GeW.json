@@ -4,52 +4,38 @@
   "type": "feat",
   "img": "systems/pf1/icons/feats/persuasive.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097710,
+    "modifiedTime": 1797956097710,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You get a +2 bonus on all Bluff checks and Intimidate checks.</p>",
-      "summary": "You get a +2 bonus on all Bluff checks and Intimidate checks.",
-      "instructions": ""
+      "summary": "You get a +2 bonus on all Bluff checks and Intimidate checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "KYEM2qsOSoyWmES2",
+    "changes": {
+      "ewGlxgcsiXdXLZ6F": {
+        "_id": "ewGlxgcsiXdXLZ6F",
         "formula": "2",
-        "target": "skill.blf",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.bluff",
+        "type": "feat"
       },
-      {
-        "_id": "meSaOM06Uua80M8o",
+      "r5dwdJKFqKZa0EWk": {
+        "_id": "r5dwdJKFqKZa0EWk",
         "formula": "2",
-        "target": "skill.int",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.intimidate",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

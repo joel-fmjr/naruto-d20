@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092864,
+    "modifiedTime": 1797956092864,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Using this technique, the user is able to create a dragon of varying size from crystal which he uses to tear his enemy apart. Depending on the dragon's size, Small, Medium or Large, the range and damage may vary greatly.<br><br>A Small dragon costs 6 points of Chakra, has a Close range (10 ft. + 5 ft./2 levels) and deals 4d6+2 points of damage to creatures in a 5-ft. square. All damages caused by a dragon of any size can be halved with a successful Reflex save.<br><br>A Medium dragon costs 10 points of Chakra, has a Medium range (20 ft. + 10 ft./2 levels) and deals 7d6+5 points of earth damage to creatures in a 10-ft. square and increases the perform requirements by 2.<br><br>A Large dragon has a Long range (30 ft. + 15 ft./2 levels) and deals 10d6+7 points of earth damage to creatures in a 15-ft. square and increases the perform requirements by 4.<br><br>Expendable Components -At least 50, 100 or 150 pounds for a Small, Medium or Large dragon respectively, source of material nearby that can be crystallized to create the dragon.</p>\n",
+      "value": "<p>Using this technique, the user is able to create a dragon of varying size from crystal which he uses to tear his enemy apart. Depending on the dragon's size, Small, Medium or Large, the range and damage may vary greatly.<br><br>A Small dragon costs 6 points of Chakra, has a Close range (10 ft. + 5 ft./2 levels) and deals 4d6+2 points of damage to creatures in a 5-ft. square. All damages caused by a dragon of any size can be halved with a successful Reflex save.<br><br>A Medium dragon costs 10 points of Chakra, has a Medium range (20 ft. + 10 ft./2 levels) and deals 7d6+5 points of earth damage to creatures in a 10-ft. square and increases the perform requirements by 2.<br><br>A Large dragon has a Long range (30 ft. + 15 ft./2 levels) and deals 10d6+7 points of earth damage to creatures in a 15-ft. square and increases the perform requirements by 4.<br><br>Expendable Components -At least 50, 100 or 150 pounds for a Small, Medium or Large dragon respectively, source of material nearby that can be crystallized to create the dragon.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "19fb93e5756d0c8d": {
         "_id": "19fb93e5756d0c8d",
         "name": "Use",
         "actionType": "spellsave",
@@ -88,10 +95,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -100,7 +108,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "UHcN7aXNJJoFWgOp",

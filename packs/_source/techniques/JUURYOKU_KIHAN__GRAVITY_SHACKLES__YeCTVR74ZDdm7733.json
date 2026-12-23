@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092848,
+    "modifiedTime": 1797956092848,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You inhibit the movement of creatures within the area, causing them to be unable to run or charge and suffer a<br><br>-2 penalty to attack and weapon damage rolls, as the weight of all affected creatures and any items they carry increases by 50%. Subjects also take a -2 penalty to Speed Ranks, which is reduced by 1 for each Strength Rank they have active.<br><br>The area moves with you, and any creature who saves against it becomes immune to its effects even if it exits and re-enters the area of effect.</p>\n\n\n\n",
+      "value": "<p>You inhibit the movement of creatures within the area, causing them to be unable to run or charge and suffer a<br><br>-2 penalty to attack and weapon damage rolls, as the weight of all affected creatures and any items they carry increases by 50%. Subjects also take a -2 penalty to Speed Ranks, which is reduced by 1 for each Strength Rank they have active.<br><br>The area moves with you, and any creature who saves against it becomes immune to its effects even if it exits and re-enters the area of effect.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6d8db67957ab6f1a": {
         "_id": "6d8db67957ab6f1a",
         "name": "Use",
         "actionType": "save",
@@ -62,17 +69,18 @@
           "units": "conc"
         },
         "area": "30 ft Emanation, centered on you",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "30"
-        },
         "save": {
           "type": "fort",
           "description": "Fortitude negates"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -94,8 +102,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "QiWAyYyMi6Os0U0y",

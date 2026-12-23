@@ -1,6 +1,5 @@
 {
   "_id": "528138149f092ba7",
-  "_key": "!items!528138149f092ba7",
   "name": "Scorpion Clan",
   "type": "feat",
   "system": {
@@ -13,11 +12,7 @@
       "Community Compendium",
       "Samurai Clans"
     ],
-    "classSkills": {},
-    "changes": [],
-    "links": {
-      "supplements": []
-    }
+    "alignments": {}
   },
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "flags": {
@@ -103,5 +98,23 @@
         ]
       }
     }
-  }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956102977,
+    "modifiedTime": 1797956102977,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!528138149f092ba7"
 }

@@ -4,52 +4,38 @@
   "type": "feat",
   "img": "icons/magic/life/ankh-shadow-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095597,
+    "modifiedTime": 1797956095597,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Chakra Control 5.</p>\n<p><b>Benefit:</b> You get +1 to Chakra Control checks, and the save DC for your Chakra control techniques increases by 1. You also immediately learn the Kinobori (p116) and Tadayou (p118) techniques and pass all future perform checks for them.</p>",
-      "summary": "You get +1 to Chakra Control checks, and the save DC for your Chakra control techniques increases by 1. You also…",
-      "instructions": ""
+      "summary": "You get +1 to Chakra Control checks, and the save DC for your Chakra control techniques increases by 1. You also…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "Ega8W6Qo0wU0iOOm",
+    "changes": {
+      "y8g7WCDAcHSezVOS": {
+        "_id": "y8g7WCDAcHSezVOS",
         "formula": "1",
         "target": "learnCkc",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "WggQsesy4OUAS688",
+      "ZKFxNeYKd5G2gxOQ": {
+        "_id": "ZKFxNeYKd5G2gxOQ",
         "formula": "1",
         "target": "techDcCkc",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

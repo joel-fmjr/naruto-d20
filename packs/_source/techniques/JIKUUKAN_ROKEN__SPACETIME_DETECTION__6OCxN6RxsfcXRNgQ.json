@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092821,
+    "modifiedTime": 1797956092821,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You detect the use of any Spacetime Ninjutsu with the Teleportation descriptor within range, even if you do not have direct line of sight or line of effect. You also detect any creatures teleporting into the area. You can detect an effect's direction, but not the exact distance, nor what technique was used.</p>\n\n\n<p><b>Mastery:</b> The second and fourth steps increase the radius of the Spread by 10 ft each.<br><br>The third step allows you to detect the use of techniques with the Summoning descriptor as well.</p>\n<hr><p><b>Requires:</b> Sense Chakra (a)</p>\n",
+      "value": "<p>You detect the use of any Spacetime Ninjutsu with the Teleportation descriptor within range, even if you do not have direct line of sight or line of effect. You also detect any creatures teleporting into the area. You can detect an effect's direction, but not the exact distance, nor what technique was used.</p>\n\n\n<p><b>Mastery:</b> The second and fourth steps increase the radius of the Spread by 10 ft each.<br><br>The third step allows you to detect the use of techniques with the Summoning descriptor as well.</p>\n<hr><p><b>Requires:</b> Sense Chakra (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "ef57efa726f48289": {
         "_id": "ef57efa726f48289",
         "name": "Use",
         "actionType": "other",
@@ -64,13 +71,14 @@
           "value": "0"
         },
         "area": "30 ft Spread",
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -79,7 +87,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -91,8 +99,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "G2UIK2uSWwG6uCGo",

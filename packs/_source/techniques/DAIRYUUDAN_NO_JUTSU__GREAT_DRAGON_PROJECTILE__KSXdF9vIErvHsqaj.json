@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092833,
+    "modifiedTime": 1797956092833,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>As Daikodan no Jutsu (p153), but you spit out a long, slithering dragon of flames. Instead of saving against the secondary penalties of Daikodan no Jutsu, creatures damaged must make a Reflex save to avoid catching fire.</p>\n<hr><p><b>Requires:</b> Ninjutsu 13 ranks and Chakra Control 13 ranks</p>\n",
+      "value": "<p>As Daikodan no Jutsu (p153), but you spit out a long, slithering dragon of flames. Instead of saving against the secondary penalties of Daikodan no Jutsu, creatures damaged must make a Reflex save to avoid catching fire.</p>\n<hr><p><b>Requires:</b> Ninjutsu 13 ranks and Chakra Control 13 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -22,18 +29,18 @@
     "descriptors": [
       "Fire"
     ],
-    "rank": 1,
-    "complexity": "E-Class",
-    "chakraCost": 0,
-    "activation": "standard",
-    "range": "",
+    "rank": 7,
+    "complexity": "A-Class",
+    "chakraCost": 12,
+    "activation": "full",
+    "range": "Medium (20 ft. + 10 ft./2 levels)",
     "target": "",
-    "area": "",
-    "duration": "",
-    "save": "",
-    "compHandSeals": false,
+    "area": "15 ft. Burst *",
+    "duration": "Instant",
+    "save": "Reflex halves *",
+    "compHandSeals": true,
     "compHalfSeals": false,
-    "compConcentration": false,
+    "compConcentration": true,
     "compMobility": false,
     "compFocus": false,
     "compEmpower": false,
@@ -45,25 +52,46 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "aeb3efb4b1a997d7": {
         "_id": "aeb3efb4b1a997d7",
         "name": "Use",
-        "actionType": "other",
+        "actionType": "spellsave",
         "activation": {
-          "type": "standard",
+          "type": "full",
           "unchained": {
             "type": "action",
-            "cost": 2
+            "cost": 3
           }
         },
         "duration": {
           "units": "inst"
+        },
+        "range": {
+          "units": "medium"
+        },
+        "area": "15 ft. Burst *",
+        "damage": {
+          "parts": [
+            {
+              "formula": "8d6",
+              "types": []
+            }
+          ]
+        },
+        "save": {
+          "type": "ref",
+          "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "15"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -72,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -84,11 +112,19 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": true,
+    "compExpendable": false
   },
   "effects": [],
-  "folder": "EgMguyq8ECWM4OIA",
+  "folder": "YwikOOUaU0UmMYAs",
   "sort": 0,
   "ownership": {
     "default": 0

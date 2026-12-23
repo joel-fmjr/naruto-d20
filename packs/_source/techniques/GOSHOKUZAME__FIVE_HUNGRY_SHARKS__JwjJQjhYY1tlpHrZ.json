@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-red-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092833,
+    "modifiedTime": 1797956092833,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be in direct contact with water to use this technique, which allows you to send your Chakra into the water and create five large sharks of water that swim to the target, which must be (partially) submerged in the same body of water, and attack. Each shark has a single bite attack with an attack modifier of +15, and deals 2d6+5 water damage on hit. Each shark that hits also drags the target down 5 ft. if it was already fully submerged.<br><br>The sharks cannot be harmed or destroyed, and disappear once they have made their attack.</p>\n<hr><p><b>Requires:</b> Blood Pact Shark)(f</p>\n",
+      "value": "<p>You must be in direct contact with water to use this technique, which allows you to send your Chakra into the water and create five large sharks of water that swim to the target, which must be (partially) submerged in the same body of water, and attack. Each shark has a single bite attack with an attack modifier of +15, and deals 2d6+5 water damage on hit. Each shark that hits also drags the target down 5 ft. if it was already fully submerged.<br><br>The sharks cannot be harmed or destroyed, and disappear once they have made their attack.</p>\n<hr><p><b>Requires:</b> Blood Pact Shark)(f</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "3rfXoQBOgRCdIhGn": {
         "_id": "3rfXoQBOgRCdIhGn",
         "name": "Use",
         "actionType": "other",
@@ -77,10 +84,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -89,7 +97,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sQyMqQ8wSw8cSCkc",

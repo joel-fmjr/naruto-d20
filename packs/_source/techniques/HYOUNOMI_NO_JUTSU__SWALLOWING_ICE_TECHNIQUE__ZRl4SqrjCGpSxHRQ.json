@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/air-burst-air-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092848,
+    "modifiedTime": 1797956092848,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique costs 1.5 Chakra if the target is of Tiny size, and 1.5 Chakra extra for each size category it is larger than Tiny (round down the final number). Furthermore, for the technique to work, a certain amount of the surface beneath the target must be com-posed of ice and/or snow, depending on the target's size category: Tiny (2 ft.), Small/Medium (5 ft.), Large (10 ft.), Huge (20 ft.), Gargantuan (30 ft.) or Colossal (50 ft.).<br><br>The ground beneath the target opens up and buries it up to its neck (Reflex negates), immobilizing it. It cannot take any actions other than free actions, and suffers 1 cold damage per round (Fortitude DC 12 negates), which counts as cold weather.<br><br>A buried creature can free itself by succeeding at three Escape Artist or Dexterity checks (DC 18) in a row, each of which takes one round.</p>\n\n\n\n",
+      "value": "<p>This technique costs 1.5 Chakra if the target is of Tiny size, and 1.5 Chakra extra for each size category it is larger than Tiny (round down the final number). Furthermore, for the technique to work, a certain amount of the surface beneath the target must be com-posed of ice and/or snow, depending on the target's size category: Tiny (2 ft.), Small/Medium (5 ft.), Large (10 ft.), Huge (20 ft.), Gargantuan (30 ft.) or Colossal (50 ft.).<br><br>The ground beneath the target opens up and buries it up to its neck (Reflex negates), immobilizing it. It cannot take any actions other than free actions, and suffers 1 cold damage per round (Fortitude DC 12 negates), which counts as cold weather.<br><br>A buried creature can free itself by succeeding at three Escape Artist or Dexterity checks (DC 18) in a row, each of which takes one round.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "HyGTwjMmiVm1hmLB": {
         "_id": "HyGTwjMmiVm1hmLB",
         "name": "Use",
         "actionType": "save",
@@ -70,10 +77,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -82,7 +90,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,8 +103,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "syCauYY0GW402SiA",

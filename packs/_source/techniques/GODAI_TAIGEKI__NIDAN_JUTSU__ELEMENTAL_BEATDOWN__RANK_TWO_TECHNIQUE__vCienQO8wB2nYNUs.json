@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/slice-orange-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092868,
+    "modifiedTime": 1797956092868,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, except you launch elemental projectiles, dealing 3d6 damage to the targets. The following variants exist:<br><br>- Denpo no Jutsu (Raiton) [Electric]: Can be empowered up to 11d6.<br>- Doroga no Jutsu (Doton) [Earth]: Can be empowered up to 9d6. Material Focus - At least 25 lbs of earth, stone or mud nearby.<br>- Enga no Jutsu (Katon) [Fire]: Can be empowered up to 11d6.<br>- Gufuuken no Jutsu (Fuuton) [Wind]: Can be empowered up to 11d6.<br>- Hyourento (Hyouton) [Cold]: Can be empowered up to 9d6. Material Focus - 5 ft 3 of snow or ice nearby.<br>- Mizuteppo no Jutsu (Suiton) [Water]: Can be empowered up to 9d6. Material Focus - At least 25 litres of water nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or the maximum indicated per variant (whichever is lower).</p>\n\n",
+      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, except you launch elemental projectiles, dealing 3d6 damage to the targets. The following variants exist:<br><br>- Denpo no Jutsu (Raiton) [Electric]: Can be empowered up to 11d6.<br>- Doroga no Jutsu (Doton) [Earth]: Can be empowered up to 9d6. Material Focus - At least 25 lbs of earth, stone or mud nearby.<br>- Enga no Jutsu (Katon) [Fire]: Can be empowered up to 11d6.<br>- Gufuuken no Jutsu (Fuuton) [Wind]: Can be empowered up to 11d6.<br>- Hyourento (Hyouton) [Cold]: Can be empowered up to 9d6. Material Focus - 5 ft 3 of snow or ice nearby.<br>- Mizuteppo no Jutsu (Suiton) [Water]: Can be empowered up to 9d6. Material Focus - At least 25 litres of water nearby.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or the maximum indicated per variant (whichever is lower).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "mvJrxXFcd62SImn3": {
         "_id": "mvJrxXFcd62SImn3",
         "name": "Use",
         "actionType": "spellsave",
@@ -75,10 +82,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "IkQqUocW0qackOiK",

@@ -1,4 +1,4 @@
-<form class="naruto-technique-synckit-content" autocomplete="off">
+<div class="naruto-technique-synckit-content">
     <header class="synckit-summary flexrow">
         <span class="synckit-count out-of-date" data-tooltip="{{localize "NarutoD20.Synckit.Status.OutOfDate"}}">
             <i class="fa-solid fa-triangle-exclamation"></i> {{counts.outOfDate}}
@@ -36,11 +36,11 @@
     {{/if}}
 
     <footer class="synckit-footer flexrow">
-        <button type="button" data-action="select-outdated" {{#unless hasOutOfDate}}disabled{{/unless}}>
+        <button type="button" data-action="selectOutdated" {{#unless hasOutOfDate}}disabled{{/unless}}>
             <i class="fa-solid fa-list-check"></i> {{localize "NarutoD20.Synckit.SelectOutdated"}}
         </button>
         <button type="button" data-action="sync" {{#unless hasOutOfDate}}disabled{{/unless}}>
             <i class="fa-solid fa-kit-medical"></i> {{localize "NarutoD20.Synckit.SyncSelected"}}
         </button>
     </footer>
-</form>
+</div>

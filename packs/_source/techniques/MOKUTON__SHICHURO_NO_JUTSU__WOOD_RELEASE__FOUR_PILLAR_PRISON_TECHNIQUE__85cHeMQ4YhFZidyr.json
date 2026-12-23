@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-royal-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092822,
+    "modifiedTime": 1797956092822,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Shichuurou no Jutsu is a unique Ninjutsu technique using the Mokuton element. After forming the necessary hand seals, beams of wood will emerge from the ground. These beams will converge and combine to form a very resistant prison. The cubic prison is 25 feet large and 25 feet high. The DC to Break a \"bar\" of this prison is and escape is 30. It has a hardness of 10; an earth and water resistance of 10, a wood resistance of 30, and every section of 5 ft. has 50 hit points. A creature may also attempt to escape with an Escape Artist check (DC 30). A creature may avoid being trapped inside the prison by succeeding in a reflex saving throw. If the save is successful, the target stands adjacent to the prison after it is formed. The prison lasts for 1 hour per level, and can be dismissed if the user so wishes.</p>\n\n<hr><p><b>Requires:</b> Kantoku no Jutsu (3)</p>\n<p><b>Effect:</b> 1 cubic-shaped prison</p>\n<p><b>Expendable Component:</b> Expendable Component -Nearby wood to form the barrier.</p>\n<p><b>Mastery:</b> Each level of mastery on this technique increases the DC to break and escape artist checks by one, and the hit points of the prison by 5.</p>\n",
+      "value": "<p>Shichuurou no Jutsu is a unique Ninjutsu technique using the Mokuton element. After forming the necessary hand seals, beams of wood will emerge from the ground. These beams will converge and combine to form a very resistant prison. The cubic prison is 25 feet large and 25 feet high. The DC to Break a \"bar\" of this prison is and escape is 30. It has a hardness of 10; an earth and water resistance of 10, a wood resistance of 30, and every section of 5 ft. has 50 hit points. A creature may also attempt to escape with an Escape Artist check (DC 30). A creature may avoid being trapped inside the prison by succeeding in a reflex saving throw. If the save is successful, the target stands adjacent to the prison after it is formed. The prison lasts for 1 hour per level, and can be dismissed if the user so wishes.</p>\n\n<hr><p><b>Requires:</b> Kantoku no Jutsu (3)</p>\n<p><b>Effect:</b> 1 cubic-shaped prison</p>\n<p><b>Expendable Component:</b> Expendable Component -Nearby wood to form the barrier.</p>\n<p><b>Mastery:</b> Each level of mastery on this technique increases the DC to break and escape artist checks by one, and the hit points of the prison by 5.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "fb8b09dade7d9b9e": {
         "_id": "fb8b09dade7d9b9e",
         "name": "Use",
         "actionType": "save",
@@ -69,10 +76,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -89,7 +97,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -101,8 +109,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "w1JUB5HdAVI65xTK",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/slice-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092856,
+    "modifiedTime": 1797956092856,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Your body turns to mist, allowing you to fly with perfect maneuverability, but you cannot go further than 5 ft from the ground. This gaseous form suffers double damage from Fuuton techniques, and you take 4d6 damage from Ichijin no Jutsu, as well as being pushed back three times as far by it. While gaseous, strong winds may affect your movement (GM's discretion).<br><br>This technique puts a lot of strain on your body, and you suffer 1d4 temporary Constitution damage when the technique ends (Fortitude DC 20 halves).</p>\n\n\n\n",
+      "value": "<p>Your body turns to mist, allowing you to fly with perfect maneuverability, but you cannot go further than 5 ft from the ground. This gaseous form suffers double damage from Fuuton techniques, and you take 4d6 damage from Ichijin no Jutsu, as well as being pushed back three times as far by it. While gaseous, strong winds may affect your movement (GM's discretion).<br><br>This technique puts a lot of strain on your body, and you suffer 1d4 temporary Constitution damage when the technique ends (Fortitude DC 20 halves).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "IK3qibIhfro5XfYo": {
         "_id": "IK3qibIhfro5XfYo",
         "name": "Use",
         "actionType": "other",
@@ -73,10 +80,11 @@
               "types": []
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "QAKo8sWgAqkK8GyI",

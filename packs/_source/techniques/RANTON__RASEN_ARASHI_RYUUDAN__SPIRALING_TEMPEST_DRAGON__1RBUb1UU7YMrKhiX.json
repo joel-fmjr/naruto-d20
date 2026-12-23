@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092817,
+    "modifiedTime": 1797956092817,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The user must have an active Rasen Arashi in his hand to perform this technique. By forming the necessary half seals and expending additional chakra, the user's Rasen Arashi transforms into a swirling dragon that erupts from the user's hand and swiftly flies at its intended target. The user may make a ranged touch attack with the Rasen Arashi within this technique's rang e. It deals normal damage on a successful hit and will push the target backwards a number of feet equal to half the damage, rounded to the nearest 5-foot unit. As per Ranton: Rasen Arashi, the target must succeed a Fortitude save or else fall prone and become stunned for one round.</p>\n\n<hr><p><b>Requires:</b> Ranton: Rasen Arashi (3); Chakra Control 18 ranks</p>\n<p><b>Mastery:</b> At fifth step of mastery, the user may quicken this technique to be used in conjunction with Ranton: Rasen Arashi . This ability acts as the character's quickened action for the round and can only be performed in this way once per encounter.</p>\n",
+      "value": "<p>The user must have an active Rasen Arashi in his hand to perform this technique. By forming the necessary half seals and expending additional chakra, the user's Rasen Arashi transforms into a swirling dragon that erupts from the user's hand and swiftly flies at its intended target. The user may make a ranged touch attack with the Rasen Arashi within this technique's rang e. It deals normal damage on a successful hit and will push the target backwards a number of feet equal to half the damage, rounded to the nearest 5-foot unit. As per Ranton: Rasen Arashi, the target must succeed a Fortitude save or else fall prone and become stunned for one round.</p>\n\n<hr><p><b>Requires:</b> Ranton: Rasen Arashi (3); Chakra Control 18 ranks</p>\n<p><b>Mastery:</b> At fifth step of mastery, the user may quicken this technique to be used in conjunction with Ranton: Rasen Arashi . This ability acts as the character's quickened action for the round and can only be performed in this way once per encounter.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -49,9 +56,9 @@
     "isCombination": true,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "bac18d078f17e3c4": {
         "_id": "bac18d078f17e3c4",
         "name": "Use",
         "actionType": "other",
@@ -70,10 +77,11 @@
         },
         "target": {
           "value": "One creature (See Text)"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "Q7l6SWrUIaktRunk",

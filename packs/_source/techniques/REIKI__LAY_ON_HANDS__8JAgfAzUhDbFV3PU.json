@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/enchant-jade-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092823,
+    "modifiedTime": 1797956092823,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The subject gains 2 Chakra. If you have 5 or more levels of Elementalist with a Doton specialization, you can use this technique to reverse most kinds of petrification. This technique cannot be used more than once per day per target.</p>\n\n\n<p><b>Mastery:</b> The fifth step allows you to restore the target's Chakra Reserves by 2 instead, and if used on a target within 5 minutes of it having suffered Chakra depletion, it suffers none of the usual effects of that affliction.</p>\n<hr><p><b>Requires:</b> Chakra Control 9 ranks</p>\n",
+      "value": "<p>The subject gains 2 Chakra. If you have 5 or more levels of Elementalist with a Doton specialization, you can use this technique to reverse most kinds of petrification. This technique cannot be used more than once per day per target.</p>\n\n\n<p><b>Mastery:</b> The fifth step allows you to restore the target's Chakra Reserves by 2 instead, and if used on a target within 5 minutes of it having suffered Chakra depletion, it suffers none of the usual effects of that affliction.</p>\n<hr><p><b>Requires:</b> Chakra Control 9 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e61dce4aa5343e91": {
         "_id": "e61dce4aa5343e91",
         "name": "Use",
         "actionType": "save",
@@ -73,10 +80,11 @@
           "type": "will",
           "description": "Will negates",
           "harmless": true
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yee0A0CCEuIUYEao",

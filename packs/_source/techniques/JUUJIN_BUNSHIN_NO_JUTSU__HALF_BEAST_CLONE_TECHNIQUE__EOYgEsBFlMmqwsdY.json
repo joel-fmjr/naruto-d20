@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092828,
+    "modifiedTime": 1797956092828,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be under the effects of Shikakyu no Jutsu and have a Dog or Wolf companion to use this technique.<br><br>You send Chakra into your animal companion, transforming it into an exact replica of you (as affected by Shikakyu no Jutsu), except it retains its own ability scores (modified by its new size if necessary). If the companion falls unconscious, the transformation automatically ends.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (f) and Shikakyu no Jutsu (t)</p>\n",
+      "value": "<p>You must be under the effects of Shikakyu no Jutsu and have a Dog or Wolf companion to use this technique.<br><br>You send Chakra into your animal companion, transforming it into an exact replica of you (as affected by Shikakyu no Jutsu), except it retains its own ability scores (modified by its new size if necessary). If the companion falls unconscious, the transformation automatically ends.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (f) and Shikakyu no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "NSVoRoekqkkrjRWM": {
         "_id": "NSVoRoekqkkrjRWM",
         "name": "Use",
         "actionType": "other",
@@ -68,10 +75,11 @@
         },
         "target": {
           "value": "Your Animal Companion"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Ss6sEWui4m2KO0ag",

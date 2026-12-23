@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092855,
+    "modifiedTime": 1797956092855,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be in contact with the surface you wish to affect, or one directly connected to it. You send your Chakra into the area, causing violent tremors. The effects are identical to those of Genzou Jishin, except subjects cannot make a Will save to disbelieve, and the damage is earth damage rather than nonlethal.<br><br>Creatures in the area cannot concentrate (as the Concentration skill, extraordinarily violent motion). The technique's other effects depend on the surface each creature is standing on, near or under, as Genzou Jishin no Jutsu (p131), with the following exceptions:<br><br>Open Ground: When the fissures grind shut, instead of dealing nonlethal damage, any creature caught inside of them dies.<br><br>Structure: Any structure caught within the area takes 100 damage. (Generally enough to collapse a wooden or masonry building, but not a stone or reinforced masonry building)<br><br>River, Lake or Marsh: Fissures open underneath the water, draining the water away. Marshlands become quicksand, sucking down creatures and structures. Creatures receive a Reflex save (DC 15) to avoid being sucked down. When the technique ends, the waters rush back in, potentially drowning those caught.</p>\n\n\n\n",
+      "value": "<p>You must be in contact with the surface you wish to affect, or one directly connected to it. You send your Chakra into the area, causing violent tremors. The effects are identical to those of Genzou Jishin, except subjects cannot make a Will save to disbelieve, and the damage is earth damage rather than nonlethal.<br><br>Creatures in the area cannot concentrate (as the Concentration skill, extraordinarily violent motion). The technique's other effects depend on the surface each creature is standing on, near or under, as Genzou Jishin no Jutsu (p131), with the following exceptions:<br><br>Open Ground: When the fissures grind shut, instead of dealing nonlethal damage, any creature caught inside of them dies.<br><br>Structure: Any structure caught within the area takes 100 damage. (Generally enough to collapse a wooden or masonry building, but not a stone or reinforced masonry building)<br><br>River, Lake or Marsh: Fissures open underneath the water, draining the water away. Marshlands become quicksand, sucking down creatures and structures. Creatures receive a Reflex save (DC 15) to avoid being sucked down. When the technique ends, the waters rush back in, potentially drowning those caught.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "UvOqciAf4zFe6iLr": {
         "_id": "UvOqciAf4zFe6iLr",
         "name": "Use",
         "actionType": "other",
@@ -66,13 +73,14 @@
           "units": "long"
         },
         "area": "80 ft Spread (S)",
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "80"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -93,8 +101,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oAwoqKYS8UumgAee",

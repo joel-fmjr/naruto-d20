@@ -1,6 +1,5 @@
 {
   "_id": "TrnWtWrstT5A5",
-  "_key": "!items!TrnWtWrstT5A5",
   "_stats": {
     "compendiumSource": null,
     "coreVersion": "13.351",
@@ -27,8 +26,7 @@
     "identified": true,
     "weight": {
       "value": 75
-    },
-    "price": 0
+    }
   },
   "flags": {
     "naruto-d20": {
@@ -45,5 +43,6 @@
     "default": 0
   },
   "sort": 0,
-  "folder": "EqpNnjTlsFoldr02"
+  "folder": "EqpNnjTlsFoldr02",
+  "_key": "!items!TrnWtWrstT5A5"
 }

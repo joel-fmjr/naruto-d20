@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-red-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092861,
+    "modifiedTime": 1797956092861,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You animate your shadow, which grasps the object and will attack with it, using your attack bonus(es), though the shadow does not add any damage bonuses (except those that belong to the weapon itself). The shadow will not stray further than 5 ft from you, but will deanimate if you die or become @Condition[unconscious]{unconscious}. While the shadow is animated, you can grab the weapon it holds as a free action, though doing so will immediately deanimate the shadow. You cannot control more than one shadow created by this technique at the same time.</p>\n\n\n\n",
+      "value": "<p>You animate your shadow, which grasps the object and will attack with it, using your attack bonus(es), though the shadow does not add any damage bonuses (except those that belong to the weapon itself). The shadow will not stray further than 5 ft from you, but will deanimate if you die or become @Condition[unconscious]{unconscious}. While the shadow is animated, you can grab the weapon it holds as a free action, though doing so will immediately deanimate the shadow. You cannot control more than one shadow created by this technique at the same time.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "Qdel9FdtDN7bCOKI": {
         "_id": "Qdel9FdtDN7bCOKI",
         "name": "Use",
         "actionType": "other",
@@ -66,10 +73,11 @@
         },
         "target": {
           "value": "One held, unanimated weapon"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Ig64AaGK4IiaaK4S",

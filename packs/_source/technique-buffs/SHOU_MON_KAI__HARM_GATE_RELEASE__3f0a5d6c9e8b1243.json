@@ -2,109 +2,53 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>You open the Harm Gate, gaining a +6 enhancement bonus to Strength and Dexterity, a 20 ft increase to land speed, and a +4 bonus to Initiative, Balance, Climb, Jump, Swim, and Tumble checks.</p><p>This buff does not automate temporary Chakra, Chakra Signature changes, damage taken each round, fatigue after the Gate closes, or later ability score penalties.</p>",
-      "instructions": ""
+      "value": "<p>You open the Harm Gate, gaining a +6 enhancement bonus to Strength and Dexterity, a 20 ft increase to land speed, and a +4 bonus to Initiative, Balance, Climb, Jump, Swim, and Tumble checks.</p><p>This buff does not automate temporary Chakra, Chakra Signature changes, damage taken each round, fatigue after the Gate closes, or later ability score penalties.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "ugAGr0ubrSLbmyeP": {
         "type": "enh",
-        "_id": "a31e5f7b",
-        "operator": "add",
-        "priority": 0,
+        "_id": "ugAGr0ubrSLbmyeP",
         "formula": "6",
-        "target": "str",
-        "flavor": "SHOU-MON KAI"
+        "target": "str"
       },
-      {
+      "Cv9DDdgr6i5u12SH": {
         "type": "enh",
-        "_id": "b42f608c",
-        "operator": "add",
-        "priority": 0,
+        "_id": "Cv9DDdgr6i5u12SH",
         "formula": "6",
-        "target": "dex",
-        "flavor": "SHOU-MON KAI"
+        "target": "dex"
       },
-      {
+      "Mg2Do2X2iG0Y8vSf": {
         "type": "untyped",
-        "_id": "c530719d",
-        "operator": "add",
-        "priority": 0,
+        "_id": "Mg2Do2X2iG0Y8vSf",
         "formula": "20",
-        "target": "landSpeed",
-        "flavor": "SHOU-MON KAI"
+        "target": "landSpeed"
       },
-      {
+      "XMLQPXrsIBDltrcJ": {
         "type": "untyped",
-        "_id": "d64182ae",
-        "operator": "add",
-        "priority": 0,
+        "_id": "XMLQPXrsIBDltrcJ",
         "formula": "4",
-        "target": "init",
-        "flavor": "SHOU-MON KAI"
+        "target": "init"
       },
-      {
+      "CuGLhIwai1B4B25h": {
         "type": "untyped",
-        "_id": "e75293bf",
-        "operator": "add",
-        "priority": 0,
+        "_id": "CuGLhIwai1B4B25h",
         "formula": "4",
-        "target": "skill.acr",
-        "flavor": "SHOU-MON KAI"
+        "target": "skill.acrobatics"
       },
-      {
+      "mKCCyOL6YdDCXSXW": {
         "type": "untyped",
-        "_id": "f863a4c0",
-        "operator": "add",
-        "priority": 0,
+        "_id": "mKCCyOL6YdDCXSXW",
         "formula": "4",
-        "target": "skill.ath",
-        "flavor": "SHOU-MON KAI"
+        "target": "skill.athletics"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 8,
     "duration": {
       "value": "",
       "units": "round",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "SHOU-MON KAI (HARM GATE RELEASE)",
   "img": "systems/pf1/icons/spells/light-air-fire-3.jpg",
@@ -118,12 +62,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780351200000,
-    "modifiedTime": 1780351200000,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094755,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "3f0a5d6c9e8b1243",
   "sort": 0,

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/creatures/abilities/bull-head-horns-glowing.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096106,
+    "modifiedTime": 1797956096106,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Str 15+, Heft, Rout, Windup.</p>\n<p><b>Benefit:</b> Whenever you deal 10 or more points of damage to an opponent with a thrown weapon, you may immediately make a trip attack as a free action against that target. When you make a trip attack in this manner, you cannot be tripped in turn. The benefit of this ability does not stack with the benefit of the Improved Trip feat.</p>",
-      "summary": "Whenever you deal 10 or more points of damage to an opponent with a thrown weapon, you may immediately make a trip…",
-      "instructions": ""
+      "summary": "Whenever you deal 10 or more points of damage to an opponent with a thrown weapon, you may immediately make a trip…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

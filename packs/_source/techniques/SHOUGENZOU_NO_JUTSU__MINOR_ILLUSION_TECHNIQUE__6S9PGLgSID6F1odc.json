@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/shadow_05.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092821,
+    "modifiedTime": 1797956092821,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You can make minor, illusory modifications within the area to trick or deceive others. You may make up to one minor change per level. The technique can only affected unattended objects or create the illusion of such objects. A minor change is a small detail, such as the inscription on a door or plaque, making a Small sized object appear or disappear, etc. Such a change cannot directly cause harm.<br><br>A creature interacting with an object created by the technique will immediately notice that something is not quite right, and can only make a save to disbelief after it has identified or studied the illusion.<br><br>This technique can be dispelled, which renders the affected creature immune to that instance of the technique.</p>\n\n\n\n",
+      "value": "<p>You can make minor, illusory modifications within the area to trick or deceive others. You may make up to one minor change per level. The technique can only affected unattended objects or create the illusion of such objects. A minor change is a small detail, such as the inscription on a door or plaque, making a Small sized object appear or disappear, etc. Such a change cannot directly cause harm.<br><br>A creature interacting with an object created by the technique will immediately notice that something is not quite right, and can only make a save to disbelief after it has identified or studied the illusion.<br><br>This technique can be dispelled, which renders the affected creature immune to that instance of the technique.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "93PnS5VqWVUcckoL": {
         "_id": "93PnS5VqWVUcckoL",
         "name": "Use",
         "actionType": "save",
@@ -67,17 +74,18 @@
           "units": "close"
         },
         "area": "50 ft. Emanation (S)",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "50"
-        },
         "save": {
           "type": "will",
           "description": "Will disbelieves"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "50"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,7 +104,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "141"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "qigCeSq8kIqOkMuE",

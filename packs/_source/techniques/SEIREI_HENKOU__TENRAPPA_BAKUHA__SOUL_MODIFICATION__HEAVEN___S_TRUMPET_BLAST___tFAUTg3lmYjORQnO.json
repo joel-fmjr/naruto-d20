@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/enchant-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092866,
+    "modifiedTime": 1797956092866,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>As shinobi develop through their careers, most accumulate a large store of chakra within their bodies. The Soul Edges of old were unable to tap into these reserves to empower the weapons that reflected their ever-changing chakra. Now a technique has been created which allows a user to pack their chakra into a Soul Edge and release a devastating swing of raw chakra that injures anyone in its arc. Anyone caught within the area of the Tenrappa Bakuha receives 10d6 Force damage; a successful reflex save reduces the damage by half. Unattended objects also receive damage from this technique. Once the technique is performed, the Soul Edge used for the attack dissipates.</p>\n\n<hr><p><b>Requires:</b> Seireiha (3); any 1 other Seirei Henkou Technique</p>\n<p><b>Material Focus:</b> 1 Soul Edge.</p>\n<p><b>Empower:</b> The range of this technique is increased by 5 feet for every 2 chakra points added to a maximum of 60 feet.</p>\n<p><b>Mastery:</b> At the third step of mastery in this technique, the user may perform this technique once and affect a second Soul Edge with the same Elemental Affinity.<br><br>At the fifth step of mastery in this technique, the user may use a different Elemental Affinity on separate Soul Edges.<br><br>SEIREI HENKOU: TORA NO KOUGAKE (SOUL MODIFICATION: GAUNTLETS OF THE TIGER)<br><br>Chakra Control (Spirit) (Requires Seireiha (3); any 1 other Seirei Henkou Technique)<br><br>Rank: 8 (A); Learn DC: 26, 3 successes; Perform: 10 (DC 25); Time: 1 move action; Components: C, E; Range: Personal; Duration: 1 round/level or 1 full-round; Save: None; Cost: 8.<br><br>Once this technique is performed the designated Soul Edge changes shape and wraps around the user's forearm. The chakra also extends past the user's finger tips creating menacing claws that are double in length of his fingers. The user automatically gains proficiency with claw attacks and can apply his dexterity modifier to Attack Rolls. Because the claws are held together by intense chakra control, damage dealt by Tora no Kougake are 2d6 + Wisdom modifier and is considered chakra-enhanced. The Soul Edge in this state can also be used defensively granting the user a +2 Deflection bonus to his AC.</p>\n",
+      "value": "<p>As shinobi develop through their careers, most accumulate a large store of chakra within their bodies. The Soul Edges of old were unable to tap into these reserves to empower the weapons that reflected their ever-changing chakra. Now a technique has been created which allows a user to pack their chakra into a Soul Edge and release a devastating swing of raw chakra that injures anyone in its arc. Anyone caught within the area of the Tenrappa Bakuha receives 10d6 Force damage; a successful reflex save reduces the damage by half. Unattended objects also receive damage from this technique. Once the technique is performed, the Soul Edge used for the attack dissipates.</p>\n\n<hr><p><b>Requires:</b> Seireiha (3); any 1 other Seirei Henkou Technique</p>\n<p><b>Material Focus:</b> 1 Soul Edge.</p>\n<p><b>Empower:</b> The range of this technique is increased by 5 feet for every 2 chakra points added to a maximum of 60 feet.</p>\n<p><b>Mastery:</b> At the third step of mastery in this technique, the user may perform this technique once and affect a second Soul Edge with the same Elemental Affinity.<br><br>At the fifth step of mastery in this technique, the user may use a different Elemental Affinity on separate Soul Edges.<br><br>SEIREI HENKOU: TORA NO KOUGAKE (SOUL MODIFICATION: GAUNTLETS OF THE TIGER)<br><br>Chakra Control (Spirit) (Requires Seireiha (3); any 1 other Seirei Henkou Technique)<br><br>Rank: 8 (A); Learn DC: 26, 3 successes; Perform: 10 (DC 25); Time: 1 move action; Components: C, E; Range: Personal; Duration: 1 round/level or 1 full-round; Save: None; Cost: 8.<br><br>Once this technique is performed the designated Soul Edge changes shape and wraps around the user's forearm. The chakra also extends past the user's finger tips creating menacing claws that are double in length of his fingers. The user automatically gains proficiency with claw attacks and can apply his dexterity modifier to Attack Rolls. Because the claws are held together by intense chakra control, damage dealt by Tora no Kougake are 2d6 + Wisdom modifier and is considered chakra-enhanced. The Soul Edge in this state can also be used defensively granting the user a +2 Deflection bonus to his AC.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "31384c20b8027962": {
         "_id": "31384c20b8027962",
         "name": "Use",
         "actionType": "spellsave",
@@ -79,10 +86,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex halve"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,8 +119,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "iI26sgyIoSgyuE4S",

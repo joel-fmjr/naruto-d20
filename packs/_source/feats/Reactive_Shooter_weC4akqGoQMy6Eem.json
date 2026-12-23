@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/ranged/archery-bow-attack-yellow.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956100299,
+    "modifiedTime": 1797956100299,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> If you have a Medium-size or smaller ranged weapon in hand, you may act in the surprise round even if you are surprised. You roll initiative as though you were not surprised. The only action you may take in the surprise round is a single ranged attack with the weapon in your hand at your highest attack bonus, but you suffer a -5 penalty on the attack. You are still considered flat-footed during the surprise round.</p>",
-      "summary": "If you have a Medium-size or smaller ranged weapon in hand, you may act in the surprise round even if you are…",
-      "instructions": ""
+      "summary": "If you have a Medium-size or smaller ranged weapon in hand, you may act in the surprise round even if you are…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

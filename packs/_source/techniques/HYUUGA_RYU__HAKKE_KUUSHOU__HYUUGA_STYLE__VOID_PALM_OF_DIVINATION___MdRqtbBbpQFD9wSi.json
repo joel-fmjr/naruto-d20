@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/acrobatic.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092835,
+    "modifiedTime": 1797956092835,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be in a Jyuuken stance to use this technique. Make a Jyuuken attack against the target, as though they were in melee range. In addition, if the target is hit it must save to avoid being pushed back 1d4x5 ft. This attack counts as a ray attack, despite not using the same rules as most rays.</p>\n<hr><p><b>Requires:</b> Byakugan (a) and Hyuuga Ryu: Jyuuken - Shodan Dachi (t)</p>\n",
+      "value": "<p>You must be in a Jyuuken stance to use this technique. Make a Jyuuken attack against the target, as though they were in melee range. In addition, if the target is hit it must save to avoid being pushed back 1d4x5 ft. This attack counts as a ray attack, despite not using the same rules as most rays.</p>\n<hr><p><b>Requires:</b> Byakugan (a) and Hyuuga Ryu: Jyuuken - Shodan Dachi (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "HaZWIiMIbcrBgSzu": {
         "_id": "HaZWIiMIbcrBgSzu",
         "name": "Use",
         "actionType": "mwak",
@@ -77,10 +84,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -97,7 +105,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -120,11 +128,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Y6G2KygqCgmo0wgw",

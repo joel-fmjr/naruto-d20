@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/improved-critical.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092851,
+    "modifiedTime": 1797956092851,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is derived from the ancient art of Kancho, and is considered to be the most idiotic technique ever created. Make an unarmed melee attack against the target, which must be flat-footed and no more than one size category larger than you. On hit, the attack is an automatic critical hit that deals nonlethal damage. In addition, the target is knocked @Condition[prone]{prone} (Fortitude negates). Creatures immune to critical hits or sneak attacks are unaffected by this technique.</p>\n\n\n\n",
+      "value": "<p>This technique is derived from the ancient art of Kancho, and is considered to be the most idiotic technique ever created. Make an unarmed melee attack against the target, which must be flat-footed and no more than one size category larger than you. On hit, the attack is an automatic critical hit that deals nonlethal damage. In addition, the target is knocked @Condition[prone]{prone} (Fortitude negates). Creatures immune to critical hits or sneak attacks are unaffected by this technique.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "UJHLN30StHJMVLDa": {
         "_id": "UJHLN30StHJMVLDa",
         "name": "Use",
         "actionType": "mwak",
@@ -77,10 +84,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -89,7 +97,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,11 +120,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yUI8Y6kUaMCw0mQw",

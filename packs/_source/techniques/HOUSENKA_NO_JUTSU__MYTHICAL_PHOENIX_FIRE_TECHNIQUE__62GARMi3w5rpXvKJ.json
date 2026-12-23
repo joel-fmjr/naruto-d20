@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092821,
+    "modifiedTime": 1797956092821,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You rapidly spit out a small fireball, which deals 2d6 fire damage (Reflex negates). If a creature is hit for at least 15 fire damage by a single use of this technique, it must make a second Reflex save to avoid catching on fire.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to create an additional fireball (up to 1 per 2 levels total), which may target the same creature or square, or a different one. Spend 1 Chakra per fireball to increase the damage by 1d6.<br><br>You must empower all fireballs equally, and any single creature cannot be targeted by more than 1d6 per level worth of fireballs.</p>\n\n",
+      "value": "<p>You rapidly spit out a small fireball, which deals 2d6 fire damage (Reflex negates). If a creature is hit for at least 15 fire damage by a single use of this technique, it must make a second Reflex save to avoid catching on fire.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra to create an additional fireball (up to 1 per 2 levels total), which may target the same creature or square, or a different one. Spend 1 Chakra per fireball to increase the damage by 1d6.<br><br>You must empower all fireballs equally, and any single creature cannot be targeted by more than 1d6 per level worth of fireballs.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "opWl0nADFOUi9Ohp": {
         "_id": "opWl0nADFOUi9Ohp",
         "name": "Use",
         "actionType": "spellsave",
@@ -80,10 +87,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "e4Om86qmcwwU4A2A",

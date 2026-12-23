@@ -2,54 +2,15 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>You are in the Iron Wire Style stance. Battle wires can be drawn as a free action and retracted as a move action (no AoO). You add your Dexterity modifier to wire weapon damage rolls. On a critical hit with a wire, you may add up to 3 Sneak Attack dice.</p>",
-      "instructions": ""
+      "value": "<p>You are in the Iron Wire Style stance. Battle wires can be drawn as a free action and retracted as a move action (no AoO). You add your Dexterity modifier to wire weapon damage rolls. On a critical hit with a wire, you may add up to 3 Sneak Attack dice.</p>"
     },
-    "tags": [],
-    "changes": [],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
-    },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 3,
     "duration": {
       "value": "",
       "units": "perm",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "KOUSEN RYU (IRON WIRE STYLE)",
   "img": "systems/pf1/icons/skills/weapon_15.jpg",
@@ -63,12 +24,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1748736000000,
-    "modifiedTime": 1748736000000,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094709,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "f5a39b23Yx3Kpq8T",
   "sort": 0,

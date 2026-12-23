@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092817,
+    "modifiedTime": 1797956092817,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is an improved version of Kamaitachi no Jutsu, and functions like it. The slashing winds deal 6d6 wind damage, and creatures caught must make a Fortitude save to avoid being pushed back 1d6x5 ft. The increase to Perform Requirements when using a fan or other suitable implement increases to 4.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chaka to increase the damage by 1 die, up to 1 die per level or 12d6 (whichever is lower). Every 2 Chakra you spend this way increases the Perform Requirements by 1.</p>\n<hr><p><b>Requires:</b> Kamaitachi no Jutsu (t)</p>\n",
+      "value": "<p>This technique is an improved version of Kamaitachi no Jutsu, and functions like it. The slashing winds deal 6d6 wind damage, and creatures caught must make a Fortitude save to avoid being pushed back 1d6x5 ft. The increase to Perform Requirements when using a fan or other suitable implement increases to 4.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chaka to increase the damage by 1 die, up to 1 die per level or 12d6 (whichever is lower). Every 2 Chakra you spend this way increases the Perform Requirements by 1.</p>\n<hr><p><b>Requires:</b> Kamaitachi no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "ZOVCYhsd67nrn9hb": {
         "_id": "ZOVCYhsd67nrn9hb",
         "name": "Use",
         "actionType": "rwak",
@@ -79,10 +86,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,8 +119,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "GcomKyAwYGGeAoem",

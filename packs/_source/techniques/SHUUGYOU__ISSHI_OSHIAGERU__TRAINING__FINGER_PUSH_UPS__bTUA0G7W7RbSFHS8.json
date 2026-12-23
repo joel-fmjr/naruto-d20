@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/magical-aptitude.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092850,
+    "modifiedTime": 1797956092850,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You have attained the next level of pushups; you can do pushups with just your finger. Upon completion of this training the character gains a +2 bonus to Balance and Climb checks that stacks with the bonus from Katate Oshiageru.</p>\n\n<hr><p><b>Requires:</b> Training (f), Katate Oshiageru (5), Taijutsu 9 ranks</p>\n",
+      "value": "<p>You have attained the next level of pushups; you can do pushups with just your finger. Upon completion of this training the character gains a +2 bonus to Balance and Climb checks that stacks with the bonus from Katate Oshiageru.</p>\n\n<hr><p><b>Requires:</b> Training (f), Katate Oshiageru (5), Taijutsu 9 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "493c2e49b5ae8f87": {
         "_id": "493c2e49b5ae8f87",
         "name": "Use",
         "actionType": "other",
@@ -60,10 +67,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,8 +107,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "ayYIiiWUKK026ygC",

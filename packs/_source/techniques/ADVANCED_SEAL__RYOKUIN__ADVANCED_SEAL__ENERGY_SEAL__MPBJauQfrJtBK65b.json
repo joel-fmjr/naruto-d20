@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-royal-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092835,
+    "modifiedTime": 1797956092835,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Spend an amount of Chakra to infuse the seal and throw it at the target. If you succeed at a ranged touch attack, the seal drains an amount of Chakra from the target equal to the Chakra you infused into it. For 1d4+2 rounds, either the victim can eat the seal to regain the Chakra drained from it or you can touch the seal to absorb any Chakra drained by it and gain as much temporary HP for 1 minute. A creature with the Chakra Vampire ability can drain the seal as though it were a creature that has amount of Chakra drained.</p>\n\n\n\n",
+      "value": "<p>Spend an amount of Chakra to infuse the seal and throw it at the target. If you succeed at a ranged touch attack, the seal drains an amount of Chakra from the target equal to the Chakra you infused into it. For 1d4+2 rounds, either the victim can eat the seal to regain the Chakra drained from it or you can touch the seal to absorb any Chakra drained by it and gain as much temporary HP for 1 minute. A creature with the Chakra Vampire ability can drain the seal as though it were a creature that has amount of Chakra drained.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e227c2bbb7038654": {
         "_id": "e227c2bbb7038654",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "target": {
           "value": "One Creature"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -76,7 +84,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -89,8 +97,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Eq008S2egO0Kuw0M",

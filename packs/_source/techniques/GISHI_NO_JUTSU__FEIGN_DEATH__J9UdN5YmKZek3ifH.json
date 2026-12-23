@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/enchant-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092832,
+    "modifiedTime": 1797956092832,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You bring yourself into a kind of artificial hibernation. Your pulse slows to an imperceptibly low pace, your body temperature starts to go down and you are @Condition[paralyzed]{paralyzed} while the technique lasts. In effect, you appear to be dead, though a Treat Injury check (DC 35) can reveal that you are merely pretending. You can dismiss the technique as a move action.</p>\n\n\n\n",
+      "value": "<p>You bring yourself into a kind of artificial hibernation. Your pulse slows to an imperceptibly low pace, your body temperature starts to go down and you are @Condition[paralyzed]{paralyzed} while the technique lasts. In effect, you appear to be dead, though a Treat Injury check (DC 35) can reveal that you are merely pretending. You can dismiss the technique as a move action.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "2f81f4a6d9b25035": {
         "_id": "2f81f4a6d9b25035",
         "name": "Use",
         "actionType": "other",
@@ -63,10 +70,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -75,7 +83,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -87,8 +95,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "U0wWKici0A0IWCYs",

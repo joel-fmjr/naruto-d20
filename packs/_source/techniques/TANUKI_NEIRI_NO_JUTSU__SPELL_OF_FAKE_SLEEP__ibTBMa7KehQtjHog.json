@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092857,
+    "modifiedTime": 1797956092857,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is used to bring you into a deep slumber, allowing you to directly control the Shukaku sealed inside of you. While the technique lasts, you gain control of the Shukaku's body, but retain your own mind.<br><br>You gain all of the Shukaku's stats and abilities, except its Intelligence, Wisdom and Charisma scores, its Fear Aura and Darkvision abilities, its techniques and its Chakra Pool. You can only use techniques requiring abilities from the Bearer of the Shukaku template while transformed, and suffer 1 Wisdom damage each round.<br><br>When you reach 0 Wisdom, the Shukaku takes control (as per Shukaku Metamorphosis). As a full-round action, you may grant the Shukaku control to avoid taking further Wisdom damage. You will not remember anything the Shukaku does while it is in control.<br><br>If the Shukaku is killed, you die as well. You do not gain any experience for damage caused while the Shukaku is in control.</p>\n<hr><p><b>Requires:</b> Shukaku Metamorphosis (a)</p>\n",
+      "value": "<p>This technique is used to bring you into a deep slumber, allowing you to directly control the Shukaku sealed inside of you. While the technique lasts, you gain control of the Shukaku's body, but retain your own mind.<br><br>You gain all of the Shukaku's stats and abilities, except its Intelligence, Wisdom and Charisma scores, its Fear Aura and Darkvision abilities, its techniques and its Chakra Pool. You can only use techniques requiring abilities from the Bearer of the Shukaku template while transformed, and suffer 1 Wisdom damage each round.<br><br>When you reach 0 Wisdom, the Shukaku takes control (as per Shukaku Metamorphosis). As a full-round action, you may grant the Shukaku control to avoid taking further Wisdom damage. You will not remember anything the Shukaku does while it is in control.<br><br>If the Shukaku is killed, you die as well. You do not gain any experience for damage caused while the Shukaku is in control.</p>\n<hr><p><b>Requires:</b> Shukaku Metamorphosis (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "1m4138czMQLeLi4m": {
         "_id": "1m4138czMQLeLi4m",
         "name": "Use",
         "actionType": "other",
@@ -62,10 +69,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -74,7 +82,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -86,8 +94,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "e2Gm2cCC0YO42YmI",

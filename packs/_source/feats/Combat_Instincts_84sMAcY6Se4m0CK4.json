@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/melee/blood-slash-foam-red.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095594,
+    "modifiedTime": 1797956095594,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> If you are not flat-footed when an adjacent opponent's melee attack roll misses you by more than 5, you may immediately make a single attack at your highest attack bonus as a free action against that opponent. You may use this feat a number of times per round equal to your Dexterity modifier.</p>",
-      "summary": "If you are not flat-footed when an adjacent opponent's melee attack roll misses you by more than 5, you may…",
-      "instructions": ""
+      "summary": "If you are not flat-footed when an adjacent opponent's melee attack roll misses you by more than 5, you may…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

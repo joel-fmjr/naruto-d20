@@ -1,5 +1,8 @@
 # Juuroku Rendan — weapon-selected fixed 3-hit combo — Implementation Plan
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make the Juuroku Rendan technique let the player pick an unarmed attack, replace its damage with 2d6 + Str, and roll exactly three attacks (all at −5) in one chat card — regardless of BAB.

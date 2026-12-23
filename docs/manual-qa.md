@@ -1,8 +1,8 @@
 # QA manual por feature
 
 Este checklist consolida a verificacao manual do modulo antes de release, PR
-grande ou alteracao de regra. O alvo de referencia e Foundry VTT 13 com PF1e
-v11.11+.
+grande ou alteracao de regra. O alvo de referencia e Foundry VTT 14 com PF1e
+12.1.
 
 ## Setup minimo
 
@@ -16,12 +16,16 @@ v11.11+.
    - pelo menos 1 rank em uma disciplina Naruto;
    - uma tecnica aprendida e uma tecnica nao aprendida;
    - uma arma melee equipada, uma ranged equipada e um attack item desarmado.
-5. Deixe um segundo token selecionavel no canvas para testes com alvo.
-6. Abra o console do navegador para conferir warnings/erros quando o caso pedir.
+5. Faca os casos com um usuario jogador, sem direitos de GM, dono do ator. Deixe
+   uma segunda janela aberta como GM.
+6. Deixe um segundo token selecionavel no canvas para testes com alvo, e um token
+   que o jogador nao controla.
+7. Abra o console do navegador para conferir warnings/erros quando o caso pedir.
 
 Resultado esperado geral: o mundo carrega sem erro de console bloqueante, a aba
 Chakra aparece na ficha e os packs `Techniques`, `Technique Buffs` e `Naruto
-Feats` abrem.
+Feats` abrem. O unico aviso esperado do modulo e "The V1 Application framework is
+deprecated", ao abrir um dos dois browsers.
 
 ## Chakra
 
@@ -38,12 +42,13 @@ Feats` abrem.
 
 4. Defina Reserve abaixo de 50%, mas acima de 0, e force uma atualizacao de
    condicoes usando uma tecnica ou Tap Reserves.
-   Resultado esperado: Low Reserves ativa e aplica `fatigued` quando foi o
-   modulo que criou a condicao.
+   Resultado esperado: Low Reserves ativa e aplica `fatigued`. Em combate, a
+   fadiga espera o combate acabar, a nao ser que a Reserve esteja abaixo de 25%.
 
 5. Zere a Reserve.
    Resultado esperado: Chakra Depletion ativa, Low Reserves sai e `exhausted`
-   aparece.
+   aparece. Com Reserve de volta a 50% ou mais, `exhausted` vira `fatigued`;
+   Chakra Depletion so sai com Pool e Reserve cheios.
 
 6. Aplique `fatigued` manualmente, recupere Reserve acima de 50% e atualize as
    condicoes.
@@ -56,10 +61,10 @@ Feats` abrem.
    Resultado esperado: o dialog abre com quantidade, selo e DC calculado.
 
 2. Tente drenar 0.
-   Resultado esperado: aparece warning e nenhum valor muda.
+   Resultado esperado: o campo recusa o valor e nada muda.
 
 3. Tente drenar mais que a Reserve disponivel.
-   Resultado esperado: aparece warning e nenhum valor muda.
+   Resultado esperado: o campo recusa o valor e nada muda.
 
 4. Drene uma quantidade valida sem selo, com half seal e com hand seal.
    Resultado esperado: o roll usa Chakra Control, o DC muda por selo e o card
@@ -125,7 +130,8 @@ Feats` abrem.
    Resultado esperado: a action PF1e roda, chakra e gasto e as condicoes sao
    atualizadas.
 
-4. Use uma tecnica com ataque/dano PF1e normal.
+4. Use uma tecnica com ataque/dano PF1e normal. Se ela tiver area, posicione-a na
+   cena.
    Resultado esperado: o dialog PF1e aparece quando a action tem ataque ou dano,
    e `@cl` resolve conforme nivel + mastery.
 
@@ -149,9 +155,39 @@ Feats` abrem.
    Resultado esperado: o card mostra o save da tecnica; a propriedade `DC N` e
    o botao de save exibem a mesma Technique DC, nunca `DC 0`.
 
-10. Use uma tecnica com `weaponAttack` malformado em copia de teste.
-    Resultado esperado: o uso nao quebra; aparece warning com o campo
-    problematico e a tecnica cai no fallback documentado.
+10. Use uma tecnica com `weaponAttack.filter` invalido em copia de teste.
+    Resultado esperado: o uso nao quebra e o seletor usa o filtro padrao.
+
+11. Feche o seletor de arma, o dialog de ataque ou o de Empower. Tente tambem
+    atacar com o arco sem municao.
+    Resultado esperado: nenhum chakra e gasto e nenhum card aparece.
+
+12. Compare os dados da arma antes e depois de uma tecnica `weaponAttack`.
+    Resultado esperado: nada mudou na arma nem na action dela.
+
+13. Tente usar a tecnica de um ator que voce so pode observar.
+    Resultado esperado: aparece warning de permissao e nada acontece.
+
+14. Use GENJUTSU KAI e KENSEI NO JUTSU.
+    Resultado esperado: depois do uso, o primeiro rola o teste de dispel e o
+    segundo rola Bluff.
+
+15. No menu de contexto de um card rolado pelo modulo, veja as opcoes de Action
+    Point e de rolar de novo.
+    Resultado esperado: as quatro opcoes aparecem para o dono e funcionam.
+
+16. Com o dialog de ataque de uma tecnica `weaponAttack` aberto, mude o PV do ator
+    na janela do GM e so entao ataque. Repita trocando a municao padrao no proprio
+    dialog.
+    Resultado esperado: dano, save e bonus da tecnica sao os mesmos de um uso sem
+    interrupcao.
+
+17. Com um ator grande, ataque com uma arma e depois com uma tecnica `weaponAttack`.
+    Resultado esperado: o dialog de ataque encolhe ate sumir nos dois casos, sem
+    ficar vazio e parado.
+
+18. Use uma tecnica so a distancia com dano de Strength.
+    Resultado esperado: o dialog mostra o multiplicador x1.
 
 ## Auto-buffs
 
@@ -169,7 +205,7 @@ Feats` abrem.
    Resultado esperado: aparece warning e nenhum buff e aplicado.
 
 5. Reaplique a mesma tecnica.
-   Resultado esperado: o buff existente e refrescado, nao duplicado.
+   Resultado esperado: continua havendo um so buff, ativo.
 
 6. Teste um buff exato no pack `naruto-d20.technique-buffs`, um fallback
    `Nome (...)` e um buff em `customBuffCompendia`. Teste também um buff que
@@ -238,12 +274,14 @@ feature.
 
 6. Repita os passos 1-3 e 5 com STRENGTH RANK GRANT (JOURYOKU), incluindo
    capacidade de carga.
-   Resultado esperado: carga e demais bonus vem de exatamente um buff.
+   Resultado esperado: carga e demais bonus vem de exatamente um buff. Pago 3 +
+   temporario 2 da a mesma carga do pago 3 sozinho.
 
 7. Abra o sheet de um buff comum, de um grant e de um rank buff criado por
    tecnica.
-   Resultado esperado: a secao Naruto Rank aparece na aba Details; o buff de
-   tecnica mostra o aviso read-only de gerenciado pela automacao; Tipo de Rank
+   Resultado esperado: a secao Naruto Rank aparece na aba Details do buff comum e
+   do grant; o rank buff de tecnica mostra o aviso read-only de gerenciado pela
+   automacao; buffs de stance ou elemento nao mostram a secao; Tipo de Rank
    "Nenhum" faz o buff voltar a se comportar como buff comum; editar o Level
    no header muda o rank concedido.
 
@@ -320,8 +358,22 @@ feature.
    maximo.
 
 7. Apos descanso que recupere Reserve para 50% ou mais.
-   Resultado esperado: Low Reserves/Chakra Depletion saem e condicoes PF1e
-   aplicadas pelo modulo sao removidas.
+   Resultado esperado: Low Reserves sai com as condicoes PF1e aplicadas pelo
+   modulo. Chakra Depletion so sai com Pool e Reserve cheios.
+
+## Ficha da tecnica
+
+1. Como GM, troque a imagem de uma tecnica. Como jogador, isso exige a permissao
+   de navegar arquivos.
+   Resultado esperado: a imagem nova aparece no item e na ficha.
+
+2. Edite a fonte da tecnica e o titulo dela.
+   Resultado esperado: o titulo aparece no topo da ficha. O PF1e 12.1 registra um
+   erro ao redesenhar essa janela, tambem com itens dele.
+
+3. Na aba Changes, crie uma mudanca e digite uma formula, como
+   `@abilities.con.mod + 1`.
+   Resultado esperado: a formula continua la depois de fechar e abrir a ficha.
 
 ## Compendios
 
@@ -404,6 +456,9 @@ Prereq: a technique with finite round duration (e.g., Kai-Mon rank 1 = 3 rounds)
 5. Learn or master a technique without `trainingWeightTechnique.eligibleRankKey`.
    Expected: no Training Weight bonus appears in the breakdown even with a full set equipped.
 
+6. Repeat step 3 in a world with metric weights.
+   Expected: the discount still equals the full weight of the ignored items.
+
 ## Occupations
 
 1. Open the **Naruto D20 → Naruto D20 — Starting Occupations** compendium.
@@ -413,13 +468,13 @@ Prereq: a technique with finite round duration (e.g., Kai-Mon rank 1 = 3 rounds)
    Expected: exactly 26 entries appear; 8 are tagged "Samurai Clans" (filter by tag to verify).
 
 3. Drag **Academy Student** occupation onto a test character.
-   Expected: a dialog opens prompting for 3 class skill picks and 1 feat selection.
+   Expected: a dialog opens prompting for 3 class skill picks and 1 feat selection. Skills carry PF1e's names in the user's language.
 
 4. Close or cancel the dialog.
    Expected: the newly dropped occupation item is removed; actor stats, class skills, feats, and techniques are unchanged.
 
 5. Drag **Academy Student** again, select 3 skills and a feat, then click Apply.
-   Expected: the 3 chosen skills plus Academy Student's fixed skills (Acrobatics, Climb, Escape Artist, Diplomacy, Intimidate, Knowledge Martial) appear as class skills on the actor; the selected feat is added to the Features tab; the character's wealth increases by +1 (confirmed in the Summary tab Hero Statistics).
+   Expected: the 3 chosen skills appear as class skills on the actor; the selected feat is added to the Features tab; the character's wealth increases by +1 (confirmed in the Summary tab Hero Statistics).
 
 6. Drag **Academy Student** a second time after it is already applied.
    Expected: the new dropped item is removed, a warning appears, and wealth/reputation do not change.
@@ -427,7 +482,7 @@ Prereq: a technique with finite round duration (e.g., Kai-Mon rank 1 = 3 rounds)
 7. In the Features tab, find and delete the **Academy Student** occupation item (the trait, not the granted feat).
    Expected: the occupation is removed; granted feats/techniques created by the occupation have `flags.naruto-d20.occupationGrant` and are removed; pre-existing items with the same name are not deleted; the character's wealth decreases by −1 (verified in Summary tab).
 
-8. Drag an occupation with no skill choices and a single fixed feat (e.g., a simpler occupation) onto the same test character.
+8. Drag an occupation with no skill choices and a single fixed feat onto the same test character. No packed occupation is like this: edit the flags of a copy.
    Expected: the occupation applies with no dialog prompt; an info notification appears (e.g., "Occupation applied: [Name]"); the wealth and reputation values update as configured on the occupation.
 
 9. Delete the occupation feature and verify revert behavior.

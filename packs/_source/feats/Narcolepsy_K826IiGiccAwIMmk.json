@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/time/clock-analog-gray.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096607,
+    "modifiedTime": 1797956096607,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You suffer a -6 penalty to any saves against sleep effects. When you fail a save against a sleep effect, the duration is doubled. You lose any immunity to sleep effects and cannot gain immunity to sleeping effects by any means.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "You suffer a -6 penalty to any saves against sleep effects. When you fail a save against a sleep effect, the duration…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "You suffer a -6 penalty to any saves against sleep effects. When you fail a save against a sleep effect, the duration…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "ExecbfTEdzTSHeyz": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "6qEU24seUE80ew6g"
+        "_id": "ExecbfTEdzTSHeyz"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

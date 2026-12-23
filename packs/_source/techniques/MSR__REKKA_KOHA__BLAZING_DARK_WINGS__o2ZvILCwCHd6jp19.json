@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092861,
+    "modifiedTime": 1797956092861,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You shape your Chakra into a crimson, predatory bird that dives at the target. Make a ranged attack using your held weapon, which deals an additional 3d6 fire damage (not multiplied on critical hits). When performing this technique, you take 3d6 damage.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra and 1 HP to increase the damage by 1d6, up to 1d6 per level or 10d6 total.</p>\n<p><b>Mastery:</b> The third step allows you to ignore the base damage you suffer (but not the empower damage). The fifth step allows you to ignore the damage you would take when empowering this technique.</p>\n",
+      "value": "<p>You shape your Chakra into a crimson, predatory bird that dives at the target. Make a ranged attack using your held weapon, which deals an additional 3d6 fire damage (not multiplied on critical hits). When performing this technique, you take 3d6 damage.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra and 1 HP to increase the damage by 1d6, up to 1d6 per level or 10d6 total.</p>\n<p><b>Mastery:</b> The third step allows you to ignore the base damage you suffer (but not the empower damage). The fifth step allows you to ignore the damage you would take when empowering this technique.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "5J2OOr9w9ozxS2hv": {
         "_id": "5J2OOr9w9ozxS2hv",
         "name": "Use",
         "actionType": "rwak",
@@ -87,10 +94,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "e4Om86qmcwwU4A2A",

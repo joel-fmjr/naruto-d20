@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/movement/feet-winged-boots-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099296,
+    "modifiedTime": 1797956099296,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Run.</p>\n<p><b>Benefit:</b> When running or charging, you can make a single direction change of 90 degrees or less. You cannot use this feat while wearing medium or heavy armor, or if you're carrying a medium or heavy load.</p>",
-      "summary": "When running or charging, you can make a single direction change of 90 degrees or less. You cannot use this feat…",
-      "instructions": ""
+      "summary": "When running or charging, you can make a single direction change of 90 degrees or less. You cannot use this feat…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

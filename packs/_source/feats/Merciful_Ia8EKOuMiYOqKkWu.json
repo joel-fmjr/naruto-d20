@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/life/heart-cross-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096605,
+    "modifiedTime": 1797956096605,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Good alignment.</p>\n<p><b>Benefit:</b> Whenever you or an ally you can see deals enough damage to a dragon, giant, fey, humanoid, magical beast or monstrous humanoid to bring it below 0 hit points and dying (but not killed), you feel compelled to save that creature's life. You are shaken until you or an ally makes a first aid check to stabilize that creature. If you or an ally willingly kills the creature, or you are otherwise unable to tend to it, you remain shaken for the rest of the day.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "Whenever you or an ally you can see deals enough damage to a dragon, giant, fey, humanoid, magical beast or monstrous…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "Whenever you or an ally you can see deals enough damage to a dragon, giant, fey, humanoid, magical beast or monstrous…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "Oxwp3B8zFF2LWWL2": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "cswYqKsaKIgUqIos"
+        "_id": "Oxwp3B8zFF2LWWL2"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

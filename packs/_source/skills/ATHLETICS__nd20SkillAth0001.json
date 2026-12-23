@@ -1,0 +1,22 @@
+{
+  "_id": "nd20SkillAth0001",
+  "name": "Athletics",
+  "type": "skill",
+  "img": "icons/skills/movement/figure-running-gray.webp",
+  "system": {
+    "identifier": "athletics",
+    "ability": "str",
+    "sets": [
+      "adventure"
+    ],
+    "acp": true,
+    "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.8pe78YzMYlmNaUof"
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1"
+  },
+  "effects": [],
+  "_key": "!items!nd20SkillAth0001"
+}

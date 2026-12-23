@@ -1,26 +1,25 @@
 {
   "_id": "ArcWpnKodch00012",
-  "_key": "!items!ArcWpnKodch00012",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102509,
+    "modifiedTime": 1797956102509,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Kodachi",
   "img": "systems/pf1/icons/items/weapons/sword-short.PNG",
   "folder": "ArcWpnFolderD004",
   "system": {
-    "description": {
-      "value": "",
-      "unidentified": ""
-    },
-    "actions": [
-      {
-        "_id": "KodchActMwak0001",
+    "description": {},
+    "actions": {
+      "kbRIykSxN10Mgzj9": {
+        "_id": "kbRIykSxN10Mgzj9",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
@@ -31,7 +30,8 @@
         },
         "ability": {
           "attack": "_default",
-          "damage": "str"
+          "damage": "str",
+          "critRange": 20
         },
         "damage": {
           "parts": [
@@ -54,10 +54,11 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "archaicWeapons",
     "weaponSubtype": "1h",
     "weaponGroups": [
@@ -66,20 +67,24 @@
     "weight": {
       "value": 2.5
     },
-    "price": 8,
+    "price": {
+      "base": 8,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 5
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ArcWpnKodch00012"
 }

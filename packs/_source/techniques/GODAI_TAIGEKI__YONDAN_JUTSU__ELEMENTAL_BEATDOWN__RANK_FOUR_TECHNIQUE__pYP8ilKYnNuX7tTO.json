@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-red-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092863,
+    "modifiedTime": 1797956092863,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, except you fire an elemental ray attack, dealing 5d6 damage against a single enemy. This technique has the following variants:<br><br>Kazandan Dangan no Jutsu (Volcanic Shot Technique) (Lava) [Lava]: The technique deals lava damage, up to 11d6 and the target catches on fire (Reflex negates).<br><br>Rinrin no Jutsu (Hyouton) [Cold]: The technique deals cold damage, up to 11d6 and will stagger the target for 1 round (Fortitude negates).<br><br>Kuzure no Jutsu (Doton) [Earth]: The technique deals earth damage, up to 11d6 and the target must make a Fortitude save to avoid being stunned for 1 round (Fortitude negates).<br><br>Seidenki no Jutsu (Raiton) [Electric]: The technique deals electricity damage, up to 13d6 and the attack gains an additional +2 circumstance bonus to attack rolls.<br><br>Yarienen no Jutsu (Katon) [Fire]: The technique deals fire damage, up to 13d6 and the target catches on fire (Reflex negates).<br><br>Suikantsuu no Jutsu (Suiton) [Water]: The technique deals water damage, up to 11d6 and the target will be dazzled for 1 round (Reflex negates).<br><br>Suraisufuu no Jutsu (Fuuton) [Wind]: The technique deals wind damage, up to 13d6 and the target will be deafened for 1 round (Fortitude negates).</p>\n\n<hr><p><b>Effect:</b> Ray</p>\n<p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or the maximum indicated per variant (whichever is lower).</p>\n",
+      "value": "<p>This technique works like Godai Taigeki: Shodan Jutsu, except you fire an elemental ray attack, dealing 5d6 damage against a single enemy. This technique has the following variants:<br><br>Kazandan Dangan no Jutsu (Volcanic Shot Technique) (Lava) [Lava]: The technique deals lava damage, up to 11d6 and the target catches on fire (Reflex negates).<br><br>Rinrin no Jutsu (Hyouton) [Cold]: The technique deals cold damage, up to 11d6 and will stagger the target for 1 round (Fortitude negates).<br><br>Kuzure no Jutsu (Doton) [Earth]: The technique deals earth damage, up to 11d6 and the target must make a Fortitude save to avoid being stunned for 1 round (Fortitude negates).<br><br>Seidenki no Jutsu (Raiton) [Electric]: The technique deals electricity damage, up to 13d6 and the attack gains an additional +2 circumstance bonus to attack rolls.<br><br>Yarienen no Jutsu (Katon) [Fire]: The technique deals fire damage, up to 13d6 and the target catches on fire (Reflex negates).<br><br>Suikantsuu no Jutsu (Suiton) [Water]: The technique deals water damage, up to 11d6 and the target will be dazzled for 1 round (Reflex negates).<br><br>Suraisufuu no Jutsu (Fuuton) [Wind]: The technique deals wind damage, up to 13d6 and the target will be deafened for 1 round (Fortitude negates).</p>\n\n<hr><p><b>Effect:</b> Ray</p>\n<p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6, up to 1d6 per level or the maximum indicated per variant (whichever is lower).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "b20f984d5cdad575": {
         "_id": "b20f984d5cdad575",
         "name": "Use",
         "actionType": "spellsave",
@@ -77,10 +84,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude or Reflex partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -89,7 +97,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -101,8 +109,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

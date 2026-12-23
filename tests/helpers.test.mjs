@@ -53,7 +53,11 @@ import {
   rankMaintenanceFromContext,
 } from "../scripts/data/maintenance-migration.mjs";
 import { elementCount } from "../scripts/features/automation/maintenance/element-damage.mjs";
-import { diffTechnique, normalizeSystem } from "../scripts/features/techniques/sync.mjs";
+import {
+  diffTechnique,
+  normalizeSystem,
+  syncTechnique,
+} from "../scripts/features/techniques/sync.mjs";
 import {
   LEARNING_MODES,
   buildLearningView,
@@ -83,10 +87,10 @@ import {
   registerChakraConditionCombatHooks,
   resolveChakraConditionState,
 } from "../scripts/features/chakra/conditions.mjs";
-import { onActorRest } from "../scripts/features/chakra/rest-recovery.mjs";
 import { BUFF_TARGETS } from "../scripts/core/flag-paths.mjs";
 import { rollHpCost } from "../scripts/data/hp-cost.mjs";
 import { applyConditionBenefits } from "../scripts/features/automation/buffs/condition-benefits.mjs";
+import { installFakePf1 } from "./support/fake-pf1-model.mjs";
 
 globalThis.Math.clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -146,6 +150,9 @@ function makeSourceRoot(filesByPack) {
     "equipments",
     "occupations",
     "occupations-community",
+    "skills",
+    "classes",
+    "symbiote-swarms",
   ]) {
     mkdirSync(join(sourceRoot, pack), { recursive: true });
   }
@@ -165,7 +172,7 @@ function occupationDoc(overrides = {}) {
     name: overrides.name ?? "Test Occupation",
     system: {
       subType: "trait",
-      classSkills: {},
+      classSkills: [],
       links: { supplements: [] },
       ...overrides.system,
     },
@@ -307,42 +314,14 @@ describe("technique defaults", () => {
   // before it silently flags every learned technique as desatualizada.
   // (Bugs reintroduced by #114/#119 after #109/#117 first fixed the class.)
   it("backfills every automation.maintenance field declared in the schema", () => {
-    const leaf = class {};
-    const prevData = globalThis.foundry.data;
-    const prevAbstract = globalThis.foundry.abstract;
-    globalThis.foundry.abstract = { TypeDataModel: class {} };
-    globalThis.foundry.data = {
-      fields: {
-        SchemaField: class {
-          constructor(schema) {
-            this.fields = schema;
-          }
-        },
-        ArrayField: class {
-          constructor(element) {
-            this.element = element;
-          }
-        },
-        SetField: class {
-          constructor(element) {
-            this.element = element;
-          }
-        },
-        StringField: leaf,
-        NumberField: leaf,
-        BooleanField: leaf,
-        HTMLField: leaf,
-        ObjectField: leaf,
-      },
-    };
+    const fake = installFakePf1();
 
     let schemaKeys;
     try {
       const schema = createTechniqueDataModel().defineSchema();
       schemaKeys = Object.keys(schema.automation.fields.maintenance.fields).sort();
     } finally {
-      globalThis.foundry.data = prevData;
-      globalThis.foundry.abstract = prevAbstract;
+      fake.restore();
     }
 
     const normalizerKeys = Object.keys(
@@ -358,42 +337,14 @@ describe("technique defaults", () => {
   });
 
   it("backfills every automation.empower field declared in the schema", () => {
-    const leaf = class {};
-    const prevData = globalThis.foundry.data;
-    const prevAbstract = globalThis.foundry.abstract;
-    globalThis.foundry.abstract = { TypeDataModel: class {} };
-    globalThis.foundry.data = {
-      fields: {
-        SchemaField: class {
-          constructor(schema) {
-            this.fields = schema;
-          }
-        },
-        ArrayField: class {
-          constructor(element) {
-            this.element = element;
-          }
-        },
-        SetField: class {
-          constructor(element) {
-            this.element = element;
-          }
-        },
-        StringField: leaf,
-        NumberField: leaf,
-        BooleanField: leaf,
-        HTMLField: leaf,
-        ObjectField: leaf,
-      },
-    };
+    const fake = installFakePf1();
 
     let schemaKeys;
     try {
       const schema = createTechniqueDataModel().defineSchema();
       schemaKeys = Object.keys(schema.automation.fields.empower.fields).sort();
     } finally {
-      globalThis.foundry.data = prevData;
-      globalThis.foundry.abstract = prevAbstract;
+      fake.restore();
     }
 
     const normalizerKeys = Object.keys(applyTechniqueSystemDefaults({}).automation.empower).sort();
@@ -407,52 +358,39 @@ describe("technique defaults", () => {
   });
 
   it("declares the weaponAttack schema field with all sub-fields", () => {
-    const leaf = class {};
-    const prevData = globalThis.foundry.data;
-    const prevAbstract = globalThis.foundry.abstract;
-    globalThis.foundry.abstract = { TypeDataModel: class {} };
-    globalThis.foundry.data = {
-      fields: {
-        SchemaField: class { constructor(schema) { this.fields = schema; } },
-        ArrayField: class { constructor(element) { this.element = element; } },
-        SetField: class { constructor(element) { this.element = element; } },
-        StringField: leaf, NumberField: leaf, BooleanField: leaf, HTMLField: leaf, ObjectField: leaf,
-      },
-    };
+    const fake = installFakePf1();
     let keys;
     try {
       const schema = createTechniqueDataModel().defineSchema();
       keys = Object.keys(schema.weaponAttack.fields).sort();
     } finally {
-      globalThis.foundry.data = prevData;
-      globalThis.foundry.abstract = prevAbstract;
+      fake.restore();
     }
     assert.deepEqual(keys, [
-      "attackBonus", "charge", "damageMode", "damageParts", "enabled", "extraAttacks",
-      "filter", "held", "iteratives", "nonCritDamageParts", "suppressAbilityDamage", "suppressDamageBonuses", "suppressNaturalAttack",
+      "attackBonus",
+      "charge",
+      "damageMode",
+      "damageParts",
+      "enabled",
+      "extraAttacks",
+      "filter",
+      "held",
+      "iteratives",
+      "nonCritDamageParts",
+      "suppressAbilityDamage",
+      "suppressDamageBonuses",
+      "suppressNaturalAttack",
     ]);
   });
 
   it("backfills every weaponAttack field declared in the schema", () => {
-    const leaf = class {};
-    const prevData = globalThis.foundry.data;
-    const prevAbstract = globalThis.foundry.abstract;
-    globalThis.foundry.abstract = { TypeDataModel: class {} };
-    globalThis.foundry.data = {
-      fields: {
-        SchemaField: class { constructor(schema) { this.fields = schema; } },
-        ArrayField: class { constructor(element) { this.element = element; } },
-        SetField: class { constructor(element) { this.element = element; } },
-        StringField: leaf, NumberField: leaf, BooleanField: leaf, HTMLField: leaf, ObjectField: leaf,
-      },
-    };
+    const fake = installFakePf1();
     let schemaKeys;
     try {
       const schema = createTechniqueDataModel().defineSchema();
       schemaKeys = Object.keys(schema.weaponAttack.fields).sort();
     } finally {
-      globalThis.foundry.data = prevData;
-      globalThis.foundry.abstract = prevAbstract;
+      fake.restore();
     }
     const normalizerKeys = Object.keys(applyTechniqueSystemDefaults({}).weaponAttack).sort();
     assert.deepEqual(
@@ -465,7 +403,6 @@ describe("technique defaults", () => {
 });
 
 describe("technique empower helpers", () => {
-
   it("normalizes disabled and enabled config", () => {
     assert.equal(normalizeEmpowerConfig({})?.enabled, false);
     assert.deepEqual(
@@ -496,7 +433,10 @@ describe("technique empower helpers", () => {
     assert.equal(buildEmpowerDamageFormula({ steps: 0, formulaPerStep: "1d6" }), "");
     assert.equal(buildEmpowerDamageFormula({ steps: 3, formulaPerStep: "1d6" }), "3d6[Empower]");
     assert.equal(buildEmpowerDamageFormula({ steps: 2, formulaPerStep: "1d8" }), "2d8[Empower]");
-    assert.equal(buildEmpowerDamageFormula({ steps: 2, formulaPerStep: "1d6+1" }), "2 * (1d6+1)[Empower]");
+    assert.equal(
+      buildEmpowerDamageFormula({ steps: 2, formulaPerStep: "1d6+1" }),
+      "2 * (1d6+1)[Empower]",
+    );
     assert.equal(buildEmpowerDamageFormula({ steps: 5, formulaPerStep: "1" }), "5 * (1)[Empower]");
     assert.equal(buildEmpowerDamageFormula({ steps: 3, formulaPerStep: "4" }), "3 * (4)[Empower]");
   });
@@ -839,7 +779,10 @@ describe("technique derived calculations", () => {
 describe("getTechniqueWeaponAttackConfig", () => {
   it("returns null when weaponAttack is absent or disabled", () => {
     assert.equal(getTechniqueWeaponAttackConfig({ system: {} }), null);
-    assert.equal(getTechniqueWeaponAttackConfig({ system: { weaponAttack: { enabled: false } } }), null);
+    assert.equal(
+      getTechniqueWeaponAttackConfig({ system: { weaponAttack: { enabled: false } } }),
+      null,
+    );
   });
 
   it("maps the typed field to the runtime config", () => {
@@ -854,7 +797,10 @@ describe("getTechniqueWeaponAttackConfig", () => {
           nonCritDamageParts: [{ formula: "1d4", types: ["electricity"] }],
           charge: true,
           iteratives: false,
-          extraAttacks: [{ formula: "-5", name: "Second" }, { formula: "", name: "skip" }],
+          extraAttacks: [
+            { formula: "-5", name: "Second" },
+            { formula: "", name: "skip" },
+          ],
           suppressNaturalAttack: true,
           suppressAbilityDamage: false,
         },
@@ -982,7 +928,6 @@ describe("learning calculations", () => {
           },
         },
       },
-      sourceInfo: {},
       system: {
         abilities: {
           cha: { mod: 0 },
@@ -1047,11 +992,7 @@ describe("learning calculations", () => {
         includeConditional: true,
         hachimonTonkou: true,
       }).parts,
-      [
-        "8[NarutoD20.Breakdown.CharacterLevel]",
-        "4[Str]",
-        "1[NarutoD20.Breakdown.MiscBonus]",
-      ],
+      ["8[NarutoD20.Breakdown.CharacterLevel]", "4[Str]", "1[NarutoD20.Breakdown.MiscBonus]"],
     );
     assert.equal(buildLearningView(item, null, LEARNING_MODES.STANDARD).effectivelyLearned, false);
   });
@@ -1444,70 +1385,6 @@ describe("chakra condition state", () => {
   });
 });
 
-describe("chakra rest recovery", () => {
-  function makeRestActor({
-    poolValue,
-    poolMax = 20,
-    reserveValue = 0,
-    reserveMax = 20,
-    hdTotal = 6,
-  }) {
-    const updates = [];
-    return {
-      actor: {
-        type: "character",
-        flags: {
-          "naruto-d20": {
-            chakra: {
-              pool: { value: poolValue, max: poolMax, temp: 3 },
-              reserve: { value: reserveValue, max: reserveMax },
-            },
-          },
-        },
-        statuses: new Set(["chakraDepletion"]),
-        system: {
-          attributes: {
-            hd: { total: hdTotal },
-          },
-        },
-        update(update) {
-          updates.push(update);
-          return new Promise(() => {});
-        },
-      },
-      updates,
-    };
-  }
-
-  it("adds one quarter of max pool during normal rest while depleted", () => {
-    const { actor, updates } = makeRestActor({ poolValue: 6 });
-
-    onActorRest(actor, { restoreDailyUses: true, restoreHealth: false, longTermCare: false });
-
-    assert.equal(updates.length, 1);
-    assert.equal(updates[0]["flags.naruto-d20.chakra.pool.temp"], 0);
-    assert.equal(updates[0]["flags.naruto-d20.chakra.pool.value"], 11);
-  });
-
-  it("adds half max pool during long-term care while depleted", () => {
-    const { actor, updates } = makeRestActor({ poolValue: 6 });
-
-    onActorRest(actor, { restoreDailyUses: true, restoreHealth: false, longTermCare: true });
-
-    assert.equal(updates.length, 1);
-    assert.equal(updates[0]["flags.naruto-d20.chakra.pool.value"], 16);
-  });
-
-  it("caps depleted recovery at pool max", () => {
-    const { actor, updates } = makeRestActor({ poolValue: 18 });
-
-    onActorRest(actor, { restoreDailyUses: true, restoreHealth: false, longTermCare: false });
-
-    assert.equal(updates.length, 1);
-    assert.equal(updates[0]["flags.naruto-d20.chakra.pool.value"], 20);
-  });
-});
-
 describe("chakra damage", () => {
   const make = (temp, value) => ({
     flags: { "naruto-d20": { chakra: { pool: { temp, value }, reserve: { value: 9 } } } },
@@ -1621,6 +1498,9 @@ describe("Life Gate source data", () => {
       choice: "",
       element: false,
       elementDoubleStep: 5,
+      heal: "",
+      clearConditions: "",
+      allowStanceStacking: false,
     });
   });
 
@@ -1633,11 +1513,9 @@ describe("Life Gate source data", () => {
     );
 
     assert.ok(
-      buff.system.changes.some(
+      Object.values(buff.system.changes).some(
         (change) =>
-          change.target === "temporaryChakra" &&
-          change.operator === "add" &&
-          change.formula === "8",
+          change.target === "temporaryChakra" && !change.operator && change.formula === "8",
       ),
     );
   });
@@ -1704,18 +1582,28 @@ describe("synckit normalization", () => {
 
   it("treats a legacy-dictionary technique as up-to-date against its migrated source", () => {
     const legacyEmbedded = {
-      flags: { dictionary: { "weaponAttack.mode": "selected", "weaponAttack.filter": "unarmedOnly" } },
+      flags: {
+        dictionary: { "weaponAttack.mode": "selected", "weaponAttack.filter": "unarmedOnly" },
+      },
     };
     const migratedSource = {
       weaponAttack: {
-        enabled: true, filter: "unarmedOnly", damageMode: "add", held: "", charge: false,
-        iteratives: true, attackBonus: "", damageBonus: "", nonCritDamageBonus: "",
-        extraAttacks: [], suppressNaturalAttack: false, suppressAbilityDamage: false,
+        enabled: true,
+        filter: "unarmedOnly",
+        damageMode: "add",
+        held: "",
+        charge: false,
+        iteratives: true,
+        attackBonus: "",
+        damageBonus: "",
+        nonCritDamageBonus: "",
+        extraAttacks: [],
+        suppressNaturalAttack: false,
+        suppressAbilityDamage: false,
       },
     };
     assert.equal(diffTechnique(legacyEmbedded, migratedSource), true);
   });
-
 
   it("treats a no-op sheet open/close as up-to-date for techniques without maintenance automation", () => {
     // Opening a technique sheet submits the whole form on close: the DataModel
@@ -1756,6 +1644,46 @@ describe("synckit normalization", () => {
     assert.equal(diffTechnique(embedded, source), true);
   });
 
+  it("compares actions by content, not by the ID they are stored under", () => {
+    const technique = (id, name) => ({
+      actions: { [id]: { _id: id, name, sort: 0 } },
+      changes: { [`c${id}`]: { _id: `c${id}`, formula: "1" } },
+      _pending: id === "a" ? { actions: true } : undefined,
+    });
+    assert.equal(diffTechnique(technique("a", "Use"), technique("b", "Use")), true);
+    assert.equal(diffTechnique(technique("a", "Use"), technique("b", "Other")), false);
+  });
+
+  it("ignores keys that Foundry leaves undefined and an unwritten source list", () => {
+    const action = { _id: "a", name: "Use", duration: { units: "inst" } };
+    const embedded = {
+      sources: [],
+      actions: { a: { ...action, duration: { units: "inst", value: undefined } } },
+    };
+    assert.equal(diffTechnique(embedded, { actions: { a: action } }), true);
+    const longer = { ...action, duration: { units: "inst", value: "2" } };
+    assert.equal(diffTechnique(embedded, { actions: { a: longer } }), false);
+    assert.equal(diffTechnique(embedded, { sources: [{ title: "Book" }] }), false);
+  });
+
+  it("overwrites a technique without marking it as unfinished", async () => {
+    const source = { rank: 2, actions: { a: { _id: "a" } }, _pending: { actions: true } };
+    const updates = [];
+    await syncTechnique(
+      {
+        toObject: () => ({
+          system: { mastery: 4, uses: { value: 0, cost: "0", per: "day" } },
+        }),
+        update: async (data) => updates.push(data),
+      },
+      { toObject: () => ({ name: "T", img: "t.webp", system: source }) },
+    );
+    assert.deepEqual(updates[0].system.actions, { a: { _id: "a" } });
+    assert.equal(updates[0].system.mastery, 4);
+    assert.equal(updates[0].system.uses.value, 0);
+    assert.ok(!("_pending" in updates[0].system));
+  });
+
   it("still detects limited-use configuration changes", () => {
     const embedded = {
       description: { value: "" },
@@ -1787,7 +1715,10 @@ describe("synckit normalization", () => {
 });
 
 describe("maintenance migration", () => {
-  it("persists prepared maintenance and deletes every legacy automation key", () => {
+  it("persists prepared maintenance and deletes every legacy automation key", (t) => {
+    const original = globalThis._del;
+    globalThis._del = "DELETE";
+    t.after(() => (globalThis._del = original));
     assert.deepEqual(
       maintenanceMigrationPatch({
         enabled: true,
@@ -1816,13 +1747,13 @@ describe("maintenance migration", () => {
           element: false,
           elementDoubleStep: 5,
         },
-        "system.automation.-=stanceMode": null,
-        "system.automation.-=stanceUpkeep": null,
-        "system.automation.-=elementChoice": null,
-        "system.automation.-=upkeepFormula": null,
-        "system.automation.-=upkeepMode": null,
-        "system.automation.-=upkeepWaiverStep": null,
-        "system.automation.-=elementDoubleStep": null,
+        "system.automation.stanceMode": "DELETE",
+        "system.automation.stanceUpkeep": "DELETE",
+        "system.automation.elementChoice": "DELETE",
+        "system.automation.upkeepFormula": "DELETE",
+        "system.automation.upkeepMode": "DELETE",
+        "system.automation.upkeepWaiverStep": "DELETE",
+        "system.automation.elementDoubleStep": "DELETE",
       },
     );
   });
@@ -1937,12 +1868,15 @@ describe("source JSON validation", () => {
     assert.deepEqual(
       result.counts.map((c) => [c.name, c.documents]),
       [
+        ["skills", 0],
         ["techniques", 1],
         ["feats", 1],
         ["technique-buffs", 1],
         ["equipments", 1],
         ["occupations", 1],
         ["occupations-community", 1],
+        ["classes", 0],
+        ["symbiote-swarms", 0],
       ],
     );
   });
@@ -2651,7 +2585,7 @@ describe("training weight state", () => {
         }
       }
 
-      globalThis.pf1 = { documents: { actor: { ActorPF } }, utils: {} };
+      globalThis.pf1 = { documents: { ActorPF }, utils: {} };
       registerTrainingWeightCarryPatch();
       const actor = new ActorPF([
         learned("SANDAN JOURYOKU", {
@@ -2751,7 +2685,6 @@ describe("training weight learn breakdown", () => {
           },
         },
       },
-      sourceInfo: {},
       items: [
         {
           id: "w3",
@@ -2855,10 +2788,9 @@ describe("mastery check breakdown", () => {
           },
         },
       },
-      sourceInfo: {},
       system: {
         skills: {
-          kar: { rank: 2 },
+          knowledge: { subSkills: { arcana: { rank: 2 } } },
           tai: { rank: 4 },
         },
       },
@@ -2907,10 +2839,9 @@ describe("mastery check breakdown", () => {
           },
         },
       },
-      sourceInfo: {},
       system: {
         skills: {
-          kar: { rank: 0 },
+          knowledge: { subSkills: { arcana: { rank: 0 } } },
           tai: { rank: 4 },
         },
       },
@@ -3012,10 +2943,9 @@ describe("mastery check breakdown", () => {
           },
         },
       },
-      sourceInfo: {},
       system: {
         skills: {
-          kar: { rank: 0 },
+          knowledge: { subSkills: { arcana: { rank: 0 } } },
           tai: { rank: 4 },
         },
       },
@@ -3068,11 +2998,7 @@ describe("mastery check breakdown", () => {
 
     assert.deepEqual(
       buildMasteryCheckBreakdown(actor, "tai", { item: legacyRankTechnique }).parts,
-      [
-        "7[NarutoD20.Breakdown.CharacterLevel]",
-        "3[Str]",
-        "2[NarutoD20.Breakdown.TrainingWeight]",
-      ],
+      ["7[NarutoD20.Breakdown.CharacterLevel]", "3[Str]", "2[NarutoD20.Breakdown.TrainingWeight]"],
     );
   });
 });

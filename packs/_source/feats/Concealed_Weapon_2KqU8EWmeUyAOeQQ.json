@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/symbols/mask-metal-silver-white.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095107,
+    "modifiedTime": 1797956095107,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Sleight of Hand 4 ranks.</p>\n<p><b>Benefit:</b> Whenever you are searched, you gain a +10 competence bonus to your Sleight of Hand checks to conceal one small item or weapon.</p>",
-      "summary": "Whenever you are searched, you gain a +10 competence bonus to your Sleight of Hand checks to conceal one small item…",
-      "instructions": ""
+      "summary": "Whenever you are searched, you gain a +10 competence bonus to your Sleight of Hand checks to conceal one small item…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

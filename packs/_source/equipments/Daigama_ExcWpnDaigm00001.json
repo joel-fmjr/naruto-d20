@@ -1,13 +1,15 @@
 {
   "_id": "ExcWpnDaigm00001",
-  "_key": "!items!ExcWpnDaigm00001",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102511,
+    "modifiedTime": 1797956102511,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Daigama",
@@ -15,12 +17,11 @@
   "folder": "ExcWpnFolderE005",
   "system": {
     "description": {
-      "value": "<p>A cross between a spear and a scythe. Gain a +2 bonus to trip attempts.</p>",
-      "unidentified": ""
+      "value": "<p>A cross between a spear and a scythe. Gain a +2 bonus to trip attempts.</p>"
     },
-    "actions": [
-      {
-        "_id": "DaigmActMwak0001",
+    "actions": {
+      "St052I15TEOMei9T": {
+        "_id": "St052I15TEOMei9T",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
@@ -32,6 +33,7 @@
         "ability": {
           "attack": "_default",
           "damage": "str",
+          "critRange": 20,
           "critMult": 3
         },
         "damage": {
@@ -56,37 +58,42 @@
           "type": "standard"
         },
         "uses": {
-          "autoDeductChargesCost": "0"
-        }
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "exoticWeapons",
     "weaponSubtype": "2h",
     "hands": 2,
     "held": "2h",
-    "properties": {
-      "trip": true
-    },
+    "properties": [
+      "trp"
+    ],
     "weaponGroups": [
       "spears"
     ],
     "weight": {
       "value": 5
     },
-    "price": 11,
+    "price": {
+      "base": 11,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
     "hp": {
       "base": 10
-    }
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
   "ownership": {
     "default": 0
   },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!ExcWpnDaigm00001"
 }

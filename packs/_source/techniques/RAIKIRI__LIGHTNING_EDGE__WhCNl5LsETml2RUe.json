@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092846,
+    "modifiedTime": 1797956092846,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Though weaker than Chidori, this technique is more practical as it lasts longer and is easier and cheaper to perform. The effects are similar to those of Chidori (except as noted above), with the following exceptions:<br><br>Attacks with a Raikiri deal 1d8+1 piercing, 1d6+1 sonic and 1d4+1 electric damage, and have a critical of (18-20, x2).<br><br>Raikiri does not gain special bonuses when used with Taijutsu: Ougi - Rendan Kidouki.<br><br>When combined with Ryuutsuki, a Raikiri cannot be empowered, but it will deal triple damage on hit, or quadruple damage if it is a critical hit.</p>\n<hr><p><b>Requires:</b> Chidori (t)</p>\n",
+      "value": "<p>Though weaker than Chidori, this technique is more practical as it lasts longer and is easier and cheaper to perform. The effects are similar to those of Chidori (except as noted above), with the following exceptions:<br><br>Attacks with a Raikiri deal 1d8+1 piercing, 1d6+1 sonic and 1d4+1 electric damage, and have a critical of (18-20, x2).<br><br>Raikiri does not gain special bonuses when used with Taijutsu: Ougi - Rendan Kidouki.<br><br>When combined with Ryuutsuki, a Raikiri cannot be empowered, but it will deal triple damage on hit, or quadruple damage if it is a critical hit.</p>\n<hr><p><b>Requires:</b> Chidori (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "cc5c4471cf09ba6d": {
         "_id": "cc5c4471cf09ba6d",
         "name": "Use",
         "actionType": "other",
@@ -74,10 +81,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "kmQEcKaeQMMkMWam",

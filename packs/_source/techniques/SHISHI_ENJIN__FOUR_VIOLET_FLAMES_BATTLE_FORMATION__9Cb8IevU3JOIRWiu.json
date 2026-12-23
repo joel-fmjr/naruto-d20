@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092823,
+    "modifiedTime": 1797956092823,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique requires four persons to be performed, each one standing adjacent to one of the four sides of the energy wall to be created. The technique also requires that all users perform this technique at the same initiative count (Possibly delaying one's action). For each missing person on the formation, the Perform DC increases by 5. The chakra cost of this technique is split evenly amongst the users, and if any of them fails the perform check or lacks the chakra necessary to use this technique, it fails and the chakra used by the others is wasted. When this technique is successfully used, it creates an energy barrier with the same properties as the one created by the Kekkai no In technique. In addition, any creature making contact with the barrier must succeed a fortitude save to avoid suffering 1d6 points of fire damage and be pushed back 1d3x5 feet. The barrier formed has four walls (Between 20ft to 80ft long, determined by the creators of the barrier and 40ft tall) and a roof on the top of it, making almost any tentative to escape from it impossible. This technique lasts for as long as the users concentrate on it or until the duration ends. To determine the duration of the technique, consider the highest character level amongst the users.</p>\n\n<hr><p><b>Requires:</b> Kekkai no In (t)</p>\n<p><b>Effect:</b> Energy barrier</p>\n",
+      "value": "<p>This technique requires four persons to be performed, each one standing adjacent to one of the four sides of the energy wall to be created. The technique also requires that all users perform this technique at the same initiative count (Possibly delaying one's action). For each missing person on the formation, the Perform DC increases by 5. The chakra cost of this technique is split evenly amongst the users, and if any of them fails the perform check or lacks the chakra necessary to use this technique, it fails and the chakra used by the others is wasted. When this technique is successfully used, it creates an energy barrier with the same properties as the one created by the Kekkai no In technique. In addition, any creature making contact with the barrier must succeed a fortitude save to avoid suffering 1d6 points of fire damage and be pushed back 1d3x5 feet. The barrier formed has four walls (Between 20ft to 80ft long, determined by the creators of the barrier and 40ft tall) and a roof on the top of it, making almost any tentative to escape from it impossible. This technique lasts for as long as the users concentrate on it or until the duration ends. To determine the duration of the technique, consider the highest character level amongst the users.</p>\n\n<hr><p><b>Requires:</b> Kekkai no In (t)</p>\n<p><b>Effect:</b> Energy barrier</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "a5d8ea1c714f1377": {
         "_id": "a5d8ea1c714f1377",
         "name": "Use",
         "actionType": "other",
@@ -70,10 +77,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "sMOkGcYscAAYkYyK",

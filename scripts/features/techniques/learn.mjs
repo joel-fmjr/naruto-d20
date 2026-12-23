@@ -4,7 +4,8 @@ import {
   epsPath,
   learningCurrentTechniqueIdPath,
 } from "../../core/flag-paths.mjs";
-import { chatVisibilityFrom } from "../chat/visibility.mjs";
+import { askDialog } from "../../ui/dialogs.mjs";
+import { rollD20Check } from "../chat/d20-check.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 import { normalizeActionIds } from "./action-ids.mjs";
 import { buildLearnCheckBreakdown } from "../chakra/bonus-sources.mjs";
@@ -14,10 +15,12 @@ import {
   DISCIPLINE_SKILL_MAP,
   LEARN_KEYS,
   LEARN_DISCIPLINES,
+  skillLabel,
 } from "../actor-stats/skills.mjs";
 import {
   PROGRESSION_MODES,
   applyTrainingChakraDeduction,
+  attachProgressionBlock,
   blockUnit,
   buildProgressionRollRerollData,
   canPayTrainingChakra,
@@ -29,8 +32,6 @@ import {
   postProgressionCard,
   registerProgressionRollReroll,
   renderProgressionBlock,
-  rollTotal,
-  spliceProgressionBlock,
   trainingBlocksForRoll,
   trainingChakraCost,
   trainingTimestamp,
@@ -208,51 +209,37 @@ export function getTechniqueLearningResolution(item, actor = null) {
 }
 
 async function promptTrainingDisciplineChoice(item, options) {
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = (value) => {
-      if (settled) return;
-      settled = true;
-      resolve(value);
-    };
+  const content = `
+    <div class="naruto-training-discipline-choice">
+      <p>${game.i18n.localize("NarutoD20.Cards.Learn.TrainingDisciplinePrompt")}</p>
+      ${options
+        .map(
+          (discipline, index) => `
+            <label class="checkbox">
+              <input type="radio" name="training-discipline" value="${discipline}" ${index === 0 ? "checked" : ""}>
+              ${localizeDiscipline(discipline)}
+            </label>
+          `,
+        )
+        .join("")}
+    </div>
+  `;
 
-    const selected = options[0] ?? "";
-    const content = `
-      <form class="naruto-training-discipline-choice">
-        <p>${game.i18n.localize("NarutoD20.Cards.Learn.TrainingDisciplinePrompt")}</p>
-        ${options
-          .map(
-            (discipline, index) => `
-              <label class="checkbox">
-                <input type="radio" name="training-discipline" value="${discipline}" ${index === 0 ? "checked" : ""}>
-                ${localizeDiscipline(discipline)}
-              </label>
-            `,
-          )
-          .join("")}
-      </form>
-    `;
-
-    new Dialog({
-      title: game.i18n.format("NarutoD20.App.ChooseLearnDiscipline", { name: item.name }),
-      content,
-      buttons: {
-        roll: {
-          label: game.i18n.localize("PF1.Roll"),
-          callback: (html) => {
-            const value =
-              html.find("input[name='training-discipline']:checked").val() || selected || null;
-            finish(canonicalizeDisciplineName(value));
-          },
-        },
-        cancel: {
-          label: game.i18n.localize("Cancel"),
-          callback: () => finish(null),
-        },
+  return askDialog({
+    title: game.i18n.format("NarutoD20.App.ChooseLearnDiscipline", { name: item.name }),
+    content,
+    buttons: [
+      {
+        action: "roll",
+        label: game.i18n.localize("NarutoD20.Common.Roll"),
+        default: true,
+        read: (form) =>
+          canonicalizeDisciplineName(
+            form.querySelector('input[name="training-discipline"]:checked').value,
+          ),
       },
-      default: "roll",
-      close: () => finish(null),
-    }).render(true);
+      { action: "cancel", label: game.i18n.localize("Cancel"), value: null },
+    ],
   });
 }
 
@@ -487,6 +474,7 @@ export async function attemptLearnTechnique(item) {
     apBonus: roll.apBonus,
     rollMessage: roll.message,
   });
+  return { message: roll.message };
 }
 
 /**
@@ -626,7 +614,7 @@ function validateLearningSkillAndChakra(item, actor, skillKey, mode) {
     ui.notifications.warn(
       game.i18n.format("NarutoD20.Notifications.SkillRankRequired", {
         actor: actor.name,
-        skill: pf1.config.skills?.[skillKey] ?? skillKey,
+        skill: skillLabel(skillKey),
         name: item.name,
       }),
     );
@@ -675,10 +663,10 @@ async function rollLearnCheck(item, actor, learningSkill, activeLearning) {
   if (apBonus > 0) parts.push(`${apBonus}[Action Point]`);
 
   const learnDC = Number(item.system.derived?.learnDC ?? 10) || 10;
-  // PF1e v11.11's d20Roll dialog exposes Take 10/20 together and does not
+  // PF1e's roll dialog exposes Take 10/20 together and does not
   // pass through a button override. Rules disallow Take 20; GMs must enforce
   // that table rule until we replace this with a custom dialog.
-  const result = await pf1.dice.d20Roll({
+  const result = await rollD20Check({
     flavor: game.i18n.format("NarutoD20.Cards.Learn.Flavor", { name: item.name }),
     parts,
     rollData: actor.getRollData?.() ?? {},
@@ -687,7 +675,7 @@ async function rollLearnCheck(item, actor, learningSkill, activeLearning) {
   });
   if (!result) return null;
 
-  const total = rollTotal(result);
+  const { total } = result.roll;
   if (!Number.isFinite(total)) {
     ui.notifications.warn(
       game.i18n.format("NarutoD20.Notifications.CouldNotReadRoll", { name: item.name }),
@@ -695,7 +683,7 @@ async function rollLearnCheck(item, actor, learningSkill, activeLearning) {
     return null;
   }
 
-  return { total, apBonus, rollVisibility: chatVisibilityFrom(result), message: result };
+  return { total, apBonus, message: result.message };
 }
 
 /**
@@ -743,7 +731,7 @@ async function resolveLearnAttempt(
   );
 
   if (!returnBlock && rollMessage) {
-    await rollMessage.update({ content: spliceProgressionBlock(rollMessage.content, html) });
+    await attachProgressionBlock(rollMessage, html);
     const rerollData = buildProgressionRollRerollData(item, actor, {
       skillKey,
       mode,

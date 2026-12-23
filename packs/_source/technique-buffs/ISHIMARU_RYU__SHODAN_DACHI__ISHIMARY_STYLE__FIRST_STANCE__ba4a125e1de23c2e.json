@@ -1,65 +1,22 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "2uvb74purrF9ypEB": {
         "type": "competence",
-        "_id": "b965c301",
-        "operator": "add",
-        "priority": 0,
+        "_id": "2uvb74purrF9ypEB",
         "formula": "2",
-        "target": "mwdamage",
-        "flavor": "ISHIMARU RYU: SHODAN DACHI"
+        "target": "mwdamage"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 1,
     "duration": {
       "value": "",
       "units": "perm",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "ISHIMARU RYU: SHODAN DACHI (ISHIMARY STYLE: FIRST STANCE)",
   "img": "systems/pf1/icons/skills/yellow_18.jpg",
@@ -73,12 +30,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780348642934,
-    "modifiedTime": 1780348642934,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094708,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "ba4a125e1de23c2e",
   "sort": 0,

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "icons/magic/movement/trail-streak-zigzag-teal.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092827,
+    "modifiedTime": 1797956092827,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique functions as Ryuutsuki, except as above. You must have Speed Rank 2 or higher active. Taking advantage of your high-speed movement and channeling your Raiton nature based on the <i>Denjiba Reiki</i> aura, you accumulate a dense charge of static electricity.</p>\n\n<p>If the attack hits, it deals normal damage plus an additional 1d6 bonus electric damage per 2 levels (up to 5d6). In addition, the violent static discharge upon impact forces the target to succeed on a Fortitude save or become @Condition[stunned;duration=1]{stunned} for 1 round. This technique can be used once per encounter.</p>\n\n<hr><p><b>Requires:</b> Denjiba Reiki no Jutsu (t), Ryuutsuki (t)</p>\n<p><b>Mastery:</b> The first, third and fifth step increase the number of uses per encounter by one each.<br><br>At the third step of mastery, this technique can be performed as an attack action. When used this way, you do not have to move in a straight line, but must use all of your movement for the turn and move at least 20 ft before making the attack.</p>\n",
+      "value": "<p>This technique functions as Ryuutsuki, except as above. You must have Speed Rank 2 or higher active. Taking advantage of your high-speed movement and channeling your Raiton nature based on the <i>Denjiba Reiki</i> aura, you accumulate a dense charge of static electricity.</p>\n\n<p>If the attack hits, it deals normal damage plus an additional 1d6 bonus electric damage per 2 levels (up to 5d6). In addition, the violent static discharge upon impact forces the target to succeed on a Fortitude save or become @Condition[stunned;duration=1]{stunned} for 1 round. This technique can be used once per encounter.</p>\n\n<hr><p><b>Requires:</b> Denjiba Reiki no Jutsu (t), Ryuutsuki (t)</p>\n<p><b>Mastery:</b> The first, third and fifth step increase the number of uses per encounter by one each.<br><br>At the third step of mastery, this technique can be performed as an attack action. When used this way, you do not have to move in a straight line, but must use all of your movement for the turn and move at least 20 ft before making the attack.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "27csUrvVeaJrhW76": {
         "_id": "27csUrvVeaJrhW76",
         "name": "Use",
         "actionType": "mwak",
@@ -78,10 +85,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -105,7 +113,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -130,11 +138,19 @@
           ]
         }
       ],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Eqy2qUyS0soSeisE",

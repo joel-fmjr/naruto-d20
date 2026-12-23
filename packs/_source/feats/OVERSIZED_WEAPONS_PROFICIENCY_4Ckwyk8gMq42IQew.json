@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/weapons/swords/greatsword-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095110,
+    "modifiedTime": 1797956095110,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Str 13, Monkey Grip, base attack bonus +1.</p>\n<p><b>Benefit:</b> You no longer suffer the -4 nonproficiency penalty when wielding oversized weapons.</p>",
-      "summary": "You no longer suffer the -4 nonproficiency penalty when wielding oversized weapons.",
-      "instructions": ""
+      "summary": "You no longer suffer the -4 nonproficiency penalty when wielding oversized weapons."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

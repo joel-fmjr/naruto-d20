@@ -4,52 +4,38 @@
   "type": "feat",
   "img": "icons/creatures/abilities/lion-roar-yellow.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098223,
+    "modifiedTime": 1797956100581,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> You get a +1 bonus on all Will saving throws and +2 synergy bonus on all Intimidate checks.</p>",
-      "summary": "You get a +1 bonus on all Will saving throws and +2 synergy bonus on all Intimidate checks.",
-      "instructions": ""
+      "summary": "You get a +1 bonus on all Will saving throws and +2 synergy bonus on all Intimidate checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "eM4AYiQqIKmC2eYc",
+    "changes": {
+      "OM5laz0lL5mAECRv": {
+        "_id": "OM5laz0lL5mAECRv",
         "formula": "1",
-        "target": "sav.will",
-        "type": "feat",
-        "operator": "add"
+        "target": "will",
+        "type": "feat"
       },
-      {
-        "_id": "qEM6sCIQ2wwQgqe4",
+      "7Sxv9fyvK9qbgf1D": {
+        "_id": "7Sxv9fyvK9qbgf1D",
         "formula": "2",
-        "target": "skill.int",
-        "type": "synergy",
-        "operator": "add"
+        "target": "skill.intimidate",
+        "type": "synergy"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

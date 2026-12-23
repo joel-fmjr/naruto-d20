@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092821,
+    "modifiedTime": 1797956092821,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a ball of water that bursts outward in a spiraling wave, dealing 2d6 water damage to creatures caught in the area. Creatures damaged are knocked back 5 ft (Fortitude negates). If a creature is knocked back into another creature, both creatures fall @Condition[prone]{prone} (Balance or Dexterity check DC 10 negates). The range of this technique cannot exceed 30 ft.</p>\n\n\n\n",
+      "value": "<p>You create a ball of water that bursts outward in a spiraling wave, dealing 2d6 water damage to creatures caught in the area. Creatures damaged are knocked back 5 ft (Fortitude negates). If a creature is knocked back into another creature, both creatures fall @Condition[prone]{prone} (Balance or Dexterity check DC 10 negates). The range of this technique cannot exceed 30 ft.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "fbcd6dd8eed1e4aa": {
         "_id": "fbcd6dd8eed1e4aa",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "value": "5"
         },
         "area": "5 ft wide Line",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "5"
-        },
         "damage": {
           "parts": [
             {
@@ -83,10 +86,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half, Fortitude partial"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -108,8 +116,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "OCC2M8aoIuMeo8iK",

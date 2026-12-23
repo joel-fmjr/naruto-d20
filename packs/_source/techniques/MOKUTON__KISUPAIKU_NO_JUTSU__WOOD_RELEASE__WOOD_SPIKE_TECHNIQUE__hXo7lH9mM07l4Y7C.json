@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092856,
+    "modifiedTime": 1797956092856,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>In order to use this technique, the user must be within 15 feet of a tree or have created trees around him through some means such as with Kantoku no Jutsu. The user forms the necessary hand seals and places his hands on the ground. From the chosen tree, will emerge a large wooden spike that is hurled at the target dealing 8d6 wood piercing damage. The target can make a reflex save to half the damage.</p>\n\n<hr><p><b>Requires:</b> Kantoku no Jutsu (3)</p>\n<p><b>Material Focus:</b> One or more trees.</p>\n<p><b>Empower:</b> The user can spend an additional 1 chakra to increase the damage of this technique by 1 die (maximum 12d6).</p>\n<p><b>Mastery:</b> For every odd level of mastery in this technique, the user can spend an additional 5 chakra to form another spike from another tree within range that deals 3d6 piercing damage. Each additional spike may target the same creature or an additional creature.</p>\n",
+      "value": "<p>In order to use this technique, the user must be within 15 feet of a tree or have created trees around him through some means such as with Kantoku no Jutsu. The user forms the necessary hand seals and places his hands on the ground. From the chosen tree, will emerge a large wooden spike that is hurled at the target dealing 8d6 wood piercing damage. The target can make a reflex save to half the damage.</p>\n\n<hr><p><b>Requires:</b> Kantoku no Jutsu (3)</p>\n<p><b>Material Focus:</b> One or more trees.</p>\n<p><b>Empower:</b> The user can spend an additional 1 chakra to increase the damage of this technique by 1 die (maximum 12d6).</p>\n<p><b>Mastery:</b> For every odd level of mastery in this technique, the user can spend an additional 5 chakra to form another spike from another tree within range that deals 3d6 piercing damage. Each additional spike may target the same creature or an additional creature.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "c97a6834df0473c7": {
         "_id": "c97a6834df0473c7",
         "name": "Use",
         "actionType": "other",
@@ -79,10 +86,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,8 +119,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "5gdqOq0a6ITYnSad",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092855,
+    "modifiedTime": 1797956092855,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>One enemy caught in Kousen Shibari no Jutsu must make a Fortitude save; failure means that the enemy is dealt 4d4+1 Electrical damage and has a -3 to all Escape Artist and strength checks to get out of Kousen Shibari no Jutsu for the duration of the technique.</p>\n\n<hr><p><b>Requires:</b> Kousen Shibari no Jutsu (t)</p>\n<p><b>Empower:</b> You may spend extra chakra to increase the duration of the technique by 1 per 2 chakra spent, (Maximum +2 rounds).</p>\n",
+      "value": "<p>One enemy caught in Kousen Shibari no Jutsu must make a Fortitude save; failure means that the enemy is dealt 4d4+1 Electrical damage and has a -3 to all Escape Artist and strength checks to get out of Kousen Shibari no Jutsu for the duration of the technique.</p>\n\n<hr><p><b>Requires:</b> Kousen Shibari no Jutsu (t)</p>\n<p><b>Empower:</b> You may spend extra chakra to increase the duration of the technique by 1 per 2 chakra spent, (Maximum +2 rounds).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "cc22af8bb71c297c": {
         "_id": "cc22af8bb71c297c",
         "name": "Use",
         "actionType": "spellsave",
@@ -80,10 +87,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude, partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -100,7 +108,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -112,8 +120,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "O8oWqKUyeKeQeGYQ",

@@ -1,6 +1,5 @@
 {
   "_id": "eae607b37cdfdd1c",
-  "_key": "!items!eae607b37cdfdd1c",
   "name": "Myugan Clan",
   "type": "feat",
   "system": {
@@ -12,11 +11,7 @@
       "Occupation",
       "Community Compendium"
     ],
-    "classSkills": {},
-    "changes": [],
-    "links": {
-      "supplements": []
-    }
+    "alignments": {}
   },
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "flags": {
@@ -88,5 +83,23 @@
         "manualFeatOptions": []
       }
     }
-  }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956102981,
+    "modifiedTime": 1797956102981,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!eae607b37cdfdd1c"
 }

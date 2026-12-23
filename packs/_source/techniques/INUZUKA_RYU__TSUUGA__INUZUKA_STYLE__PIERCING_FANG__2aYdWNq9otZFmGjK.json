@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/improved-grapple.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092818,
+    "modifiedTime": 1797956092818,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be using either the Shikakyu no Jutsu technique or the Feral Combat class ability in order to use this technique, and there must be enough space be- tween you and the target to execute a charge attack. Make a charge attack with a claw or feral combat attack. If it hits, you may add your Strength modifier to the damage twice (instead of the normal once), and you ignore up to 5 hardness.<br><br>Animal companions can use this technique, but only while affected by Juujin Bunshin no Jutsu.</p>\n\n\n<p><b>Mastery:</b> Each step allows you to ignore an additional point of hardness.<br><br>The fifth step allows you to spend 8 additional Chakra to make an additional attack at your highest attack bonus -5. This can only be done once per encounter, and only if you have at least 6 levels of Beastmaster.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (t) and Shikakyu no Jutsu (t)</p>\n",
+      "value": "<p>You must be using either the Shikakyu no Jutsu technique or the Feral Combat class ability in order to use this technique, and there must be enough space be- tween you and the target to execute a charge attack. Make a charge attack with a claw or feral combat attack. If it hits, you may add your Strength modifier to the damage twice (instead of the normal once), and you ignore up to 5 hardness.<br><br>Animal companions can use this technique, but only while affected by Juujin Bunshin no Jutsu.</p>\n\n\n<p><b>Mastery:</b> Each step allows you to ignore an additional point of hardness.<br><br>The fifth step allows you to spend 8 additional Chakra to make an additional attack at your highest attack bonus -5. This can only be done once per encounter, and only if you have at least 6 levels of Beastmaster.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (t) and Shikakyu no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "66cab918100b3546": {
         "_id": "66cab918100b3546",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "AWgE88aYiEo2a2MY",

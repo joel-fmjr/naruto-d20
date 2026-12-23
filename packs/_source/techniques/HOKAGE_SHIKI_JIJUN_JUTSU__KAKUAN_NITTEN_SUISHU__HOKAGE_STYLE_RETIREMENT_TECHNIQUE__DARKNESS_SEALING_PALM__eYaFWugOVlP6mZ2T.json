@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-blue-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092853,
+    "modifiedTime": 1797956092853,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You attempt to seal the qualities of demonic Chakra that make the target frenzied. You scribe a seal on your palm and thrust it towards the target, prematurely ending any rage or frenzy effect it may be affected by.<br><br>If you concentrate on the technique, the subject is restrained, causing the target to be unable to run and have its effective Strength and Dexterity scores reduced to 3 as long as it is within 500 ft of you.</p>\n\n\n\n",
+      "value": "<p>You attempt to seal the qualities of demonic Chakra that make the target frenzied. You scribe a seal on your palm and thrust it towards the target, prematurely ending any rage or frenzy effect it may be affected by.<br><br>If you concentrate on the technique, the subject is restrained, causing the target to be unable to run and have its effective Strength and Dexterity scores reduced to 3 as long as it is within 500 ft of you.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "NuTYJ1pLoH2O0TDt": {
         "_id": "NuTYJ1pLoH2O0TDt",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Ms2GigucKwYOMgSW",

@@ -1,4 +1,4 @@
-import { MODULE_ID, NATIVE_TECHNIQUE_USE_OPTION } from "../../core/constants.mjs";
+import { MODULE_ID } from "../../core/constants.mjs";
 import { DISCIPLINE_SKILL_MAP } from "../actor-stats/skills.mjs";
 import {
   applyChakraSpend,
@@ -6,6 +6,8 @@ import {
   calculateChakraSpend,
   canPayChakra,
 } from "../chakra/spend.mjs";
+import { askDialog, closingWindowsGone } from "../../ui/dialogs.mjs";
+import { skipRollDialog } from "../chat/d20-check.mjs";
 import { applyChatVisibility, chatVisibilityFrom } from "../chat/visibility.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 import {
@@ -37,6 +39,12 @@ import {
   resolveEmpowerUse,
   shouldPromptEmpowerBeforePerform,
 } from "../../automation/technique-empower.mjs";
+import {
+  applyEmpowerDamage,
+  applyTechniqueAttackAdjustments,
+  getTechniqueAttackAdjustments,
+  keepActionChanges,
+} from "./action-use-adjustments.mjs";
 import { getTechniqueCasterLevel } from "./rolldata.mjs";
 import { isDispelCheckTechnique, rollDispelCheck } from "./dispel-check.mjs";
 import { rollTechniqueSkillCheck } from "./skill-check.mjs";
@@ -48,27 +56,6 @@ import {
 
 export function canAffordTechnique(actor, item) {
   return canPayChakra(actor, item.system.chakraCost ?? 0);
-}
-
-function getTechniqueAttackAdjustments(item) {
-  const raw = item.system?.attackAdjustments ?? {};
-  return {
-    sizeBonus: Number(raw.sizeBonus ?? 0) || 0,
-    critConfirmBonus: String(raw.critConfirmBonus ?? "").trim(),
-  };
-}
-
-function applyEmpowerDamage(actionUse, empower, cleanup) {
-  if (!empower?.steps || !empower.damageFormula) return;
-
-  if (empower.damageTypes?.length) {
-    const parts = (actionUse.shared.action.damage.parts ??= []);
-    const originalLength = parts.length;
-    parts.push({ formula: empower.damageFormula, types: [...empower.damageTypes] });
-    cleanup.push(() => parts.splice(originalLength, 1));
-  } else {
-    actionUse.shared.damageBonus.push(empower.damageFormula);
-  }
 }
 
 function installTechniqueActionUseHook(item, actor, action, cleanup, empower = null) {
@@ -87,35 +74,17 @@ function installTechniqueActionUseHook(item, actor, action, cleanup, empower = n
     if (actionUse.item?.id !== item.id) return;
     if (actionUse.action?.id !== action.id) return;
 
-    applyEmpowerDamage(actionUse, empower, cleanup);
-    markTechniqueDamageTransform(actionUse, damageTransform, cleanup);
-
-    if (adjustments.critConfirmBonus) {
-      const previous = actionUse.shared.action.critConfirmBonus;
-      actionUse.shared.action.critConfirmBonus = previous
-        ? `${previous} + ${adjustments.critConfirmBonus}`
-        : adjustments.critConfirmBonus;
-      cleanup.push(() => {
-        if (previous) actionUse.shared.action.critConfirmBonus = previous;
-        else delete actionUse.shared.action.critConfirmBonus;
-      });
-    }
-
-    if (adjustments.sizeBonus) {
-      const rollData = actionUse.shared.rollData;
-      const previousSize = rollData.size;
-      const itemSize = rollData.item?.size;
-      rollData.size = (Number(previousSize) || 0) + adjustments.sizeBonus;
-      if (Number.isFinite(itemSize)) rollData.item.size = itemSize + adjustments.sizeBonus;
-      cleanup.push(() => {
-        rollData.size = previousSize;
-        if (Number.isFinite(itemSize)) rollData.item.size = itemSize;
-      });
-    }
+    const apply = () => {
+      applyEmpowerDamage(actionUse, empower, cleanup);
+      markTechniqueDamageTransform(actionUse, damageTransform, cleanup);
+      applyTechniqueAttackAdjustments(actionUse, item, cleanup);
+    };
+    keepActionChanges(actionUse.shared.action, apply, cleanup);
   };
 
-  Hooks.on("pf1CreateActionUse", hook);
-  cleanup.push(() => Hooks.off("pf1CreateActionUse", hook));
+  // The first hook where PF1e has built the roll data the size bonus goes into.
+  Hooks.on("pf1.action.init", hook);
+  cleanup.push(() => Hooks.off("pf1.action.init", hook));
   return hook;
 }
 
@@ -162,6 +131,7 @@ export async function performTechnique(item, actionId, event = null, context = {
   }
 
   const perform = await resolvePerformCheck(currentItem, actor, {
+    event,
     dcBonus: empower?.performIncrease ?? 0,
     note:
       empower?.performIncrease > 0
@@ -178,7 +148,7 @@ export async function performTechnique(item, actionId, event = null, context = {
 
   try {
     // Element stances pick their damage element(s) before the attack rolls so the
-    // pf1PreDamageRoll hook can type the damage. On entry we prompt; while the stance
+    // pf1.action.damage.configure hook can type the damage. On entry we prompt; while the stance
     // is already active we reuse the element(s) stored on the buff.
     if (currentItem.system.automation.maintenance?.element === true) {
       const active = getActiveElements(actor, currentItem);
@@ -222,7 +192,10 @@ export async function performTechnique(item, actionId, event = null, context = {
       empower,
       token: context.token ?? null,
     });
-    if (!useResult || useResult.err) return;
+    if (!useResult || useResult.error) return;
+
+    // Everything below updates the actor, which would freeze the attack dialog halfway closed.
+    await closingWindowsGone();
 
     let spend = null;
     if (upkeepFree) {
@@ -256,9 +229,9 @@ export async function performTechnique(item, actionId, event = null, context = {
     );
     if (!updated) return;
 
-    if (isDispelCheckTechnique(updated.item)) await rollDispelCheck(actor, updated.item);
-    await rollTechniqueSkillCheck(actor, updated.item);
-    await rollDefensivePerformCheck(actor, updated.item);
+    if (isDispelCheckTechnique(updated.item)) await rollDispelCheck(actor, updated.item, event);
+    await rollTechniqueSkillCheck(actor, updated.item, event);
+    await rollDefensivePerformCheck(actor, updated.item, event);
 
     await applyPostUseAutomation(updated.item, actor, updated.action);
   } finally {
@@ -271,6 +244,12 @@ function validateTechniqueUse(item, actionId) {
   const actor = item.actor;
   if (!actor) {
     ui.notifications.warn(game.i18n.localize("NarutoD20.Notifications.EquipToUse"));
+    return null;
+  }
+  if (!actor.isOwner) {
+    ui.notifications.warn(
+      game.i18n.format("NarutoD20.Notifications.NoPermissionUpdate", { actor: actor.name }),
+    );
     return null;
   }
 
@@ -331,87 +310,73 @@ async function resolveEmpowerChoice(item, actor, baseCost) {
 }
 
 function promptRankMasteryFreeUse(actor, item, cost) {
-  return new Promise((resolve) => {
-    let resolved = false;
-    const done = (value) => {
-      if (resolved) return;
-      resolved = true;
-      resolve(value);
-    };
-
-    new Dialog({
-      title: game.i18n.format("NarutoD20.RankMasteryFreeUse.Title", { name: item.name }),
-      content: `<p>${game.i18n.format("NarutoD20.RankMasteryFreeUse.ActivationMessage", {
-        actor: actor.name,
-        name: item.name,
-        cost,
-      })}</p>`,
-      buttons: {
-        free: {
-          icon: '<i class="fas fa-certificate"></i>',
-          label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.UseFree"),
-          callback: () => done("free"),
-        },
-        pay: {
-          icon: '<i class="fas fa-fire"></i>',
-          label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.PayChakra"),
-          callback: () => done("pay"),
-        },
-        cancel: {
-          icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("NarutoD20.Common.Cancel"),
-          callback: () => done("cancel"),
-        },
+  const { escapeHTML } = foundry.utils;
+  return askDialog({
+    title: game.i18n.format("NarutoD20.RankMasteryFreeUse.Title", { name: item.name }),
+    content: `<p>${game.i18n.format("NarutoD20.RankMasteryFreeUse.ActivationMessage", {
+      actor: escapeHTML(actor.name),
+      name: escapeHTML(item.name),
+      cost,
+    })}</p>`,
+    buttons: [
+      {
+        action: "free",
+        icon: "fas fa-certificate",
+        label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.UseFree"),
+        default: true,
+        value: "free",
       },
-      default: "free",
-      close: () => done("cancel"),
-    }).render(true);
+      {
+        action: "pay",
+        icon: "fas fa-fire",
+        label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.PayChakra"),
+        value: "pay",
+      },
+      {
+        action: "cancel",
+        icon: "fas fa-times",
+        label: game.i18n.localize("NarutoD20.Common.Cancel"),
+        value: "cancel",
+      },
+    ],
+    dismissed: "cancel",
   });
 }
 
 function promptEmpowerSteps(item, config, maxSteps) {
-  return new Promise((resolve) => {
-    let resolved = false;
-    const done = (value) => {
-      if (resolved) return;
-      resolved = true;
-      resolve(value);
-    };
+  const { escapeHTML } = foundry.utils;
+  const content = `
+    <p>${game.i18n.format("NarutoD20.Empower.Prompt", {
+      name: escapeHTML(item.name),
+      cost: config.costPerStep,
+      formula: escapeHTML(config.formulaPerStep),
+    })}</p>
+    <div class="form-group">
+      <label>${game.i18n.localize("NarutoD20.Empower.Steps")}</label>
+      <input type="number" name="steps" value="0" min="0" max="${maxSteps}" step="1">
+    </div>`;
 
-    const content = `
-      <form>
-        <p>${game.i18n.format("NarutoD20.Empower.Prompt", {
-          name: item.name,
-          cost: config.costPerStep,
-          formula: config.formulaPerStep,
-        })}</p>
-        <div class="form-group">
-          <label>${game.i18n.localize("NarutoD20.Empower.Steps")}</label>
-          <input type="number" name="steps" value="0" min="0" max="${maxSteps}" step="1">
-        </div>
-      </form>`;
-
-    new Dialog({
-      title: game.i18n.format("NarutoD20.Empower.Title", { name: item.name }),
-      content,
-      buttons: {
-        roll: {
-          icon: '<i class="fas fa-bolt"></i>',
-          label: game.i18n.localize("PF1.Roll"),
-          callback: (html) => {
-            const raw = Number(html.find("input[name='steps']").val());
-            done(Math.max(0, Math.min(maxSteps, Math.floor(raw) || 0)));
-          },
-        },
-        cancel: {
-          icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("NarutoD20.Common.Cancel"),
-          callback: () => done(null),
+  return askDialog({
+    title: game.i18n.format("NarutoD20.Empower.Title", { name: item.name }),
+    content,
+    buttons: [
+      {
+        action: "roll",
+        icon: "fas fa-bolt",
+        label: game.i18n.localize("NarutoD20.Common.Roll"),
+        default: true,
+        read: (form) => {
+          const raw = Number(form.querySelector('input[name="steps"]').value);
+          return Math.max(0, Math.min(maxSteps, Math.floor(raw) || 0));
         },
       },
-      default: "roll",
-      close: () => done(null),
-    }).render(true);
+      {
+        action: "cancel",
+        icon: "fas fa-times",
+        label: game.i18n.localize("NarutoD20.Common.Cancel"),
+        value: null,
+      },
+    ],
   });
 }
 
@@ -423,7 +388,7 @@ export function effectivePerformThreshold(item, actor) {
   return Math.max(0, item.system.derived.skillThreshold - bonus);
 }
 
-async function resolvePerformCheck(item, actor, { dcBonus = 0, note = "" } = {}) {
+async function resolvePerformCheck(item, actor, { event = null, dcBonus = 0, note = "" } = {}) {
   const sys = item.system;
   const derived = sys.derived;
   const skillKey = DISCIPLINE_SKILL_MAP[sys.discipline];
@@ -453,16 +418,16 @@ async function resolvePerformCheck(item, actor, { dcBonus = 0, note = "" } = {})
     };
   }
 
-  const rollMessage = await actor.rollSkill(skillKey);
-  if (!rollMessage) return null;
-  await markNarutoRollRerollable(rollMessage, actor, "technique-perform");
+  const check = await actor.rollSkill(skillKey, { skipDialog: skipRollDialog(event) });
+  if (!check) return null;
+  await markNarutoRollRerollable(check.message, actor, "technique-perform");
 
   return {
-    succeeded: (rollMessage?.rolls?.[0]?.total ?? 0) + masteryPerform >= performDC,
+    succeeded: check.roll.total + masteryPerform >= performDC,
     performDC,
     masteryNote: dcNote,
     bypassNote: null,
-    rollVisibility: chatVisibilityFrom(rollMessage),
+    rollVisibility: chatVisibilityFrom(check.message),
   };
 }
 
@@ -496,15 +461,16 @@ async function useTechniqueAction(item, action, actor, event, options = {}) {
   const cleanup = [];
   installTechniqueActionUseHook(item, actor, action, cleanup, options.empower);
   try {
-    const useResult = await item.use({
-      [NATIVE_TECHNIQUE_USE_OPTION]: true,
-      actionId: action.id,
+    // Not item.use(), which leads back here through the technique model.
+    const useResult = await action.use({
       skipDialog: !(action.hasAttack || action.hasDamage),
-      ev: event,
-      token: options.token ?? null,
+      // PF1e's dialog has no "inherit" entry for ranged attacks and would fall on ×0.5.
+      abilityMult: action.ability?.damageMult,
+      event,
+      token: options.token ?? undefined,
     });
 
-    // Charge defense penalty is applied by the global pf1PostActionUse hook
+    // Charge defense penalty is applied by the global pf1.action.finished hook
     // (registerChargeDefensePenalty), which fires for the weapon attack this
     // technique triggers internally. Applying it again here would duplicate the
     // buff due to the dedup race (the hook runs un-awaited, concurrently).

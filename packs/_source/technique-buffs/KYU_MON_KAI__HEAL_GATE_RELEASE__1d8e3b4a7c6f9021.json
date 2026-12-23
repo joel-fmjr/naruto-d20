@@ -2,82 +2,35 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>You open the Heal Gate, gaining the bonuses of Kai-mon Kai: a +2 enhancement bonus to Strength and Dexterity and a 10 ft increase to land speed.</p><p>While open, Fast Healing, ignored fatigue/exhaustion, and the per-round Chakra damage are automated each turn. Still manual: your Strength or Dexterity damage is temporarily ineffective (it returns when the gate ends), and opening this gate as part of a greater Gate (Mastery step 2) grants no benefits and no penalties.</p>",
-      "instructions": ""
+      "value": "<p>You open the Heal Gate, gaining the bonuses of Kai-mon Kai: a +2 enhancement bonus to Strength and Dexterity and a 10 ft increase to land speed.</p><p>While open, Fast Healing, ignored fatigue/exhaustion, and the per-round Chakra damage are automated each turn. Still manual: your Strength or Dexterity damage is temporarily ineffective (it returns when the gate ends), and opening this gate as part of a greater Gate (Mastery step 2) grants no benefits and no penalties.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "UzvkGjlgSjj2PlLe": {
         "type": "enh",
-        "_id": "a18c4f20",
-        "operator": "add",
-        "priority": 0,
+        "_id": "UzvkGjlgSjj2PlLe",
         "formula": "2",
-        "target": "str",
-        "flavor": "KYU-MON KAI"
+        "target": "str"
       },
-      {
+      "HE5niRQXAWdlUI00": {
         "type": "enh",
-        "_id": "b72d0e91",
-        "operator": "add",
-        "priority": 0,
+        "_id": "HE5niRQXAWdlUI00",
         "formula": "2",
-        "target": "dex",
-        "flavor": "KYU-MON KAI"
+        "target": "dex"
       },
-      {
+      "l0JWxz5Tqm0V2oxE": {
         "type": "untyped",
-        "_id": "c93f7a64",
-        "operator": "add",
-        "priority": 0,
+        "_id": "l0JWxz5Tqm0V2oxE",
         "formula": "10",
-        "target": "landSpeed",
-        "flavor": "KYU-MON KAI"
+        "target": "landSpeed"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 4,
     "duration": {
       "value": "",
       "units": "round",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "KYU-MON KAI (HEAL GATE RELEASE)",
   "img": "systems/pf1/icons/spells/beam-magenta-1.jpg",
@@ -91,12 +44,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780351200000,
-    "modifiedTime": 1780351200000,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094609,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "1d8e3b4a7c6f9021",
   "sort": 0,

@@ -13,6 +13,8 @@ equipments compendium
     ├── Simple Weapons  [SmpWpnFolderB002]
     │   ├── Quarterstaff
     │   └── Throwing Spear
+    ├── Archaic Weapons [ArcWpnFolderD004]
+    ├── Exotic Weapons  [ExcWpnFolderE005]
     └── Nin Weapons     [NnjWpnFolderC003]
         ├── Battle Wire, Battle Wire (Long)
         ├── Blowgun + Darts
@@ -40,9 +42,9 @@ Every folder inside a Foundry compendium is a JSON file with `"_key": "!folders!
   "color": null,
   "sort": 2000,
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
@@ -65,6 +67,8 @@ Key fields:
 | `WpnFolderAAA0001` | Weapons |
 | `SmpWpnFolderB002` | Simple Weapons |
 | `NnjWpnFolderC003` | Nin Weapons |
+| `ArcWpnFolderD004` | Archaic Weapons |
+| `ExcWpnFolderE005` | Exotic Weapons |
 
 Pick a new unique 16-char ID for each new folder. Format used here: descriptive prefix + zero-padded counter (e.g., `NnjWpnFolderC003`).
 
@@ -79,9 +83,9 @@ File naming convention: `Weapon_Name_<ItemID>.json`
   "_id": "<16-char-unique-ID>",
   "_key": "!items!<same-ID>",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null
@@ -92,14 +96,13 @@ File naming convention: `Weapon_Name_<ItemID>.json`
   "folder": "<parent-folder-ID>",
   "system": {
     "description": { "value": "<p>Description text.</p>", "unidentified": "" },
-    "actions": [ /* see below */ ],
+    "actions": { "<action-ID>": { /* see below */ } },
+    "subType": "simple",
     "weaponSubtype": "1h",
     "weaponGroups": ["spears"],
     "weight": { "value": 2 },
-    "price": 4,
+    "price": { "base": 4 },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 5,
     "hp": { "base": 3 }
@@ -123,29 +126,38 @@ File naming convention: `Weapon_Name_<ItemID>.json`
 
 | Value | Meaning |
 |-------|---------|
-| omitted | Simple weapon |
+| `"simple"` | Simple weapon. Always write it: PF1e v12 reads a missing value as `"misc"`, which nobody is proficient with |
 | `"martial"` | Martial weapon |
 | `"exotic"` | Exotic weapon |
-| `"ninWeapons"` | Nin Weapon — custom type registered via `CONFIG.PF1.weaponTypes.ninWeapons`; proficiency granted when the class has `ninWeapons` in `actor.system.traits.weaponProf.standard` |
+| `"archaicWeapons"` | Archaic Weapon — custom type registered by the module, with its own proficiency |
+| `"exoticWeapons"` | Exotic Weapon of the Naruto d20 rules — custom type registered by the module |
+| `"ninWeapons"` | Nin Weapon — custom type registered by the module |
+
+The custom types and their proficiencies are registered in `scripts/core/pf1-config.mjs`.
+PF1e needs both `pf1.config.weaponTypes` and `pf1.config.weaponProficiencies`.
 
 ### `system.weaponGroups` common values
 
 `"staves"`, `"spears"`, `"bows"`, `"crossbows"`, `"thrown"`, `"bladesLight"`, `"bladesHeavy"`, `"hammers"`, `"double"`, `"close"`, `"flails"`, `"tribal"`
 
-### `system.properties` common flags
+### `system.properties`
 
-| Flag | Meaning |
+A list of IDs from `pf1.config.weaponProperties`, such as `["rch", "trp"]`:
+
+| ID | Meaning |
 |------|---------|
-| `"double": true` | Double weapon (two ends, two attacks) |
-| `"fin": true` | Finessable (can use Dex for attack) |
-| `"trip": true` | Trip weapon |
-| `"disarm": true` | Disarm weapon |
-| `"brace": true` | Brace (readied action vs. charge) |
-| `"reach": true` | Reach weapon |
+| `"dbl"` | Double weapon (two ends, two attacks) |
+| `"fin"` | Finessable (can use Dex for attack) |
+| `"trp"` | Trip weapon |
+| `"dis"` | Disarm weapon |
+| `"brc"` | Brace (readied action vs. charge) |
+| `"rch"` | Reach weapon |
 
 ## Step 3 — Action Definitions
 
-Each weapon has one or more entries in `system.actions[]`. Every action needs a unique 16-char `_id`.
+Each weapon has one or more entries in `system.actions`, a record keyed by the action's `_id`
+(16 characters, unique). The key and the `_id` must match. The examples below are the values of that
+record.
 
 ### Action types (`actionType`)
 
@@ -168,7 +180,8 @@ Each weapon has one or more entries in `system.actions[]`. Every action needs a 
   },
   "ability": {
     "attack": "_default",
-    "damage": "str"
+    "damage": "str",
+    "critRange": 20
   },
   "damage": {
     "parts": [
@@ -181,7 +194,7 @@ Each weapon has one or more entries in `system.actions[]`. Every action needs a 
   "range": { "units": "melee", "value": "0" },
   "duration": { "units": "inst" },
   "extraAttacks": { "type": "standard" },
-  "uses": { "autoDeductChargesCost": "0" }
+  "uses": { "cost": "0" }
 }
 ```
 
@@ -197,7 +210,8 @@ Each weapon has one or more entries in `system.actions[]`. Every action needs a 
     "unchained": { "type": "attack" }
   },
   "ability": {
-    "attack": "_default"
+    "attack": "_default",
+    "critRange": 20
   },
   "damage": {
     "parts": [
@@ -210,7 +224,7 @@ Each weapon has one or more entries in `system.actions[]`. Every action needs a 
   "range": { "units": "ft", "value": "60", "maxIncrements": 10 },
   "duration": { "units": "inst" },
   "extraAttacks": { "type": "standard" },
-  "uses": { "autoDeductChargesCost": "0" }
+  "uses": { "cost": "0" }
 }
 ```
 
@@ -224,7 +238,8 @@ Add `"attackBonus": "<formula>"` directly on the action to apply a flat modifier
 
 ### Critical range / multiplier
 
-Set these on `ability` when they differ from the default (20/×2):
+**Always write `critRange`, even when it is 20.** PF1e 12.1 reads a missing value as "cannot score a
+critical hit" and then drops `critMult` as well. `critMult` is only needed when it is not ×2:
 
 ```json
 "ability": {
@@ -255,7 +270,7 @@ After creating or editing any source file:
 npm run pack:equipments
 ```
 
-This rebuilds `packs/equipments/` (LevelDB) from all JSON files in `packs/_source/equipments/`. Always run before committing.
+Close the Foundry world first. This rebuilds `packs/equipments/` (LevelDB) from all JSON files in `packs/_source/equipments/`. Run `npm run validate:compendia` and pack before committing.
 
 ## Implemented Weapons Reference
 
@@ -299,27 +314,27 @@ This rebuilds `packs/equipments/` (LevelDB) from all JSON files in `packs/_sourc
 
 | Weapon | ID | subType | Actions |
 |--------|----|---------|---------|
-| Battleaxe | `ArcWpnBtAxe00001` | martial | mwak (1d8 S, ×3) |
-| Dagger | `ArcWpnDgger00002` | simple | mwak (1d4 P, 19–20) + twak (10 ft) |
-| Daikyuu | `ArcWpnDaiky00003` | exotic | rwak (120 ft, 1d8+min(Str,4) P, ×3) |
-| Arrows (20) | `ArcWpnArrow00004` | — | ammo, qty 20 |
-| Fullblade | `ArcWpnFllBl00005` | exotic | mwak (2d8 S, 19–20); 2h; −2 penalty without EWP |
-| Greatbow | `ArcWpnGrtBw00006` | exotic | rwak (80 ft, 1d10+Str P, ×3) |
-| Greathammer | `ArcWpnGrtHm00007` | martial | mwak (1d12 B, ×3); 2h |
-| Greatsword | `ArcWpnGrtSw00008` | martial | mwak (2d6 S, 19–20); 2h |
-| Hankyuu | `ArcWpnHnkyu00009` | exotic | rwak (100 ft, 1d6 P, ×3); no Str to damage |
-| Kanabo | `ArcWpnKanbo00010` | martial | mwak (1d12 B, ×3); 2h |
-| Katana | `ArcWpnKatan00011` | exotic | mwak (1d10 S, 19–20); 2h (1h with EWP) |
-| Kodachi | `ArcWpnKodch00012` | martial | mwak (1d6 S) |
-| Large Katana | `ArcWpnLgKtn00013` | martial | mwak (2d6 S, 19–20); 2h |
-| Longsword | `ArcWpnLngsw00014` | martial | mwak (1d8 S, 19–20) |
-| Naginata | `ArcWpnNgnta00015` | exotic | mwak (1d10 S, ×3); 2h; reach |
-| Sabre | `ArcWpnSabre00016` | exotic | mwak (1d6 S, 18–20); +4 to resist disarm |
-| Shortsword | `ArcWpnShtsw00017` | martial | mwak (1d6 P, 19–20) |
-| Throwing Axe | `ArcWpnThrAx00018` | martial | twak (10 ft) + mwak (1d6 S) |
-| Wakizashi | `ArcWpnWkzsh00019` | martial | mwak (1d6 S, 19–20) |
-| War Fan | `ArcWpnWarFn00020` | exotic | twak (10 ft) + mwak (1d8 B) |
-| Warhammer | `ArcWpnWrhmr00021` | martial | mwak (1d8 B, ×3) |
+| Battleaxe | `ArcWpnBtAxe00001` | archaicWeapons | mwak (1d8 S, ×3) |
+| Dagger | `ArcWpnDgger00002` | archaicWeapons | mwak (1d4 P, 19–20) + twak (10 ft) |
+| Daikyuu | `ArcWpnDaiky00003` | exoticWeapons | rwak (120 ft, 1d8+min(Str,4) P, ×3) |
+| Arrows (20) | `ArcWpnArrow00004` | simple | ammo, qty 20 |
+| Fullblade | `ArcWpnFllBl00005` | exoticWeapons | mwak (2d8 S, 19–20); 2h; −2 penalty without EWP |
+| Greatbow | `ArcWpnGrtBw00006` | exoticWeapons | rwak (80 ft, 1d10+Str P, ×3) |
+| Greathammer | `ArcWpnGrtHm00007` | archaicWeapons | mwak (1d12 B, ×3); 2h |
+| Greatsword | `ArcWpnGrtSw00008` | archaicWeapons | mwak (2d6 S, 19–20); 2h |
+| Hankyuu | `ArcWpnHnkyu00009` | exoticWeapons | rwak (100 ft, 1d6 P, ×3); no Str to damage |
+| Kanabo | `ArcWpnKanbo00010` | archaicWeapons | mwak (1d12 B, ×3); 2h |
+| Katana | `ArcWpnKatan00011` | exoticWeapons | mwak (1d10 S, 19–20); 2h (1h with EWP) |
+| Kodachi | `ArcWpnKodch00012` | archaicWeapons | mwak (1d6 S) |
+| Large Katana | `ArcWpnLgKtn00013` | archaicWeapons | mwak (2d6 S, 19–20); 2h |
+| Longsword | `ArcWpnLngsw00014` | archaicWeapons | mwak (1d8 S, 19–20) |
+| Naginata | `ArcWpnNgnta00015` | exoticWeapons | mwak (1d10 S, ×3); 2h; reach |
+| Sabre | `ArcWpnSabre00016` | exoticWeapons | mwak (1d6 S, 18–20); +4 to resist disarm |
+| Shortsword | `ArcWpnShtsw00017` | archaicWeapons | mwak (1d6 P, 19–20) |
+| Throwing Axe | `ArcWpnThrAx00018` | archaicWeapons | twak (10 ft) + mwak (1d6 S) |
+| Wakizashi | `ArcWpnWkzsh00019` | archaicWeapons | mwak (1d6 S, 19–20) |
+| War Fan | `ArcWpnWarFn00020` | exoticWeapons | twak (10 ft) + mwak (1d8 B) |
+| Warhammer | `ArcWpnWrhmr00021` | archaicWeapons | mwak (1d8 B, ×3) |
 
 ### Exotic Weapons (folder `ExcWpnFolderE005`)
 

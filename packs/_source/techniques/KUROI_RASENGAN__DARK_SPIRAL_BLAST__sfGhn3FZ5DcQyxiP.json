@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/air-burst-air-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092865,
+    "modifiedTime": 1797956092865,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This improved version of Rasengan is made by infusing it with the Kyuubi's Chakra. To pay for this technique, you must use the Overwhelming Chakra ability, and spend all of the Chakra gained to pay for (part of) this technique. The resulting rasengan is a dark red orb of swirling flames, which will leave any creature that looks at it @Condition[blind;duration=1]{blinded} for 1 round, as long as they can See (Through) Chakra and are within 30 ft (Fortitude DC 15 negates).<br><br>This technique creates the Kuroi Rasengan only, and it can then be used to attack with, much like the Rasengan. On hit, it deals 9d8+9 fire damage, pushes the target back 1d4 x 5 ft, and the target will catch on fire for 1d4+1 rounds.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d8+1, up to 16d8+16 total. Every 2 additional dice, increase the Perform Requirements by 1.</p>\n<hr><p><b>Requires:</b> Overwhelming Chakra (a) and Rasengan (t)</p>\n",
+      "value": "<p>This improved version of Rasengan is made by infusing it with the Kyuubi's Chakra. To pay for this technique, you must use the Overwhelming Chakra ability, and spend all of the Chakra gained to pay for (part of) this technique. The resulting rasengan is a dark red orb of swirling flames, which will leave any creature that looks at it @Condition[blind;duration=1]{blinded} for 1 round, as long as they can See (Through) Chakra and are within 30 ft (Fortitude DC 15 negates).<br><br>This technique creates the Kuroi Rasengan only, and it can then be used to attack with, much like the Rasengan. On hit, it deals 9d8+9 fire damage, pushes the target back 1d4 x 5 ft, and the target will catch on fire for 1d4+1 rounds.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d8+1, up to 16d8+16 total. Every 2 additional dice, increase the Perform Requirements by 1.</p>\n<hr><p><b>Requires:</b> Overwhelming Chakra (a) and Rasengan (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "xAocH5rjuxjxhKFE": {
         "_id": "xAocH5rjuxjxhKFE",
         "name": "Use",
         "actionType": "other",
@@ -75,10 +82,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -108,8 +116,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4iwUu60SKyioiU4W",

@@ -4,66 +4,50 @@
   "type": "feat",
   "img": "icons/magic/symbols/runes-carved-stone-purple.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956097705,
+    "modifiedTime": 1797956097705,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> Gain +2 to Fuinjutsu checks, and the save DC of your Fuinjutsu techniques increases by 1. In addition, you may make 1 additional attempt when learning Fuinjutsu techniques, and your effective skill threshold when performing Fuinjutsu techniques is increased by 1.</p>",
-      "summary": "Gain +2 to Fuinjutsu checks, and the save DC of your Fuinjutsu techniques increases by 1. In addition, you may make 1…",
-      "instructions": ""
+      "summary": "Gain +2 to Fuinjutsu checks, and the save DC of your Fuinjutsu techniques increases by 1. In addition, you may make 1…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "4kqo26SEwuOK460O",
+    "changes": {
+      "b7EKtJQ7C6vPeTBj": {
+        "_id": "b7EKtJQ7C6vPeTBj",
         "formula": "2",
         "target": "skill.fui",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "qsKYs0c0EC2Y04aG",
+      "MCMdhpft4NilXt3z": {
+        "_id": "MCMdhpft4NilXt3z",
         "formula": "1",
         "target": "techDcFui",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "10e2538314b71fbf",
+      "1yJfptqJbMWPLg8v": {
+        "_id": "1yJfptqJbMWPLg8v",
         "formula": "1",
         "target": "learnAttemptsFui",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "ff2b9b9b90feec33",
+      "mt66pTkHrD5KuQ8Z": {
+        "_id": "mt66pTkHrD5KuQ8Z",
         "formula": "1",
         "target": "performThresholdFui",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

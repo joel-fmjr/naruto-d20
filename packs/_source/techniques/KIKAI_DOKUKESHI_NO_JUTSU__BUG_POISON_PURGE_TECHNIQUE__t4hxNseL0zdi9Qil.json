@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092866,
+    "modifiedTime": 1797956092866,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You imbue one of your kikaichuu with the ability to suck out poison from the target, reversing any damage and removing the need for any additional saves. The used kikaichuu returns to your body, where it must rest for 1 day until it can be used again. This technique can only be used on a creature that is also a host to kikaichuu.</p>\n<hr><p><b>Requires:</b> Kikai Host (a)</p>\n",
+      "value": "<p>You imbue one of your kikaichuu with the ability to suck out poison from the target, reversing any damage and removing the need for any additional saves. The used kikaichuu returns to your body, where it must rest for 1 day until it can be used again. This technique can only be used on a creature that is also a host to kikaichuu.</p>\n<hr><p><b>Requires:</b> Kikai Host (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "bde0fc99e6739fa5": {
         "_id": "bde0fc99e6739fa5",
         "name": "Use",
         "actionType": "mwak",
@@ -74,10 +81,11 @@
           "damage": "",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -98,8 +106,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "c0muyEGyCeY26cWy",

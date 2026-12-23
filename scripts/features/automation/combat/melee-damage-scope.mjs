@@ -4,7 +4,7 @@ import { TECHNIQUE_ITEM_TYPE } from "../../../core/constants.mjs";
 const MELEE_ACTION_TYPES = new Set(["mwak", "msak", "mcman"]);
 
 /**
- * PF1e's `ItemAction#damageSources` adds the `mdamage` ("Adjust All Melee Damage") context
+ * PF1e's `Action#damageSources` adds the `mdamage` ("Adjust All Melee Damage") context
  * to every action that is not ranged — including saves, spell saves and "other" actions.
  * An area Ninjutsu such as Denpo no Jutsu is therefore buffed by melee-only bonuses
  * (a Rapid Precision change, a stance's melee damage, …).
@@ -22,7 +22,7 @@ export function stripMeleeDamageFromNonMeleeTechnique(action, changes) {
 }
 
 export function registerMeleeDamageScope() {
-  Hooks.on("pf1PreDamageRoll", (action, _rollData, _parts, changes) =>
+  Hooks.on("pf1.action.damage.configure", (action, _options, { changes }) =>
     stripMeleeDamageFromNonMeleeTechnique(action, changes),
   );
 }

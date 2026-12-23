@@ -1,9 +1,8 @@
 /* Chakra Tab */
 
+/* PF1e shows the open tab as a flex column; setting display here would show it always. */
 .tab.chakra {
   padding: 5px;
-  display: flex;
-  flex-direction: column;
   height: 100%;
   overflow: hidden;
 }
@@ -48,6 +47,14 @@
 .chakra .chakra-nature-select {
   width: 100%;
   padding-block: 0;
+}
+
+/* PF1e fills inputs with the same color as the box titles in the dark theme. Its own boxes hold
+   spans, which have no fill, so ours drop it to keep the title and the value apart. */
+:is(.chakra, .naruto-summary-stats) .info-box > input.value.text-box,
+.chakra .info-box > .value > .chakra-nature-select {
+  background-color: transparent;
+  color: var(--color-text-primary);
 }
 
 .chakra .combat-stats {
@@ -104,7 +111,31 @@
 
 .chakra .learn-check-conditional {
   font-size: 0.7em;
-  color: #4a5b6c;
+  color: var(--color-text-secondary);
   font-style: italic;
   margin-top: 2px;
+}
+
+/* NPC Lite: the window is too small for a scrolling list inside the tab, so the
+   whole tab scrolls and the list keeps only its essential columns. */
+.lite .chakra .combat-stats {
+  flex-wrap: wrap;
+}
+
+.lite .chakra .learn-check-box {
+  flex: 1 0 30%;
+}
+
+.lite .chakra .naruto-techniques,
+.lite .chakra .techniques-body {
+  flex: none;
+  overflow: visible;
+}
+
+.lite .chakra .technique-list li {
+  grid-template-columns: 1fr 24px 48px 48px 60px;
+}
+
+.lite .chakra .technique-list :is(.spell-components, .spell-school) {
+  display: none;
 }

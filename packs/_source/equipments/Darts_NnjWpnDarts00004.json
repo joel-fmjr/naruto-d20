@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnDarts00004",
-  "_key": "!items!NnjWpnDarts00004",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102521,
+    "modifiedTime": 1797956102521,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Darts",
@@ -15,24 +17,34 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>Ammunition for the blowgun.</p>",
-      "unidentified": ""
+      "value": "<p>Ammunition for the blowgun.</p>"
     },
-    "actions": [],
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons"],
-    "weight": { "value": 1 },
-    "price": 2,
+    "weaponGroups": [
+      "ninWeapons"
+    ],
+    "weight": {
+      "value": 1
+    },
+    "price": {
+      "base": 2,
+      "unit": "gp"
+    },
     "quantity": 5,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 2,
-    "hp": { "base": 1 }
+    "hp": {
+      "base": 1
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnDarts00004"
 }

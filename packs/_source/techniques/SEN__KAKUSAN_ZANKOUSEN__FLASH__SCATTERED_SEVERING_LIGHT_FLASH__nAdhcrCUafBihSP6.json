@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_03.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092860,
+    "modifiedTime": 1797956092860,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make a Full Attack, converting any number of attacks into Zankousen attacks at the cost of 3 Chakra per attack. This technique cannot benefit from additional attacks by the use of techniques like Renzuki or Tsubaki no Mai.</p>\n<hr><p><b>Requires:</b> Chakra Control 9 ranks and Sen: Zankousen (t)</p>\n",
+      "value": "<p>You make a Full Attack, converting any number of attacks into Zankousen attacks at the cost of 3 Chakra per attack. This technique cannot benefit from additional attacks by the use of techniques like Renzuki or Tsubaki no Mai.</p>\n<hr><p><b>Requires:</b> Chakra Control 9 ranks and Sen: Zankousen (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "34ec0fc7737fa44b": {
         "_id": "34ec0fc7737fa44b",
         "name": "Use",
         "actionType": "mwak",
@@ -78,10 +85,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -122,11 +130,19 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Oya4aCKe8kKAMKoa",

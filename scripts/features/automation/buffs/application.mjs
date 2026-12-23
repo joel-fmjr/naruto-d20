@@ -8,6 +8,7 @@ import {
   STANCE_SOURCE_TECHNIQUE_ID_FLAG,
   STANCE_SOURCE_TECHNIQUE_ID_FLAG_PATH,
   allowsStanceStacking,
+  deleteBuff,
   findConflictingStanceBuffs,
   findMaintenanceBuffForTechnique,
   isStanceTechnique,
@@ -19,14 +20,16 @@ import {
   resolveMaintenanceModel,
   toggleMaintenanceBuffDuration,
 } from "../maintenance/buffs.mjs";
+import { askDialog } from "../../../ui/dialogs.mjs";
 import { applyConditionBenefits } from "./condition-benefits.mjs";
 
 const SOURCE_FLAG = MODULE_ID;
 const DEFAULT_BUFF_PACK_ID = "naruto-d20.technique-buffs";
 const buffIndexCache = new Map();
 
-export function extractTemporaryChakraGrant(changes = []) {
-  return changes.reduce((total, change) => {
+/** `changes` as PF1e 12 stores them: keyed by ID. */
+export function extractTemporaryChakraGrant(changes = {}) {
+  return Object.values(changes).reduce((total, change) => {
     if (change?.target !== "temporaryChakra") return total;
     if ((change.operator ?? "add") !== "add") return total;
     const amount = Math.max(0, Number(change.formula ?? change.value ?? 0) || 0);
@@ -37,7 +40,7 @@ export function extractTemporaryChakraGrant(changes = []) {
 /**
  * Entry point: orchestrate buff lookup → target resolution → application.
  * Called from performTechnique after a successful perform check.
- * `action` is the ItemAction that was used — its duration is copied onto the buff.
+ * `action` is the PF1e action that was used — its duration is copied onto the buff.
  */
 export async function applyTechniqueBuff(item, actor, action) {
   const auto = item.system.automation;
@@ -80,13 +83,13 @@ export async function applyTechniqueBuff(item, actor, action) {
   const duration = context.duration ?? resolveBuffDurationFromAction(action);
 
   for (const targetActor of applyTargets) {
-    await removeConflictingExclusiveStances(targetActor, item);
-    await applyBuffToTarget(buffDoc, targetActor, {
+    const applied = await applyBuffToTarget(buffDoc, targetActor, {
       duration,
       level: context.level,
       maintenanceBuff: context.maintenanceBuff,
       stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
     });
+    if (applied) await removeConflictingExclusiveStances(targetActor, item);
   }
 }
 
@@ -104,10 +107,8 @@ export async function applyModeBuff(item, actor, modeId = null, interval = 1) {
   if (!actor?.isOwner) return;
 
   const resolvedModeId = modeId ?? (await promptModeChoice(item, { initial: true }));
-  if (!resolvedModeId || resolvedModeId === "break") {
-    await removeMaintenanceBuff(actor, item.id);
-    return;
-  }
+  // A dismissed first choice changes nothing: the technique and any active mode buff stay.
+  if (!resolvedModeId) return;
 
   const mode = maintenanceModeById(resolvedModeId);
   if (!mode) return;
@@ -123,15 +124,9 @@ export async function applyModeBuff(item, actor, modeId = null, interval = 1) {
   const buffDoc = await resolveBuffDocument(buffEntry);
   if (!buffDoc) return;
 
-  await removeConflictingExclusiveStances(actor, item);
+  const previous = findMaintenanceBuffForTechnique(actor, item.id);
 
-  // Drop any previously applied mode buff for this technique before applying the new one.
-  const existing = findMaintenanceBuffForTechnique(actor, item.id);
-  if (existing && existing.flags?.[SOURCE_FLAG]?.sourceId !== buffDoc.uuid) {
-    await removeMaintenanceBuff(actor, existing.id);
-  }
-
-  await applyBuffToTarget(buffDoc, actor, {
+  const applied = await applyBuffToTarget(buffDoc, actor, {
     duration: toggleMaintenanceBuffDuration(),
     maintenanceBuff: maintenanceBuffFlagData({
       sourceTechniqueId: item.id,
@@ -142,6 +137,13 @@ export async function applyModeBuff(item, actor, modeId = null, interval = 1) {
     }),
     stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
   });
+  if (!applied) return;
+
+  // The old mode and any other stance leave only once the new buff is on.
+  if (previous && previous.flags?.[SOURCE_FLAG]?.sourceId !== buffDoc.uuid) {
+    await deleteBuff(actor, previous.id);
+  }
+  await removeConflictingExclusiveStances(actor, item);
 }
 
 /**
@@ -168,15 +170,13 @@ export async function applyUpkeepBuff(item, actor, interval = 1, duration = null
   const buffDoc = await resolveBuffDocument(buffEntry);
   if (!buffDoc) return;
 
-  await removeConflictingExclusiveStances(actor, item);
-
   const facets = maintenanceFacets(item);
   const model = resolveMaintenanceModel(facets, duration);
 
   if (model === "duration") {
     const totalRounds = Number(duration.value);
     const startRound = game.combat?.round ?? null;
-    await applyBuffToTarget(buffDoc, actor, {
+    const applied = await applyBuffToTarget(buffDoc, actor, {
       duration: realMaintenanceBuffDuration({ totalRounds, worldTime: game.time.worldTime }),
       maintenanceBuff: maintenanceBuffFlagData({
         sourceTechniqueId: item.id,
@@ -189,11 +189,12 @@ export async function applyUpkeepBuff(item, actor, interval = 1, duration = null
       }),
       stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
     });
+    if (applied) await removeConflictingExclusiveStances(actor, item);
     await applyConditionBenefits(actor, facets);
     return;
   }
 
-  await applyBuffToTarget(buffDoc, actor, {
+  const applied = await applyBuffToTarget(buffDoc, actor, {
     duration: toggleMaintenanceBuffDuration(),
     maintenanceBuff: maintenanceBuffFlagData({
       sourceTechniqueId: item.id,
@@ -205,6 +206,7 @@ export async function applyUpkeepBuff(item, actor, interval = 1, duration = null
     }),
     stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
   });
+  if (applied) await removeConflictingExclusiveStances(actor, item);
   await applyConditionBenefits(actor, facets);
 }
 
@@ -217,17 +219,6 @@ async function removeConflictingExclusiveStances(actor, technique) {
   await actor.deleteEmbeddedDocuments("Item", ids);
 }
 
-async function removeMaintenanceBuff(actor, itemId) {
-  if (!actor.items.has(itemId)) return;
-  try {
-    await actor.deleteEmbeddedDocuments("Item", [itemId]);
-  } catch (err) {
-    if (actor.items.has(itemId)) {
-      console.error(`naruto-d20 | failed to delete maintenance buff "${itemId}":`, err);
-    }
-  }
-}
-
 /**
  * Prompt the user to pick a maintenance mode (or break the stance). Reused for the initial
  * activation and the per-turn maintenance prompt.
@@ -237,45 +228,36 @@ export function promptModeChoice(
   item,
   { current = null, allowBreak = false, initial = false } = {},
 ) {
-  return new Promise((resolve) => {
-    let resolved = false;
-    const done = (value) => {
-      if (resolved) return;
-      resolved = true;
-      resolve(value);
-    };
+  const focused = maintenanceModeById(current)?.id ?? MAINTENANCE_MODES[0].id;
+  const buttons = MAINTENANCE_MODES.map((mode) => ({
+    action: mode.id,
+    label: game.i18n.localize(mode.labelKey),
+    default: mode.id === focused,
+    value: mode.id,
+  }));
+  if (allowBreak) {
+    buttons.push({
+      action: "break",
+      icon: "fas fa-times",
+      label: game.i18n.localize("NarutoD20.Maintenance.Break"),
+      value: "break",
+    });
+  }
 
-    const buttons = {};
-    for (const mode of MAINTENANCE_MODES) {
-      buttons[mode.id] = {
-        label: game.i18n.localize(mode.labelKey),
-        callback: () => done(mode.id),
-      };
-    }
-    if (allowBreak) {
-      buttons.break = {
-        icon: '<i class="fas fa-times"></i>',
-        label: game.i18n.localize("NarutoD20.Maintenance.Break"),
-        callback: () => done("break"),
-      };
-    }
+  const messageKey = initial
+    ? "NarutoD20.Maintenance.MessageInitial"
+    : "NarutoD20.Maintenance.Message";
 
-    const messageKey = initial
-      ? "NarutoD20.Maintenance.MessageInitial"
-      : "NarutoD20.Maintenance.Message";
-
-    new Dialog({
-      title: game.i18n.format("NarutoD20.Maintenance.Title", { name: item.name }),
-      content: `<p>${game.i18n.format(messageKey, { name: item.name })}</p>
-        <ul>
-          <li>${game.i18n.localize("NarutoD20.Maintenance.DexHint")}</li>
-          <li>${game.i18n.localize("NarutoD20.Maintenance.StrHint")}</li>
-        </ul>`,
-      buttons,
-      default: maintenanceModeById(current)?.id ?? MAINTENANCE_MODES[0].id,
-      // Closing the initial prompt cancels; closing maintenance breaks the stance.
-      close: () => done(initial ? null : allowBreak ? "break" : null),
-    }).render(true);
+  return askDialog({
+    title: game.i18n.format("NarutoD20.Maintenance.Title", { name: item.name }),
+    content: `<p>${game.i18n.format(messageKey, { name: foundry.utils.escapeHTML(item.name) })}</p>
+      <ul>
+        <li>${game.i18n.localize("NarutoD20.Maintenance.DexHint")}</li>
+        <li>${game.i18n.localize("NarutoD20.Maintenance.StrHint")}</li>
+      </ul>`,
+    buttons,
+    // Closing the initial prompt cancels; closing maintenance breaks the stance.
+    dismissed: !initial && allowBreak ? "break" : null,
   });
 }
 
@@ -349,11 +331,11 @@ function isSelfTargetingTechnique(item) {
 }
 
 /**
- * Extract duration from the ItemAction that triggered this buff.
+ * Extract duration from the PF1e action that triggered this buff.
  * Returns null to leave the buff's own duration untouched (inst / perm / seeText / missing).
  */
 function resolveBuffDurationFromAction(action) {
-  // ItemAction exposes duration as a direct property; raw data is the fallback
+  // The action exposes duration as a direct property; raw data is the fallback
   const dur = action?.duration ?? action?.data?.duration;
   if (!dur?.units || dur.units === "inst" || dur.units === "perm" || dur.units === "seeText") {
     return null;
@@ -491,13 +473,14 @@ function findWorldBuffMatches(name) {
  * Apply buff to a single target actor: refresh existing or create from compendium.
  * Tracks origin via flags["naruto-d20"].sourceId so update-vs-create works correctly.
  * If duration is provided it overrides whatever the compendium buff had stored.
+ * Resolves to whether the target now has the buff.
  */
 export async function applyBuffToTarget(buffDoc, targetActor, options = null) {
   if (!targetActor.isOwner) {
     ui.notifications.warn(
       game.i18n.format("NarutoD20.Automation.NoPermission", { name: targetActor.name }),
     );
-    return;
+    return false;
   }
 
   const { duration, level, maintenanceBuff, stanceSourceTechniqueId } =
@@ -512,14 +495,14 @@ export async function applyBuffToTarget(buffDoc, targetActor, options = null) {
       maintenanceBuff,
       stanceSourceTechniqueId,
     });
-  } else {
-    await createBuffOnTarget(buffDoc, targetActor, sourceId, {
-      duration,
-      level,
-      maintenanceBuff,
-      stanceSourceTechniqueId,
-    });
+    return true;
   }
+  return createBuffOnTarget(buffDoc, targetActor, sourceId, {
+    duration,
+    level,
+    maintenanceBuff,
+    stanceSourceTechniqueId,
+  });
 }
 
 function normalizeBuffApplyOptions(options) {
@@ -580,7 +563,7 @@ async function createBuffOnTarget(
 ) {
   const itemData = buffDoc.toObject();
   delete itemData._id;
-  const temporaryChakraGrant = extractTemporaryChakraGrant(itemData.system?.changes ?? []);
+  const temporaryChakraGrant = extractTemporaryChakraGrant(itemData.system?.changes);
 
   itemData.flags ??= {};
   itemData.flags[SOURCE_FLAG] ??= {};
@@ -606,7 +589,8 @@ async function createBuffOnTarget(
   }
   itemData.system.active = true;
 
-  await targetActor.createEmbeddedDocuments("Item", [itemData]);
+  const [created] = await targetActor.createEmbeddedDocuments("Item", [itemData]);
+  if (!created) return false;
 
   if (temporaryChakraGrant > 0) {
     const currentTemp = Math.max(
@@ -615,4 +599,5 @@ async function createBuffOnTarget(
     );
     await targetActor.update({ [chakraPoolTempPath]: currentTemp + temporaryChakraGrant });
   }
+  return true;
 }

@@ -1,5 +1,51 @@
 # Changelog
 
+## v3.0.0 - 2026-12-23
+
+**Requires Foundry 14.371+ and Pathfinder 1e 12.1+.** It does not run on Foundry 13: stay on [2.5.1](https://github.com/joel-fmjr/naruto-d20/releases/download/v2.5.1/module.json) there, and do not update the module.
+
+### Before you update
+
+- **Back up the world and migrate a copy.** Never open the original Foundry 13 world in v14: a migrated world cannot go back.
+- **Install 3.0 before the copy is opened for the first time in v14**, and keep the module enabled in the v13 world. It works around PF1e 12.1 migration bugs that otherwise leave most actors unconverted, stop weapons from scoring criticals and drop some custom skills. A world already migrated without it has to start again from the v13 world.
+- Check that your other modules have a version for v14. Foundry turns off the ones that do not.
+- Follow the [migration guide](https://github.com/joel-fmjr/naruto-d20/blob/master/docs/world-migration-v3.md) (in Portuguese).
+
+### New
+
+- Added **world migration**: techniques and discipline skills are converted after PF1e's own migration, keeping learning, mastery and action IDs, so macros and old chat cards still work. An interrupted migration continues on the next load, and the GM is warned if anything is left unconverted.
+- Added **Skills compendium**: the five disciplines and Athletics are now PF1e skill items. New characters receive them.
+- Added **discipline-specific Genius Ninja feats** (#241): one variant per discipline replaces the generic feat, with +2 to learn checks and +1 Maximum Learn Rank. The Adept feats now apply their skill, DC, learning attempt and perform bonuses.
+- The **technique sheet** gains PF1e's Changes tab, limited uses and notes.
+
+### Changed
+
+- **Sync Techniques** (Synckit) moved to the actor sheet's window menu.
+- **Has Chakra** moved to PF1e's character settings window.
+- Sheets, windows and dialogs use the look of PF1e 12 and Foundry 14.
+- **Strength Rank carrying capacity**: the multiplier counts once. It used to be added once per active strength rank buff, so a character with a paid and a temporary rank carries less now.
+
+### Different because of PF1e 12.1
+
+- **Athletics** takes the armor check penalty.
+- Helpless, Dying and Unconscious no longer lower Dexterity to 0.
+- Roll breakdowns show a buff's full name. The short Japanese labels of 53 buffs are gone, because PF1e no longer stores them.
+- Skill IDs changed (`per` is now `perception`, `ath` is `athletics`). PF1e still understands its own old IDs in formulas. Edit by hand any formula in an action, note or macro that cites `@skills.ath`, or a custom skill whose ID had spaces or capital letters: it silently loses that bonus.
+
+### Fixed
+
+- Fixed **first stance choice**: closing the dialog no longer deletes the technique.
+- Fixed **attack dialog of techniques**: it closes as smoothly as a normal attack's, instead of freezing empty for a moment.
+- Fixed **technique ranks and complexities**: 46 techniques in the compendium had a wrong rank or complexity. Sync existing actor techniques to receive the corrected values.
+- Fixed **four save feats**: Great Fortitude, Iron Will, Lightning Reflexes and Headstrong now give their bonus.
+- Fixed **Paragon classes**: the six classes now grant proficiency with Nin Weapons. On characters that already have one, add Nin Weapons to its weapon proficiencies.
+- Fixed **weapon properties**: eight weapons, such as Naginata and Hooksword, now have the reach, trip, disarm and double properties PF1e recognizes. Drag them again from the compendium to update a character's copy.
+
+### Known issues
+
+- Foundry shows a deprecation warning when the technique or feat browser opens. They still work; the change is planned for 3.1.
+- The manual extra attacks of a weapon lose their attack bonus in PF1e 12.1. Techniques that attack with a weapon are not affected.
+
 ## v2.5.1 - 2026-12-19
 
 - Fixed **Speed and Strength Rank prerequisites** (#239): 28 techniques, including Kensoku: Iaiken and successive rank training techniques, now link to the required rank technique. A learned rank satisfies the link without an active buff. Sync existing actor techniques to receive the links; a GM can override the prerequisite when the rank comes from another source.

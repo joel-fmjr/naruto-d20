@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rock-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092829,
+    "modifiedTime": 1797956092829,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a river of mud that starts in front of you and travels forward 40 ft. per round. A creature hit by the river must make a save each round to avoid being caught and getting pushed back 1d4 x 5 ft., and after the first round it can make a second Reflex save to<br><br>break free of the wave if it saves against being pushed back.</p>\n\n\n\n",
+      "value": "<p>You create a river of mud that starts in front of you and travels forward 40 ft. per round. A creature hit by the river must make a save each round to avoid being caught and getting pushed back 1d4 x 5 ft., and after the first round it can make a second Reflex save to<br><br>break free of the wave if it saves against being pushed back.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "6tIFqrK5bg6SOTzx": {
         "_id": "6tIFqrK5bg6SOTzx",
         "name": "Use",
         "actionType": "save",
@@ -66,17 +73,18 @@
           "value": "10"
         },
         "area": "10 ft. wide Line *",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "10"
-        },
         "save": {
           "type": "ref",
           "description": "Reflex negates"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "10"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "QiWAyYyMi6Os0U0y",

@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/movement/arrow-upward-blue.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096603,
+    "modifiedTime": 1797956096603,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Str 13, Windup.</p>\n<p><b>Benefit:</b> Any attack you make with a thrown weapon weighing at least 2 pounds also affects your opponent as if you had performed a bull rush. You don't actually move or provoke attacks of opportunity, nor can you push your target back more than 5 feet or move along with the defender.</p>",
-      "summary": "Any attack you make with a thrown weapon weighing at least 2 pounds also affects your opponent as if you had…",
-      "instructions": ""
+      "summary": "Any attack you make with a thrown weapon weighing at least 2 pounds also affects your opponent as if you had…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

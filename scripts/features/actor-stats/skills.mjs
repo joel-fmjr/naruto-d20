@@ -1,3 +1,8 @@
+import { MODULE_ID } from "../../core/constants.mjs";
+
+/** Compendium holding the discipline skills and Athletics. */
+export const SKILL_PACK_ID = `${MODULE_ID}.skills`;
+
 export const DISCIPLINE_SKILL_MAP = Object.freeze({
   "Chakra Control": "ckc",
   Fuinjutsu: "fui",
@@ -40,14 +45,6 @@ export const NARUTO_SKILLS = Object.freeze({
   nin: { label: "NarutoD20.Skills.nin", ability: "int", discipline: "Ninjutsu" },
 });
 
-/**
- * Extra PF1e-native skills that are not learn disciplines. Registered and seeded
- * like NARUTO_SKILLS but excluded from LEARN_KEYS (no learn checks / chakra flags).
- */
-export const EXTRA_SKILLS = Object.freeze({
-  ath: { label: "NarutoD20.Skills.ath", ability: "str" },
-});
-
 /** Stable order matches NARUTO_SKILLS insertion order. Used by all reset/iter loops. */
 export const LEARN_KEYS = Object.freeze(Object.keys(NARUTO_SKILLS));
 
@@ -63,37 +60,38 @@ export function canonicalizeDisciplineName(value) {
 }
 
 /**
- * Resolve the governing ability for a discipline skill: prefer the actor's
- * Skills-tab selector, fall back to the canonical NARUTO_SKILLS mapping, then int.
+ * Resolve the governing ability for a discipline: the actor's skill item wins,
+ * then the canonical NARUTO_SKILLS mapping, then int.
  */
 export function resolveSkillAbility(actor, skillKey) {
   return actor?.system?.skills?.[skillKey]?.ability || NARUTO_SKILLS[skillKey]?.ability || "int";
 }
 
-/**
- * Register the 5 Naruto disciplines as PF1e-native skills.
- * Call during pf1PostInit — pf1.config and game.i18n are both ready.
- */
-export function registerNarutoSkills() {
-  for (const [key, data] of Object.entries({ ...NARUTO_SKILLS, ...EXTRA_SKILLS })) {
-    // Deployed PF1e stores skills as plain localized strings.
-    // The governing ability comes from actor.system.skills[key].ability (seeded below).
-    pf1.config.skills[key] = game.i18n.localize(data.label);
-  }
+/** Localized discipline name, or the key itself when it is not a discipline. */
+export function skillLabel(skillKey) {
+  const label = NARUTO_SKILLS[skillKey]?.label;
+  return label ? game.i18n.localize(label) : skillKey;
+}
+
+/** Offer our skill compendium in PF1e's skill settings. */
+export function registerSkillPresets(config) {
+  config.skillPresets.naruto = {
+    label: "NarutoD20.SkillPresets.naruto",
+    packs: ["pf1.skills-core", SKILL_PACK_ID],
+  };
+  config.skillPresets.narutoBackground = {
+    label: "NarutoD20.SkillPresets.narutoBackground",
+    packs: ["pf1.skills-core", "pf1.skills-background", SKILL_PACK_ID],
+    background: true,
+    sets: true,
+  };
 }
 
 /**
- * Seed skill entries on actor.system.skills so PF1e renders them in the Skills tab.
- * Uses ??= so existing ranks are never overwritten.
- * Call during pf1PrepareBaseActorData.
+ * `renderCampaignSetup` handler. PF1e's first-launch setup overwrites the skill
+ * setting with the preset chosen there, so offer ours as the default.
  */
-export function ensureActorSkillEntries(actor) {
-  if (!["character", "npc"].includes(actor.type)) return;
-  for (const [key, data] of Object.entries({ ...NARUTO_SKILLS, ...EXTRA_SKILLS })) {
-    if (key in actor.system.skills) {
-      actor.system.skills[key].ability ??= data.ability;
-    } else {
-      actor.system.skills[key] = { ability: data.ability, rank: 0 };
-    }
-  }
+export function preselectSkillPreset(_app, element) {
+  const select = element.querySelector('[name="optional.skills"]');
+  if (select) select.value = "naruto";
 }

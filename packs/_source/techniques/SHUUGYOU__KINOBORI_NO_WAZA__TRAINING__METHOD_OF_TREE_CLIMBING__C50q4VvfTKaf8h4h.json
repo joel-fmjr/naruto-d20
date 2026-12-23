@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/improved-great-fortitude.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092826,
+    "modifiedTime": 1797956092826,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Completing this training technique grants a +1 bonus to Chakra Control checks made to tap reserves and a +1 bonus to chakra pool and chakra reserves. The user automatically learns the Kinobori technique if he did not already know it.</p>\n\n<hr><p><b>Mastery:</b> At the first step of mastery in this technique the user may spend 3 chakra and activate Kinobori as a free action.<br><br>At the third step of mastery in this technique the user need only spend 2 chakra.<br><br>At the fifth step of mastery in this technique the user need only spend 1 chakra.</p>\n",
+      "value": "<p>Completing this training technique grants a +1 bonus to Chakra Control checks made to tap reserves and a +1 bonus to chakra pool and chakra reserves. The user automatically learns the Kinobori technique if he did not already know it.</p>\n\n<hr><p><b>Mastery:</b> At the first step of mastery in this technique the user may spend 3 chakra and activate Kinobori as a free action.<br><br>At the third step of mastery in this technique the user need only spend 2 chakra.<br><br>At the fifth step of mastery in this technique the user need only spend 1 chakra.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "ce3aa3eed02980fb": {
         "_id": "ce3aa3eed02980fb",
         "name": "Use",
         "actionType": "other",
@@ -60,10 +67,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -72,7 +80,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -84,8 +92,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "IyIkaU8IKIg8iWoK",

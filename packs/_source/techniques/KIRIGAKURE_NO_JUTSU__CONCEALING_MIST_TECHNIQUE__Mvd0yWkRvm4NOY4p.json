@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092835,
+    "modifiedTime": 1797956092835,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You fill the area around you with a thick mist, reaching up to 30 ft high, which disperses in 5 rounds by a moderate wind (11+ mph) or 1 round in a strong wind (21+ mph). The fog completely obscures all vision beyond 5 feet, and creatures within 5 ft of each other gain concealment (20%).</p>\n\n<hr><p><b>Empower:</b> As an attack action while standing inside the fog, you can spend up to 5 Chakra to expand its radius by 20 ft and have it reach 10 ft higher (up to 1 Chakra per level's worth of total empowerment).</p>\n\n",
+      "value": "<p>You fill the area around you with a thick mist, reaching up to 30 ft high, which disperses in 5 rounds by a moderate wind (11+ mph) or 1 round in a strong wind (21+ mph). The fog completely obscures all vision beyond 5 feet, and creatures within 5 ft of each other gain concealment (20%).</p>\n\n<hr><p><b>Empower:</b> As an attack action while standing inside the fog, you can spend up to 5 Chakra to expand its radius by 20 ft and have it reach 10 ft higher (up to 1 Chakra per level's worth of total empowerment).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "GByWAX7lo1veIvPf": {
         "_id": "GByWAX7lo1veIvPf",
         "name": "Use",
         "actionType": "other",
@@ -64,13 +71,14 @@
           "value": "@cl"
         },
         "area": "50 ft Spread, centered on you",
-        "measureTemplate": {
+        "sort": 0,
+        "areaTemplate": {
           "type": "circle",
           "size": "50"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -79,7 +87,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -91,8 +99,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "80q2oisM66OESuuc",

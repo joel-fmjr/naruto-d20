@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This rather simple technique requires nothing more than a cloak of some form and a basic understanding of shadow arts. Rather than actually become one with shadows, this technique allows the user to use their own shadow in combination with the shadows of their environment to create a fine fabric of shadow to hide their location.<br><br>As long as the user remains in the shadow of an object one size category larger than his / herself, does not move, and concentrates on this technique the user is treated as invisible and obtains all of the benefits (and limitations) of invisibility. Combat of any form disrupts this technique.</p>\n\n<hr><p><b>Requires:</b> ; Shadow Arts</p>\n<p><b>Material Focus:</b> Any hooded cloak</p>\n",
+      "value": "<p>This rather simple technique requires nothing more than a cloak of some form and a basic understanding of shadow arts. Rather than actually become one with shadows, this technique allows the user to use their own shadow in combination with the shadows of their environment to create a fine fabric of shadow to hide their location.<br><br>As long as the user remains in the shadow of an object one size category larger than his / herself, does not move, and concentrates on this technique the user is treated as invisible and obtains all of the benefits (and limitations) of invisibility. Combat of any form disrupts this technique.</p>\n\n<hr><p><b>Requires:</b> ; Shadow Arts</p>\n<p><b>Material Focus:</b> Any hooded cloak</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e6a9cd65846295fd": {
         "_id": "e6a9cd65846295fd",
         "name": "Use",
         "actionType": "other",
@@ -66,10 +73,11 @@
         },
         "target": {
           "value": "You"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "CYQ2Qsu40MCwwi8A",

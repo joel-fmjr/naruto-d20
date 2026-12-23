@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092827,
+    "modifiedTime": 1797956092827,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You draw on natural cold and amplify it with your Chakra, freezing the target's bodily fluids and dealing 5d8 cold damage (Fortitude halves). In addition, if the target took any amount of damage from this technique, it must make a save against massive damage. Anyone within 15 ft. of the target can feel the temperature drop significantly for a few seconds.</p>\n\n\n\n",
+      "value": "<p>You draw on natural cold and amplify it with your Chakra, freezing the target's bodily fluids and dealing 5d8 cold damage (Fortitude halves). In addition, if the target took any amount of damage from this technique, it must make a save against massive damage. Anyone within 15 ft. of the target can feel the temperature drop significantly for a few seconds.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "2d87d564462cf7c9": {
         "_id": "2d87d564462cf7c9",
         "name": "Use",
         "actionType": "spellsave",
@@ -80,10 +87,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "EcoIgYecyYqKkikW",

@@ -6,7 +6,7 @@ const REPEAT_PROPERTY = "__narutoD20DamageTransformRepeat";
 // rolls (see shouldRepeatDamageRolls), where PF1e adds "normal" + "nonCrit" parts —
 // "nonCrit" (precision/sneak) must NOT be duplicated, so only "normal" repeats.
 const MULTIPLIED_PART_TYPES = new Set(["normal"]);
-const ROLL_DAMAGE_TARGET = "pf1.components.ItemAction.prototype.rollDamage";
+const ROLL_DAMAGE_TARGET = "pf1.models.components.Action.prototype.rollDamage";
 let rollDamagePatchInstalled = false;
 
 export function normalizeTechniqueDamageTransform(raw) {
@@ -92,7 +92,7 @@ export function applyTechniqueDamageTransformToParts(
 export function registerTechniqueDamageTransforms() {
   installDamageRollMultiplierPatch();
 
-  Hooks.on("pf1PreDamageRoll", (action, _rollData, parts) => {
+  Hooks.on("pf1.action.damage.configure", (action, _options, { parts }) => {
     applyTechniqueDamageTransformToParts(parts, action?.[TRANSFORM_PROPERTY], {
       repeatOnlyMultiplied: action?.[REPEAT_PROPERTY] === true,
     });
@@ -114,12 +114,12 @@ function installDamageRollMultiplierPatch() {
     return;
   }
 
-  const ItemAction = globalThis.pf1?.components?.ItemAction;
-  const original = ItemAction?.prototype?.rollDamage;
+  const Action = globalThis.pf1?.models?.components?.Action;
+  const original = Action?.prototype?.rollDamage;
   if (typeof original !== "function") return;
 
   rollDamagePatchInstalled = true;
-  ItemAction.prototype.rollDamage = async function narutoD20RollDamageWithTransform(options = {}) {
+  Action.prototype.rollDamage = async function narutoD20RollDamageWithTransform(options = {}) {
     return rollDamageWithTransform(this, original, options);
   };
 }

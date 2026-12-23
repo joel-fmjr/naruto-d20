@@ -2,6 +2,7 @@ import { MODULE_ID, TECHNIQUE_ITEM_TYPE } from "../core/constants.mjs";
 import { createTechniqueDataModel } from "../features/techniques/model.mjs";
 import { createTechniqueItemSheet } from "../features/techniques/sheet.mjs";
 import { MAINTENANCE_MIGRATION_SETTING } from "../data/maintenance-migration.mjs";
+import { MIGRATION_SETTING } from "../migrations/index.mjs";
 
 export function registerInitHook() {
   Hooks.once("init", () => {
@@ -10,14 +11,7 @@ export function registerInitHook() {
 
     CONFIG.Item.dataModels[TECHNIQUE_ITEM_TYPE] = TechniqueDataModel;
 
-    // Route technique items through ItemPF (not the ItemBasePF fallback) so
-    // they get item.actions, item.scriptCalls, _prepareActions(), etc.
-    if (pf1?.documents?.item?.ItemPF) {
-      CONFIG.Item.documentClasses ??= {};
-      CONFIG.Item.documentClasses[TECHNIQUE_ITEM_TYPE] = pf1.documents.item.ItemPF;
-    }
-
-    Items.registerSheet(MODULE_ID, TechniqueItemSheet, {
+    foundry.documents.collections.Items.registerSheet(MODULE_ID, TechniqueItemSheet, {
       types: [TECHNIQUE_ITEM_TYPE],
       makeDefault: true,
       label: "Naruto D20 Technique Sheet",
@@ -27,7 +21,7 @@ export function registerInitHook() {
       `modules/${MODULE_ID}/templates/actor/chakra-tab.hbs`,
       `modules/${MODULE_ID}/templates/actor/summary-stats.hbs`,
       `modules/${MODULE_ID}/templates/actor/tap-reserves-dialog.hbs`,
-      `modules/${MODULE_ID}/templates/item/technique-sheet.hbs`,
+      `modules/${MODULE_ID}/templates/actor/tooltip.hbs`,
       `modules/${MODULE_ID}/templates/item/technique-header.hbs`,
       `modules/${MODULE_ID}/templates/item/rank-grant-config.hbs`,
       `modules/${MODULE_ID}/templates/item/wealth-dc-config.hbs`,
@@ -123,6 +117,13 @@ export function registerInitHook() {
       default: false,
       name: "NarutoD20.Settings.DeductLearningChakra.Name",
       hint: "NarutoD20.Settings.DeductLearningChakra.Hint",
+    });
+
+    game.settings.register(MODULE_ID, MIGRATION_SETTING, {
+      scope: "world",
+      config: false,
+      type: Number,
+      default: 0,
     });
 
     game.settings.register(MODULE_ID, MAINTENANCE_MIGRATION_SETTING, {

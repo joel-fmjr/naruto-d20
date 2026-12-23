@@ -6,73 +6,43 @@
   "system": {
     "abilities": {
       "str": {
-        "value": 1,
-        "damage": 0,
-        "drain": 0,
-        "userPenalty": 0
+        "value": 1
       },
       "dex": {
-        "value": 16,
-        "damage": 0,
-        "drain": 0,
-        "userPenalty": 0
+        "value": 16
       },
       "con": {
-        "value": 10,
-        "damage": 0,
-        "drain": 0,
-        "userPenalty": 0
+        "value": 10
       },
       "int": {
-        "value": null,
-        "damage": 0,
-        "drain": 0,
-        "userPenalty": 0
+        "value": null
       },
       "wis": {
-        "value": 10,
-        "damage": 0,
-        "drain": 0,
-        "userPenalty": 0
+        "value": 10
       },
       "cha": {
-        "value": 1,
-        "damage": 0,
-        "drain": 0,
-        "userPenalty": 0
+        "value": 1
       }
     },
     "attributes": {
       "hpAbility": "con",
       "cmbAbility": "str",
-      "naturalAC": 0,
       "ac": {
         "normal": {
           "ability": "dex"
         },
         "touch": {
           "ability": "dex"
-        },
-        "flatFooted": {}
+        }
       },
       "cmd": {
         "strAbility": "str",
         "dexAbility": "dex"
       },
-      "sr": {
-        "formula": ""
-      },
-      "clCheck": false,
-      "saveNotes": "",
-      "acNotes": "",
-      "cmdNotes": "",
-      "srNotes": "",
       "attack": {
         "meleeAbility": "str",
         "rangedAbility": "dex"
       },
-      "energyDrain": 0,
-      "quadruped": null,
       "savingThrows": {
         "fort": {
           "base": 0,
@@ -102,316 +72,6 @@
       "init": {
         "value": 0,
         "ability": "dex"
-      },
-      "speed": {
-        "land": {
-          "base": 15
-        },
-        "climb": {
-          "base": 0
-        },
-        "swim": {
-          "base": 0
-        },
-        "burrow": {
-          "base": 0
-        },
-        "fly": {
-          "base": 30,
-          "maneuverability": "poor"
-        }
-      },
-      "spells": {
-        "spellbooks": {
-          "primary": {
-            "name": "",
-            "inUse": false,
-            "castPerDayAllOffsetFormula": "",
-            "preparedAllOffsetFormula": "",
-            "casterType": "high",
-            "class": "",
-            "cl": {
-              "formula": ""
-            },
-            "concentrationFormula": "",
-            "concentrationNotes": "",
-            "clNotes": "",
-            "ability": "int",
-            "autoSpellLevelCalculation": true,
-            "autoSpellLevels": true,
-            "psychic": false,
-            "arcaneSpellFailure": true,
-            "hasCantrips": true,
-            "spellPreparationMode": "spontaneous",
-            "baseDCFormula": "10 + @sl + @ablMod",
-            "spellPoints": {
-              "useSystem": false,
-              "value": 0,
-              "maxFormula": "",
-              "restoreFormula": ""
-            },
-            "spells": {
-              "spell0": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell1": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell2": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell3": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell4": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell5": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell6": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell7": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell8": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell9": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              }
-            },
-            "spellSlotAbilityBonusFormula": "",
-            "domainSlotValue": 1
-          },
-          "secondary": {
-            "name": "",
-            "inUse": false,
-            "castPerDayAllOffsetFormula": "",
-            "preparedAllOffsetFormula": "",
-            "casterType": "high",
-            "class": "",
-            "cl": {
-              "formula": ""
-            },
-            "concentrationFormula": "",
-            "concentrationNotes": "",
-            "clNotes": "",
-            "ability": "int",
-            "autoSpellLevelCalculation": true,
-            "autoSpellLevels": true,
-            "psychic": false,
-            "arcaneSpellFailure": true,
-            "hasCantrips": true,
-            "spellPreparationMode": "spontaneous",
-            "baseDCFormula": "10 + @sl + @ablMod",
-            "spellPoints": {
-              "useSystem": false,
-              "value": 0,
-              "maxFormula": "",
-              "restoreFormula": ""
-            },
-            "spells": {
-              "spell0": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell1": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell2": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell3": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell4": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell5": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell6": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell7": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell8": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell9": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              }
-            },
-            "spellSlotAbilityBonusFormula": "",
-            "domainSlotValue": 1
-          },
-          "tertiary": {
-            "name": "",
-            "inUse": false,
-            "castPerDayAllOffsetFormula": "",
-            "preparedAllOffsetFormula": "",
-            "casterType": "high",
-            "class": "",
-            "cl": {
-              "formula": ""
-            },
-            "concentrationFormula": "",
-            "concentrationNotes": "",
-            "clNotes": "",
-            "ability": "int",
-            "autoSpellLevelCalculation": true,
-            "autoSpellLevels": true,
-            "psychic": false,
-            "arcaneSpellFailure": true,
-            "hasCantrips": true,
-            "spellPreparationMode": "spontaneous",
-            "baseDCFormula": "10 + @sl + @ablMod",
-            "spellPoints": {
-              "useSystem": false,
-              "value": 0,
-              "maxFormula": "",
-              "restoreFormula": ""
-            },
-            "spells": {
-              "spell0": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell1": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell2": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell3": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell4": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell5": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell6": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell7": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell8": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell9": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              }
-            },
-            "spellSlotAbilityBonusFormula": "",
-            "domainSlotValue": 1
-          },
-          "spelllike": {
-            "name": "",
-            "inUse": false,
-            "castPerDayAllOffsetFormula": "",
-            "preparedAllOffsetFormula": "",
-            "casterType": "high",
-            "class": "_hd",
-            "cl": {
-              "formula": ""
-            },
-            "concentrationFormula": "",
-            "concentrationNotes": "",
-            "clNotes": "",
-            "ability": "cha",
-            "autoSpellLevelCalculation": true,
-            "autoSpellLevels": true,
-            "psychic": false,
-            "arcaneSpellFailure": true,
-            "hasCantrips": true,
-            "spellPreparationMode": "spontaneous",
-            "baseDCFormula": "10 + @sl + @ablMod",
-            "spellPoints": {
-              "useSystem": false,
-              "value": 0,
-              "maxFormula": "",
-              "restoreFormula": ""
-            },
-            "spells": {
-              "spell0": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell1": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell2": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell3": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell4": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell5": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell6": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell7": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell8": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              },
-              "spell9": {
-                "castPerDayOffsetFormula": "",
-                "preparedOffsetFormula": ""
-              }
-            },
-            "spellSlotAbilityBonusFormula": "",
-            "domainSlotValue": 1
-          }
-        }
       }
     },
     "details": {
@@ -424,328 +84,31 @@
       "biography": {
         "value": "<p><strong>Symbiotic Swarm.</strong> One Diminutive swarm, 1d8 HD, 4 base HP, space 5 × 5 ft, land speed 15 ft, fly 30 ft (poor), Defense 17, touch 17, flat-footed 14. These are individual insects: joining swarms expands their occupied space without increasing individual size.</p><p><strong>Host scaling.</strong> Set host-dependent energy resistance, skills and feats manually. Resistance to cold, earth, electricity, fire, water and wind is the lowest of host level, twice swarm HD, and 10. Each type gains 2 skill points per host level and 1 extra feat per 6 host levels; see source for eligible skills.</p><p><strong>Join.</strong> Each additional same-type swarm within 100 ft of its host adds 1 HD. For every 2 additional HD, space increases by 5 ft (maximum 25 × 25), flight speed falls by 5 ft, Constitution increases by 2 and physical damage advances 1d2, 1d3, 1d4, 1d6, 1d8, 2d6, 3d6, 4d6. For 2/3/4 total HD use 5/10/10 ft space, 10/12/12 Constitution and 30/25/25 ft fly speed before other effects. Update token size, HD, HP and resistance manually. Constitution, fly speed, attack damage and Distraction DC use swarm HD.</p><p><strong>Source:</strong> NarutoD20 Redux v1.3, pp. 369–371. Apply host feats and Hive Mother bonuses only when valid and active.</p>"
       },
-      "bonusFeatFormula": "",
-      "bonusSkillRankFormula": "",
-      "carryCapacity": {
-        "bonus": {
-          "user": 0
-        },
-        "multiplier": {
-          "base": 1,
-          "user": 0
-        }
-      },
       "notes": {
         "value": ""
       },
       "cr": {
-        "base": 0
-      }
-    },
-    "skills": {
-      "acr": {
-        "ability": "dex",
-        "rt": false,
-        "acp": true,
-        "rank": 0
+        "base": 0,
+        "offset": 0
       },
-      "apr": {
-        "ability": "int",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "art": {
-        "ability": "int",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "blf": {
-        "ability": "cha",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "clm": {
-        "ability": "str",
-        "rt": false,
-        "acp": true,
-        "rank": 0
-      },
-      "crf": {
-        "ability": "int",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "dip": {
-        "ability": "cha",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "dev": {
-        "ability": "dex",
-        "rt": true,
-        "acp": true,
-        "rank": 0
-      },
-      "dis": {
-        "ability": "cha",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "esc": {
-        "ability": "dex",
-        "rt": false,
-        "acp": true,
-        "rank": 0
-      },
-      "fly": {
-        "ability": "dex",
-        "rt": false,
-        "acp": true,
-        "rank": 0
-      },
-      "han": {
-        "ability": "cha",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "hea": {
-        "ability": "wis",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "int": {
-        "ability": "cha",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "kar": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "kdu": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "ken": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "kge": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "khi": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "klo": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "kna": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "kno": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "kpl": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "kre": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "lin": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "lor": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "per": {
-        "ability": "wis",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "prf": {
-        "ability": "cha",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "pro": {
-        "ability": "wis",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "rid": {
-        "ability": "dex",
-        "rt": false,
-        "acp": true,
-        "rank": 0
-      },
-      "sen": {
-        "ability": "wis",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "slt": {
-        "ability": "dex",
-        "rt": true,
-        "acp": true,
-        "rank": 0
-      },
-      "spl": {
-        "ability": "int",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "ste": {
-        "ability": "dex",
-        "rt": false,
-        "acp": true,
-        "rank": 0
-      },
-      "sur": {
-        "ability": "wis",
-        "rt": false,
-        "acp": false,
-        "rank": 0
-      },
-      "swm": {
-        "ability": "str",
-        "rt": false,
-        "acp": true,
-        "rank": 0
-      },
-      "umd": {
-        "ability": "cha",
-        "rt": true,
-        "acp": false,
-        "rank": 0
-      },
-      "ckc": {
-        "name": "Chakra Control",
-        "ability": "wis",
-        "rank": 0,
-        "rt": false,
-        "acp": false
-      },
-      "gnj": {
-        "name": "Genjutsu",
-        "ability": "cha",
-        "rank": 0,
-        "rt": false,
-        "acp": false
-      },
-      "nin": {
-        "name": "Ninjutsu",
-        "ability": "int",
-        "rank": 0,
-        "rt": false,
-        "acp": false
-      },
-      "tai": {
-        "name": "Taijutsu",
-        "ability": "str",
-        "rank": 0,
-        "rt": false,
-        "acp": false
-      },
-      "fui": {
-        "name": "Fuinjutsu",
-        "ability": "int",
-        "rank": 0,
-        "rt": false,
-        "acp": false
+      "xp": {
+        "value": 0
       }
     },
     "traits": {
       "size": "dim",
       "ageCategory": "adult",
-      "senses": {
-        "dv": {
-          "value": 0
-        },
-        "ts": {
-          "value": 0
-        },
-        "bs": {
-          "value": 0
-        },
-        "bse": {
-          "value": 0
-        },
-        "ll": {
-          "enabled": false,
-          "multiplier": {
-            "dim": 2,
-            "bright": 2
-          }
-        },
-        "ls": {
-          "value": 0
-        },
-        "sid": false,
-        "tr": {
-          "value": 0
-        },
-        "si": false,
-        "sc": {
-          "value": 0
-        },
-        "custom": ""
-      },
+      "senses": {},
       "hardness": 0,
-      "dr": {
-        "value": [],
-        "custom": ""
-      },
-      "eres": {
-        "value": [],
-        "custom": "Cold, earth, electricity, fire, water, wind: min(host level, 2 × HD, 10); adjust manually."
-      },
+      "dr": [],
+      "eres": [
+        {
+          "formula": "0",
+          "types": [
+            "Cold, earth, electricity, fire, water, wind: min(host level, 2 × HD, 10); adjust manually."
+          ]
+        }
+      ],
       "cres": "",
       "regen": "",
       "fastHealing": "",
@@ -769,9 +132,6 @@
       "gp": 0,
       "sp": 0,
       "cp": 0
-    },
-    "config": {
-      "noManeuvers": false
     }
   },
   "prototypeToken": {
@@ -784,12 +144,9 @@
       "src": "modules/naruto-d20/icons/symbiote/swarm-token.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
-      "offsetX": 0,
-      "offsetY": 0,
       "fit": "contain",
       "scaleX": 1,
       "scaleY": 1,
-      "rotation": 0,
       "tint": "#ffffff",
       "alphaThreshold": 0.75
     },
@@ -840,7 +197,7 @@
       "saturation": 0,
       "contrast": 0
     },
-    "detectionModes": [],
+    "detectionModes": {},
     "occludable": {
       "radius": 0
     },
@@ -900,142 +257,55 @@
     },
     "randomImg": false,
     "appendNumber": false,
-    "prependAdjective": false
+    "prependAdjective": false,
+    "depth": 1
   },
   "items": [
     {
-      "_stats": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104476,
+        "modifiedTime": 1797956104490,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
       "img": "systems/pf1/icons/skills/affliction_13.jpg",
       "name": "Distraction",
       "system": {
         "description": {
-          "value": "<p>Fortitude DC 10 + half HD + Constitution modifier. Host’s Destruction Bugs adds +2 if applicable.</p>",
-          "instructions": ""
+          "value": "<p>Fortitude DC 10 + half HD + Constitution modifier. Host’s Destruction Bugs adds +2 if applicable.</p>"
         },
-        "tags": [],
-        "actions": [
-          {
-            "_id": "DRdZAz8xlCa6bsVl",
+        "actions": {
+          "1NA0Pzo73vyQZbp6": {
+            "_id": "1NA0Pzo73vyQZbp6",
             "actionType": "save",
             "activation": {
               "type": "nonaction",
               "unchained": {
                 "type": "nonaction",
                 "cost": 1
-              },
-              "cost": 1
+              }
             },
             "name": "Use",
             "save": {
               "dc": "10 + floor(@attributes.hd.total / 2) + @abilities.con.mod",
               "description": "Fortitude negates",
-              "type": "fort",
-              "harmless": false
-            },
-            "uses": {},
-            "powerAttack": {
-              "damageBonus": 2,
-              "critMultiplier": 1
+              "type": "fort"
             },
             "ammo": {
               "type": "none"
-            }
+            },
+            "sort": 0,
+            "duration": {}
           }
-        ],
-        "attackNotes": [],
-        "effectNotes": [],
-        "uses": {
-          "value": null,
-          "per": "",
-          "autoDeductChargesCost": "",
-          "maxFormula": "",
-          "rechargeFormula": ""
         },
-        "changes": [],
-        "changeFlags": {
-          "immuneToMorale": false,
-          "loseDexToAC": false,
-          "noMediumEncumbrance": false,
-          "noHeavyEncumbrance": false,
-          "mediumArmorFullSpeed": false,
-          "heavyArmorFullSpeed": false,
-          "lowLightVision": false,
-          "seeInvisibility": false,
-          "seeInDarkness": false
-        },
-        "contextNotes": [],
-        "links": {
-          "children": [],
-          "charges": []
-        },
-        "tag": "",
-        "armorProf": [],
-        "weaponProf": [],
-        "languages": [],
-        "flags": {
-          "boolean": {},
-          "dictionary": {}
-        },
-        "scriptCalls": [],
         "subType": "misc",
-        "traitType": "",
-        "traitCategory": "",
-        "racePoints": null,
         "abilityType": "ex",
-        "associations": {
-          "classes": []
-        },
         "showInQuickbar": true,
-        "crOffset": "",
-        "inherited": false,
-        "acquired": false,
-        "simple": false,
-        "summons": false,
-        "disabled": false,
-        "classSkills": {
-          "acr": false,
-          "apr": false,
-          "art": false,
-          "blf": false,
-          "clm": false,
-          "crf": false,
-          "dip": false,
-          "dev": false,
-          "dis": false,
-          "esc": false,
-          "fly": false,
-          "han": false,
-          "hea": false,
-          "int": false,
-          "kar": false,
-          "kdu": false,
-          "ken": false,
-          "kge": false,
-          "khi": false,
-          "klo": false,
-          "kna": false,
-          "kno": false,
-          "kpl": false,
-          "kre": false,
-          "lin": false,
-          "lor": false,
-          "per": false,
-          "prf": false,
-          "pro": false,
-          "rid": false,
-          "sen": false,
-          "slt": false,
-          "spl": false,
-          "ste": false,
-          "sur": false,
-          "swm": false,
-          "umd": false,
-          "ckc": false,
-          "fui": false,
-          "gnj": false,
-          "nin": false,
-          "tai": false
-        },
         "sources": [
           {
             "id": "PZO1112",
@@ -1062,8 +332,7 @@
             "pages": "292"
           }
         ],
-        "showInCombat": false,
-        "class": ""
+        "alignments": {}
       },
       "type": "feat",
       "effects": [],
@@ -1078,75 +347,34 @@
       "_key": "!actors.items!ddfcf90ee7557844.2brNpKoH3iQM3knr"
     },
     {
-      "_stats": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104476,
+        "modifiedTime": 1797956104490,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
       "img": "icons/creatures/eyes/humanoid-single-blind.webp",
       "name": "Darkvision",
       "system": {
         "description": {
-          "value": "<p>Darkvision 30 ft.</p>",
-          "instructions": ""
+          "value": "<p>Darkvision 30 ft.</p>"
         },
-        "tags": [],
-        "actions": [],
-        "attackNotes": [],
-        "effectNotes": [],
-        "uses": {
-          "value": null,
-          "per": "",
-          "autoDeductChargesCost": "",
-          "maxFormula": "",
-          "rechargeFormula": ""
-        },
-        "changes": [
-          {
-            "_id": "1xQ2vQIS",
+        "changes": {
+          "juawbs9VB2jTEltf": {
+            "_id": "juawbs9VB2jTEltf",
             "formula": "30",
             "operator": "set",
             "target": "sensedv",
             "type": "racial"
           }
-        ],
-        "changeFlags": {
-          "immuneToMorale": false,
-          "loseDexToAC": false,
-          "noMediumEncumbrance": false,
-          "noHeavyEncumbrance": false,
-          "mediumArmorFullSpeed": false,
-          "heavyArmorFullSpeed": false,
-          "lowLightVision": false,
-          "seeInvisibility": false,
-          "seeInDarkness": false
         },
-        "contextNotes": [],
-        "links": {
-          "children": [],
-          "charges": []
-        },
-        "tag": "",
-        "armorProf": [],
-        "weaponProf": [],
-        "languages": [],
-        "flags": {
-          "boolean": {},
-          "dictionary": {}
-        },
-        "scriptCalls": [],
         "subType": "misc",
-        "traitType": "",
-        "traitCategory": "",
-        "racePoints": null,
         "abilityType": "ex",
-        "associations": {
-          "classes": []
-        },
-        "showInQuickbar": false,
-        "crOffset": "",
-        "inherited": false,
-        "acquired": false,
-        "simple": false,
-        "summons": false,
-        "disabled": false,
-        "classSkills": {},
         "sources": [
           {
             "id": "PZO1133",
@@ -1160,7 +388,8 @@
             "id": "PZO1137",
             "pages": "292"
           }
-        ]
+        ],
+        "alignments": {}
       },
       "type": "feat",
       "effects": [],
@@ -1179,25 +408,32 @@
       "_key": "!actors.items!ddfcf90ee7557844.cbI0F8GECVH9QhQO"
     },
     {
-      "_stats": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104476,
+        "modifiedTime": 1797956104490,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
       "img": "icons/creatures/invertebrates/wasp-swarm-attack.webp",
       "name": "Swarm Attack",
       "system": {
         "description": {
-          "value": "<p>Chakra Leech: the damage shown is drained chakra, not hit point damage. Assumes host level 5–9; adjust the host term for other levels. Add 1 if the target is nauseated by this swarm.</p>",
-          "instructions": ""
+          "value": "<p>Chakra Leech: the damage shown is drained chakra, not hit point damage. Assumes host level 5–9; adjust the host term for other levels. Add 1 if the target is nauseated by this swarm.</p>"
         },
-        "tags": [],
-        "actions": [
-          {
-            "_id": "RPbC0gO0bojimD6B",
+        "actions": {
+          "nrWU9uz7C14QpFZp": {
+            "_id": "nrWU9uz7C14QpFZp",
             "activation": {
               "type": "nonaction",
               "unchained": {
                 "type": "nonaction",
                 "cost": 1
-              },
-              "cost": 1
+              }
             },
             "damage": {
               "parts": [
@@ -1210,50 +446,12 @@
               ]
             },
             "name": "Attack",
-            "actionType": "other",
-            "uses": {},
-            "powerAttack": {
-              "damageBonus": 2,
-              "critMultiplier": 1
-            },
-            "description": "<p>This is chakra drain, not hit point damage. The formula assumes a host level from 5 to 9; replace 1 with floor(host level / 5) if different. Add 1 chakra if the target is nauseated by this swarm’s Distraction.</p>"
+            "description": "<p>This is chakra drain, not hit point damage. The formula assumes a host level from 5 to 9; replace 1 with floor(host level / 5) if different. Add 1 chakra if the target is nauseated by this swarm’s Distraction.</p>",
+            "sort": 0,
+            "duration": {}
           }
-        ],
-        "attackNotes": [],
-        "effectNotes": [
-          "Chakra Leech; Distraction"
-        ],
-        "links": {
-          "children": [],
-          "charges": []
-        },
-        "tag": "",
-        "flags": {
-          "boolean": {},
-          "dictionary": {}
-        },
-        "uses": {
-          "value": null,
-          "per": "",
-          "autoDeductChargesCost": "",
-          "maxFormula": "",
-          "rechargeFormula": ""
-        },
-        "scriptCalls": [],
-        "masterwork": false,
-        "enh": null,
-        "proficient": false,
-        "held": null,
-        "ammo": {
-          "type": "",
-          "capacity": null,
-          "misfire": null,
-          "explode": null
         },
         "subType": "natural",
-        "baseTypes": [],
-        "broken": false,
-        "weaponGroups": [],
         "showInQuickbar": true,
         "sources": [
           {
@@ -1261,28 +459,17 @@
             "pages": "313"
           }
         ],
-        "weapon": {
-          "category": "",
-          "type": ""
-        },
         "material": {
-          "base": {
-            "value": "",
-            "custom": false
-          },
-          "normal": {
-            "value": "",
-            "custom": false
-          },
           "addon": []
         },
-        "alignments": {
-          "lawful": false,
-          "chaotic": false,
-          "good": false,
-          "evil": false
+        "notes": {
+          "kda5c0wDEv3vWy9u": {
+            "text": "Chakra Leech; Distraction",
+            "type": "effect"
+          }
         },
-        "class": ""
+        "mods": {},
+        "alignments": {}
       },
       "type": "attack",
       "effects": [],
@@ -1297,75 +484,34 @@
       "_key": "!actors.items!ddfcf90ee7557844.fjOz8fqlsf4HprED"
     },
     {
-      "_stats": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104476,
+        "modifiedTime": 1797956104490,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
       "img": "icons/creatures/eyes/lizard-single-slit-pink.webp",
       "name": "Scent",
       "system": {
         "description": {
-          "value": "<p>This special sense allows a creature to detect approaching enemies, sniff out hidden foes, and track by sense of smell. Creatures with the scent ability can identify familiar odors just as humans do familiar sights.</p><p>The creature can detect opponents within 30 feet by sense of smell. If the opponent is upwind, the range increases to 60 feet; if downwind, it drops to 15 feet. Strong scents, such as smoke or rotting garbage, can be detected at twice the ranges noted above. Overpowering scents, such as skunk musk or troglodyte stench, can be detected at triple the normal range.</p><p>When a creature detects a scent, the exact location of the source is not revealed—only its presence somewhere within range. The creature can take a move action to note the direction of the scent. When the creature is within 5 feet of the source, it pinpoints the source’s location.</p><p>A creature with the scent ability can follow tracks by smell, attempting a Wisdom or Survival check to find or follow a track. The typical DC for a fresh trail is 10 (no matter what kind of surface holds the scent). This DC increases or decreases depending on how strong the quarry’s odor is, the number of creatures, and the age of the trail. For each hour that the trail is cold, the DC increases by 2. Creatures tracking by scent ignore the effects of surface conditions and poor visibility. The ability otherwise follows the rules for the Survival skill.</p><p><em>Format:</em> scent</p><p><em>Location:</em> Senses.</p>",
-          "instructions": ""
+          "value": "<p>This special sense allows a creature to detect approaching enemies, sniff out hidden foes, and track by sense of smell. Creatures with the scent ability can identify familiar odors just as humans do familiar sights.</p><p>The creature can detect opponents within 30 feet by sense of smell. If the opponent is upwind, the range increases to 60 feet; if downwind, it drops to 15 feet. Strong scents, such as smoke or rotting garbage, can be detected at twice the ranges noted above. Overpowering scents, such as skunk musk or troglodyte stench, can be detected at triple the normal range.</p><p>When a creature detects a scent, the exact location of the source is not revealed—only its presence somewhere within range. The creature can take a move action to note the direction of the scent. When the creature is within 5 feet of the source, it pinpoints the source’s location.</p><p>A creature with the scent ability can follow tracks by smell, attempting a Wisdom or Survival check to find or follow a track. The typical DC for a fresh trail is 10 (no matter what kind of surface holds the scent). This DC increases or decreases depending on how strong the quarry’s odor is, the number of creatures, and the age of the trail. For each hour that the trail is cold, the DC increases by 2. Creatures tracking by scent ignore the effects of surface conditions and poor visibility. The ability otherwise follows the rules for the Survival skill.</p><p><em>Format:</em> scent</p><p><em>Location:</em> Senses.</p>"
         },
-        "tags": [],
-        "actions": [],
-        "attackNotes": [],
-        "effectNotes": [],
-        "uses": {
-          "value": null,
-          "per": "",
-          "autoDeductChargesCost": "",
-          "maxFormula": "",
-          "rechargeFormula": ""
-        },
-        "changes": [
-          {
-            "_id": "505pFd7z",
+        "changes": {
+          "5YVhpbyAoMyBoCtN": {
+            "_id": "5YVhpbyAoMyBoCtN",
             "formula": "30",
             "operator": "set",
             "target": "sensesc",
             "type": "racial"
           }
-        ],
-        "changeFlags": {
-          "immuneToMorale": false,
-          "loseDexToAC": false,
-          "noMediumEncumbrance": false,
-          "noHeavyEncumbrance": false,
-          "mediumArmorFullSpeed": false,
-          "heavyArmorFullSpeed": false,
-          "lowLightVision": false,
-          "seeInvisibility": false,
-          "seeInDarkness": false
         },
-        "contextNotes": [],
-        "links": {
-          "children": [],
-          "charges": []
-        },
-        "tag": "",
-        "armorProf": [],
-        "weaponProf": [],
-        "languages": [],
-        "flags": {
-          "boolean": {},
-          "dictionary": {}
-        },
-        "scriptCalls": [],
         "subType": "misc",
-        "traitType": "",
-        "traitCategory": "",
-        "racePoints": null,
         "abilityType": "ex",
-        "associations": {
-          "classes": []
-        },
-        "showInQuickbar": false,
-        "crOffset": "",
-        "inherited": false,
-        "acquired": false,
-        "simple": false,
-        "summons": false,
-        "disabled": false,
-        "classSkills": {},
         "sources": [
           {
             "id": "PZO1112",
@@ -1391,7 +537,8 @@
             "id": "PZO1137",
             "pages": "298"
           }
-        ]
+        ],
+        "alignments": {}
       },
       "type": "feat",
       "effects": [],
@@ -1406,59 +553,38 @@
       "_key": "!actors.items!ddfcf90ee7557844.lMxaR0hAdajOD1Hc"
     },
     {
-      "_stats": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104476,
+        "modifiedTime": 1797956104476,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
       "img": "systems/pf1/icons/skills/green_05.jpg",
       "name": "Symbiotic Swarm Vermin",
       "system": {
         "description": {
-          "value": "<p>Racial Hit Dice for symbiotic swarms. One level represents one 1d8 swarm. Join adds one racial level per additional swarm. Individual insects remain Diminutive.</p><p>For every two additional HD increase occupied space by 5 feet (maximum 25), decrease fly speed by 5 feet and increase Constitution by 2. A Constituição e o deslocamento de voo são ajustados automaticamente pelos DV. Ajuste o espaço ocupado e o tamanho do token manualmente. Host-level skill points and feats are not based on racial HD; record them separately. Use the actor’s Symbiotic Swarm Traits for the conditional Reflex note and other effects.</p><p>Source: NarutoD20 Redux v1.3, pp. 369–371.</p>",
-          "instructions": ""
+          "value": "<p>Racial Hit Dice for symbiotic swarms. One level represents one 1d8 swarm. Join adds one racial level per additional swarm. Individual insects remain Diminutive.</p><p>For every two additional HD increase occupied space by 5 feet (maximum 25), decrease fly speed by 5 feet and increase Constitution by 2. A Constituição e o deslocamento de voo são ajustados automaticamente pelos DV. Ajuste o espaço ocupado e o tamanho do token manualmente. Host-level skill points and feats are not based on racial HD; record them separately. Use the actor’s Symbiotic Swarm Traits for the conditional Reflex note and other effects.</p><p>Source: NarutoD20 Redux v1.3, pp. 369–371.</p>"
         },
-        "tags": [],
-        "changes": [
-          {
-            "_id": "swarmCon",
+        "changes": {
+          "vrgDXdYJwiYF74Uu": {
+            "_id": "vrgDXdYJwiYF74Uu",
             "type": "untyped",
-            "operator": "add",
-            "priority": 0,
             "target": "con",
             "formula": "2 * floor(max(0, @attributes.hd.total - 1) / 2)"
           },
-          {
-            "_id": "swarmFly",
+          "qqHMfCGW5qPJJ9Gm": {
+            "_id": "qqHMfCGW5qPJJ9Gm",
             "type": "untyped",
-            "operator": "add",
-            "priority": 0,
             "target": "flySpeed",
             "formula": "-min(max(0, @attributes.speed.fly.base), 5 * floor(max(0, @attributes.hd.total - 1) / 2))"
           }
-        ],
-        "changeFlags": {
-          "immuneToMorale": false,
-          "loseDexToAC": false,
-          "noMediumEncumbrance": false,
-          "noHeavyEncumbrance": false,
-          "mediumArmorFullSpeed": false,
-          "heavyArmorFullSpeed": false,
-          "lowLightVision": false,
-          "seeInvisibility": false,
-          "seeInDarkness": false
-        },
-        "contextNotes": [],
-        "links": {
-          "children": [],
-          "classAssociations": [],
-          "supplements": []
         },
         "tag": "symbioticSwarm",
-        "armorProf": [],
-        "weaponProf": [],
-        "languages": [],
-        "flags": {
-          "boolean": {},
-          "dictionary": {}
-        },
-        "scriptCalls": [],
         "subType": "racial",
         "level": 1,
         "hd": 8,
@@ -1476,68 +602,6 @@
             "value": "custom",
             "custom": "floor(@level / 3) - 2"
           }
-        },
-        "fc": {
-          "hp": {
-            "value": 0
-          },
-          "skill": {
-            "value": 0
-          },
-          "alt": {
-            "value": 0,
-            "notes": ""
-          }
-        },
-        "wealth": "",
-        "alignment": "",
-        "classSkills": {
-          "acr": false,
-          "apr": false,
-          "art": false,
-          "blf": false,
-          "ckc": false,
-          "clm": false,
-          "crf": false,
-          "dip": false,
-          "dev": false,
-          "dis": false,
-          "esc": false,
-          "fly": false,
-          "fui": false,
-          "gnj": false,
-          "han": false,
-          "hea": false,
-          "int": false,
-          "kar": false,
-          "kdu": false,
-          "ken": false,
-          "kge": false,
-          "khi": false,
-          "klo": false,
-          "kna": false,
-          "kno": false,
-          "kpl": false,
-          "kre": false,
-          "lin": false,
-          "lor": false,
-          "nin": false,
-          "per": false,
-          "prf": false,
-          "pro": false,
-          "rid": false,
-          "sen": false,
-          "slt": false,
-          "spl": false,
-          "ste": false,
-          "sur": false,
-          "swm": false,
-          "tai": false,
-          "umd": false
-        },
-        "customHD": "",
-        "casting": {
-          "type": ""
         }
       },
       "type": "class",
@@ -1557,82 +621,34 @@
         "compendiumSource": "Compendium.pf1.basic-monsters.Actor.kbRxOWri3GzpgSx5.Item.GAbLV8OVXrFGtOAD",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "pf1",
-        "systemVersion": "11.11",
-        "lastModifiedBy": null
+        "systemVersion": "12.1",
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "createdTime": 1797956104477,
+        "modifiedTime": 1797956104490
       },
       "img": "systems/pf1/icons/skills/green_23.jpg",
       "name": "Symbiotic Swarm Traits",
       "system": {
         "description": {
-          "value": "<p>Immune to weapon damage and mind control; no flanking or critical hits. For area effects allowing a save, do not take the usual 50% extra area damage, but take −10 to Reflex saves. 50% chance to ignore weapon-based damage from Taijutsu techniques. Consult source for other swarm traits.</p>",
-          "instructions": ""
+          "value": "<p>Immune to weapon damage and mind control; no flanking or critical hits. For area effects allowing a save, do not take the usual 50% extra area damage, but take −10 to Reflex saves. 50% chance to ignore weapon-based damage from Taijutsu techniques. Consult source for other swarm traits.</p>"
         },
-        "tags": [],
-        "actions": [],
-        "attackNotes": [],
-        "effectNotes": [],
-        "uses": {
-          "value": null,
-          "per": "",
-          "autoDeductChargesCost": "",
-          "maxFormula": "",
-          "rechargeFormula": ""
-        },
-        "changes": [],
-        "changeFlags": {
-          "immuneToMorale": false,
-          "loseDexToAC": false,
-          "noMediumEncumbrance": false,
-          "noHeavyEncumbrance": false,
-          "mediumArmorFullSpeed": false,
-          "heavyArmorFullSpeed": false,
-          "lowLightVision": false,
-          "seeInvisibility": false,
-          "seeInDarkness": false
-        },
-        "contextNotes": [
-          {
+        "contextNotes": {
+          "6wxGvX6uzthJIVqn": {
             "target": "ref",
-            "text": "Contra efeitos de área que permitam teste de resistência, aplique −10 neste teste de Reflexos. O enxame não sofre o dano adicional de 50% desses efeitos. A penalidade não é aplicada automaticamente."
+            "text": "Contra efeitos de área que permitam teste de resistência, aplique −10 neste teste de Reflexos. O enxame não sofre o dano adicional de 50% desses efeitos. A penalidade não é aplicada automaticamente.",
+            "_id": "6wxGvX6uzthJIVqn"
           }
-        ],
-        "links": {
-          "children": [],
-          "charges": []
         },
-        "tag": "",
-        "armorProf": [],
-        "weaponProf": [],
-        "languages": [],
-        "flags": {
-          "boolean": {},
-          "dictionary": {}
-        },
-        "scriptCalls": [],
         "subType": "misc",
-        "traitType": "",
-        "traitCategory": "",
-        "racePoints": null,
-        "abilityType": "na",
-        "associations": {
-          "classes": []
-        },
-        "showInQuickbar": false,
-        "crOffset": "",
-        "inherited": false,
-        "acquired": false,
-        "simple": false,
-        "summons": false,
-        "disabled": false,
-        "classSkills": {},
         "sources": [
           {
             "id": "PZO1112",
             "pages": "313"
           }
-        ]
+        ],
+        "alignments": {}
       },
       "type": "feat",
       "effects": [],
@@ -1651,77 +667,27 @@
         "compendiumSource": "Compendium.pf1.basic-monsters.Actor.kbRxOWri3GzpgSx5.Item.GAbLV8OVXrFGtOAD",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "pf1",
-        "systemVersion": "11.11",
-        "lastModifiedBy": null
+        "systemVersion": "12.1",
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "createdTime": 1797956104477,
+        "modifiedTime": 1797956104490
       },
       "img": "systems/pf1/icons/skills/green_23.jpg",
       "name": "Join and Energy Resistance",
       "system": {
         "description": {
-          "value": "<p>See biography for host-level scaling and joining. Apply bonuses and available resistances manually.</p>",
-          "instructions": ""
+          "value": "<p>See biography for host-level scaling and joining. Apply bonuses and available resistances manually.</p>"
         },
-        "tags": [],
-        "actions": [],
-        "attackNotes": [],
-        "effectNotes": [],
-        "uses": {
-          "value": null,
-          "per": "",
-          "autoDeductChargesCost": "",
-          "maxFormula": "",
-          "rechargeFormula": ""
-        },
-        "changes": [],
-        "changeFlags": {
-          "immuneToMorale": false,
-          "loseDexToAC": false,
-          "noMediumEncumbrance": false,
-          "noHeavyEncumbrance": false,
-          "mediumArmorFullSpeed": false,
-          "heavyArmorFullSpeed": false,
-          "lowLightVision": false,
-          "seeInvisibility": false,
-          "seeInDarkness": false
-        },
-        "contextNotes": [],
-        "links": {
-          "children": [],
-          "charges": []
-        },
-        "tag": "",
-        "armorProf": [],
-        "weaponProf": [],
-        "languages": [],
-        "flags": {
-          "boolean": {},
-          "dictionary": {}
-        },
-        "scriptCalls": [],
         "subType": "misc",
-        "traitType": "",
-        "traitCategory": "",
-        "racePoints": null,
-        "abilityType": "na",
-        "associations": {
-          "classes": []
-        },
-        "showInQuickbar": false,
-        "crOffset": "",
-        "inherited": false,
-        "acquired": false,
-        "simple": false,
-        "summons": false,
-        "disabled": false,
-        "classSkills": {},
         "sources": [
           {
             "id": "PZO1112",
             "pages": "313"
           }
-        ]
+        ],
+        "alignments": {}
       },
       "type": "feat",
       "effects": [],
@@ -1740,77 +706,27 @@
         "compendiumSource": "Compendium.pf1.basic-monsters.Actor.kbRxOWri3GzpgSx5.Item.GAbLV8OVXrFGtOAD",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "pf1",
-        "systemVersion": "11.11",
-        "lastModifiedBy": null
+        "systemVersion": "12.1",
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "createdTime": 1797956104477,
+        "modifiedTime": 1797956104490
       },
       "img": "systems/pf1/icons/skills/green_23.jpg",
       "name": "Track",
       "system": {
         "description": {
-          "value": "<p>Base feat from NarutoD20 Redux; use the campaign’s Pathfinder skill mapping.</p>",
-          "instructions": ""
+          "value": "<p>Base feat from NarutoD20 Redux; use the campaign’s Pathfinder skill mapping.</p>"
         },
-        "tags": [],
-        "actions": [],
-        "attackNotes": [],
-        "effectNotes": [],
-        "uses": {
-          "value": null,
-          "per": "",
-          "autoDeductChargesCost": "",
-          "maxFormula": "",
-          "rechargeFormula": ""
-        },
-        "changes": [],
-        "changeFlags": {
-          "immuneToMorale": false,
-          "loseDexToAC": false,
-          "noMediumEncumbrance": false,
-          "noHeavyEncumbrance": false,
-          "mediumArmorFullSpeed": false,
-          "heavyArmorFullSpeed": false,
-          "lowLightVision": false,
-          "seeInvisibility": false,
-          "seeInDarkness": false
-        },
-        "contextNotes": [],
-        "links": {
-          "children": [],
-          "charges": []
-        },
-        "tag": "",
-        "armorProf": [],
-        "weaponProf": [],
-        "languages": [],
-        "flags": {
-          "boolean": {},
-          "dictionary": {}
-        },
-        "scriptCalls": [],
         "subType": "misc",
-        "traitType": "",
-        "traitCategory": "",
-        "racePoints": null,
-        "abilityType": "na",
-        "associations": {
-          "classes": []
-        },
-        "showInQuickbar": false,
-        "crOffset": "",
-        "inherited": false,
-        "acquired": false,
-        "simple": false,
-        "summons": false,
-        "disabled": false,
-        "classSkills": {},
         "sources": [
           {
             "id": "PZO1112",
             "pages": "313"
           }
-        ]
+        ],
+        "alignments": {}
       },
       "type": "feat",
       "effects": [],
@@ -1829,77 +745,27 @@
         "compendiumSource": "Compendium.pf1.basic-monsters.Actor.kbRxOWri3GzpgSx5.Item.GAbLV8OVXrFGtOAD",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.371",
         "systemId": "pf1",
-        "systemVersion": "11.11",
-        "lastModifiedBy": null
+        "systemVersion": "12.1",
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "createdTime": 1797956104477,
+        "modifiedTime": 1797956104490
       },
       "img": "systems/pf1/icons/skills/green_23.jpg",
       "name": "Chakra Leech",
       "system": {
         "description": {
-          "value": "<p>No physical swarm damage. Drain 1 chakra per 5 host levels, plus 1 per 5 swarm HD, maximum 8. A creature nauseated by this swarm’s Distraction takes 1 additional chakra drain.</p>",
-          "instructions": ""
+          "value": "<p>No physical swarm damage. Drain 1 chakra per 5 host levels, plus 1 per 5 swarm HD, maximum 8. A creature nauseated by this swarm’s Distraction takes 1 additional chakra drain.</p>"
         },
-        "tags": [],
-        "actions": [],
-        "attackNotes": [],
-        "effectNotes": [],
-        "uses": {
-          "value": null,
-          "per": "",
-          "autoDeductChargesCost": "",
-          "maxFormula": "",
-          "rechargeFormula": ""
-        },
-        "changes": [],
-        "changeFlags": {
-          "immuneToMorale": false,
-          "loseDexToAC": false,
-          "noMediumEncumbrance": false,
-          "noHeavyEncumbrance": false,
-          "mediumArmorFullSpeed": false,
-          "heavyArmorFullSpeed": false,
-          "lowLightVision": false,
-          "seeInvisibility": false,
-          "seeInDarkness": false
-        },
-        "contextNotes": [],
-        "links": {
-          "children": [],
-          "charges": []
-        },
-        "tag": "",
-        "armorProf": [],
-        "weaponProf": [],
-        "languages": [],
-        "flags": {
-          "boolean": {},
-          "dictionary": {}
-        },
-        "scriptCalls": [],
         "subType": "misc",
-        "traitType": "",
-        "traitCategory": "",
-        "racePoints": null,
-        "abilityType": "na",
-        "associations": {
-          "classes": []
-        },
-        "showInQuickbar": false,
-        "crOffset": "",
-        "inherited": false,
-        "acquired": false,
-        "simple": false,
-        "summons": false,
-        "disabled": false,
-        "classSkills": {},
         "sources": [
           {
             "id": "PZO1112",
             "pages": "313"
           }
-        ]
+        ],
+        "alignments": {}
       },
       "type": "feat",
       "effects": [],
@@ -1912,6 +778,1742 @@
       "folder": null,
       "sort": 100000,
       "_key": "!actors.items!ddfcf90ee7557844.4c633e3fd3fb11e7"
+    },
+    {
+      "name": "Appraise",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.QGxoGsSIAOoe5dTW",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "appraise",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "i5nWRE3JjIG8BMJK",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104478,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.i5nWRE3JjIG8BMJK"
+    },
+    {
+      "name": "Acrobatics",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.gGfJO90ZuRT4sZ9X",
+        "rank": 0,
+        "acp": true,
+        "rt": false,
+        "subskills": false,
+        "ability": "dex",
+        "custom": false,
+        "identifier": "acrobatics",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "2FMf63vU0GUrNeuD",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104478,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.2FMf63vU0GUrNeuD"
+    },
+    {
+      "name": "Artistry",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.vH2PLto0QPzkG4io",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": true,
+        "ability": "int",
+        "custom": false,
+        "identifier": "artistry",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "EmnB4cgwAFoUuvwA",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104478,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.EmnB4cgwAFoUuvwA"
+    },
+    {
+      "name": "Climb",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ZAwjVOTwsBpZRgw4",
+        "rank": 0,
+        "acp": true,
+        "rt": false,
+        "subskills": false,
+        "ability": "str",
+        "custom": false,
+        "identifier": "climb",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "QNGFHi2yvuv4WHTF",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104478,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.QNGFHi2yvuv4WHTF"
+    },
+    {
+      "name": "Craft",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": true,
+        "ability": "int",
+        "custom": false,
+        "identifier": "craft",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "ibxLpiOOGZkiE8fe",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104478,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.ibxLpiOOGZkiE8fe"
+    },
+    {
+      "name": "Bluff",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "cha",
+        "custom": false,
+        "identifier": "bluff",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "JP6omKTrDvIGxkQ3",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104478,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.JP6omKTrDvIGxkQ3"
+    },
+    {
+      "name": "Disable Device",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.cSdUATLHBFfw3v4s",
+        "rank": 0,
+        "acp": true,
+        "rt": true,
+        "subskills": false,
+        "ability": "dex",
+        "custom": false,
+        "identifier": "disableDevice",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "yD4il3XRSA5RLQp8",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104478,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.yD4il3XRSA5RLQp8"
+    },
+    {
+      "name": "Disguise",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xg25z3GIpS590NDW",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "cha",
+        "custom": false,
+        "identifier": "disguise",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "0ksjVBdfUqZzWIX2",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104478,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.0ksjVBdfUqZzWIX2"
+    },
+    {
+      "name": "Diplomacy",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.uB9Fy36RUjibxqvt",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "cha",
+        "custom": false,
+        "identifier": "diplomacy",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "m39SorH9AYzZvMyy",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.m39SorH9AYzZvMyy"
+    },
+    {
+      "name": "Escape Artist",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.DTNlXXg77s3178WJ",
+        "rank": 0,
+        "acp": true,
+        "rt": false,
+        "subskills": false,
+        "ability": "dex",
+        "custom": false,
+        "identifier": "escapeArtist",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "RZ8tNL9iAxJoNqox",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.RZ8tNL9iAxJoNqox"
+    },
+    {
+      "name": "Fly",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.iH69GIwm8BjecrPN",
+        "rank": 0,
+        "acp": true,
+        "rt": false,
+        "subskills": false,
+        "ability": "dex",
+        "custom": false,
+        "identifier": "fly",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "v2ZSkMW5ylWVB07K",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.v2ZSkMW5ylWVB07K"
+    },
+    {
+      "name": "Handle Animal",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.IrVgSeMcAM8rAh2B",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "cha",
+        "custom": false,
+        "identifier": "handleAnimal",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "gwsHscnP5AWhdaF7",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.gwsHscnP5AWhdaF7"
+    },
+    {
+      "name": "Heal",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.nHbYSOoe1SzqEO9w",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "wis",
+        "custom": false,
+        "identifier": "heal",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "5amVdK5EYHEwR0Qq",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.5amVdK5EYHEwR0Qq"
+    },
+    {
+      "name": "Intimidate",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.KNn8uxHu23phKC0y",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "cha",
+        "custom": false,
+        "identifier": "intimidate",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "BYMMyxfQ3b2aWtzJ",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.BYMMyxfQ3b2aWtzJ"
+    },
+    {
+      "name": "Arcana",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "arcana",
+        "grouping": "knowledge",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "4cikzKTHTTzOCfhp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.4cikzKTHTTzOCfhp"
+    },
+    {
+      "name": "Dungeoneering",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "dungeoneering",
+        "grouping": "knowledge",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "mLl53TTt8PIToS7V",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.mLl53TTt8PIToS7V"
+    },
+    {
+      "name": "Engineering",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "engineering",
+        "grouping": "knowledge",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "IKFNV6K34lCYVfsg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.IKFNV6K34lCYVfsg"
+    },
+    {
+      "name": "Geography",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "geography",
+        "grouping": "knowledge",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "Uh2N0gIG4IK2g8JJ",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.Uh2N0gIG4IK2g8JJ"
+    },
+    {
+      "name": "History",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "history",
+        "grouping": "knowledge",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "uz1WA3T6j3KXBAWg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.uz1WA3T6j3KXBAWg"
+    },
+    {
+      "name": "Local",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "local",
+        "grouping": "knowledge",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "6o0VcNPgCosDUGIr",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.6o0VcNPgCosDUGIr"
+    },
+    {
+      "name": "Nature",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "nature",
+        "grouping": "knowledge",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "PMS3Fhw41Q2hDkM8",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.PMS3Fhw41Q2hDkM8"
+    },
+    {
+      "name": "Nobility",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "nobility",
+        "grouping": "knowledge",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "8ayU6aYKe7Ai2fpA",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.8ayU6aYKe7Ai2fpA"
+    },
+    {
+      "name": "Planes",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "planes",
+        "grouping": "knowledge",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "zqk6F2bW3ioyGqhX",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.zqk6F2bW3ioyGqhX"
+    },
+    {
+      "name": "Religion",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "religion",
+        "grouping": "knowledge",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "Izme4VANecZD2pMb",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.Izme4VANecZD2pMb"
+    },
+    {
+      "name": "Linguistics",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.SqLm3Deag2FpP8ty",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "linguistics",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "IwxnC0nnBR7Trjqq",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.IwxnC0nnBR7Trjqq"
+    },
+    {
+      "name": "Lore",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.rExcBHs5GTiWLlo8",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": true,
+        "ability": "int",
+        "custom": false,
+        "identifier": "lore",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "1vXCIo8fz57bNFSc",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.1vXCIo8fz57bNFSc"
+    },
+    {
+      "name": "Perception",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "wis",
+        "custom": false,
+        "identifier": "perception",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "faFiFS87RJnTYppE",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.faFiFS87RJnTYppE"
+    },
+    {
+      "name": "Perform",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.emzBKDFNkNnC7N8u",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": true,
+        "ability": "cha",
+        "custom": false,
+        "identifier": "perform",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "3afF6gx36UqqKNKr",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.3afF6gx36UqqKNKr"
+    },
+    {
+      "name": "Profession",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.224EaK0K72NhCeRi",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": true,
+        "ability": "wis",
+        "custom": false,
+        "identifier": "profession",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "duipLa98PcAnLY5R",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.duipLa98PcAnLY5R"
+    },
+    {
+      "name": "Ride",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xQbTtefpEfEaOYo7",
+        "rank": 0,
+        "acp": true,
+        "rt": false,
+        "subskills": false,
+        "ability": "dex",
+        "custom": false,
+        "identifier": "ride",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "JKagD1JhDS0AJl2b",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.JKagD1JhDS0AJl2b"
+    },
+    {
+      "name": "Sense Motive",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "wis",
+        "custom": false,
+        "identifier": "senseMotive",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "4kAizo8QslLfZGBX",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104479,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.4kAizo8QslLfZGBX"
+    },
+    {
+      "name": "Sleight of Hand",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.joza8kAIiImrPft7",
+        "rank": 0,
+        "acp": true,
+        "rt": true,
+        "subskills": false,
+        "ability": "dex",
+        "custom": false,
+        "identifier": "sleightOfHand",
+        "sets": [
+          "background"
+        ]
+      },
+      "_id": "OstgIZe2dsy13AhH",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.OstgIZe2dsy13AhH"
+    },
+    {
+      "name": "Spellcraft",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.VRD7jxiIAxKPt6EF",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "spellcraft",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "W2CRdQmiHh4cwFhT",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.W2CRdQmiHh4cwFhT"
+    },
+    {
+      "name": "Stealth",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.wRWHk7tCUHR99PzD",
+        "rank": 0,
+        "acp": true,
+        "rt": false,
+        "subskills": false,
+        "ability": "dex",
+        "custom": false,
+        "identifier": "stealth",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "bxRA3eHSC25ZCD4I",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.bxRA3eHSC25ZCD4I"
+    },
+    {
+      "name": "Survival",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.pLdYavy4nssLEoGV",
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "wis",
+        "custom": false,
+        "identifier": "survival",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "NkyIopfYKMFpA7XK",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.NkyIopfYKMFpA7XK"
+    },
+    {
+      "name": "Swim",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xhmDhOXuBbfVcD0Q",
+        "rank": 0,
+        "acp": true,
+        "rt": false,
+        "subskills": false,
+        "ability": "str",
+        "custom": false,
+        "identifier": "swim",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "n00xiR7sDhxkJ8qJ",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.n00xiR7sDhxkJ8qJ"
+    },
+    {
+      "name": "Chakra Control",
+      "type": "skill",
+      "img": "icons/magic/control/energy-stream-link-spiral-blue.webp",
+      "system": {
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "wis",
+        "custom": false,
+        "identifier": "ckc",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "pJ1svb68orHJbjqz",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.pJ1svb68orHJbjqz"
+    },
+    {
+      "name": "Use Magic Device",
+      "type": "skill",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.A8j7nF6qHwuGEC2E",
+        "rank": 0,
+        "acp": false,
+        "rt": true,
+        "subskills": false,
+        "ability": "cha",
+        "custom": false,
+        "identifier": "useMagicDevice",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "iOth2aQ68F7o5aJP",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.iOth2aQ68F7o5aJP"
+    },
+    {
+      "name": "Genjutsu",
+      "type": "skill",
+      "img": "icons/magic/perception/eye-ringed-glow-angry-large-teal.webp",
+      "system": {
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "cha",
+        "custom": false,
+        "identifier": "gnj",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "eZLfDd07CTD6ZiZI",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.eZLfDd07CTD6ZiZI"
+    },
+    {
+      "name": "Ninjutsu",
+      "type": "skill",
+      "img": "icons/magic/fire/flame-burning-hand-orange.webp",
+      "system": {
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "nin",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "tg3HQ8IMtsDmYyMN",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.tg3HQ8IMtsDmYyMN"
+    },
+    {
+      "name": "Taijutsu",
+      "type": "skill",
+      "img": "icons/skills/melee/unarmed-punch-fist.webp",
+      "system": {
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "str",
+        "custom": false,
+        "identifier": "tai",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "E5KnEuVWXmBw3bah",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.E5KnEuVWXmBw3bah"
+    },
+    {
+      "name": "Fuinjutsu",
+      "type": "skill",
+      "img": "icons/skills/trades/academics-scribe-quill-gray.webp",
+      "system": {
+        "rank": 0,
+        "acp": false,
+        "rt": false,
+        "subskills": false,
+        "ability": "int",
+        "custom": false,
+        "identifier": "fui",
+        "sets": [
+          "adventure"
+        ]
+      },
+      "_id": "OUBRVBxWunt3Hez3",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104480,
+        "modifiedTime": 1797956104481,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.OUBRVBxWunt3Hez3"
+    },
+    {
+      "_stats": {
+        "coreVersion": "14.371",
+        "createdTime": 1797956104480,
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "modifiedTime": 1797956104480,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": "Compendium.pf1.skills-core.Item.6JwgxxV2kK12ZN1j",
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "img": "icons/svg/light.svg",
+      "name": "Knowledge",
+      "system": {
+        "ability": "int",
+        "identifier": "knowledge",
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
+        "rt": true,
+        "sets": [
+          "adventure",
+          "background"
+        ],
+        "subskills": true,
+        "rank": 0,
+        "acp": false,
+        "custom": false
+      },
+      "type": "skill",
+      "effects": [],
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_id": "D0PbkiMVg63Fu3hk",
+      "folder": null,
+      "sort": 0,
+      "_key": "!actors.items!ddfcf90ee7557844.D0PbkiMVg63Fu3hk"
+    },
+    {
+      "name": "Race (Movement)",
+      "img": "icons/svg/book.svg",
+      "type": "feat",
+      "system": {
+        "subType": "misc",
+        "description": {
+          "value": "Extracted during migration."
+        },
+        "changes": {
+          "land000000000000": {
+            "operator": "set",
+            "formula": "15",
+            "target": "landSpeed",
+            "type": "base",
+            "priority": 1,
+            "_id": "land000000000000"
+          },
+          "fly0000000000000": {
+            "operator": "set",
+            "formula": "30",
+            "target": "flySpeed",
+            "type": "base",
+            "priority": 1,
+            "_id": "fly0000000000000"
+          },
+          "flyManeuv0000000": {
+            "operator": "set",
+            "formula": "-1",
+            "target": "flyManeuverability",
+            "type": "base",
+            "priority": 1,
+            "_id": "flyManeuv0000000"
+          }
+        },
+        "alignments": {}
+      },
+      "sort": 500000,
+      "_id": "T4M5G777czjHPFiH",
+      "effects": [],
+      "folder": null,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956104485,
+        "modifiedTime": 1797956104485,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!ddfcf90ee7557844.T4M5G777czjHPFiH"
+    },
+    {
+      "name": "Athletics",
+      "type": "skill",
+      "img": "icons/skills/movement/figure-running-gray.webp",
+      "system": {
+        "identifier": "athletics",
+        "ability": "str",
+        "sets": [
+          "adventure"
+        ],
+        "acp": true,
+        "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.8pe78YzMYlmNaUof",
+        "rank": 0,
+        "rt": false,
+        "custom": false,
+        "subskills": false
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf1",
+        "systemVersion": "12.1",
+        "createdTime": 1797956105168,
+        "modifiedTime": 1797956105168,
+        "lastModifiedBy": "v4No0hou9ysEzcDX",
+        "compendiumSource": "Compendium.naruto-d20.skills.Item.nd20SkillAth0001",
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "effects": [],
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_id": "LSFvf28E78VVpplj",
+      "folder": null,
+      "sort": 0,
+      "_key": "!actors.items!ddfcf90ee7557844.LSFvf28E78VVpplj"
     }
   ],
   "effects": [],
@@ -1919,8 +2521,22 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
-  "_stats": {},
+  "flags": {
+    "pf1": {
+      "migration": "12.1"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956104474,
+    "modifiedTime": 1797956104474,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
   "_id": "ddfcf90ee7557844",
   "_key": "!actors!ddfcf90ee7557844"
 }

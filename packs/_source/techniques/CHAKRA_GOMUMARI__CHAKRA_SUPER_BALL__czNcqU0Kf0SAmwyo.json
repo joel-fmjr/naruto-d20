@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/enchant-jade-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092851,
+    "modifiedTime": 1797956092851,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You fire a concentrated ball of Chakra that seeks out the highest Chakra signature in the area of effect, dealing 4d6 force damage before bouncing to the next highest Chakra signature, continuing until it has hit 4 targets. Secondary targets take half damage.<br><br>If two or more Chakra signatures are even, determine which is hit first randomly.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6 and the number of secondary targets by 1 (maximum 8d6 damage and 7 secondary targets).</p>\n\n",
+      "value": "<p>You fire a concentrated ball of Chakra that seeks out the highest Chakra signature in the area of effect, dealing 4d6 force damage before bouncing to the next highest Chakra signature, continuing until it has hit 4 targets. Secondary targets take half damage.<br><br>If two or more Chakra signatures are even, determine which is hit first randomly.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1d6 and the number of secondary targets by 1 (maximum 8d6 damage and 7 secondary targets).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "4080b72dafb73d8a": {
         "_id": "4080b72dafb73d8a",
         "name": "Use",
         "actionType": "spellsave",
@@ -63,10 +70,6 @@
           "units": "medium"
         },
         "area": "40 ft. Burst (S) *",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "40"
-        },
         "damage": {
           "parts": [
             {
@@ -80,10 +83,15 @@
         "save": {
           "type": "fort",
           "description": "Fortitude negates"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "40"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "E4KqOOQ6eQu0GA26",

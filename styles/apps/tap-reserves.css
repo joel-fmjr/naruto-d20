@@ -1,7 +1,7 @@
 /* Tap Reserves Dialog */
 
 /* DC value - large, centered, bold */
-#tap-reserves-dialog .tap-dc-value {
+.naruto-tap-reserves .tap-dc-value {
   font-size: 1.6em;
   font-weight: bold;
   min-width: 2em;
@@ -10,30 +10,22 @@
 }
 
 /* Seal hint "(DC -2)" dimmed label */
-#tap-reserves-dialog .seal-hint {
+.naruto-tap-reserves .seal-hint {
   font-size: 0.85em;
-  color: #666;
+  opacity: 0.75;
   margin-left: 4px;
 }
 
-/* Seal radio rows: tighter spacing */
-#tap-reserves-dialog .seal-options label.checkbox {
+/* Seal radio rows: left aligned, tighter spacing */
+.naruto-tap-reserves .seal-options {
+  align-items: flex-start;
+}
+
+.naruto-tap-reserves .seal-options label.checkbox {
   display: flex;
   align-items: center;
   gap: 4px;
   margin: 2px 0;
-}
-
-/* Button row */
-#tap-reserves-dialog .dialog-buttons {
-  display: flex;
-  gap: 8px;
-  margin-top: 8px;
-  justify-content: flex-end;
-}
-
-#tap-reserves-dialog .dialog-buttons button {
-  flex: 1;
 }
 
 /* Chakra Reserve header - hover hint for clickability */

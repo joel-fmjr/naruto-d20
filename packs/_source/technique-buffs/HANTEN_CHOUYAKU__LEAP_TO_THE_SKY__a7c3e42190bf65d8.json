@@ -2,64 +2,23 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>+40 bonus to Jump checks. The removed maximum jump height cap remains manual.</p>",
-      "instructions": ""
+      "value": "<p>+40 bonus to Jump checks. The removed maximum jump height cap remains manual.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "fRudqUEytsO0whqz": {
         "type": "untyped",
-        "_id": "hc001111",
-        "operator": "add",
-        "priority": 0,
+        "_id": "fRudqUEytsO0whqz",
         "formula": "40",
-        "target": "skill.ath",
-        "flavor": "HANTEN CHOUYAKU"
+        "target": "skill.athletics"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 5,
     "duration": {
       "value": "1",
       "units": "round",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "HANTEN CHOUYAKU (LEAP TO THE SKY)",
   "img": "systems/pf1/icons/spells/heal-royal-1.jpg",
@@ -73,12 +32,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780350000002,
-    "modifiedTime": 1780350000002,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094756,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "a7c3e42190bf65d8",
   "sort": 0,

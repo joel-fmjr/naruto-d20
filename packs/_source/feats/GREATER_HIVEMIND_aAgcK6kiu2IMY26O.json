@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/creatures/invertebrates/fly-wasp-mosquito-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098218,
+    "modifiedTime": 1797956098218,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Hivemind, Symbiote, ability to Sense Chakra without assistance.</p>\n<p><b>Benefit:</b> Hive Mothers gain 5 energy resistance against cold, earth, electricity, fire, wind and water damage, and confer this bonus onto any swarm with which they merge, for as long as they remain merged.</p>",
-      "summary": "Hive Mothers gain 5 energy resistance against cold, earth, electricity, fire, wind and water damage, and confer this…",
-      "instructions": ""
+      "summary": "Hive Mothers gain 5 energy resistance against cold, earth, electricity, fire, wind and water damage, and confer this…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

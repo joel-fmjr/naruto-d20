@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-red-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You lessen the effects of gravity on you, improving your speed. You gain the Speed Rank 1 extraordinary ability.<br><br>This technique only functions while you maintain contact with solid, rocky ground. If you are knocked off your feet, become @Condition[prone]{prone} or leave the ground, the technique immediately ends.</p>\n<hr><p><b>Requires:</b> Kinobori (t) and Yukigutsu (t)</p>\n",
+      "value": "<p>You lessen the effects of gravity on you, improving your speed. You gain the Speed Rank 1 extraordinary ability.<br><br>This technique only functions while you maintain contact with solid, rocky ground. If you are knocked off your feet, become @Condition[prone]{prone} or leave the ground, the technique immediately ends.</p>\n<hr><p><b>Requires:</b> Kinobori (t) and Yukigutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "dk8MgPaQgLYIl870": {
         "_id": "dk8MgPaQgLYIl870",
         "name": "Use",
         "actionType": "other",
@@ -64,10 +71,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -91,7 +99,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -103,8 +111,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "QiWAyYyMi6Os0U0y",

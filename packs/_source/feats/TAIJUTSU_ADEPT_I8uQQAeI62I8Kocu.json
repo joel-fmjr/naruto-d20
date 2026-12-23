@@ -4,66 +4,50 @@
   "type": "feat",
   "img": "icons/weapons/fist/claw-gauntlet-gray.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096603,
+    "modifiedTime": 1797956096603,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> Gain +2 to Taijutsu checks, and the save DC of your Taijutsu techniques increases by 1. In addition, you may make 1 additional attempt when learning Taijutsu techniques, and your effective skill threshold when performing Taijutsu techniques is increased by 1.</p>",
-      "summary": "Gain +2 to Taijutsu checks, and the save DC of your Taijutsu techniques increases by 1. In addition, you may make 1…",
-      "instructions": ""
+      "summary": "Gain +2 to Taijutsu checks, and the save DC of your Taijutsu techniques increases by 1. In addition, you may make 1…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "mYaCoMyY2MMua6O2",
+    "changes": {
+      "heWlzezpB4JjKDDN": {
+        "_id": "heWlzezpB4JjKDDN",
         "formula": "2",
         "target": "skill.tai",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "e2MwYW2IkkU0YiSQ",
+      "nnLnch2ceIXscnZM": {
+        "_id": "nnLnch2ceIXscnZM",
         "formula": "1",
         "target": "techDcTai",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "6e5c8f4d67f0787f",
+      "rJtTzJehEzX2Y7Qr": {
+        "_id": "rJtTzJehEzX2Y7Qr",
         "formula": "1",
         "target": "learnAttemptsTai",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "55e2fc41635f9c8e",
+      "L306XGoUV7d5XAs9": {
+        "_id": "L306XGoUV7d5XAs9",
         "formula": "1",
         "target": "performThresholdTai",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

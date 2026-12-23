@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/creatures/abilities/paw-print-orange.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956096094,
+    "modifiedTime": 1797956096094,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> To find tracks or follow them for one mile requires a Survival check (DC 5 for very soft ground up to DC 20 for hard surfaces). The character must make another Survival check every time the tracks become difficult to follow. The character moves at half his or her normal speed (or at normal speed with a -5 penalty, or at twice speed with a -20 penalty).</p>",
-      "summary": "To find tracks or follow them for one mile requires a Survival check (DC 5 for very soft ground up to DC 20 for hard…",
-      "instructions": ""
+      "summary": "To find tracks or follow them for one mile requires a Survival check (DC 5 for very soft ground up to DC 20 for hard…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

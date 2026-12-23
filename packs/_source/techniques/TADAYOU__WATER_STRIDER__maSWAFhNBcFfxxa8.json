@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/enchant-blue-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092860,
+    "modifiedTime": 1797956092860,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You can stand and move normally on non-harmful liquid surfaces (water, oil, etc. but not lava, acid, etc.). Using this technique while underwater will not automatically cause you to surface. If the liquid behaves as rough water (such as a fast-flowing river), you must make a Balance check (DC 15) each round to avoid being reduced to half your normal speed.<br><br>On liquid behaving as stormy water (such as whitewater rapids or open water during a hurricane), you must make a Balance check (DC 20) each round to avoid being reduced to one-quarter your normal speed.<br><br>When you would fall into or land on water, you can use this technique as an instant action, suffering a -20 penalty to the Perform Requirements and paying double the Cost.<br><br>On the round this technique ends, you may spend a free action and pay the Cost to renew its duration.</p>\n\n\n\n",
+      "value": "<p>You can stand and move normally on non-harmful liquid surfaces (water, oil, etc. but not lava, acid, etc.). Using this technique while underwater will not automatically cause you to surface. If the liquid behaves as rough water (such as a fast-flowing river), you must make a Balance check (DC 15) each round to avoid being reduced to half your normal speed.<br><br>On liquid behaving as stormy water (such as whitewater rapids or open water during a hurricane), you must make a Balance check (DC 20) each round to avoid being reduced to one-quarter your normal speed.<br><br>When you would fall into or land on water, you can use this technique as an instant action, suffering a -20 penalty to the Perform Requirements and paying double the Cost.<br><br>On the round this technique ends, you may spend a free action and pay the Cost to renew its duration.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "fqccQcVGQqGfz7aX": {
         "_id": "fqccQcVGQqGfz7aX",
         "name": "Use",
         "actionType": "other",
@@ -62,10 +69,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -74,7 +82,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -84,7 +92,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "118"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "e4cY4Qyu82WwEoQA",

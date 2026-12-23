@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/power-attack.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092869,
+    "modifiedTime": 1797956092869,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You concentrate, simulating a drunken state of mind to make your movements difficult to read. You can Feint in combat as a move action, and gain a +1 dodge bonus to Defense. You are not granted any bonuses if you wield any weapons, unless you have the ability to make those weapons be treated as unarmed attacks.<br><br>If you are actually drunk, reduce the Skill Threshold by 1 and the Perform DC by 5.</p>\n\n\n<p><b>Mastery:</b> The third step has the stance grant a +1 bonus to attack rolls.</p>\n",
+      "value": "<p>You concentrate, simulating a drunken state of mind to make your movements difficult to read. You can Feint in combat as a move action, and gain a +1 dodge bonus to Defense. You are not granted any bonuses if you wield any weapons, unless you have the ability to make those weapons be treated as unarmed attacks.<br><br>If you are actually drunk, reduce the Skill Threshold by 1 and the Perform DC by 5.</p>\n\n\n<p><b>Mastery:</b> The third step has the stance grant a +1 bonus to attack rolls.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "bwdW5NU21Xlr1Fkv": {
         "_id": "bwdW5NU21Xlr1Fkv",
         "name": "Use",
         "actionType": "mwak",
@@ -66,10 +73,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -88,7 +96,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "229"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "qII8Woe2A4w6qsie",

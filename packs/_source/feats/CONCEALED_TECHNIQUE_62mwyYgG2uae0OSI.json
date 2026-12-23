@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/symbols/mask-metal-silver-white.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095590,
+    "modifiedTime": 1797956095590,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Efficient Technique, Chakra Control 12 ranks.</p>\n<p><b>Benefit:</b> When applied to a non-Taijutsu technique, the cost of the technique is completely concealed and the cost is reduced by 1 point of Chakra for every 4 ranks it has (minimum 1). The Perform Requirements increase by 6</p>",
-      "summary": "When applied to a non-Taijutsu technique, the cost of the technique is completely concealed and the cost is reduced…",
-      "instructions": ""
+      "summary": "When applied to a non-Taijutsu technique, the cost of the technique is completely concealed and the cost is reduced…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

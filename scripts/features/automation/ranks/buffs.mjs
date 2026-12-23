@@ -70,9 +70,8 @@ export async function ensureRankMasteryDailyUse(item) {
   const uses = item.system?.uses ?? {};
   const updates = {};
   if (uses.per !== "day") updates["system.uses.per"] = "day";
-  if (Number(uses.max ?? 0) !== 1) updates["system.uses.max"] = 1;
   if (uses.maxFormula !== "1") updates["system.uses.maxFormula"] = "1";
-  if (uses.autoDeductChargesCost !== "0") updates["system.uses.autoDeductChargesCost"] = "0";
+  if (uses.cost !== "0") updates["system.uses.cost"] = "0";
   if (!Number.isFinite(Number(uses.value))) updates["system.uses.value"] = 1;
 
   if (foundry.utils.isEmpty(updates)) return item;

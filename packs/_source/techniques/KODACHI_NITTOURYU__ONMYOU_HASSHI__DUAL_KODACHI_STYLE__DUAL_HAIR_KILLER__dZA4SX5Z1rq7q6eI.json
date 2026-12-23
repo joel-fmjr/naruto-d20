@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/slice-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092852,
+    "modifiedTime": 1797956092852,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You throw two held weapons at the target, one directly behind the other, at your highest attack bonus. If the first one hits, the target will be denied its Dexterity bonus to Defense against the second attack. If the first attack missed, the target may choose to make a Reflex save against your attack roll instead of using its Defense.<br><br>The weapons have a range increment of 10 ft, and deal normal damage when they hit. Each weapon that hit will fall to the ground in the target's square, while each weapon that missed falls to the ground 10 ft behind it.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to retrieve the weapon(s) by moving to a square adjacent to the thrown weapon(s) and making an attack roll against a Defense of 15. This can only be done if you benefit from Speed Rank 1 or higher. This is a move action.</p>\n<hr><p><b>Requires:</b> Two-Weapon Fighting (f) and BaB +4</p>\n",
+      "value": "<p>You throw two held weapons at the target, one directly behind the other, at your highest attack bonus. If the first one hits, the target will be denied its Dexterity bonus to Defense against the second attack. If the first attack missed, the target may choose to make a Reflex save against your attack roll instead of using its Defense.<br><br>The weapons have a range increment of 10 ft, and deal normal damage when they hit. Each weapon that hit will fall to the ground in the target's square, while each weapon that missed falls to the ground 10 ft behind it.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to retrieve the weapon(s) by moving to a square adjacent to the thrown weapon(s) and making an attack roll against a Defense of 15. This can only be done if you benefit from Speed Rank 1 or higher. This is a move action.</p>\n<hr><p><b>Requires:</b> Two-Weapon Fighting (f) and BaB +4</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "TbpDOfu9qKqIYfi4": {
         "_id": "TbpDOfu9qKqIYfi4",
         "name": "Use",
         "actionType": "mwak",
@@ -79,10 +86,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -99,7 +107,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -122,11 +130,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Y6G2KygqCgmo0wgw",

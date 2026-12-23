@@ -86,3 +86,20 @@ test("preserves valid occupation selection payloads", () => {
 
   assert.equal(normalizeOccupationSelectionResult(payload), payload);
 });
+
+test("names skills as PF1e does, falling back to the occupation's own label", (t) => {
+  const previous = globalThis.pf1;
+  t.after(() => (globalThis.pf1 = previous));
+  globalThis.pf1 = {
+    utils: { packs: { skills: { "knowledge.arcana": { fullName: "Conhecimento (Arcano)" } } } },
+  };
+  const html = renderOccupationSelectionContent({
+    classSkillOptions: [
+      { key: "kar", label: "Knowledge (Ninja lore)" },
+      { key: "xyz", label: "Weaving" },
+    ],
+    skillSelectCount: 1,
+  });
+  assert.match(html, /value="kar"> <span>Conhecimento \(Arcano\)</);
+  assert.match(html, />Weaving</);
+});

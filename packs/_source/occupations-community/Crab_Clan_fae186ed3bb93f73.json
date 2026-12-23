@@ -1,6 +1,5 @@
 {
   "_id": "fae186ed3bb93f73",
-  "_key": "!items!fae186ed3bb93f73",
   "name": "Crab Clan",
   "type": "feat",
   "system": {
@@ -13,11 +12,7 @@
       "Community Compendium",
       "Samurai Clans"
     ],
-    "classSkills": {},
-    "changes": [],
-    "links": {
-      "supplements": []
-    }
+    "alignments": {}
   },
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "flags": {
@@ -87,5 +82,23 @@
         ]
       }
     }
-  }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956102981,
+    "modifiedTime": 1797956102981,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!fae186ed3bb93f73"
 }

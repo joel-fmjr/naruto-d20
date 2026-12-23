@@ -1,0 +1,15 @@
+2026/12/22-13:19:30.963525 1713cb000 Recovering log #39
+2026/12/22-13:19:30.965009 1713cb000 Delete type=0 #39
+2026/12/22-13:19:30.965050 1713cb000 Delete type=3 #38
+2026/12/22-13:19:30.966288 171c63000 Level-0 table #43: started
+2026/12/22-13:19:30.966412 171c63000 Level-0 table #43: 952 bytes OK
+2026/12/22-13:19:30.966482 171c63000 Delete type=0 #41
+2026/12/22-13:19:30.966530 171c63000 Manual compaction at level-0 from '!items!nd20SkillAth0001' @ 72057594037927935 : 1 .. '!items!nd20SkillTai0001' @ 0 : 0; will stop at (end)
+2026/12/22-13:19:30.966543 171c63000 Manual compaction at level-1 from '!items!nd20SkillAth0001' @ 72057594037927935 : 1 .. '!items!nd20SkillTai0001' @ 0 : 0; will stop at '!items!nd20SkillTai0001' @ 24 : 1
+2026/12/22-13:19:30.966548 171c63000 Compacting 1@1 + 1@2 files
+2026/12/22-13:19:30.966666 171c63000 Generated table #44@1: 6 keys, 952 bytes
+2026/12/22-13:19:30.966672 171c63000 Compacted 1@1 + 1@2 files => 952 bytes
+2026/12/22-13:19:30.966756 171c63000 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/22-13:19:30.966797 171c63000 Delete type=2 #31
+2026/12/22-13:19:30.966865 171c63000 Delete type=2 #43
+2026/12/22-13:19:30.966919 171c63000 Manual compaction at level-1 from '!items!nd20SkillTai0001' @ 24 : 1 .. '!items!nd20SkillTai0001' @ 0 : 0; will stop at (end)

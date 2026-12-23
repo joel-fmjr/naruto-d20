@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-magenta-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092845,
+    "modifiedTime": 1797956092845,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You carve glowing runes into your skin, which become dormant until activated. As an attack action, you can lower your Chakra and maximum Chakra Pool by up to 3, containing it within the seal. You cannot lower your Chakra below 1 this way. The seals help lower your Chakra Signature, and are not detected by creatures sensing Chakra. Each seal can hold no more than 3 Chakra.<br><br>As a move action, you can cancel any number of these seals currently holding Chakra to immediately restore your maximum Chakra Pool and current Chakra by the amount released. When a seal's duration expires, the Chakra is released in this manner as well. You take 2 damage every time you attempt to perform this technique.</p>\n<hr><p><b>Requires:</b> Blood Mage (f) and 3 Ketsuyoujutsu techniques</p>\n",
+      "value": "<p>You carve glowing runes into your skin, which become dormant until activated. As an attack action, you can lower your Chakra and maximum Chakra Pool by up to 3, containing it within the seal. You cannot lower your Chakra below 1 this way. The seals help lower your Chakra Signature, and are not detected by creatures sensing Chakra. Each seal can hold no more than 3 Chakra.<br><br>As a move action, you can cancel any number of these seals currently holding Chakra to immediately restore your maximum Chakra Pool and current Chakra by the amount released. When a seal's duration expires, the Chakra is released in this manner as well. You take 2 damage every time you attempt to perform this technique.</p>\n<hr><p><b>Requires:</b> Blood Mage (f) and 3 Ketsuyoujutsu techniques</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "B0FQXL651DP8J2Xm": {
         "_id": "B0FQXL651DP8J2Xm",
         "name": "Use",
         "actionType": "other",
@@ -65,10 +72,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -85,7 +93,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0g8ooueYAqgokIYU",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/improved-unarmed-strike.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092843,
+    "modifiedTime": 1797956092843,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Named after the famed Jigen Ryu school of martial arts, this stance trades speed for power. Before each turn, you must choose whether to attack normally or attack by using this stance.<br><br>If you attack using this stance, you can only make a single attack per round, gaining a +2 bonus to damage rolls with it. You can instead choose to attack using a full-round action, increasing the benefit to a +2 bonus to attack and damage for every 5 points of BaB you have (up to +8 at a BaB of +20).<br><br>Such an attack can be made as part of a charge.<br><br>If the attack misses, the creature you attacked may make an attack of opportunity against you.</p>\n\n\n<p><b>Mastery:</b> Step one: Any attack made using this stance gains Kawarimi Defense 1.<br><br>Step two (Requires BaB +10): Kawarimi Defense 2. Step three (Requires BaB +20): Kawarimi Defense 3. Material Focus - A held, bladed weapon.</p>\n<hr><p><b>Requires:</b> Taijutsu 12 ranks, and Power Attack (f) or BaB +6</p>\n",
+      "value": "<p>Named after the famed Jigen Ryu school of martial arts, this stance trades speed for power. Before each turn, you must choose whether to attack normally or attack by using this stance.<br><br>If you attack using this stance, you can only make a single attack per round, gaining a +2 bonus to damage rolls with it. You can instead choose to attack using a full-round action, increasing the benefit to a +2 bonus to attack and damage for every 5 points of BaB you have (up to +8 at a BaB of +20).<br><br>Such an attack can be made as part of a charge.<br><br>If the attack misses, the creature you attacked may make an attack of opportunity against you.</p>\n\n\n<p><b>Mastery:</b> Step one: Any attack made using this stance gains Kawarimi Defense 1.<br><br>Step two (Requires BaB +10): Kawarimi Defense 2. Step three (Requires BaB +20): Kawarimi Defense 3. Material Focus - A held, bladed weapon.</p>\n<hr><p><b>Requires:</b> Taijutsu 12 ranks, and Power Attack (f) or BaB +6</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "LFRuqaz0YQX89pm4": {
         "_id": "LFRuqaz0YQX89pm4",
         "name": "Use",
         "actionType": "mwak",
@@ -66,10 +73,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -78,7 +86,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -90,8 +98,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "qII8Woe2A4w6qsie",

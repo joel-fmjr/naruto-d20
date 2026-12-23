@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/great-fortitude.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092859,
+    "modifiedTime": 1797956092859,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>After learning this technique, the user must choose which of his eyes will develop the resistance against Doujutsu. For as long as only that eye is exposed to the effects of visual attacks, the user may spend an instant action and an action point to re-roll any failed saving throw against visual attacks, in addition to adding the result of the action point to the result of the second saving throw.</p>\n\n<hr><p><b>Requires:</b> Training (f)</p>\n",
+      "value": "<p>After learning this technique, the user must choose which of his eyes will develop the resistance against Doujutsu. For as long as only that eye is exposed to the effects of visual attacks, the user may spend an instant action and an action point to re-roll any failed saving throw against visual attacks, in addition to adding the result of the action point to the result of the second saving throw.</p>\n\n<hr><p><b>Requires:</b> Training (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "2e30983fc0e91356": {
         "_id": "2e30983fc0e91356",
         "name": "Use",
         "actionType": "other",
@@ -63,10 +70,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,8 +103,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "wCUrO8Sg5KTef9j2",

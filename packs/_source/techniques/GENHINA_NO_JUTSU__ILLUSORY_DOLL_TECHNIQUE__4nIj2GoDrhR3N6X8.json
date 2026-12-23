@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fog-blue-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092820,
+    "modifiedTime": 1797956092820,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>An illusory copy of you appears within range. Starting the round after you use this technique, you must maintain concentration on the double to keep it from disappearing at the end of the following round. The double acts and moves as you direct it, but cannot interact with physical objects or make any sound. In addition, you turn invisible to all creatures that could see you perform the technique. If the illusory clone is made to appear in your square, onlookers will not notice that you turned invisible as the illusion covers you. The invisibility breaks when you take offensive action or are damaged in any way.</p>\n\n\n\n",
+      "value": "<p>An illusory copy of you appears within range. Starting the round after you use this technique, you must maintain concentration on the double to keep it from disappearing at the end of the following round. The double acts and moves as you direct it, but cannot interact with physical objects or make any sound. In addition, you turn invisible to all creatures that could see you perform the technique. If the illusory clone is made to appear in your square, onlookers will not notice that you turned invisible as the illusion covers you. The invisibility breaks when you take offensive action or are damaged in any way.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "44244d85226794d0": {
         "_id": "44244d85226794d0",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "will",
           "description": "Will"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -95,8 +103,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YUCMOICkgUQI40qc",

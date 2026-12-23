@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-orange-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092868,
+    "modifiedTime": 1797956092868,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique can only be used on a creature that you are currently in a grapple with. The target may make an Escape Artist or Dexterity check (DC 20) to avoid having you grip their hand and form a hand seal with it. If the target has no hands or discernable anatomy, this technique cannot be used.<br><br>If the target fails, numerous snakes are summoned inside your body, which will burst out and bite the target. If the target fails it's save, it is reduced to -10 HP and will die. Otherwise, the target suffers 6d4 piercing damage and must make a Fortitude save against the snakes' poison (DC 18, primary and secondary damage 1d4 Constitution). Regardless of the outcome, you (the user) will die.</p>\n<hr><p><b>Requires:</b> Blood Pact (Snake) (f)</p>\n",
+      "value": "<p>This technique can only be used on a creature that you are currently in a grapple with. The target may make an Escape Artist or Dexterity check (DC 20) to avoid having you grip their hand and form a hand seal with it. If the target has no hands or discernable anatomy, this technique cannot be used.<br><br>If the target fails, numerous snakes are summoned inside your body, which will burst out and bite the target. If the target fails it's save, it is reduced to -10 HP and will die. Otherwise, the target suffers 6d4 piercing damage and must make a Fortitude save against the snakes' poison (DC 18, primary and secondary damage 1d4 Constitution). Regardless of the outcome, you (the user) will die.</p>\n<hr><p><b>Requires:</b> Blood Pact (Snake) (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "aca09f5eaeee7e15": {
         "_id": "aca09f5eaeee7e15",
         "name": "Use",
         "actionType": "spellsave",
@@ -78,10 +85,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -110,8 +118,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "qeSC2qqo8CqyuQWo",

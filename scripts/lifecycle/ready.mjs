@@ -1,7 +1,6 @@
-import { runMaintenanceMigrations } from "../data/maintenance-migration.mjs";
+import { runModuleMigrations } from "../migrations/index.mjs";
 
 export function registerReadyHook() {
-  Hooks.once("ready", async () => {
-    await runMaintenanceMigrations();
-  });
+  // Fires after PF1e has finished its own world migration.
+  Hooks.once("pf1.ready", runModuleMigrations);
 }

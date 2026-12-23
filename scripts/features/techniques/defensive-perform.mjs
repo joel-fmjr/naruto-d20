@@ -1,4 +1,5 @@
 import { DISCIPLINE_SKILL_MAP } from "../actor-stats/skills.mjs";
+import { skipRollDialog } from "../chat/d20-check.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 
 /** Defensive uses require an opposed Perform check even when normal performance is automatic. */
@@ -9,12 +10,12 @@ export function hasDefensivePerformCheck(item) {
   return /\bavoiding\s+(?:an?\s+)?attacks?\b|\bdefensive\s+man(?:eu|ue)vers?\b/i.test(description);
 }
 
-export async function rollDefensivePerformCheck(actor, item) {
+export async function rollDefensivePerformCheck(actor, item, event = null) {
   const skillKey = DISCIPLINE_SKILL_MAP[item?.system?.discipline];
   if (!skillKey || !hasDefensivePerformCheck(item)) return null;
 
   const marker = {};
-  const hook = (rollingActor, options, rolledSkill) => {
+  const hook = (rollingActor, rolledSkill, options) => {
     if (
       rollingActor !== actor ||
       rolledSkill !== skillKey ||
@@ -27,12 +28,17 @@ export async function rollDefensivePerformCheck(actor, item) {
     }
     options.flavor = game.i18n.format("NarutoD20.DefensivePerform.Flavor", { name: item.name });
   };
-  Hooks.on("pf1PreActorRollSkill", hook);
+  Hooks.on("pf1.roll.skill.configure", hook);
   try {
-    const message = await actor.rollSkill(skillKey, { narutoDefensivePerform: marker });
+    const check = await actor.rollSkill(skillKey, {
+      narutoDefensivePerform: marker,
+      skipDialog: skipRollDialog(event),
+    });
+    if (!check) return null;
+    const { message } = check;
     await markNarutoRollRerollable(message, actor, "technique-skill-check");
     return message;
   } finally {
-    Hooks.off("pf1PreActorRollSkill", hook);
+    Hooks.off("pf1.roll.skill.configure", hook);
   }
 }

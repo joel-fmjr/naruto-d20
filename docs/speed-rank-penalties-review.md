@@ -1,5 +1,8 @@
 # Speed Rank Penalties Review
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 Reviewed commits:
 
 - `2b0392f68211020bfa774a187b22bddbc80228b6`

@@ -2,73 +2,29 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>+1 luck bonus to saving throws and attack rolls.</p>",
-      "instructions": ""
+      "value": "<p>+1 luck bonus to saving throws and attack rolls.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "Oy4qh5HbaLVfDhBo": {
         "type": "luck",
-        "_id": "gf001111",
-        "operator": "add",
-        "priority": 0,
+        "_id": "Oy4qh5HbaLVfDhBo",
         "formula": "1",
-        "target": "allSavingThrows",
-        "flavor": "GYOUKOU"
+        "target": "allSavingThrows"
       },
-      {
+      "UJ2iBI9DBGlICUju": {
         "type": "luck",
-        "_id": "gf004444",
-        "operator": "add",
-        "priority": 0,
+        "_id": "UJ2iBI9DBGlICUju",
         "formula": "1",
-        "target": "attack",
-        "flavor": "GYOUKOU"
+        "target": "attack"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 1,
     "duration": {
       "value": "7",
       "units": "round",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "GYOUKOU (GOOD FORTUNE)",
   "img": "systems/pf1/icons/spells/air-burst-air-1.jpg",
@@ -82,12 +38,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1748736000000,
-    "modifiedTime": 1748736000000,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094621,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "a60fea21Yx3Kpq8T",
   "sort": 0,

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_07.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092824,
+    "modifiedTime": 1797956092824,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This advanced Wato technique consists of user sinking to the ground and then launching a seemingly endless series of slashes at the opponent using the advantage of centrifugal force. Using this technique, the user makes a full-attack action against a single creature, and gains an additional attack at his highest attack bonus against it and his attacks are so fierce that he ignores 1 point of damage reduction or hardness per 4 character levels (Up to 5 points). All attacks made during this round suffer a -2 penalty. This technique's effect does not stack with other nonpermanent bonus attacks (i.e. other techniques that grant additional attacks outside of speed ranks).<br><br>Additionally, all attack directed against the user provoke Attacks of Opportunity for the duration of the technique (remember that -2 penalty applies also to those attacks of opportunity).<br><br>After the technique ends the user must make fortitude save (DC 18) or be nauseated for one round.<br><br>Material Focus -The user's Wato, katana, double katana or hansori.</p>\n\n<hr><p><b>Requires:</b> : 2 nd step of mastery in three Watou Jutsu techniques</p>\n",
+      "value": "<p>This advanced Wato technique consists of user sinking to the ground and then launching a seemingly endless series of slashes at the opponent using the advantage of centrifugal force. Using this technique, the user makes a full-attack action against a single creature, and gains an additional attack at his highest attack bonus against it and his attacks are so fierce that he ignores 1 point of damage reduction or hardness per 4 character levels (Up to 5 points). All attacks made during this round suffer a -2 penalty. This technique's effect does not stack with other nonpermanent bonus attacks (i.e. other techniques that grant additional attacks outside of speed ranks).<br><br>Additionally, all attack directed against the user provoke Attacks of Opportunity for the duration of the technique (remember that -2 penalty applies also to those attacks of opportunity).<br><br>After the technique ends the user must make fortitude save (DC 18) or be nauseated for one round.<br><br>Material Focus -The user's Wato, katana, double katana or hansori.</p>\n\n<hr><p><b>Requires:</b> : 2 nd step of mastery in three Watou Jutsu techniques</p>",
       "summary": "",
       "instructions": ""
     },
@@ -23,7 +30,7 @@
       "Lost Hijutsu",
       "Hijutsu"
     ],
-    "rank": 13,
+    "rank": 9,
     "complexity": "A-Class",
     "chakraCost": 13,
     "activation": "full",
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "a7b977738d4f9d50": {
         "_id": "a7b977738d4f9d50",
         "name": "Use",
         "actionType": "mwak",
@@ -75,10 +82,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -99,11 +107,17 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
-  "folder": "0QuayWE6UiA6KwSG",
+  "folder": "yecyI4G0k4q2MY4a",
   "sort": 0,
   "ownership": {
     "default": 0

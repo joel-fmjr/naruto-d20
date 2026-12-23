@@ -23,7 +23,7 @@ export function registerSpeedRankAttack() {
     };
   }
 
-  Hooks.on("pf1PreAttackRoll", (action, _config, _rollData, _rollOptions, _parts, changes) => {
+  Hooks.on("pf1.action.attack.configure", (action, _config, _rollOptions, { changes }) => {
     applySpeedRankAttack(action, changes, action?.item?.actor?.changes);
   });
 }

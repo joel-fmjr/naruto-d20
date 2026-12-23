@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/horror-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092865,
+    "modifiedTime": 1797956092865,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is identical to Shougenzou no Jutsu (p141), except as above, and instead you get to make 1 minor change per level, or 1 advanced change per 3 levels. An advanced change is a significant detail, such as the color of a room or adding/removing a reasonably sized feature like a door or tree. It can also be used to make objects of Medium size or smaller appear or disappear. As with minor changes, such illusions cannot affect or harm creatures directly.</p>\n\n\n\n",
+      "value": "<p>This technique is identical to Shougenzou no Jutsu (p141), except as above, and instead you get to make 1 minor change per level, or 1 advanced change per 3 levels. An advanced change is a significant detail, such as the color of a room or adding/removing a reasonably sized feature like a door or tree. It can also be used to make objects of Medium size or smaller appear or disappear. As with minor changes, such illusions cannot affect or harm creatures directly.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "c4134c1d8eb68e2b": {
         "_id": "c4134c1d8eb68e2b",
         "name": "Use",
         "actionType": "other",
@@ -60,10 +67,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -72,7 +80,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -84,8 +92,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "mowySQMeywUY64Yw",

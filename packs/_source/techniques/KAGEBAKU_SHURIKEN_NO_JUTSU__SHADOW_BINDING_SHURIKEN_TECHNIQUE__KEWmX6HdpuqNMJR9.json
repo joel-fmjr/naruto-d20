@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092833,
+    "modifiedTime": 1797956092833,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique's range is equal to that of the weapon(s) used. You can use a melee weapon as well, though it must be left in the shadow to keep affecting the target.<br><br>You throw a number of weapons (shuriken, kunai, etc), each at the shadow of a creature no larger than your size, and attempt to completely immobilize it. A shadow has a Defense of 10 if it's owner is unaware or flat-footed. Otherwise, use the target's touch defense.<br><br>You can make a single attack as an attack action, or a Full Attack as a full-round action. Each attack costs 3 Chakra and must target a different shadow.<br><br>If you hit, the target is completely immobilized, and cannot move or be moved as though held in place by a powerful force. Creatures caught can make a save each round in order to free themselves. Though immobile, the creature is able to move its eyes and can still speak.<br><br>If the weapon used to bind them is removed from their shadow (or their shadow is no longer where the weapon struck), the technique also ends.</p>\n\n\n\n",
+      "value": "<p>This technique's range is equal to that of the weapon(s) used. You can use a melee weapon as well, though it must be left in the shadow to keep affecting the target.<br><br>You throw a number of weapons (shuriken, kunai, etc), each at the shadow of a creature no larger than your size, and attempt to completely immobilize it. A shadow has a Defense of 10 if it's owner is unaware or flat-footed. Otherwise, use the target's touch defense.<br><br>You can make a single attack as an attack action, or a Full Attack as a full-round action. Each attack costs 3 Chakra and must target a different shadow.<br><br>If you hit, the target is completely immobilized, and cannot move or be moved as though held in place by a powerful force. Creatures caught can make a save each round in order to free themselves. Though immobile, the creature is able to move its eyes and can still speak.<br><br>If the weapon used to bind them is removed from their shadow (or their shadow is no longer where the weapon struck), the technique also ends.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "QEdMynLjqsRCVcro": {
         "_id": "QEdMynLjqsRCVcro",
         "name": "Use",
         "actionType": "save",
@@ -72,10 +79,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "CYQ2Qsu40MCwwi8A",

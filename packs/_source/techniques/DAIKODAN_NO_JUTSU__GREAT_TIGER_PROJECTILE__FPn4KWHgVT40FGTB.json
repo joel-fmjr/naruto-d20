@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/needles-fire-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092829,
+    "modifiedTime": 1797956092829,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a ferocious tiger of ice and snow that lunges towards a primary target within the area, dealing 8d6 damage (half cold, half slashing) to it. Afterward, it dives toward up to one secondary target per 2 levels within the area, maximum 12 secondary targets total, dealing half the primary damage to each of them. The damage can be halved with a Reflex save. Creatures taking damage must make a second Reflex save to avoid suffering a -1 penalty to attack rolls and skill checks for 1 minute due to the freezing cold, which is removed if a target is healed for at least one HP by a medical technique.</p>\n<hr><p><b>Requires:</b> Ninjutsu 13 ranks and Chakra Control 13 ranks</p>\n",
+      "value": "<p>You create a ferocious tiger of ice and snow that lunges towards a primary target within the area, dealing 8d6 damage (half cold, half slashing) to it. Afterward, it dives toward up to one secondary target per 2 levels within the area, maximum 12 secondary targets total, dealing half the primary damage to each of them. The damage can be halved with a Reflex save. Creatures taking damage must make a second Reflex save to avoid suffering a -1 penalty to attack rolls and skill checks for 1 minute due to the freezing cold, which is removed if a target is healed for at least one HP by a medical technique.</p>\n<hr><p><b>Requires:</b> Ninjutsu 13 ranks and Chakra Control 13 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "j1O5D1VyizHamKFK": {
         "_id": "j1O5D1VyizHamKFK",
         "name": "Use",
         "actionType": "spellsave",
@@ -65,10 +72,6 @@
           "units": "medium"
         },
         "area": "15 ft. Burst *",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "15"
-        },
         "damage": {
           "parts": [
             {
@@ -80,10 +83,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "15"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "IMEg8kceaCY42IOA",

@@ -1,5 +1,8 @@
 # Technique Bonus Suppression Implementation Plan
 
+> **Historical document.** It describes the module as it was when this was written (PF1e 11.11, 2.x). Paths, hooks
+> and API names may no longer exist.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add generic `weaponAttack` metadata that lets techniques suppress selected native PF1e attack bonuses, then configure AMATSU NO KARADA to suppress natural-attack bonuses and Strength-to-damage.

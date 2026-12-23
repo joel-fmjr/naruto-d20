@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/rip-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092850,
+    "modifiedTime": 1797956092850,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This basic teleportation-like technique allows you to move to a location within range, as though moving with a flight speed with perfect maneuverability. The technique comes with audiovisual cues, like a pop and a puff of smoke, which does not allow you to hide while moving, and you cannot use it while heavily encumbered.</p>\n\n\n<p><b>Mastery:</b> The fifth step requires ECL 9 or higher, and allows you to perform this technique without the halfseal component by increasing the Perform Requirements by 5.</p>\n",
+      "value": "<p>This basic teleportation-like technique allows you to move to a location within range, as though moving with a flight speed with perfect maneuverability. The technique comes with audiovisual cues, like a pop and a puff of smoke, which does not allow you to hide while moving, and you cannot use it while heavily encumbered.</p>\n\n\n<p><b>Mastery:</b> The fifth step requires ECL 9 or higher, and allows you to perform this technique without the halfseal component by increasing the Perform Requirements by 5.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "bee7a3b7d0cedd47": {
         "_id": "bee7a3b7d0cedd47",
         "name": "Use",
         "actionType": "other",
@@ -61,10 +68,11 @@
         },
         "range": {
           "units": "close"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -73,7 +81,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -85,8 +93,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "MaA0ku20mCwSOc4g",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/evil-eye-eerie-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092833,
+    "modifiedTime": 1797956092833,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique can only be learned if you selected it when you took the Mangekyou Sharingan feat.<br><br>You combine powerful illusory powers with the special spacetime distortion capabilities of the Mangekyou Sharingan, which must be active when using this technique. You empower your eyes with Tsukuyomi until you target a creature with it through a gaze attack. The subject will then be taken to an illusory realm within its own mind, where time operates differently. No matter the usage, the subject will be @Condition[stunned;duration=1]{stunned} for 1 round after the illusion ends (Will negates).<br><br>A creature can only be subjected to Tsukuyomi once per 24 hour period (in reality), and any ability damage inflicted (as below) takes twice as long to recover. You also gain a +4 bonus to checks to overcome Chakra Resistance with this technique. A creature with the Sharingan ability gains a bonus to its saves to resist this technique equal to its Sharingan ability bonus.<br><br>The technique has one of two effects, either to have you relay a message or to have you torture the target.<br><br>Either way, the effects lasts only a few seconds in reality, but lasts for up to 1 day in the perception of both yourself and the subject.<br><br>Message - You can converse with the subject normally, in an illusory environment.<br><br>Torture - You have the subject experience extreme torture, at your own hands or at those of an illusion. The torture can include any kind of mental and/or physical torture, and due to the mental stress it causes the subject may feel like the torture lasts much longer than it actually does. Each 'day' of torture inflicts 1d4+2 permanent Wisdom damage (Will negates), as well as 4d6 damage. The Wisdom damage can only be healed by a character of level 16 or higher, or by a character with at least 8 levels of Medical Specialist. A character who falls to 0 Wisdom or below will slip into a coma, and remains so until their Wisdom is restored to 1 or higher. On the subject's next turn, they take 1d6 damage per 'day' they were tortured.<br><br>If the subject survives the torture and did not reach 0 Wisdom, any Wisdom damage inflicted is removed after 24 hours, but the subject will take 1d4 temporary Intelligence and Charisma damage. As a downside, you suffer 1 mangekyou sharingan blindness if you torture the subject for more than a day, and an additional 6 mangekyou sharingan blind-ness if you torture the subject for more than three days.</p>\n\n<hr><p><b>Empower:</b> Spend 6 Chakra to increase the duration of the technique by 1 day (inside the illusion, realworld duration unchanged), up to a maximum of 4 days total.</p>\n<p><b>Mastery:</b> The fifth step increases the maximum number of days to 5. If you choose to torture a creature for five days, you suffer an additional 6 points of mange-kyou sharingan blindness.</p>\n<hr><p><b>Requires:</b> Mangekyou Sharingan (a)</p>\n",
+      "value": "<p>This technique can only be learned if you selected it when you took the Mangekyou Sharingan feat.<br><br>You combine powerful illusory powers with the special spacetime distortion capabilities of the Mangekyou Sharingan, which must be active when using this technique. You empower your eyes with Tsukuyomi until you target a creature with it through a gaze attack. The subject will then be taken to an illusory realm within its own mind, where time operates differently. No matter the usage, the subject will be @Condition[stunned;duration=1]{stunned} for 1 round after the illusion ends (Will negates).<br><br>A creature can only be subjected to Tsukuyomi once per 24 hour period (in reality), and any ability damage inflicted (as below) takes twice as long to recover. You also gain a +4 bonus to checks to overcome Chakra Resistance with this technique. A creature with the Sharingan ability gains a bonus to its saves to resist this technique equal to its Sharingan ability bonus.<br><br>The technique has one of two effects, either to have you relay a message or to have you torture the target.<br><br>Either way, the effects lasts only a few seconds in reality, but lasts for up to 1 day in the perception of both yourself and the subject.<br><br>Message - You can converse with the subject normally, in an illusory environment.<br><br>Torture - You have the subject experience extreme torture, at your own hands or at those of an illusion. The torture can include any kind of mental and/or physical torture, and due to the mental stress it causes the subject may feel like the torture lasts much longer than it actually does. Each 'day' of torture inflicts 1d4+2 permanent Wisdom damage (Will negates), as well as 4d6 damage. The Wisdom damage can only be healed by a character of level 16 or higher, or by a character with at least 8 levels of Medical Specialist. A character who falls to 0 Wisdom or below will slip into a coma, and remains so until their Wisdom is restored to 1 or higher. On the subject's next turn, they take 1d6 damage per 'day' they were tortured.<br><br>If the subject survives the torture and did not reach 0 Wisdom, any Wisdom damage inflicted is removed after 24 hours, but the subject will take 1d4 temporary Intelligence and Charisma damage. As a downside, you suffer 1 mangekyou sharingan blindness if you torture the subject for more than a day, and an additional 6 mangekyou sharingan blind-ness if you torture the subject for more than three days.</p>\n\n<hr><p><b>Empower:</b> Spend 6 Chakra to increase the duration of the technique by 1 day (inside the illusion, realworld duration unchanged), up to a maximum of 4 days total.</p>\n<p><b>Mastery:</b> The fifth step increases the maximum number of days to 5. If you choose to torture a creature for five days, you suffer an additional 6 points of mange-kyou sharingan blindness.</p>\n<hr><p><b>Requires:</b> Mangekyou Sharingan (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "He0aaRQerKBqpDlo": {
         "_id": "He0aaRQerKBqpDlo",
         "name": "Use",
         "actionType": "spellsave",
@@ -80,10 +87,11 @@
         "save": {
           "type": "will",
           "description": "Will partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -105,8 +113,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "OgaGUGo8uCEie0yU",

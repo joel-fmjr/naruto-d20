@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-sky-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092867,
+    "modifiedTime": 1797956092867,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You fire a curved blade of wind, dealing 1d8 wind damage. The line cannot reach beyond 30 ft range.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1 (maximum 1d8+5 damage total).</p>\n\n",
+      "value": "<p>You fire a curved blade of wind, dealing 1d8 wind damage. The line cannot reach beyond 30 ft range.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the damage by 1 (maximum 1d8+5 damage total).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,7 +52,7 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
+    "changes": {},
     "automation": {
       "enabled": false,
       "targetMode": "auto",
@@ -60,10 +67,14 @@
         "maxStepsFormula": "5",
         "performIncreaseEvery": 0,
         "performIncreaseAmount": 0
-      }
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
-    "actions": [
-      {
+    "actions": {
+      "oqYY3yCpyyal9Ir9": {
         "_id": "oqYY3yCpyyal9Ir9",
         "name": "Use",
         "actionType": "spellsave",
@@ -81,10 +92,6 @@
           "units": "close"
         },
         "area": "Line",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -98,10 +105,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -110,7 +122,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -121,7 +133,9 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "179"
       }
-    ]
+    ],
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "UaEyKq0gSU8CSesQ",

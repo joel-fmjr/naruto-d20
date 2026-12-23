@@ -5,7 +5,7 @@ import {
   calculateNarutoTechniqueRange,
   installTechniqueRangePatch,
 } from "../scripts/features/techniques/range.mjs";
-import { registerPf1PostInitHook } from "../scripts/lifecycle/pf1-post-init.mjs";
+import { registerPf1InitHook } from "../scripts/lifecycle/pf1-init.mjs";
 
 describe("Naruto technique range formulas", () => {
   it("uses Naruto d20 close medium and long formulas from caster level", () => {
@@ -26,7 +26,7 @@ describe("Naruto technique range formulas", () => {
 });
 
 describe("technique range patch lifecycle", () => {
-  it("installs the getRange override during pf1PostInit", () => {
+  it("installs the getRange override during pf1.init", () => {
     const originalHooks = globalThis.Hooks;
     const originalPf1 = globalThis.pf1;
     const originalConfig = globalThis.CONFIG;
@@ -53,7 +53,8 @@ describe("technique range patch lifecycle", () => {
         PF1: {
           buffTargetCategories: {},
           buffTargets: {},
-          skills: {},
+          skillPresets: {},
+          bonusTypes: {},
           weaponGroups: {},
           weaponProficiencies: {},
           weaponTypes: {},
@@ -74,10 +75,11 @@ describe("technique range patch lifecycle", () => {
       };
       globalThis.pf1 = {
         config: globalThis.CONFIG.PF1,
-        components: { ItemAction },
+        models: { components: { Action: ItemAction } },
+        utils: { packs: {} },
         registry: {
           scriptCalls: {
-            get: () => ({ itemTypes: [] }),
+            get: () => ({ itemTypes: new Set() }),
           },
           conditions: {
             register: () => {},
@@ -85,8 +87,8 @@ describe("technique range patch lifecycle", () => {
         },
       };
 
-      registerPf1PostInitHook();
-      callbacks.pf1PostInit();
+      registerPf1InitHook();
+      callbacks["pf1.init"]();
 
       const action = new ItemAction();
       action.item = {
@@ -131,7 +133,7 @@ describe("technique range patch lifecycle", () => {
     }
 
     try {
-      globalThis.pf1 = { components: { ItemAction } };
+      globalThis.pf1 = { models: { components: { Action: ItemAction } } };
       installTechniqueRangePatch();
       const once = ItemAction.prototype.getRange;
       installTechniqueRangePatch();

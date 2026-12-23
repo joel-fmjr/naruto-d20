@@ -37,7 +37,7 @@ describe("discipline-specific feat effects", () => {
       const feat = JSON.parse(readFileSync(`packs/_source/feats/${file}`));
       const suffix = key[0].toUpperCase() + key.slice(1);
       assert.deepEqual(
-        feat.system.changes.map(({ target, formula }) => [target, formula]),
+        Object.values(feat.system.changes).map(({ target, formula }) => [target, formula]),
         [
           [`skill.${key}`, "2"],
           [`techDc${suffix}`, "1"],

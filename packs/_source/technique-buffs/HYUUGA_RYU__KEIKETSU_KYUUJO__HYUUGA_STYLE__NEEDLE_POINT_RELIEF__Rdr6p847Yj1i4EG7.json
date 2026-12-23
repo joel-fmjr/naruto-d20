@@ -1,65 +1,22 @@
 {
   "type": "buff",
   "system": {
-    "description": {
-      "value": "",
-      "instructions": ""
-    },
-    "tags": [],
-    "changes": [
-      {
+    "description": {},
+    "changes": {
+      "AOjdb4kocdEMgF1D": {
         "type": "untyped",
-        "_id": "OoiWlJ7g",
-        "operator": "add",
-        "priority": 0,
+        "_id": "AOjdb4kocdEMgF1D",
         "formula": "2",
-        "target": "skill.ckc",
-        "flavor": "HYUUGA RYU: KEIKETSU KYUUJO"
+        "target": "skill.ckc"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 6,
     "duration": {
       "value": "1",
       "units": "hour",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "HYUUGA RYU: KEIKETSU KYUUJO (HYUUGA STYLE: NEEDLE POINT RELIEF)",
   "img": "systems/pf1/icons/feats/greater-grapple.jpg",
@@ -73,12 +30,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780120000003,
-    "modifiedTime": 1780120000003,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094619,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "Rdr6p847Yj1i4EG7",
   "sort": 0,

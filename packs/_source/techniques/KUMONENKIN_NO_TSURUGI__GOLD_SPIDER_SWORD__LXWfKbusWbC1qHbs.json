@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-eerie-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092834,
+    "modifiedTime": 1797956092834,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You fire a long thread of hardened, golden silk, dealing 7d6 piercing damage to all creatures in its way.</p>\n\n<hr><p><b>Empower:</b> Spend 5 Chakra and one additional kumonosu to extend the range by 25 ft (up to 100 ft total).</p>\n<hr><p><b>Requires:</b> Gumokeitou (a) and Kumonenkin no Jutsu (t)</p>\n",
+      "value": "<p>You fire a long thread of hardened, golden silk, dealing 7d6 piercing damage to all creatures in its way.</p>\n\n<hr><p><b>Empower:</b> Spend 5 Chakra and one additional kumonosu to extend the range by 25 ft (up to 100 ft total).</p>\n<hr><p><b>Requires:</b> Gumokeitou (a) and Kumonenkin no Jutsu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "a20aba414e515db4": {
         "_id": "a20aba414e515db4",
         "name": "Use",
         "actionType": "spellsave",
@@ -67,10 +74,6 @@
           "value": "25"
         },
         "area": "5 ft wide Line",
-        "measureTemplate": {
-          "type": "ray",
-          "size": "5"
-        },
         "damage": {
           "parts": [
             {
@@ -84,10 +87,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "line",
+          "size": "5"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -104,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,8 +124,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "m8SwiwcAKa0gkEOK",

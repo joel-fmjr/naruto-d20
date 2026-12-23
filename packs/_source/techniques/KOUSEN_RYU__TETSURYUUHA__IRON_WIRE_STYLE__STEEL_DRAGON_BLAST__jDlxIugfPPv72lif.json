@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/greater-grapple.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092857,
+    "modifiedTime": 1797956092857,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be in the Kousen Ryu stance to use this technique, which allows you to make a single attack with your wire weapon against all creatures in the area.<br><br>Such attacks deal normal damage but cannot score a critical hit. The range is 20 ft when using iron wire, or 30 ft when using battle wire.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the base damage of the wire weapon by 1 die (up to 5 extra dice). Can only be done if you have 2 or more Livewire levels.</p>\n<hr><p><b>Requires:</b> Kousen Ryu (t)</p>\n",
+      "value": "<p>You must be in the Kousen Ryu stance to use this technique, which allows you to make a single attack with your wire weapon against all creatures in the area.<br><br>Such attacks deal normal damage but cannot score a critical hit. The range is 20 ft when using iron wire, or 30 ft when using battle wire.</p>\n\n<hr><p><b>Empower:</b> Spend 1 Chakra to increase the base damage of the wire weapon by 1 die (up to 5 extra dice). Can only be done if you have 2 or more Livewire levels.</p>\n<hr><p><b>Requires:</b> Kousen Ryu (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "0393c2172e67a71a": {
         "_id": "0393c2172e67a71a",
         "name": "Use",
         "actionType": "mwak",
@@ -65,19 +72,20 @@
           "units": "seeText"
         },
         "area": "Cone",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "ability": {
           "attack": "dex",
           "damage": "str",
           "critRange": 20,
           "critMult": 2
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -117,11 +125,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yecyI4G0k4q2MY4a",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/spring-attack.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092827,
+    "modifiedTime": 1797956092827,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This ultimate technique of the Hiten Mitsurugi style is the reason why there is only one master and one student at any time, as the technique is passed on only in a fight to the death between master and student. Should the student live, they are the new master. Should the student fail, they die, and the master will find a new student to teach.<br><br>You muse be moving at Speed Rank 4 or higher, and your weapon must be sheathed in a solid sheath. Make an attack against the target, which must make a Fortitude save. If the target fails, it is slain immediately. If the target succeeds, it suffers 8d6 damage of a type appropriate for your weapon, and an additional 5d6 damage of the same type on its next turn (Fortitude halves the additional damage). If the attack misses, the target loses its Dexterity bonus to Defense (Reflex negates), and you make a second attack at a -5 penalty, whose effects are as the first attack, but the save DC is decreased by 5, and the damage suffered on a successful save is reduced to 6d6, plus 4d6 additional damage the next turn.<br><br>You become @Condition[fatigued]{fatigued} once this technique has finished, and your katana will be unsheathed and held in hand. If used while fatigued, you take a -4 penalty to meet the Perform Requirements. If used while exhausted, you take a -8 penalty to meet the Perform Requirements, fall unconscious for 1d4 hours after using the technique, and will be exhausted once you wake.<br><br>If you fail to meet the Perform Requirements when attempting to perform this technique, you provoke attacks of opportunity, fall @Condition[prone]{prone}, and lose your Dexterity bonus to Defense until your next turn.<br><br>This technique's Rank counts as 12 for the purpose of its Learn DC and identifying it.</p>\n\n\n<p><b>Mastery:</b> Each step reduces the attack penalty to the second attack by -1, and increases the save DC of the second attack by 1 (thus improving it to be identical to the first attack at the fifth step).</p>\n<hr><p><b>Requires:</b> Speed Rank 4 (a), Kenjutsu: Iaido (5) and Iainuki (5) and Hiten Mitsurugi Ryu: Hiken - Kuzu Ryu Sen (t)</p>\n",
+      "value": "<p>This ultimate technique of the Hiten Mitsurugi style is the reason why there is only one master and one student at any time, as the technique is passed on only in a fight to the death between master and student. Should the student live, they are the new master. Should the student fail, they die, and the master will find a new student to teach.<br><br>You muse be moving at Speed Rank 4 or higher, and your weapon must be sheathed in a solid sheath. Make an attack against the target, which must make a Fortitude save. If the target fails, it is slain immediately. If the target succeeds, it suffers 8d6 damage of a type appropriate for your weapon, and an additional 5d6 damage of the same type on its next turn (Fortitude halves the additional damage). If the attack misses, the target loses its Dexterity bonus to Defense (Reflex negates), and you make a second attack at a -5 penalty, whose effects are as the first attack, but the save DC is decreased by 5, and the damage suffered on a successful save is reduced to 6d6, plus 4d6 additional damage the next turn.<br><br>You become @Condition[fatigued]{fatigued} once this technique has finished, and your katana will be unsheathed and held in hand. If used while fatigued, you take a -4 penalty to meet the Perform Requirements. If used while exhausted, you take a -8 penalty to meet the Perform Requirements, fall unconscious for 1d4 hours after using the technique, and will be exhausted once you wake.<br><br>If you fail to meet the Perform Requirements when attempting to perform this technique, you provoke attacks of opportunity, fall @Condition[prone]{prone}, and lose your Dexterity bonus to Defense until your next turn.<br><br>This technique's Rank counts as 12 for the purpose of its Learn DC and identifying it.</p>\n\n\n<p><b>Mastery:</b> Each step reduces the attack penalty to the second attack by -1, and increases the save DC of the second attack by 1 (thus improving it to be identical to the first attack at the fifth step).</p>\n<hr><p><b>Requires:</b> Speed Rank 4 (a), Kenjutsu: Iaido (5) and Iainuki (5) and Hiten Mitsurugi Ryu: Hiken - Kuzu Ryu Sen (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "IxYzblDfJNqxbC8h": {
         "_id": "IxYzblDfJNqxbC8h",
         "name": "Use",
         "actionType": "mwak",
@@ -84,10 +91,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -125,7 +133,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -137,8 +145,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yecyI4G0k4q2MY4a",

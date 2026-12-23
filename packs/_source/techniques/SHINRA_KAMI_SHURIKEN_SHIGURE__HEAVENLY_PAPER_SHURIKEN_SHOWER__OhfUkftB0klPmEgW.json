@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/slice-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092837,
+    "modifiedTime": 1797956092837,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Upon completing this technique, the user sends a massive upheaval of paper and chakra towards his target. The paper projectiles pierce everything in the area of effect, dealing 7d6 point of piercing damage.<br><br>This technique cannot affect items bearing Chakra Symbols (such as an exploding tag or advanced seal)</p>\n\n<hr><p><b>Requires:</b> 9 ranks Craft (Visual Arts)</p>\n<p><b>Empower:</b> The user may increase the damage dealt by this technique by 1 die of damage, up to a maximum of 1d6 per level at the cost of 2 points of chakra per die of damage.</p>\n<p><b>Mastery:</b> At the third step of mastery, this technique can affect items bearing Chakra Symbols (such as an exploding tag or advanced seal).</p>\n",
+      "value": "<p>Upon completing this technique, the user sends a massive upheaval of paper and chakra towards his target. The paper projectiles pierce everything in the area of effect, dealing 7d6 point of piercing damage.<br><br>This technique cannot affect items bearing Chakra Symbols (such as an exploding tag or advanced seal)</p>\n\n<hr><p><b>Requires:</b> 9 ranks Craft (Visual Arts)</p>\n<p><b>Empower:</b> The user may increase the damage dealt by this technique by 1 die of damage, up to a maximum of 1d6 per level at the cost of 2 points of chakra per die of damage.</p>\n<p><b>Mastery:</b> At the third step of mastery, this technique can affect items bearing Chakra Symbols (such as an exploding tag or advanced seal).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "2b31baf7ac539c78": {
         "_id": "2b31baf7ac539c78",
         "name": "Use",
         "actionType": "spellsave",
@@ -67,10 +74,6 @@
           "units": "medium"
         },
         "area": "Cone-shaped burst from the user",
-        "measureTemplate": {
-          "type": "cone",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -84,10 +87,15 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -96,7 +104,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -108,8 +116,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "FCPhnE16W5c5gTV3",

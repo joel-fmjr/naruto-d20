@@ -1,11 +1,11 @@
-<form class="flexcol">
+<div class="flexcol">
 
     <!-- Chakra amount ─────────────────────────────────────────────────── -->
     <div class="form-group">
         <label>Chakra to Tap</label>
         <div class="form-fields">
             <input class="tap-amount" type="number" placeholder="1"
-                   min="1" max="{{reserveAvailable}}" step="1" autofocus>
+                   min="1" max="{{reserveAvailable}}" step="1">
         </div>
         <p class="hint">Reserve available: {{reserveAvailable}}</p>
     </div>
@@ -13,7 +13,7 @@
     <!-- Seals ─────────────────────────────────────────────────────────── -->
     <div class="form-group">
         <label>Seals</label>
-        <div class="form-fields flexcol">
+        <div class="form-fields flexcol seal-options">
             <label class="checkbox">
                 <input type="radio" name="seal-type" class="seal-type" value="none" checked>
                 None
@@ -63,20 +63,20 @@
     <div class="form-group">
         <label>Roll Mode</label>
         <div class="form-fields">
-            <select class="roll-mode">
-                {{selectOptions rollModes selected=currentRollMode localize=true}}
+            <select class="message-mode">
+                {{selectOptions messageModes selected=currentMessageMode localize=true}}
             </select>
         </div>
     </div>
 
     <!-- Buttons ───────────────────────────────────────────────────────── -->
-    <div class="form-group dialog-buttons">
-        <button type="button" class="roll-btn default">
+    <footer class="form-footer">
+        <button type="submit" class="roll-btn default">
             <i class="fas fa-dice-d20"></i> Roll
         </button>
-        <button type="button" class="cancel-btn">
+        <button type="button" data-action="close">
             <i class="fas fa-times"></i> Cancel
         </button>
-    </div>
+    </footer>
 
-</form>
+</div>

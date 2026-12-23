@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnNnjTo00018",
-  "_key": "!items!NnjWpnNnjTo00018",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102707,
+    "modifiedTime": 1797956102707,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Ninja-to / Chokuto",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>This weapon's sheath can be used to conceal 5 throwing needles without having to make a Sleight of Hand check (Spot DC 15), and can be used as a blowgun or as a breathing tube (such as when underwater but near the surface). Without the sheath, the weapon is referred to as a chokuto.</p>",
-      "unidentified": ""
+      "value": "<p>This weapon's sheath can be used to conceal 5 throwing needles without having to make a Sleight of Hand check (Spot DC 15), and can be used as a blowgun or as a breathing tube (such as when underwater but near the surface). Without the sheath, the weapon is referred to as a chokuto.</p>"
     },
-    "actions": [
-      {
-        "_id": "NnjToActMwak0001",
+    "actions": {
+      "yaI8G6NlV8pwrIVn": {
+        "_id": "yaI8G6NlV8pwrIVn",
         "name": "Attack",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -36,30 +39,55 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 8, @size)",
-              "types": ["slashing"]
+              "types": [
+                "slashing"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "bladesHeavy"],
-    "weight": { "value": 3 },
-    "price": 11,
+    "weaponGroups": [
+      "ninWeapons",
+      "bladesHeavy"
+    ],
+    "weight": {
+      "value": 3
+    },
+    "price": {
+      "base": 11,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 5 }
+    "hp": {
+      "base": 5
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnNnjTo00018"
 }

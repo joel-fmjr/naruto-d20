@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/needles-fire-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092871,
+    "modifiedTime": 1797956092871,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create one or more kama or kusari-gama, made from solidified, golden spider silk (choose which type when performing this technique). The technique's cost is based on the weapon(s) created. The weapons are always made for your size, have a hardness of 5 and 7 HP. You are always proficient with the created weapons. When the technique ends, the weapons turn into ordinary spider silk threads.<br><br>Kama: The weapon acts like a normal kama, but deals one bonus piercing damage. A single kama costs 2 Chakra, and you can create up to 1 per 3 levels.<br><br>Kusari-gama: The weapon acts like a normal kusarigama, but you gain a +1 bonus to attack rolls made with it. A single kusari-gama costs 3 Chakra, and you can create up to 1 per 5 levels.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>\n",
+      "value": "<p>You create one or more kama or kusari-gama, made from solidified, golden spider silk (choose which type when performing this technique). The technique's cost is based on the weapon(s) created. The weapons are always made for your size, have a hardness of 5 and 7 HP. You are always proficient with the created weapons. When the technique ends, the weapons turn into ordinary spider silk threads.<br><br>Kama: The weapon acts like a normal kama, but deals one bonus piercing damage. A single kama costs 2 Chakra, and you can create up to 1 per 3 levels.<br><br>Kusari-gama: The weapon acts like a normal kusarigama, but you gain a +1 bonus to attack rolls made with it. A single kusari-gama costs 3 Chakra, and you can create up to 1 per 5 levels.</p>\n<hr><p><b>Requires:</b> Gumokeitou (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "QwXcxb2wDRT3Bum4": {
         "_id": "QwXcxb2wDRT3Bum4",
         "name": "Use",
         "actionType": "other",
@@ -65,10 +72,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -77,7 +85,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -89,8 +97,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Ss6sEWui4m2KO0ag",

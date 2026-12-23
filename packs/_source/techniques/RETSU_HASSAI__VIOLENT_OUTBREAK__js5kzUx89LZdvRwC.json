@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/evil-eye-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092858,
+    "modifiedTime": 1797956092858,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The subject is overcome with uncontrollable, violent thoughts and attacks the nearest creature to the best of its ability. If the subject is damaged or attacked by a creature, that creature becomes the focus of its rage, and the subject attacks it to the best of its ability. The subject does not make attacks of opportunity against any creature it is not currently attacking.</p>\n\n\n<p><b>Mastery:</b> The first and third steps increase the duration by 1 round.<br><br>The fifth step allows you to select a secondary target within 15 ft of the first, which is also affected by this technique, though only for a single round.</p>\n<hr><p><b>Requires:</b> Genjutsu 10 ranks</p>\n",
+      "value": "<p>The subject is overcome with uncontrollable, violent thoughts and attacks the nearest creature to the best of its ability. If the subject is damaged or attacked by a creature, that creature becomes the focus of its rage, and the subject attacks it to the best of its ability. The subject does not make attacks of opportunity against any creature it is not currently attacking.</p>\n\n\n<p><b>Mastery:</b> The first and third steps increase the duration by 1 round.<br><br>The fifth step allows you to select a secondary target within 15 ft of the first, which is also affected by this technique, though only for a single round.</p>\n<hr><p><b>Requires:</b> Genjutsu 10 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "50CfPuGJrkqk3wmZ": {
         "_id": "50CfPuGJrkqk3wmZ",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -83,7 +91,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "I628UK8y2UEG2cEC",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/lighting-reflexes.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092831,
+    "modifiedTime": 1797956092831,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>As a result of this technique, the user can create convincing false tracks that can throw a tracker off course. The time is reduced by 1 minute (minimum 5 rounds) for every 3 points the user beats the skill threshold and perform DC by.<br><br>Anyone tracking the user encountering the false tracks must make a Survival DC 15 or make a new Survival check to track them at a -5. This penalty persists until the tracker successfully makes the check.<br><br>If the Survival check fails by 10 or more, they lose the trail and for the next 1 minute take a -10 to checks to track them. After which, they take the aforementioned -5 until they make the check.</p>\n\n<hr><p><b>Requires:</b> : Track (f)</p>\n<p><b>Mastery:</b> Each step of mastery increases the Survival DC by 1.</p>\n",
+      "value": "<p>As a result of this technique, the user can create convincing false tracks that can throw a tracker off course. The time is reduced by 1 minute (minimum 5 rounds) for every 3 points the user beats the skill threshold and perform DC by.<br><br>Anyone tracking the user encountering the false tracks must make a Survival DC 15 or make a new Survival check to track them at a -5. This penalty persists until the tracker successfully makes the check.<br><br>If the Survival check fails by 10 or more, they lose the trail and for the next 1 minute take a -10 to checks to track them. After which, they take the aforementioned -5 until they make the check.</p>\n\n<hr><p><b>Requires:</b> : Track (f)</p>\n<p><b>Mastery:</b> Each step of mastery increases the Survival DC by 1.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "a2817cff37c4f41b": {
         "_id": "a2817cff37c4f41b",
         "name": "Use",
         "actionType": "other",
@@ -60,10 +67,11 @@
         },
         "duration": {
           "units": "inst"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -80,7 +88,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -92,8 +100,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "lCo2gUxQobgyvyyK",

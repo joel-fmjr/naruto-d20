@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wind-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092832,
+    "modifiedTime": 1797956092832,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique attempts to fundamentally alter the thought patterns of a target, and is generally only used when drastic measures are required. The technique cannot be used more than once per day on the same creature. The subject will suffer one of the following effects:<br><br>Instill Fear - The subject experiences uncontrollable fear similar to a strong phobia, for 1 week per level. Whenever it is within 50 ft of a creature of your choice (you may choose yourself) and is aware of them, the subject becomes @Condition[shaken]{shaken} and suffers a -2 penalty to saves against fear effects coming from the chosen creature. A subject can only fear one creature at a Time: a second use of this technique will simply remove the existing fear and create a new one.<br><br>Modify Memory - You permanently alter the subject's memories by eliminating all memory of a single event, allowing it to recall an event from memory with perfect clarity, change he details of an event it remembers or implant a memory of an event it never experienced. You can modify up to 1 minute worth of memories per level, and can only change or remove memories which you know the subject has. Badly implanted or changed memories will be dismissed as a dream or similar.<br><br>Restore Memory - As Modify Memory, but you can restore any memories you know have been erased from the subject's mind. You are still restricted to 1 minute per level worth of memories. The perform DC changes to 25 + the level or HD of the source that caused the memory loss (minimum 39).<br><br>Modifying or Restoring Memory will require you to concentrate for the length of the memory in question.<br><br>You can dispel this technique as a full-round action as long as you are within 1 mile of the subject. If you dispel a modified memory, you dispel only a single instance of this technique of your choice.</p>\n\n\n\n",
+      "value": "<p>This technique attempts to fundamentally alter the thought patterns of a target, and is generally only used when drastic measures are required. The technique cannot be used more than once per day on the same creature. The subject will suffer one of the following effects:<br><br>Instill Fear - The subject experiences uncontrollable fear similar to a strong phobia, for 1 week per level. Whenever it is within 50 ft of a creature of your choice (you may choose yourself) and is aware of them, the subject becomes @Condition[shaken]{shaken} and suffers a -2 penalty to saves against fear effects coming from the chosen creature. A subject can only fear one creature at a Time: a second use of this technique will simply remove the existing fear and create a new one.<br><br>Modify Memory - You permanently alter the subject's memories by eliminating all memory of a single event, allowing it to recall an event from memory with perfect clarity, change he details of an event it remembers or implant a memory of an event it never experienced. You can modify up to 1 minute worth of memories per level, and can only change or remove memories which you know the subject has. Badly implanted or changed memories will be dismissed as a dream or similar.<br><br>Restore Memory - As Modify Memory, but you can restore any memories you know have been erased from the subject's mind. You are still restricted to 1 minute per level worth of memories. The perform DC changes to 25 + the level or HD of the source that caused the memory loss (minimum 39).<br><br>Modifying or Restoring Memory will require you to concentrate for the length of the memory in question.<br><br>You can dispel this technique as a full-round action as long as you are within 1 mile of the subject. If you dispel a modified memory, you dispel only a single instance of this technique of your choice.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "pPq0pIbBq7hjKOFt": {
         "_id": "pPq0pIbBq7hjKOFt",
         "name": "Use",
         "actionType": "save",
@@ -72,10 +79,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -97,8 +105,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "0SCYq4q0c20wmIAe",

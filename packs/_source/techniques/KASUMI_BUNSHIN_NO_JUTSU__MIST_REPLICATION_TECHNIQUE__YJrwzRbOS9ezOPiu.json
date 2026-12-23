@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092847,
+    "modifiedTime": 1797956092847,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This forbidden technique creates a single mist clone, made from water vapor charged with Chakra. Each clone appears within the source it is created from. Statistics: Mist clones apply the following:<br><br>- Their maximum HP equals ¼ your character level<br>- They have a clumsy flight speed equal to half your base land speed<br>- They take a -5 penalty to attack rolls<br>- They do not gain any armor bonus to Defense<br>- They take a -2 penalty to saving throws<br>- They have wind resistance 5<br><br>Mist clones have a 20% chance to be completely unaffected when hit by an attack dealing ballistic, bludgeoning, piercing or slashing damage, unless the attack can hit incorporeal creatures.<br><br>Upon contact with fire of any kind, a mist clone immediately evaporates as if killed or dismissed.<br><br>Defeat and Dismissal: A mist clone evaporates completely, leaving behind no trace of its existence when defeated or dismissed.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra per clone to create additional clones. You can control a maximum of 1 mist clone per three character levels.</p>\n<p><b>Mastery:</b> The fifth step improves the clones' flight speed to equal your base land speed, with poor maneuverability.</p>\n",
+      "value": "<p>This forbidden technique creates a single mist clone, made from water vapor charged with Chakra. Each clone appears within the source it is created from. Statistics: Mist clones apply the following:<br><br>- Their maximum HP equals ¼ your character level<br>- They have a clumsy flight speed equal to half your base land speed<br>- They take a -5 penalty to attack rolls<br>- They do not gain any armor bonus to Defense<br>- They take a -2 penalty to saving throws<br>- They have wind resistance 5<br><br>Mist clones have a 20% chance to be completely unaffected when hit by an attack dealing ballistic, bludgeoning, piercing or slashing damage, unless the attack can hit incorporeal creatures.<br><br>Upon contact with fire of any kind, a mist clone immediately evaporates as if killed or dismissed.<br><br>Defeat and Dismissal: A mist clone evaporates completely, leaving behind no trace of its existence when defeated or dismissed.</p>\n\n<hr><p><b>Empower:</b> Spend 2 Chakra per clone to create additional clones. You can control a maximum of 1 mist clone per three character levels.</p>\n<p><b>Mastery:</b> The fifth step improves the clones' flight speed to equal your base land speed, with poor maneuverability.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "3SkVx40jvHuUBI00": {
         "_id": "3SkVx40jvHuUBI00",
         "name": "Use",
         "actionType": "other",
@@ -67,10 +74,11 @@
         "range": {
           "units": "ft",
           "value": "50"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -79,7 +87,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -91,8 +99,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "KSYwa4eUKccUo208",

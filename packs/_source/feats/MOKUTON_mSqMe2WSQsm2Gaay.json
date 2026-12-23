@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/nature/elemental-plant-humanoid.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099293,
+    "modifiedTime": 1797956099293,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Heroic first level character, primary elemental affinity (earth or water).</p>\n<p><b>Benefit:</b> While you have both the earth and water affinities, you become able to perform Mokuton techniques.</p>",
-      "summary": "While you have both the earth and water affinities, you become able to perform Mokuton techniques.",
-      "instructions": ""
+      "summary": "While you have both the earth and water affinities, you become able to perform Mokuton techniques."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

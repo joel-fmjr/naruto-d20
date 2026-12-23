@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_08.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092850,
+    "modifiedTime": 1797956092850,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This simple yet powerful combination attack starts with you executing an attack as though performing Ryu Tsui Sen. On hit, the target is not knocked @Condition[prone]{prone}, however, but loses its Dexterity bonus to Defense against the second hit of this combo (no save). Immediately after the first attack, you follow up with a second one (even if the first attack missed), this time making an attack as though performing Ryu Shou Sen, though you suffer a 5 penalty to the attack roll. The distance the target is thrown increases to 1d4 x 5 ft, and it will end up @Condition[prone]{prone} once it lands.</p>\n<hr><p><b>Requires:</b> BaB +8, Ryu Shou Sen (3) and Ryu Tsui Sen (3)</p>\n",
+      "value": "<p>This simple yet powerful combination attack starts with you executing an attack as though performing Ryu Tsui Sen. On hit, the target is not knocked @Condition[prone]{prone}, however, but loses its Dexterity bonus to Defense against the second hit of this combo (no save). Immediately after the first attack, you follow up with a second one (even if the first attack missed), this time making an attack as though performing Ryu Shou Sen, though you suffer a 5 penalty to the attack roll. The distance the target is thrown increases to 1d4 x 5 ft, and it will end up @Condition[prone]{prone} once it lands.</p>\n<hr><p><b>Requires:</b> BaB +8, Ryu Shou Sen (3) and Ryu Tsui Sen (3)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -24,7 +31,7 @@
       "Combination"
     ],
     "rank": 8,
-    "complexity": "SS-Class",
+    "complexity": "A-Class",
     "chakraCost": 14,
     "activation": "full",
     "range": "Charge",
@@ -46,9 +53,9 @@
     "isCombination": true,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "b6d35e899da0fed0": {
         "_id": "b6d35e899da0fed0",
         "name": "Use",
         "actionType": "mwak",
@@ -77,10 +84,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -104,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -127,11 +135,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4iI06mcCswMk060w",

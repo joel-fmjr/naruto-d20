@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092861,
+    "modifiedTime": 1797956092861,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You make a touch attack against a target bound by the Keiyaku Fuuin technique, a target who has bound a creature using said technique, or against a creature who has the Blood Pact feat. The subject's Keiyaku Fuuin is broken, and any creature bound by it is freed from its effects. If the target has the Blood Pact feat, it becomes unable to summon creatures from its blood pact(s) for 1d4 hours, and any creatures they have summoned from their blood pact(s) must make a Will save or be banished.<br><br>Alternatively, you can use this technique on an object with a seal made by the Fuinjutsu: Shuntori Fuin technique to break the seal. The object can make its save as though it was held by the creature that created said seal. This technique cannot be used on the same target more than once per day.</p>\n<hr><p><b>Requires:</b> Sealweaver (f) and Fuinjutsu 19 ranks</p>\n",
+      "value": "<p>You make a touch attack against a target bound by the Keiyaku Fuuin technique, a target who has bound a creature using said technique, or against a creature who has the Blood Pact feat. The subject's Keiyaku Fuuin is broken, and any creature bound by it is freed from its effects. If the target has the Blood Pact feat, it becomes unable to summon creatures from its blood pact(s) for 1d4 hours, and any creatures they have summoned from their blood pact(s) must make a Will save or be banished.<br><br>Alternatively, you can use this technique on an object with a seal made by the Fuinjutsu: Shuntori Fuin technique to break the seal. The object can make its save as though it was held by the creature that created said seal. This technique cannot be used on the same target more than once per day.</p>\n<hr><p><b>Requires:</b> Sealweaver (f) and Fuinjutsu 19 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "gIYB9iwsO6MhHOzY": {
         "_id": "gIYB9iwsO6MhHOzY",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -91,7 +99,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "IyI6SaQ4YeCUiO6A",

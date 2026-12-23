@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/slice-orange-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092850,
+    "modifiedTime": 1797956092850,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You charge your body with lightning, and instantly move to any location within range, as long as it is not behind a barrier through which you could not ordinarily move (i.e. you could not move through a wall that only has a small drain, but you could move to the top of the wall if it is within range). The movement makes no sound or visual effect. This movement is instantaneous, and counts as though it were a teleportation effect, though any effect that interacts with teleportation effects will not interact with Raisoku.<br><br>You can use this technique up to once per encounter (uses to avoid an attack, as below, do not count toward this limit).<br><br>Avoiding an Attack (1/day): Minimum DC 21. If you succeed, you use the technique as normal, (though in this case the range is limited to 50 ft) and you can make a Hide check to hide. You can use this technique to avoid an attack against a source with a CR of up to 10.</p>\n\n\n<p><b>Mastery:</b> Each step allows you to use the technique to avoid an attack an additional time per day.<br><br>The first, third and fifth steps each increase the maximum CR you can avoid attacks from by 5.<br><br>The third step also allows you to use this technique when not avoiding an attack up to three times per encounter.<br><br>The fifth step allows you to use this technique when not avoiding an attack as many times per encounter as you wish, though no more than once per round.</p>\n",
+      "value": "<p>You charge your body with lightning, and instantly move to any location within range, as long as it is not behind a barrier through which you could not ordinarily move (i.e. you could not move through a wall that only has a small drain, but you could move to the top of the wall if it is within range). The movement makes no sound or visual effect. This movement is instantaneous, and counts as though it were a teleportation effect, though any effect that interacts with teleportation effects will not interact with Raisoku.<br><br>You can use this technique up to once per encounter (uses to avoid an attack, as below, do not count toward this limit).<br><br>Avoiding an Attack (1/day): Minimum DC 21. If you succeed, you use the technique as normal, (though in this case the range is limited to 50 ft) and you can make a Hide check to hide. You can use this technique to avoid an attack against a source with a CR of up to 10.</p>\n\n\n<p><b>Mastery:</b> Each step allows you to use the technique to avoid an attack an additional time per day.<br><br>The first, third and fifth steps each increase the maximum CR you can avoid attacks from by 5.<br><br>The third step also allows you to use this technique when not avoiding an attack up to three times per encounter.<br><br>The fifth step allows you to use this technique when not avoiding an attack as many times per encounter as you wish, though no more than once per round.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "fqsPyuDqModGxTW8": {
         "_id": "fqsPyuDqModGxTW8",
         "name": "Use",
         "actionType": "other",
@@ -63,10 +70,11 @@
         },
         "range": {
           "units": "medium"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -75,7 +83,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -87,8 +95,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oWqc4WYc204Ye2EQ",

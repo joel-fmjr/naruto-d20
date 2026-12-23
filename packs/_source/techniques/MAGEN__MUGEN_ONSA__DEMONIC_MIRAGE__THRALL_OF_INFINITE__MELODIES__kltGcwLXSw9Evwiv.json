@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fog-magenta-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092859,
+    "modifiedTime": 1797956092859,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>While concentrating on this technique, you must keep playing the musical instrument you've chosen to use for the technique. The subject will sit kneeling, subject to an illusion that it is bound by chains and subjected to terrible torture, though it remains completely aware of its surroundings. It will be unable to take any action, and takes 1d10 damage per round. Damage from an outside source immediately ends the technique.<br><br>The technique can be dispelled, and a creature that cannot hear the music (e.g. because it is deaf) becomes immediately immune to the technique's effects.</p>\n\n\n\n",
+      "value": "<p>While concentrating on this technique, you must keep playing the musical instrument you've chosen to use for the technique. The subject will sit kneeling, subject to an illusion that it is bound by chains and subjected to terrible torture, though it remains completely aware of its surroundings. It will be unable to take any action, and takes 1d10 damage per round. Damage from an outside source immediately ends the technique.<br><br>The technique can be dispelled, and a creature that cannot hear the music (e.g. because it is deaf) becomes immediately immune to the technique's effects.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -48,9 +55,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "BlV85RzjuM1BD6mZ": {
         "_id": "BlV85RzjuM1BD6mZ",
         "name": "Use",
         "actionType": "spellsave",
@@ -82,10 +89,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -94,7 +102,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,8 +115,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4qe4E8uMeeMgmu0y",

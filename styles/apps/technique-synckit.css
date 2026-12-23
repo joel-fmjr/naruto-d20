@@ -18,13 +18,13 @@
 }
 
 .naruto-technique-synckit .synckit-count.out-of-date {
-  color: #b03030;
+  color: light-dark(#b03030, #ff8a80);
 }
 .naruto-technique-synckit .synckit-count.up-to-date {
-  color: #2f7d32;
+  color: light-dark(#2f7d32, #81c784);
 }
 .naruto-technique-synckit .synckit-count.orphan {
-  color: #8a6d1b;
+  color: light-dark(#8a6d1b, #e0c36a);
 }
 
 .naruto-technique-synckit .synckit-list {
@@ -40,7 +40,7 @@
   align-items: center;
   gap: 6px;
   padding: 3px 4px;
-  border-bottom: 1px solid #c0b89a;
+  border-bottom: 1px solid light-dark(#c0b89a, #5a5448);
 }
 
 .naruto-technique-synckit .synckit-pick-cell {
@@ -80,13 +80,13 @@
 }
 
 .naruto-technique-synckit .synckit-status.out-of-date {
-  color: #b03030;
+  color: light-dark(#b03030, #ff8a80);
 }
 .naruto-technique-synckit .synckit-status.up-to-date {
-  color: #2f7d32;
+  color: light-dark(#2f7d32, #81c784);
 }
 .naruto-technique-synckit .synckit-status.orphan {
-  color: #8a6d1b;
+  color: light-dark(#8a6d1b, #e0c36a);
 }
 .naruto-technique-synckit .synckit-row.up-to-date {
   opacity: 0.65;

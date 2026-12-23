@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092842,
+    "modifiedTime": 1797956092842,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Protective winds swirl around you, granting a +2 deflection bonus to Defense, wind resistance 5, and a +4 bonus to saves against Wind effects or attacks. If such an effect or attack allows for a Reflex save for half damage, you take no damage on a successful save instead. A creature making an attack against you with an unarmed strike or natural weapon suffers 1d4 wind damage, regardless of whether it hits (CR applies).</p>\n\n\n\n",
+      "value": "<p>Protective winds swirl around you, granting a +2 deflection bonus to Defense, wind resistance 5, and a +4 bonus to saves against Wind effects or attacks. If such an effect or attack allows for a Reflex save for half damage, you take no damage on a successful save instead. A creature making an attack against you with an unarmed strike or natural weapon suffers 1d4 wind damage, regardless of whether it hits (CR applies).</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "11bc20d563269b2c": {
         "_id": "11bc20d563269b2c",
         "name": "Use",
         "actionType": "other",
@@ -75,10 +82,11 @@
               ]
             }
           ]
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -87,7 +95,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -100,8 +108,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "u8WqMwaq0sCQoCG8",

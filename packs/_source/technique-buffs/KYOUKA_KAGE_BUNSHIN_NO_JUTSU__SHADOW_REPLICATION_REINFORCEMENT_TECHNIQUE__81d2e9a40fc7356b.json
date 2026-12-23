@@ -2,73 +2,29 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>Applies the clone reinforcement's clean numeric modifiers: +1 attack rolls and +1 Defense. HP, Chakra, technique rank allowance, range, and duration changes remain manual.</p>",
-      "instructions": ""
+      "value": "<p>Applies the clone reinforcement's clean numeric modifiers: +1 attack rolls and +1 Defense. HP, Chakra, technique rank allowance, range, and duration changes remain manual.</p>"
     },
-    "tags": [],
-    "changes": [
-      {
+    "changes": {
+      "pu898qMIBfpW2IPx": {
         "type": "untyped",
-        "_id": "kb001111",
-        "operator": "add",
-        "priority": 0,
+        "_id": "pu898qMIBfpW2IPx",
         "formula": "1",
-        "target": "attack",
-        "flavor": "KYOUKA KAGE BUNSHIN NO JUTSU"
+        "target": "attack"
       },
-      {
+      "LjXSTdz5XhgXGCTA": {
         "type": "untyped",
-        "_id": "kb002222",
-        "operator": "add",
-        "priority": 0,
+        "_id": "LjXSTdz5XhgXGCTA",
         "formula": "1",
-        "target": "ac",
-        "flavor": "KYOUKA KAGE BUNSHIN NO JUTSU"
+        "target": "ac"
       }
-    ],
-    "changeFlags": {
-      "immuneToMorale": false,
-      "loseDexToAC": false,
-      "noMediumEncumbrance": false,
-      "noHeavyEncumbrance": false,
-      "mediumArmorFullSpeed": false,
-      "heavyArmorFullSpeed": false,
-      "lowLightVision": false,
-      "seeInvisibility": false,
-      "seeInDarkness": false
     },
-    "contextNotes": [],
-    "actions": [],
-    "attackNotes": [],
-    "effectNotes": [],
-    "uses": {
-      "value": null,
-      "per": "",
-      "autoDeductChargesCost": "",
-      "maxFormula": "",
-      "rechargeFormula": ""
-    },
-    "links": {
-      "children": []
-    },
-    "tag": "",
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "scriptCalls": [],
     "subType": "temp",
-    "active": false,
     "level": 8,
     "duration": {
       "value": "30",
       "units": "minute",
-      "end": "turnStart",
-      "start": 0
-    },
-    "conditions": [],
-    "hideFromToken": false,
-    "showInQuickbar": false
+      "end": "turnStart"
+    }
   },
   "name": "KYOUKA KAGE BUNSHIN NO JUTSU (SHADOW REPLICATION REINFORCEMENT TECHNIQUE)",
   "img": "systems/pf1/icons/spells/protect-blue-2.jpg",
@@ -82,12 +38,12 @@
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
+    "systemVersion": "12.1",
     "createdTime": 1780350000003,
-    "modifiedTime": 1780350000003,
-    "lastModifiedBy": null
+    "modifiedTime": 1797956094615,
+    "lastModifiedBy": "v4No0hou9ysEzcDX"
   },
   "_id": "81d2e9a40fc7356b",
   "sort": 0,

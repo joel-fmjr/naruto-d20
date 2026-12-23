@@ -4,52 +4,38 @@
   "type": "feat",
   "img": "icons/magic/symbols/cog-glowing-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099300,
+    "modifiedTime": 1797956099300,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> The character gets a +2 bonus on all Balance checks and Concentration checks.</p>",
-      "summary": "The character gets a +2 bonus on all Balance checks and Concentration checks.",
-      "instructions": ""
+      "summary": "The character gets a +2 bonus on all Balance checks and Concentration checks."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "Cmco04OCqUkySmGc",
+    "changes": {
+      "yaFoPbYI17QIbykO": {
+        "_id": "yaFoPbYI17QIbykO",
         "formula": "2",
         "target": "learnCkc",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "GUsEO226IEKwWaCM",
+      "2Il0tVZXbV4D0hVy": {
+        "_id": "2Il0tVZXbV4D0hVy",
         "formula": "2",
-        "target": "skill.acr",
-        "type": "feat",
-        "operator": "add"
+        "target": "skill.acrobatics",
+        "type": "feat"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

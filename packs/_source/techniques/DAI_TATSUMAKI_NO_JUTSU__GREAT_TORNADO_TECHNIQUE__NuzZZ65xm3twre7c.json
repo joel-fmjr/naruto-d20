@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-red-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092836,
+    "modifiedTime": 1797956092836,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You create a powerful gust of wind resembling a tornado, dealing 3d6+3d4 wind damage. Small-size or smaller creatures caught are knocked upwards 1d6x5 ft (Fortitude negates), and will suffer falling damage as normal. Flying creatures take double damage, and Mediumsized flying creatures are must also save against the knock up. Despite having a flight speed, flying creatures knocked up by the technique will fall to the ground afterwards.</p>\n\n\n\n",
+      "value": "<p>You create a powerful gust of wind resembling a tornado, dealing 3d6+3d4 wind damage. Small-size or smaller creatures caught are knocked upwards 1d6x5 ft (Fortitude negates), and will suffer falling damage as normal. Flying creatures take double damage, and Mediumsized flying creatures are must also save against the knock up. Despite having a flight speed, flying creatures knocked up by the technique will fall to the ground afterwards.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "58PiWV0klqqCmWCe": {
         "_id": "58PiWV0klqqCmWCe",
         "name": "Use",
         "actionType": "spellsave",
@@ -78,10 +85,11 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -90,7 +98,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -102,8 +110,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "AOsuqMIECgAqAQ4m",

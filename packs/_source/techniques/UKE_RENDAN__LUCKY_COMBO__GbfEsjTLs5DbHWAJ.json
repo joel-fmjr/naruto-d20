@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_09.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092830,
+    "modifiedTime": 1797956092830,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is a wild card, a true random chance technique that can result in a very deadly combo or a very useless one. Roll d20 per level. Each time you roll a 7, you gain a cumulative +1 luck bonus to attack rolls made for this technique. Each time you roll a 13, you gain a cumu-lative -1 penalty to attack rolls made for this tech-nique. Each time you roll a 20, you can make an attack at your highest attack bonus against the target.<br><br>If you roll two consecutive 1s, you cannot roll any more dice. Any other number rolled has no effect. Results for attack rolls will not grant the random effects this technique may grant.</p>\n\n\n\n",
+      "value": "<p>This technique is a wild card, a true random chance technique that can result in a very deadly combo or a very useless one. Roll d20 per level. Each time you roll a 7, you gain a cumulative +1 luck bonus to attack rolls made for this technique. Each time you roll a 13, you gain a cumu-lative -1 penalty to attack rolls made for this tech-nique. Each time you roll a 20, you can make an attack at your highest attack bonus against the target.<br><br>If you roll two consecutive 1s, you cannot roll any more dice. Any other number rolled has no effect. Results for attack rolls will not grant the random effects this technique may grant.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "zKg3NAzvKMrQPzg9": {
         "_id": "zKg3NAzvKMrQPzg9",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,11 +115,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Eqy2qUyS0soSeisE",

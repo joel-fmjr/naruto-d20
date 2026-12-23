@@ -1,0 +1,44 @@
+{{!-- Technique sheet, Details tab: PF1e's actions and notes, then what makes the item a technique --}}
+<section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
+  {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
+
+  <div class="form-group stacked">
+    <label class="checkbox">
+      <input type="checkbox" name="system.chakraResistance" {{checked system.chakraResistance}}>
+      {{localize "NarutoD20.Technique.ChakraResistance.Label"}}
+    </label>
+  </div>
+
+  <h3 class="form-header">{{localize "NarutoD20.Technique.MasteryStep.Label"}}</h3>
+  <div class="form-group">
+    <label>{{localize "NarutoD20.Technique.MasteryStep.Label"}}</label>
+    <div class="form-fields">
+      <input type="number" value="{{system.mastery}}" disabled>
+    </div>
+    <p class="hint">{{localize "NarutoD20.Technique.MasteryStep.Hint"}}</p>
+  </div>
+
+  <h3 class="form-header">{{localize "NarutoD20.Technique.Components.Legend"}}</h3>
+  <div class="technique-checkboxes">
+    {{#each componentChoices}}
+    <label class="checkbox">
+      <input type="checkbox" name="{{name}}" {{checked checked}}>
+      {{localize label}}
+    </label>
+    {{/each}}
+  </div>
+
+  <h3 class="form-header">{{localize "NarutoD20.Technique.Descriptors.Legend"}}</h3>
+  <div class="technique-checkboxes">
+    {{#each descriptorChoices}}
+    <label class="checkbox">
+      <input type="checkbox" name="{{name}}" {{checked checked}}>
+      {{label}}
+    </label>
+    {{/each}}
+  </div>
+
+  <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+  {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+</section>

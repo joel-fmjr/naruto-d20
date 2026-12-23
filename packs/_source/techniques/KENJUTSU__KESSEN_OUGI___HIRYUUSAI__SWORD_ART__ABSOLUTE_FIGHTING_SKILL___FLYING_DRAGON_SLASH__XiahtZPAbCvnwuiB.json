@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/combat-expertise.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092847,
+    "modifiedTime": 1797956092847,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Make one attack per 5 levels (maximum 4), each at your highest attack bonus. Each attack deals half your normal weapon damage on hit, as well as 2 temporary Strength damage, but they cannot score critical hits, nor can you apply sneak attack damage to them. The Strength damage is cumulative from multiple hits, but not from multiple uses of this technique against the same target.<br><br>A Samurai with at least 10 class levels may substitute this technique for a normal attack when they make a Full Attack (using the same attack bonus as the substituted attack), but only if they chose the Kenjutsu path, and only once per round. If you substitute the technique this way, the Perform Requirements are automatically met.<br><br>This technique can be used once per day.</p>\n\n\n<p><b>Mastery:</b> On hit, you may choose to deal no immediate damage. Instead, the damage is dealt up to a number of rounds later (based on mastery level). If the damage would reduce the target to -1 hp when you hit and choose to delay, the target is @Condition[paralyzed]{paralyzed} until it takes damage from any source. Step 1: One round, Step 3: Two rounds, Step 5: Three rounds. The second and fourth steps allow you to use this technique an additional time per day.</p>\n<hr><p><b>Requires:</b> Supreme Path (Kenjutsu) (a)</p>\n",
+      "value": "<p>Make one attack per 5 levels (maximum 4), each at your highest attack bonus. Each attack deals half your normal weapon damage on hit, as well as 2 temporary Strength damage, but they cannot score critical hits, nor can you apply sneak attack damage to them. The Strength damage is cumulative from multiple hits, but not from multiple uses of this technique against the same target.<br><br>A Samurai with at least 10 class levels may substitute this technique for a normal attack when they make a Full Attack (using the same attack bonus as the substituted attack), but only if they chose the Kenjutsu path, and only once per round. If you substitute the technique this way, the Perform Requirements are automatically met.<br><br>This technique can be used once per day.</p>\n\n\n<p><b>Mastery:</b> On hit, you may choose to deal no immediate damage. Instead, the damage is dealt up to a number of rounds later (based on mastery level). If the damage would reduce the target to -1 hp when you hit and choose to delay, the target is @Condition[paralyzed]{paralyzed} until it takes damage from any source. Step 1: One round, Step 3: Two rounds, Step 5: Three rounds. The second and fourth steps allow you to use this technique an additional time per day.</p>\n<hr><p><b>Requires:</b> Supreme Path (Kenjutsu) (a)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "36610d80b4a1c2b9": {
         "_id": "36610d80b4a1c2b9",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -107,11 +115,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "yecyI4G0k4q2MY4a",

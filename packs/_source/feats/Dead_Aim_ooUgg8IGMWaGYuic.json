@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/targeting/crosshair-scope-sniper-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099301,
+    "modifiedTime": 1797956099301,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Wisdom 13, Far Shot.</p>\n<p><b>Benefit:</b> Before making a ranged attack, the character may take a full-round action to line up their shot. This grants the character a +2 circumstance bonus on his or her next attack roll. Once the character begins aiming, he or she can't move, even to take a 5-foot step, until after the character makes his or her next attack, or the benefit of the feat is lost.</p>",
-      "summary": "Before making a ranged attack, the character may take a full-round action to line up their shot. This grants the…",
-      "instructions": ""
+      "summary": "Before making a ranged attack, the character may take a full-round action to line up their shot. This grants the…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

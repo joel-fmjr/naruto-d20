@@ -2,12 +2,15 @@ import { MODULE_ID } from "../../../core/constants.mjs";
 import { chakraPoolTempPath } from "../../../core/flag-paths.mjs";
 import { rollHpCost, commitHpCost, applyHpCost } from "../../../data/hp-cost.mjs";
 import {
+  deleteBuff,
   getMaintenanceBuffFlag,
   maintenanceBuffDuration,
   maintenanceFacets,
   maintenanceRoundsRemaining,
   shouldChargeUpkeep,
+  trackingEffectRemoved,
 } from "./buffs.mjs";
+import { askDialog } from "../../../ui/dialogs.mjs";
 import { applyModeBuff, applyUpkeepBuff, promptModeChoice } from "../buffs/application.mjs";
 import { availableChakra, canPayChakra, payChakra } from "../../chakra/spend.mjs";
 import {
@@ -45,17 +48,7 @@ export function registerTurnMaintenance() {
     // No maintenance descriptor → delete the spent buff (deferred past the
     // expiry transaction, then re-checked).
     const itemId = item.id;
-    window.setTimeout(async () => {
-      const current = actor.items.get(itemId);
-      if (!current) return;
-      try {
-        await actor.deleteEmbeddedDocuments("Item", [itemId]);
-      } catch (err) {
-        if (actor.items.has(itemId)) {
-          console.error(`naruto-d20 | failed to delete expired buff "${current.name}":`, err);
-        }
-      }
-    }, 0);
+    window.setTimeout(() => deleteBuff(actor, itemId), 0);
   });
 
   Hooks.on("updateCombat", (combat, changed) => {
@@ -164,12 +157,12 @@ async function chargeDurationUpkeep(actor, itemId, currentRound) {
   const flag = getMaintenanceBuffFlag(item);
   const technique = flag?.sourceTechniqueId ? actor.items.get(flag.sourceTechniqueId) : null;
   if (!technique) {
-    await deleteMaintenanceBuff(actor, itemId);
+    await deleteBuff(actor, itemId);
     return;
   }
   const facets = maintenanceFacets(technique);
   if (!facets) {
-    await deleteMaintenanceBuff(actor, itemId);
+    await deleteBuff(actor, itemId);
     return;
   }
 
@@ -218,7 +211,7 @@ async function tearDownDurationBuff(actor, itemId, reason = "cost") {
     console.error(`naruto-d20 | failed to set fatigued on "${actor.name}":`, err);
   }
 
-  await deleteMaintenanceBuff(actor, itemId);
+  await deleteBuff(actor, itemId);
 
   ui.notifications.info(
     game.i18n.format(
@@ -262,13 +255,14 @@ function queueDeferred(item, run) {
 async function runMaintenance(actor, itemId) {
   const item = actor.items.get(itemId);
   if (!item || item.system?.active) return;
+  await trackingEffectRemoved(item);
 
   const flag = getMaintenanceBuffFlag(item);
   const technique = flag?.sourceTechniqueId ? actor.items.get(flag.sourceTechniqueId) : null;
-  if (!technique) return deleteMaintenanceBuff(actor, itemId);
+  if (!technique) return deleteBuff(actor, itemId);
 
   const facets = maintenanceFacets(technique);
-  if (!facets) return deleteMaintenanceBuff(actor, itemId);
+  if (!facets) return deleteBuff(actor, itemId);
 
   if (facets.resource === "hp") {
     return maintainHpUpkeep(actor, itemId, technique, facets, flag);
@@ -294,7 +288,7 @@ async function maintainHpUpkeep(actor, itemId, technique, facets, flag) {
     const { roll, amount } = await rollHpCost(actor, formula, rollData);
     const hp = Number(actor.system?.attributes?.hp?.value ?? 0) || 0;
     if (hp - amount < 1) {
-      await deleteMaintenanceBuff(actor, itemId);
+      await deleteBuff(actor, itemId);
       ui.notifications.info(
         game.i18n.format("NarutoD20.Maintenance.UpkeepEnded", { name: technique.name }),
       );
@@ -315,7 +309,7 @@ async function maintainHpUpkeep(actor, itemId, technique, facets, flag) {
   }
 
   const choice = await promptHpUpkeep(technique, formula);
-  if (choice !== "pay") return deleteMaintenanceBuff(actor, itemId);
+  if (choice !== "pay") return deleteBuff(actor, itemId);
   await applyHpCost(actor, formula, rollData);
   await completeMaintenance(actor, itemId, technique, facets, flag);
 }
@@ -334,7 +328,7 @@ async function maintainChakraDamageUpkeep(actor, itemId, technique, facets, flag
   if (calc.hpOverflow > 0) {
     const hp = Number(actor.system?.attributes?.hp?.value ?? 0) || 0;
     if (hp - calc.hpOverflow < 1) {
-      await deleteMaintenanceBuff(actor, itemId);
+      await deleteBuff(actor, itemId);
       ui.notifications.info(
         game.i18n.format("NarutoD20.Maintenance.UpkeepEnded", { name: technique.name }),
       );
@@ -352,11 +346,11 @@ async function maintainChakraUpkeep(actor, itemId, technique, facets, flag) {
   if (facets.policy === "forced") {
     if (!canPayChakra(actor, cost)) {
       warnInsufficientChakra(actor, technique, cost);
-      await deleteMaintenanceBuff(actor, itemId);
+      await deleteBuff(actor, itemId);
       return;
     }
     const payment = await payChakra(actor, cost);
-    if (!payment.paid) return deleteMaintenanceBuff(actor, itemId);
+    if (!payment.paid) return deleteBuff(actor, itemId);
     await completeMaintenance(actor, itemId, technique, facets, flag);
     return;
   }
@@ -373,7 +367,7 @@ async function maintainChakraUpkeep(actor, itemId, technique, facets, flag) {
   });
 
   if (choice === "deactivate") {
-    await deleteMaintenanceBuff(actor, itemId);
+    await deleteBuff(actor, itemId);
     return;
   }
 
@@ -384,7 +378,7 @@ async function maintainChakraUpkeep(actor, itemId, technique, facets, flag) {
           name: source.name,
         }),
       );
-      await deleteMaintenanceBuff(actor, itemId);
+      await deleteBuff(actor, itemId);
       return;
     }
     await completeMaintenance(actor, itemId, technique, facets, flag, facets.freeRounds);
@@ -393,11 +387,11 @@ async function maintainChakraUpkeep(actor, itemId, technique, facets, flag) {
 
   if (!canPayChakra(actor, cost)) {
     warnInsufficientChakra(actor, source, cost);
-    await deleteMaintenanceBuff(actor, itemId);
+    await deleteBuff(actor, itemId);
     return;
   }
   const payment = await payChakra(actor, cost);
-  if (!payment.paid) return deleteMaintenanceBuff(actor, itemId);
+  if (!payment.paid) return deleteBuff(actor, itemId);
   await completeMaintenance(actor, itemId, technique, facets, flag);
 }
 
@@ -419,52 +413,48 @@ function promptChakraUpkeep(
   interval,
   { canUseFree = false, freeRounds = 5 } = {},
 ) {
-  return new Promise((resolve) => {
-    let done = false;
-    const finish = (value) => {
-      if (done) return;
-      done = true;
-      resolve(value);
-    };
-    const buttons = {};
-    if (canUseFree) {
-      buttons.free = {
-        icon: '<i class="fas fa-certificate"></i>',
-        label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.UseFree"),
-        callback: () => finish("free"),
-      };
-    }
-    buttons.maintain = {
-      icon: '<i class="fas fa-fire"></i>',
+  const { escapeHTML } = foundry.utils;
+  const buttons = [
+    {
+      action: "maintain",
+      icon: "fas fa-fire",
       label: game.i18n.localize("NarutoD20.RankBuffMaintenance.Maintain"),
-      callback: () => finish("maintain"),
-    };
-    buttons.deactivate = {
-      icon: '<i class="fas fa-times"></i>',
+      default: !canUseFree,
+      value: "maintain",
+    },
+    {
+      action: "deactivate",
+      icon: "fas fa-times",
       label: game.i18n.localize("NarutoD20.RankBuffMaintenance.Deactivate"),
-      callback: () => finish("deactivate"),
-    };
+      value: "deactivate",
+    },
+  ];
+  if (canUseFree) {
+    buttons.unshift({
+      action: "free",
+      icon: "fas fa-certificate",
+      label: game.i18n.localize("NarutoD20.RankMasteryFreeUse.UseFree"),
+      default: true,
+      value: "free",
+    });
+  }
 
-    new Dialog({
-      title: game.i18n.format("NarutoD20.RankBuffMaintenance.Title", {
-        name: technique.name,
-      }),
-      content: `<p>${game.i18n.format("NarutoD20.RankBuffMaintenance.Message", {
-        actor: actor.name,
-        name: technique.name,
-        cost,
-        interval,
-      })}</p>${
-        canUseFree
-          ? `<p>${game.i18n.format("NarutoD20.RankMasteryFreeUse.MaintenanceMessage", {
-              rounds: freeRounds,
-            })}</p>`
-          : ""
-      }`,
-      buttons,
-      default: canUseFree ? "free" : "maintain",
-      close: () => finish("deactivate"),
-    }).render(true);
+  return askDialog({
+    title: game.i18n.format("NarutoD20.RankBuffMaintenance.Title", { name: technique.name }),
+    content: `<p>${game.i18n.format("NarutoD20.RankBuffMaintenance.Message", {
+      actor: escapeHTML(actor.name),
+      name: escapeHTML(technique.name),
+      cost,
+      interval,
+    })}</p>${
+      canUseFree
+        ? `<p>${game.i18n.format("NarutoD20.RankMasteryFreeUse.MaintenanceMessage", {
+            rounds: freeRounds,
+          })}</p>`
+        : ""
+    }`,
+    buttons,
+    dismissed: "deactivate",
   });
 }
 
@@ -484,7 +474,7 @@ async function completeMaintenance(
       allowBreak: true,
     });
     if (!choice || choice === "break") {
-      await deleteMaintenanceBuff(actor, itemId);
+      await deleteBuff(actor, itemId);
       return;
     }
     await applyModeBuff(technique, actor, choice, interval);
@@ -533,35 +523,29 @@ async function applyTurnBenefits(actor, technique, facets) {
 }
 
 function promptHpUpkeep(technique, formula) {
-  return new Promise((resolve) => {
-    let done = false;
-    const finish = (v) => {
-      if (!done) {
-        done = true;
-        resolve(v);
-      }
-    };
-    new Dialog({
-      title: game.i18n.format("NarutoD20.Maintenance.UpkeepTitle", { name: technique.name }),
-      content: `<p>${game.i18n.format("NarutoD20.Maintenance.UpkeepMessage", {
-        name: technique.name,
-        formula,
-      })}</p>`,
-      buttons: {
-        pay: {
-          icon: '<i class="fas fa-heart-broken"></i>',
-          label: game.i18n.format("NarutoD20.Maintenance.PayHp", { formula }),
-          callback: () => finish("pay"),
-        },
-        break: {
-          icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("NarutoD20.Maintenance.Break"),
-          callback: () => finish("break"),
-        },
+  const { escapeHTML } = foundry.utils;
+  return askDialog({
+    title: game.i18n.format("NarutoD20.Maintenance.UpkeepTitle", { name: technique.name }),
+    content: `<p>${game.i18n.format("NarutoD20.Maintenance.UpkeepMessage", {
+      name: escapeHTML(technique.name),
+      formula: escapeHTML(formula),
+    })}</p>`,
+    buttons: [
+      {
+        action: "pay",
+        icon: "fas fa-heart-broken",
+        label: game.i18n.format("NarutoD20.Maintenance.PayHp", { formula }),
+        default: true,
+        value: "pay",
       },
-      default: "pay",
-      close: () => finish("break"),
-    }).render(true);
+      {
+        action: "break",
+        icon: "fas fa-times",
+        label: game.i18n.localize("NarutoD20.Maintenance.Break"),
+        value: "break",
+      },
+    ],
+    dismissed: "break",
   });
 }
 
@@ -586,15 +570,4 @@ export async function refreshMaintenanceBuff(actor, itemId, interval) {
     "system.duration.end": d.end,
     "system.duration.start": d.start,
   });
-}
-
-async function deleteMaintenanceBuff(actor, itemId) {
-  if (!actor.items.has(itemId)) return;
-  try {
-    await actor.deleteEmbeddedDocuments("Item", [itemId]);
-  } catch (err) {
-    if (actor.items.has(itemId)) {
-      console.error(`naruto-d20 | failed to delete maintenance buff "${itemId}":`, err);
-    }
-  }
 }

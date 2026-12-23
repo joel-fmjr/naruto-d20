@@ -24,8 +24,6 @@
 }
 
 .chakra .item-list-search .search-input {
-  border: 1px solid #c0b89a;
-  background-color: rgba(255, 255, 255, 0.6);
   height: unset;
   font-size: 0.85em;
   width: 100%;
@@ -46,7 +44,7 @@
   border: 1px solid transparent;
   border-radius: 3px 3px 0 0;
   font-size: 0.8em;
-  color: #5a4830;
+  color: var(--color-text-secondary);
   line-height: 1.6;
 }
 
@@ -128,7 +126,7 @@
 }
 
 .chakra .technique-learning-badge {
-  color: #6b6050;
+  color: var(--color-text-secondary);
   font-size: 0.72em;
   line-height: 1.1;
 }
@@ -157,7 +155,7 @@
 
 .chakra .technique-row .item-controls a {
   cursor: pointer;
-  color: #5a4830;
+  color: var(--pf1-control-color);
   opacity: 0.7;
   font-size: 0.85em;
 }
@@ -182,7 +180,7 @@
 
 .chakra .techniques-empty {
   text-align: center;
-  color: #888;
+  color: var(--color-text-secondary);
   font-size: 0.85em;
   font-style: italic;
   padding: 12px;

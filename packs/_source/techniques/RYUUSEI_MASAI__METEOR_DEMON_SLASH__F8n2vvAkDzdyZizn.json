@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/feats/stunning-fist.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092829,
+    "modifiedTime": 1797956092829,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique must be performed when falling down, or during the downward arc of a jump (any jump down, or the second half of a horizontal jump). Make a single attack against the target that deals normal damage, plus 1d4+1 per 10 ft fallen (maximum 1d4+1 per level or 12d4+12, whichever is lower). This damage is not multiplied on critical hits.<br><br>This attack will not stop your momentum or movement in any way.</p>\n\n\n\n",
+      "value": "<p>This technique must be performed when falling down, or during the downward arc of a jump (any jump down, or the second half of a horizontal jump). Make a single attack against the target that deals normal damage, plus 1d4+1 per 10 ft fallen (maximum 1d4+1 per level or 12d4+12, whichever is lower). This damage is not multiplied on critical hits.<br><br>This attack will not stop your momentum or movement in any way.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -46,9 +53,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "auSk8P8qefJQQZXc": {
         "_id": "auSk8P8qefJQQZXc",
         "name": "Use",
         "actionType": "mwak",
@@ -74,10 +81,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -86,7 +94,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -109,11 +117,20 @@
       "suppressNaturalAttack": false,
       "suppressAbilityDamage": false,
       "damageParts": [],
-      "nonCritDamageParts": []
+      "nonCritDamageParts": [],
+      "suppressDamageBonuses": false
     },
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "4iI06mcCswMk060w",

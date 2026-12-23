@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/lighting-fire-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092826,
+    "modifiedTime": 1797956092826,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You expel a wave of Chakra that causes flames within the area to flare up. The technique has each source of fire within the area emit a Burst, its damage and radius based on the size of the flame. Any creature caught in such an area can make a Reflex save (DC 15) for half damage.<br><br>- Small (candle, torch): 5 ft radius, 2d6 fire damage.<br>- Medium (campfire, grill): 10 ft radius, 3d6 fire damage.<br>- Large (burning tree): 15 ft radius, 5d6 fire damage.<br>- Huge (burning house): 20 ft radius, 8d6 fire damage.</p>\n\n\n\n",
+      "value": "<p>You expel a wave of Chakra that causes flames within the area to flare up. The technique has each source of fire within the area emit a Burst, its damage and radius based on the size of the flame. Any creature caught in such an area can make a Reflex save (DC 15) for half damage.<br><br>- Small (candle, torch): 5 ft radius, 2d6 fire damage.<br>- Medium (campfire, grill): 10 ft radius, 3d6 fire damage.<br>- Large (burning tree): 15 ft radius, 5d6 fire damage.<br>- Huge (burning house): 20 ft radius, 8d6 fire damage.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e0913883b4be4a07": {
         "_id": "e0913883b4be4a07",
         "name": "Use",
         "actionType": "spellsave",
@@ -93,10 +100,11 @@
         "save": {
           "type": "ref",
           "description": "Reflex half"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -105,7 +113,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -117,8 +125,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "oC4ossC2goS8imyW",

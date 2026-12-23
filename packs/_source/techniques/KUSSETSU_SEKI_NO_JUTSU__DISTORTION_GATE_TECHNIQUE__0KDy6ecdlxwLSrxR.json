@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fire-arrows-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092815,
+    "modifiedTime": 1797956092815,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique allows the user to form and place 2 gates anywhere within the range of this jutsu. Each gate covers a single 5 ft. by 5 ft. square, which only user can know the location of. The gates may be placed in any direction, they are capable of being placed and suspended in mid-air as well as in the ground or under water, as lon g as it is within the jutsu's range. No living matter may pass through either of these gates, but any elemental ninjutsu based attack such as a Godai Taigeki jutsu or a thrown weapon of any sort may pass through the entrance of 1 gate and exit from the other. The gates are static 1 way directional portals meaning when the user places the gates the enter and exit for each gate is decided at that moment and cannot be changed.<br><br>If an attack should pass through from one gate to another and the target is not aware either from being the first target in that encounter by this effect, or by being flat-footed or not facing the direction of the exit where the attack is coming, the target is considered flat-footed. If the user has Evasion they may benefit from that as normal and if the target has Uncanny Dodge they are not flat-footed.<br><br>If the source of the attack is from the target, the target is considered flat-footed reg ardless of abilities as they're completely caught unaware by their own attack because they are already performing an attack and unable to dodge at the same time. This can only function once per creature per encounter.</p>\n\n<hr><p><b>Requires:</b> Retrieval Expert (f), Shunda (3), Chakra Control 13 ranks, Ninjutsu 13 ranks, and 5 other Spacetime techniques</p>\n<p><b>Effect:</b> Creates 2 invisible gates</p>\n",
+      "value": "<p>This technique allows the user to form and place 2 gates anywhere within the range of this jutsu. Each gate covers a single 5 ft. by 5 ft. square, which only user can know the location of. The gates may be placed in any direction, they are capable of being placed and suspended in mid-air as well as in the ground or under water, as lon g as it is within the jutsu's range. No living matter may pass through either of these gates, but any elemental ninjutsu based attack such as a Godai Taigeki jutsu or a thrown weapon of any sort may pass through the entrance of 1 gate and exit from the other. The gates are static 1 way directional portals meaning when the user places the gates the enter and exit for each gate is decided at that moment and cannot be changed.<br><br>If an attack should pass through from one gate to another and the target is not aware either from being the first target in that encounter by this effect, or by being flat-footed or not facing the direction of the exit where the attack is coming, the target is considered flat-footed. If the user has Evasion they may benefit from that as normal and if the target has Uncanny Dodge they are not flat-footed.<br><br>If the source of the attack is from the target, the target is considered flat-footed reg ardless of abilities as they're completely caught unaware by their own attack because they are already performing an attack and unable to dodge at the same time. This can only function once per creature per encounter.</p>\n\n<hr><p><b>Requires:</b> Retrieval Expert (f), Shunda (3), Chakra Control 13 ranks, Ninjutsu 13 ranks, and 5 other Spacetime techniques</p>\n<p><b>Effect:</b> Creates 2 invisible gates</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "80b6ddd4c4ea59a9": {
         "_id": "80b6ddd4c4ea59a9",
         "name": "Use",
         "actionType": "other",
@@ -65,10 +72,11 @@
         },
         "range": {
           "units": "medium"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -92,7 +100,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "8YakA6qiAo2Ke0ku",

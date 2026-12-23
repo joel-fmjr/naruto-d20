@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/magic/unholy/energy-smoke-pink.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095109,
+    "modifiedTime": 1797956095109,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Chakra Resistance.</p>\n<p><b>Benefit:</b> You cannot willingly forgo your chakra resistance to allow a technique to affect you normally. Any technique used on you, including beneficial techniques, must beat your Chakra Resistance before affecting you.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "You cannot willingly forgo your chakra resistance to allow a technique to affect you normally. Any technique used on…. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "You cannot willingly forgo your chakra resistance to allow a technique to affect you normally. Any technique used on…. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "7vScie1JwxGADH9G": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "oeamiguEKmqY0Qau"
+        "_id": "7vScie1JwxGADH9G"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

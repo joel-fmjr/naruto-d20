@@ -4,66 +4,50 @@
   "type": "feat",
   "img": "icons/magic/perception/eye-ringed-glow-angry-red.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095104,
+    "modifiedTime": 1797956095104,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> Gain +2 to Genjutsu checks, and the save DC of your Genjutsu techniques increases by 1. In addition, you may make 1 additional attempt when learning Genjutsu techniques. Increase your effective skill threshold when performing Genjutsu techniques by 1.</p>",
-      "summary": "Gain +2 to Genjutsu checks, and the save DC of your Genjutsu techniques increases by 1. In addition, you may make 1…",
-      "instructions": ""
+      "summary": "Gain +2 to Genjutsu checks, and the save DC of your Genjutsu techniques increases by 1. In addition, you may make 1…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
-        "_id": "CGyKaAAUE4QICuya",
+    "changes": {
+      "4vgg2amL5GalOq6T": {
+        "_id": "4vgg2amL5GalOq6T",
         "formula": "2",
         "target": "skill.gnj",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "EcqCWkCyekQkm6cY",
+      "g032ZusfcoD2NWAb": {
+        "_id": "g032ZusfcoD2NWAb",
         "formula": "1",
         "target": "techDcGnj",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "588dc109f89f781f",
+      "I5MYhfC6QwaD4Rwn": {
+        "_id": "I5MYhfC6QwaD4Rwn",
         "formula": "1",
         "target": "learnAttemptsGnj",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       },
-      {
-        "_id": "e7e1f536b1019843",
+      "ygaSgNuQX4WEYAGb": {
+        "_id": "ygaSgNuQX4WEYAGb",
         "formula": "1",
         "target": "performThresholdGnj",
-        "type": "untyped",
-        "operator": "add"
+        "type": "untyped"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-sky-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092870,
+    "modifiedTime": 1797956092870,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique was said to have been developed by crazed lunatic who wanted to extinguish all life. His village, which was in an isolated swamp, was destroyed overnight. The man was never seen again, but travellers in the swamp tell tales of dirges being sung at night by an unknown voice on the wind.<br><br>To begin properly performing this technique, the user must begin chanting the Indou Dai Shini for one full round. All living creatur es within the technique's range will hear the user as a whisper in their mind, and must make a Will save or be Fascinated for one round. The Will save DC is equal to the result of the user's Perform (Sing) check. A creature can only be affected by the initial effect once in a 24 hour period.<br><br>After the round is completed, the user may choose to continue chanting for an additional round to increase the technique's range by 1,000 ft. and chakra cost by 10 (up to a maximum of 5 rounds total).<br><br>When the user finishes his chant, he may spend a fullattack action to complete the technique. Once fully performed, the technique deals damage to all living creatures in range with a Chakra Signature of Faint or higher equal in number and size to the user's total Hit Dice (Constitution modifier does not get applied) as their bodies are invaded by the user's pure malice and hatred. Creatures may attempt to make a Fortitude Save to halve the damage.</p>\n\n<hr><p><b>Requires:</b> Perform (Sing) 10 Ranks, Sense Chakra (a), Epic Technique: Requiem for the Dead (f)</p>\n",
+      "value": "<p>This technique was said to have been developed by crazed lunatic who wanted to extinguish all life. His village, which was in an isolated swamp, was destroyed overnight. The man was never seen again, but travellers in the swamp tell tales of dirges being sung at night by an unknown voice on the wind.<br><br>To begin properly performing this technique, the user must begin chanting the Indou Dai Shini for one full round. All living creatur es within the technique's range will hear the user as a whisper in their mind, and must make a Will save or be Fascinated for one round. The Will save DC is equal to the result of the user's Perform (Sing) check. A creature can only be affected by the initial effect once in a 24 hour period.<br><br>After the round is completed, the user may choose to continue chanting for an additional round to increase the technique's range by 1,000 ft. and chakra cost by 10 (up to a maximum of 5 rounds total).<br><br>When the user finishes his chant, he may spend a fullattack action to complete the technique. Once fully performed, the technique deals damage to all living creatures in range with a Chakra Signature of Faint or higher equal in number and size to the user's total Hit Dice (Constitution modifier does not get applied) as their bodies are invaded by the user's pure malice and hatred. Creatures may attempt to make a Fortitude Save to halve the damage.</p>\n\n<hr><p><b>Requires:</b> Perform (Sing) 10 Ranks, Sense Chakra (a), Epic Technique: Requiem for the Dead (f)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -49,9 +56,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "f9a3f24caea91879": {
         "_id": "f9a3f24caea91879",
         "name": "Use",
         "actionType": "other",
@@ -65,10 +72,11 @@
         "duration": {
           "units": "seeText"
         },
-        "area": "1,000 ft. radius (base, see text)"
+        "area": "1,000 ft. radius (base, see text)",
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -77,7 +85,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -89,8 +97,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "qKWW6MUoYAYE4gIM",

@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/wild-eerie-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092850,
+    "modifiedTime": 1797956092850,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Using this genjutsu, the user makes the subject believe that all its wounds have been healed. It can no longer smell blood, feel pain, or see open wounds on its body. The user grants 2 Temporary hit points per level + 1 additional point per 2 extra points of chakra spent. As soon as this technique ends, the subject loses an amount of hit points equal to what it gained (even if it would have less total hit points than it did before the technique).<br><br>The user may use this technique on up to his level in subjects without breaking concentration, though it reduces the time after concentrating by that amount, and the DC if attacked is increased by that many. You may make a save against this technique or dispel it as normal, if the subject does not wish to be healed.</p>\n",
+      "value": "<p>Using this genjutsu, the user makes the subject believe that all its wounds have been healed. It can no longer smell blood, feel pain, or see open wounds on its body. The user grants 2 Temporary hit points per level + 1 additional point per 2 extra points of chakra spent. As soon as this technique ends, the subject loses an amount of hit points equal to what it gained (even if it would have less total hit points than it did before the technique).<br><br>The user may use this technique on up to his level in subjects without breaking concentration, though it reduces the time after concentrating by that amount, and the DC if attacked is increased by that many. You may make a save against this technique or dispel it as normal, if the subject does not wish to be healed.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "367d895e3aaff6bf": {
         "_id": "367d895e3aaff6bf",
         "name": "Use",
         "actionType": "mwak",
@@ -72,10 +79,11 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -84,7 +92,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -96,8 +104,14 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0
   },
   "effects": [],
   "folder": "0cssaAuwiwUkSKUi",

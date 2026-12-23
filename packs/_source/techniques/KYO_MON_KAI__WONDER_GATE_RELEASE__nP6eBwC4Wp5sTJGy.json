@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/explosion-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092861,
+    "modifiedTime": 1797956092861,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>As Kei-mon Kai, except as above, and you open the Wonder Gate, improving the bonuses to +10 Strength and Dexterity, +30 ft land speed, and the temporary Chakra gained increases to 24. You do not gain temporary Chakra per round, but do gain a +8 bonus to Initiative, as well as to Balance, Climb, Jump, Swim and Tumble checks, and are covered in a cloak of blazing Chakra, causing you to fail all Hide checks. When opening the Wonder Gate, adjacent creatures take 1d10 force damage, and are knocked back based on their size: Medium-size or smaller (30 ft), Large (20 ft), Huge (10 ft), Gargantuan or larger (no knockback).<br><br>The damage you take increases to 8 damage per round. When the Wonder Gate closes, you are @Condition[exhausted]{exhausted} until the end of the encounter, plus 1 hour afterward (Fortitude DC 30 negates).<br><br>If the Gate was open for more than 1 round, you take a cumulative -8 penalty to all ability scores for 24 hours after the Gate closes, and you take 50% increased damage from all sources for 1 minute after it closes.</p>\n\n\n<p><b>Mastery:</b> The fifth step reduces damage taken to 7 per round, reduces the penalty to ability scores to -4 (still cumu-lative), and you will not suffer extra damage once the Gate closes.</p>\n<hr><p><b>Requires:</b> Kei-mon Kai (t)</p>\n",
+      "value": "<p>As Kei-mon Kai, except as above, and you open the Wonder Gate, improving the bonuses to +10 Strength and Dexterity, +30 ft land speed, and the temporary Chakra gained increases to 24. You do not gain temporary Chakra per round, but do gain a +8 bonus to Initiative, as well as to Balance, Climb, Jump, Swim and Tumble checks, and are covered in a cloak of blazing Chakra, causing you to fail all Hide checks. When opening the Wonder Gate, adjacent creatures take 1d10 force damage, and are knocked back based on their size: Medium-size or smaller (30 ft), Large (20 ft), Huge (10 ft), Gargantuan or larger (no knockback).<br><br>The damage you take increases to 8 damage per round. When the Wonder Gate closes, you are @Condition[exhausted]{exhausted} until the end of the encounter, plus 1 hour afterward (Fortitude DC 30 negates).<br><br>If the Gate was open for more than 1 round, you take a cumulative -8 penalty to all ability scores for 24 hours after the Gate closes, and you take 50% increased damage from all sources for 1 minute after it closes.</p>\n\n\n<p><b>Mastery:</b> The fifth step reduces damage taken to 7 per round, reduces the penalty to ability scores to -4 (still cumu-lative), and you will not suffer extra damage once the Gate closes.</p>\n<hr><p><b>Requires:</b> Kei-mon Kai (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "j4pL5c9TXeKxbxi4": {
         "_id": "j4pL5c9TXeKxbxi4",
         "name": "Use",
         "actionType": "other",
@@ -71,10 +78,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -91,7 +99,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -101,7 +109,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "241"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "u0wQae0gUoAmAeQA",

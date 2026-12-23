@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/vines-jade-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092843,
+    "modifiedTime": 1797956092843,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>Utilizing amplified sound waves, you damage the living and manipulate the dead. Each round, living creatures take 1d8 sonic damage and make a save to avoid becoming @Condition[deaf;duration=1]{deafened} for 1 round. Each round, the corpses of Medium-sized and smaller creatures of your type are raised as 1HD zombies (See D20 Modern, p267) under your control. If those zombies move out of the area, they immediately deanimate. Unless a zombie's body is completely destroyed, it will rise again the next round.<br><br>While performing the technique, you can freely make Perform checks using the instrument held to impress a person or crowd (as per the Perform skill).</p>\n<hr><p><b>Requires:</b> Perform (stringed instrument) 10 ranks</p>\n",
+      "value": "<p>Utilizing amplified sound waves, you damage the living and manipulate the dead. Each round, living creatures take 1d8 sonic damage and make a save to avoid becoming @Condition[deaf;duration=1]{deafened} for 1 round. Each round, the corpses of Medium-sized and smaller creatures of your type are raised as 1HD zombies (See D20 Modern, p267) under your control. If those zombies move out of the area, they immediately deanimate. Unless a zombie's body is completely destroyed, it will rise again the next round.<br><br>While performing the technique, you can freely make Perform checks using the instrument held to impress a person or crowd (as per the Perform skill).</p>\n<hr><p><b>Requires:</b> Perform (stringed instrument) 10 ranks</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "17cc234237226c2c": {
         "_id": "17cc234237226c2c",
         "name": "Use",
         "actionType": "spellsave",
@@ -66,10 +73,6 @@
           "value": "0"
         },
         "area": "30 ft Burst",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "30"
-        },
         "damage": {
           "parts": [
             {
@@ -83,10 +86,15 @@
         "save": {
           "type": "fort",
           "description": "Fortitude partial"
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -95,7 +103,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -108,8 +116,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sMOkGcYscAAYkYyK",

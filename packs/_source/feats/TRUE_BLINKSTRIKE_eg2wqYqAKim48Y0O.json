@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/melee/blade-tip-energy-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098730,
+    "modifiedTime": 1797956098730,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "classFeat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Blinkstrike +3 class ability, Quick Draw, Dodge, Mobility, Agile Riposte.</p>\n<p><b>Benefit:</b> As a free action, you may upgrade your Blinkstrike stance for one round. While upgraded, you lose your Blinkstrike bonus to Defense, but gain a bonus to attack and damage equal to half your Blinkstrike level, rounded up. In addition, you may make a Full Attack and still move up to your speed (you may tumble normally or use Blink Step as part of this move), though you must move at least 5 ft. between each attack, and you cannot move to a square you have previ- ously occupied that turn. These bonuses only apply while you are in the Blinkstrike stance.</p>",
-      "summary": "As a free action, you may upgrade your Blinkstrike stance for one round. While upgraded, you lose your Blinkstrike…",
-      "instructions": ""
+      "summary": "As a free action, you may upgrade your Blinkstrike stance for one round. While upgraded, you lose your Blinkstrike…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "YIwCqqseAU6OcEks",

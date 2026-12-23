@@ -1,13 +1,15 @@
 {
   "_id": "NnjWpnKnaiCv0016",
-  "_key": "!items!NnjWpnKnaiCv0016",
   "_stats": {
-    "coreVersion": "13.351",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956102523,
+    "modifiedTime": 1797956102523,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "type": "weapon",
   "name": "Kunai, Curved",
@@ -15,17 +17,18 @@
   "folder": "NnjWpnFolderC003",
   "system": {
     "description": {
-      "value": "<p>As kunai, but when thrown, you suffer a −2 penalty to attacks with this weapon.</p>",
-      "unidentified": ""
+      "value": "<p>As kunai, but when thrown, you suffer a −2 penalty to attacks with this weapon.</p>"
     },
-    "actions": [
-      {
-        "_id": "KnaiCvActTwak001",
+    "actions": {
+      "iNpKpgWWn1rjr1dJ": {
+        "_id": "iNpKpgWWn1rjr1dJ",
         "name": "Throw (−2)",
         "actionType": "twak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -37,7 +40,9 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 4, @size)",
-              "types": ["slashing"]
+              "types": [
+                "slashing"
+              ]
             }
           ]
         },
@@ -46,17 +51,26 @@
           "value": "5",
           "maxIncrements": 5
         },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 0
       },
-      {
-        "_id": "KnaiCvActMwak002",
+      "pnfYbut69gJnwNno": {
+        "_id": "pnfYbut69gJnwNno",
         "name": "Melee",
         "actionType": "mwak",
         "activation": {
           "type": "attack",
-          "unchained": { "type": "attack" }
+          "unchained": {
+            "type": "attack"
+          }
         },
         "ability": {
           "attack": "_default",
@@ -67,30 +81,55 @@
           "parts": [
             {
               "formula": "sizeRoll(1, 4, @size)",
-              "types": ["slashing"]
+              "types": [
+                "slashing"
+              ]
             }
           ]
         },
-        "range": { "units": "melee", "value": "0" },
-        "duration": { "units": "inst" },
-        "extraAttacks": { "type": "standard" },
-        "uses": { "autoDeductChargesCost": "0" }
+        "range": {
+          "units": "melee",
+          "value": "0"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "standard"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "sort": 100000
       }
-    ],
+    },
     "subType": "ninWeapons",
     "weaponSubtype": "1h",
-    "weaponGroups": ["ninWeapons", "thrown"],
-    "weight": { "value": 0.5 },
-    "price": 7,
+    "weaponGroups": [
+      "ninWeapons",
+      "thrown"
+    ],
+    "weight": {
+      "value": 0.5
+    },
+    "price": {
+      "base": 7,
+      "unit": "gp"
+    },
     "quantity": 1,
-    "identified": true,
-    "carried": true,
     "equipped": false,
     "hardness": 10,
-    "hp": { "base": 2 }
+    "hp": {
+      "base": 2
+    },
+    "mods": {},
+    "alignments": {}
   },
   "effects": [],
-  "ownership": { "default": 0 },
+  "ownership": {
+    "default": 0
+  },
   "sort": 0,
-  "flags": {}
+  "flags": {},
+  "_key": "!items!NnjWpnKnaiCv0016"
 }

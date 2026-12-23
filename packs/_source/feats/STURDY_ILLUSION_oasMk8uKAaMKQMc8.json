@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/perception/eye-slit-pink.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099300,
+    "modifiedTime": 1797956099300,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Any 1 meta-Chakra feat, Genjutsu 12 ranks.</p>\n<p><b>Benefit:</b> When applied to a Genjutsu technique, it has a 20% chance to resist being dispelled (when someone attempts to dispel it, roll to determine if the at- tempt is resisted). The technique's Perform Requirements increase by 2, and the Chakra Cost increases by 1 for every 2 Ranks of the technique (rounded up).</p>\n<p><b>Special:</b> A technique enhanced by this feat cannot be enhanced by other meta-Chakra feats.</p>",
-      "summary": "When applied to a Genjutsu technique, it has a 20% chance to resist being dispelled (when someone attempts to dispel…",
-      "instructions": ""
+      "summary": "When applied to a Genjutsu technique, it has a 20% chance to resist being dispelled (when someone attempts to dispel…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

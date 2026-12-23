@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099893,
+    "modifiedTime": 1797956099893,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Str or Int 13.</p>\n<p><b>Benefit:</b> Up to three times per day, you can spend a meta-Chakra charge when performing a 'defensive maneuver' or 'avoiding an attack'. If you do, the action's use does not count against your daily limit or against that technique's uses per day (if any).</p>\n<p><b>Special:</b> Can be selected a second time to get two additional uses per day. The prerequisite increases to Str or Int 15.</p>",
-      "summary": "Up to three times per day, you can spend a meta-Chakra charge when performing a 'defensive maneuver' or 'avoiding an…",
-      "instructions": ""
+      "summary": "Up to three times per day, you can spend a meta-Chakra charge when performing a 'defensive maneuver' or 'avoiding an…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

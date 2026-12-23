@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/skills/weapon_03.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092865,
+    "modifiedTime": 1797956092865,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>This technique is the style's only noutoujutsu (swordsheathing technique), which allows you to sheathe your weapon at incredible speed, creating a shockwave that is amplified by your Chakra. As such, the weapon used must be unsheathed when using this technique, and will be sheathed once the technique has been performed.<br><br>The shockwave deals 1d6 sonic damage per 2 levels (maximum 5d6; Fortitude halves). Creatures damaged are @Condition[stunned;duration=1]{stunned} for 1 round (Fortitude negates).<br><br>Creatures within 50 ft suffer a -2 penalty to Listen checks for one round (Fortitude DC 15 negates).</p>\n<hr><p><b>Requires:</b> Speed Rank 2 (a) and 3 Hiten Mitsurugi Ryu techniques</p>\n",
+      "value": "<p>This technique is the style's only noutoujutsu (swordsheathing technique), which allows you to sheathe your weapon at incredible speed, creating a shockwave that is amplified by your Chakra. As such, the weapon used must be unsheathed when using this technique, and will be sheathed once the technique has been performed.<br><br>The shockwave deals 1d6 sonic damage per 2 levels (maximum 5d6; Fortitude halves). Creatures damaged are @Condition[stunned;duration=1]{stunned} for 1 round (Fortitude negates).<br><br>Creatures within 50 ft suffer a -2 penalty to Listen checks for one round (Fortitude DC 15 negates).</p>\n<hr><p><b>Requires:</b> Speed Rank 2 (a) and 3 Hiten Mitsurugi Ryu techniques</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "26686d0df930a458": {
         "_id": "26686d0df930a458",
         "name": "Use",
         "actionType": "mwak",
@@ -65,10 +72,6 @@
           "units": "personal"
         },
         "area": "20 ft Burst",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "20"
-        },
         "damage": {
           "parts": [
             {
@@ -84,10 +87,15 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -104,7 +112,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -116,8 +124,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "Oya4aCKe8kKAMKoa",

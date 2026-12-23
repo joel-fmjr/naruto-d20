@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/link-blue-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092817,
+    "modifiedTime": 1797956092817,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>The target must be bearing a child (of any type) and be within a day from going into labor or otherwise birthing it. You take the soul stored with the Katou Shin Fuuin technique, and transfer it from the object into the unborn child. The unborn child gains a bonus to a score modifier, up to +4. (For example, if the subject's highest ability score was 20 Constitution, the infant would gain a +4 bonus to Constitution; in case of a tie, single ability score based on the subject's highest ability determine at random).<br><br>In addition, the child gains any template or bloodline the subject has (except Moujuu Aishou), and has a 75% chance to gain the subject's primary allegiance as one of its own allegiances. The GM may decide to award additional effects or special templates depending on the subject (such as granting the Ghastly Inheritance template when sealing the Kyuubi's spirit). Upon child- birth, the creature that bore the child will die (no save). If the target succeeded at their save, the soul escapes and vanishes, allowing it to later be resurrected once again.</p>\n<hr><p><b>Requires:</b> Katou Shin Fuuin (t)</p>\n",
+      "value": "<p>The target must be bearing a child (of any type) and be within a day from going into labor or otherwise birthing it. You take the soul stored with the Katou Shin Fuuin technique, and transfer it from the object into the unborn child. The unborn child gains a bonus to a score modifier, up to +4. (For example, if the subject's highest ability score was 20 Constitution, the infant would gain a +4 bonus to Constitution; in case of a tie, single ability score based on the subject's highest ability determine at random).<br><br>In addition, the child gains any template or bloodline the subject has (except Moujuu Aishou), and has a 75% chance to gain the subject's primary allegiance as one of its own allegiances. The GM may decide to award additional effects or special templates depending on the subject (such as granting the Ghastly Inheritance template when sealing the Kyuubi's spirit). Upon child- birth, the creature that bore the child will die (no save). If the target succeeded at their save, the soul escapes and vanishes, allowing it to later be resurrected once again.</p>\n<hr><p><b>Requires:</b> Katou Shin Fuuin (t)</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e9614c0a64708a5a": {
         "_id": "e9614c0a64708a5a",
         "name": "Use",
         "actionType": "save",
@@ -71,10 +78,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [
         {
@@ -91,7 +99,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -104,8 +112,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "IyI6SaQ4YeCUiO6A",

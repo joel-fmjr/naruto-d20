@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-magenta-3.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092834,
+    "modifiedTime": 1797956092834,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You open the Initial Gate, gaining a +2 enhancement bonus to Strength and Dexterity scores and a 10 ft increase to your land speed. You are unable to suppress your Chakra Signature while gaining these bonuses. At the start of each of your turns while the technique lasts, you take 2 damage (which bypasses DR). If the damage would reduce your HP below 1, the technique will end instead.<br><br>When the technique ends, you are @Condition[fatigued]{fatigued} for the rest of the encounter, and for 1 minute afterward (Fortitude DC 15 negates). The technique automatically ends when the encounter ends, unless you specify otherwise.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.</p>\n",
+      "value": "<p>You open the Initial Gate, gaining a +2 enhancement bonus to Strength and Dexterity scores and a 10 ft increase to your land speed. You are unable to suppress your Chakra Signature while gaining these bonuses. At the start of each of your turns while the technique lasts, you take 2 damage (which bypasses DR). If the damage would reduce your HP below 1, the technique will end instead.<br><br>When the technique ends, you are @Condition[fatigued]{fatigued} for the rest of the encounter, and for 1 minute afterward (Fortitude DC 15 negates). The technique automatically ends when the encounter ends, unless you specify otherwise.</p>\n\n\n<p><b>Mastery:</b> The third step allows you to activate this technique as part of opening a greater Gate. Doing so will not grant you its benefits, nor will it have you suffer from any of its penalties.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -57,12 +64,19 @@
         "freeRounds": 5,
         "choice": "",
         "element": false,
-        "elementDoubleStep": 5
-      }
+        "elementDoubleStep": 5,
+        "allowStanceStacking": false,
+        "heal": "",
+        "clearConditions": ""
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
     },
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "4FWjMPla95hj1vdP": {
         "_id": "4FWjMPla95hj1vdP",
         "name": "Use",
         "actionType": "other",
@@ -79,10 +93,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -91,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -101,7 +116,10 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "239"
       }
-    ]
+    ],
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "A80aSoSwEwO8Qes4",

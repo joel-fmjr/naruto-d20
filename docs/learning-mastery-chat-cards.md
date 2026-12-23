@@ -9,7 +9,7 @@ de perícia e do card de uso de técnica.
 
 Antes existiam **dois cards** por tentativa:
 
-1. O card da rolagem, criado por `pf1.dice.d20Roll(...)` (template `roll-ext.hbs` do PF1e).
+1. O card da rolagem, criado por `pf1.dice.d20Roll(...)` (template `systems/pf1/templates/chat/roll-ext.hbs`).
 2. Um card extra de progresso, criado por `postProgressionCard` (template `learning-result.hbs`).
 
 Isso poluía o chat e separava a rolagem do seu resultado. Agora o resultado é **anexado ao card da
@@ -26,10 +26,10 @@ do card:
 {{/each}}
 ```
 
-Os testes de perícia nativos usam exatamente isso (`actor-pf.mjs`, `chatTemplateData.properties`).
+Os testes de perícia nativos usam exatamente isso (opção `notes` de `pf1.dice.d20Roll`).
 O partial `item-notes.hbs` espera `notes` = array de `{ text, source? }`.
 
-Como o resultado do progresso só é conhecido **depois** da rolagem (e `chatTemplateData` precisaria
+Como o resultado do progresso só é conhecido **depois** da rolagem (e `notes` precisaria
 ser passado antes dela), a estratégia é **renderizar os mesmos grupos `item-notes.hbs` e anexá-los
 ao `content` da mensagem da rolagem já criada**. O resultado visual é idêntico aos footnotes nativos.
 
@@ -53,6 +53,7 @@ Funções em `scripts/data/training-progression.mjs`:
 |---|---|
 | `renderProgressionBlock({ lead, footer, cssClass })` | Renderiza o bloco (grupos `item-notes.hbs`: `lead` vira o grupo **Info** = `PF1.InfoShort`; `footer` é quebrado por `"; "` no grupo **Training** = `NarutoD20.Cards.TrainingHeader`). O título é omitido (redundante com o flavor da rolagem). |
 | `spliceProgressionBlock(currentContent, html)` | Remove qualquer bloco `.naruto-learn-progression` existente e concatena o novo → string idempotente. |
+| `attachProgressionBlock(message, html)` | Grava o bloco na mensagem da rolagem. O Foundry só desenha a rolagem de uma mensagem sem conteúdo próprio, então ela é renderizada junto com o bloco. |
 | `postProgressionCard(...)` | **Mantida** apenas para cards autônomos **sem rolagem** (ver abaixo). |
 
 Estilos em `styles/chat/technique-cards.css` (`.naruto-learn-progression`), reaproveitando o visual
@@ -61,18 +62,17 @@ Estilos em `styles/chat/technique-cards.css` (`.naruto-learn-progression`), reap
 ## Fluxo (learning e mastery compartilham o motor)
 
 O motor compartilhado é `scripts/data/training-progression.mjs`; os fluxos específicos são
-`scripts/learn-technique.mjs` e `scripts/master-technique.mjs`.
+`scripts/features/techniques/learn.mjs` e `scripts/features/techniques/master.mjs`.
 
 1. `attemptLearnTechnique` / `attemptMasterTechnique` validam ator/estado/chakra e resolvem a perícia.
-2. `rollLearnCheck` / `rollMasteryCheck` rolam com `pf1.dice.d20Roll(...)` (diálogo Take 10, roll
-   mode etc.) → **card da rolagem** criado.
+2. `rollLearnCheck` / `rollMasteryCheck` rolam com `rollD20Check` (`scripts/features/chat/d20-check.mjs`),
+   que mostra o diálogo do PF1e e depois chama `pf1.dice.d20Roll(...)` → **card da rolagem** criado.
 3. `resolveLearnAttempt` / `resolveMasterAttempt`:
    - computam o resultado (`buildLearnAttemptResult` / `buildMasteryAttemptResult`), debitam chakra,
      persistem `system.learning` / `system.mastery*`;
    - montam as partes do card via `buildLearnAttemptCardParts` / `buildMasterAttemptCardParts`
      (`{ title, lead, footer, cssClass }`, reusando as chaves `NarutoD20.Cards.Learn.*` / `Master.*`);
-   - renderizam o bloco e **anexam ao card da rolagem** (`spliceProgressionBlock` +
-     `rollMessage.update`), marcando-o como *rerollable* (`markNarutoRollRerollable`).
+   - renderizam o bloco e **anexam ao card da rolagem** (`attachProgressionBlock`), marcando-o como *rerollable* (`markNarutoRollRerollable`).
 
 `resolveLearnAttempt` / `resolveMasterAttempt` aceitam `returnBlock: true` para **só retornar**
 `{ html, result }` sem mexer na mensagem — usado pelos fluxos de reroll / Action Point, que combinam
@@ -84,7 +84,7 @@ Ambos operam **no próprio card da rolagem** (não há mais card secundário nem
 secundário). Registrados por `registerProgressionRollReroll(source, config)`.
 
 - **Reroll** (`getChatMessageContextOptions` → Keep New/Higher/Lower): `rerollMessage`
-  (`scripts/chat-rerolls.mjs`) monta o `baseContent` (comparação das rolagens) e o passa para
+  (`scripts/features/chat/rerolls.mjs`) monta o `baseContent` (comparação das rolagens) e o passa para
   `applyReroll`. O handler de progressão re-resolve a tentativa (`returnBlock: true`) e **retorna a
   string final** `baseContent + bloco`; `rerollMessage` grava esse conteúdo. Handlers genéricos sem
   retorno (ex.: `shinobi-learn-check`) continuam usando só o `baseContent`.
@@ -92,7 +92,7 @@ secundário). Registrados por `registerProgressionRollReroll(source, config)`.
   total turbinado e grava `buildActionPointContent(...) + bloco` na mesma mensagem, marcando
   `actionPointApplied` para impedir novas alterações.
 
-Helpers exportados de `scripts/chat-rerolls.mjs` para esses fluxos:
+Helpers exportados de `scripts/features/chat/rerolls.mjs` para esses fluxos:
 `buildRerollComparisonContent`, `buildActionPointContent`, `buildActionPointFlags`.
 
 > Reroll/AP são **one-shot**: após aplicados, `flags.reroll.isReroll` / `actionPointApplied` impedem

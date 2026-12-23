@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/beam-red-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092825,
+    "modifiedTime": 1797956092825,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You must be adjacent to your animal companion to use this technique. You and your animal companion fuse into a large, two-headed wolf. You gain a size category, a bonus to your Strength, Dexterity and Constitution equal to your animal companion's ability modifiers in those scores, and your movement speed increases by 15 ft. In addition, you gain a number of claw attacks based on your BaB, as well as two bite attacks.<br><br>Your animal companion and all of your equipment merges into your new form and becomes unavailable while the transformation lasts. You become unable to make hand or half seals and cannot use techniques unless they require you to be affected by this technique.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (f) and a Dog or Wolf animal companion</p>\n",
+      "value": "<p>You must be adjacent to your animal companion to use this technique. You and your animal companion fuse into a large, two-headed wolf. You gain a size category, a bonus to your Strength, Dexterity and Constitution equal to your animal companion's ability modifiers in those scores, and your movement speed increases by 15 ft. In addition, you gain a number of claw attacks based on your BaB, as well as two bite attacks.<br><br>Your animal companion and all of your equipment merges into your new form and becomes unavailable while the transformation lasts. You become unable to make hand or half seals and cannot use techniques unless they require you to be affected by this technique.</p>\n<hr><p><b>Requires:</b> Moujuu Aishou (f) and a Dog or Wolf animal companion</p>",
       "summary": "",
       "instructions": ""
     },
@@ -45,9 +52,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "e7d2a0f6b680b2f5": {
         "_id": "e7d2a0f6b680b2f5",
         "name": "Use",
         "actionType": "other",
@@ -63,10 +70,11 @@
         },
         "range": {
           "units": "personal"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -75,7 +83,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -87,8 +95,16 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "chakraResistance": false,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "sMOkGcYscAAYkYyK",

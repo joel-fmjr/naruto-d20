@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/magic/symbols/cog-glowing-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956099294,
+    "modifiedTime": 1797956099294,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Benefit:</b> Choose a Ninjutsu or Genjutsu technique subtype. You are treated as one level higher when per- forming techniques of that type, and gain a +1 enhancement bonus to your skill threshold for those techniques. You may choose Universal, which applies to all Ninjutsu or Genjutsu without a subtype.</p>\n<p><b>Special:</b> May be selected more than once, applying to a different subtype each time.</p>",
-      "summary": "Choose a Ninjutsu or Genjutsu technique subtype. You are treated as one level higher when per- forming techniques of…",
-      "instructions": ""
+      "summary": "Choose a Ninjutsu or Genjutsu technique subtype. You are treated as one level higher when per- forming techniques of…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",

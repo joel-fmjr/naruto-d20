@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/fireball-sky-1.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092866,
+    "modifiedTime": 1797956092866,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You infuse falling rain with Chakra, turning it into a dragon of rain that circles the area. Each round, you can direct the dragon to attack a creature within the area, making a touch attack at a +12 bonus, dealing 2d6+2 water damage. Creatures hit must save against poison (Fortitude DC 15, primary and secondary damage 1d4 temporary Wisdom damage). This technique can only be used in a rainy area.</p>\n\n\n\n",
+      "value": "<p>You infuse falling rain with Chakra, turning it into a dragon of rain that circles the area. Each round, you can direct the dragon to attack a creature within the area, making a touch attack at a +12 bonus, dealing 2d6+2 water damage. Creatures hit must save against poison (Fortitude DC 15, primary and secondary damage 1d4 temporary Wisdom damage). This technique can only be used in a rainy area.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -47,9 +54,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "0ff31271952f2411": {
         "_id": "0ff31271952f2411",
         "name": "Use",
         "actionType": "rwak",
@@ -67,10 +74,6 @@
           "units": "medium"
         },
         "area": "50 ft Emanation *",
-        "measureTemplate": {
-          "type": "circle",
-          "size": "50"
-        },
         "damage": {
           "parts": [
             {
@@ -86,10 +89,15 @@
           "damage": "str",
           "critRange": 20,
           "critMult": 2
+        },
+        "sort": 0,
+        "areaTemplate": {
+          "type": "circle",
+          "size": "50"
         }
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -98,7 +106,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -111,8 +119,15 @@
       }
     ],
     "automation": {
-      "enabled": false
-    }
+      "enabled": false,
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0,
+      "targetMode": "auto"
+    },
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "YKs46qw0QmoMSkac",

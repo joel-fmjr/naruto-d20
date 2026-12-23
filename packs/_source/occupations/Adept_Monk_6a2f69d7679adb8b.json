@@ -1,6 +1,5 @@
 {
   "_id": "6a2f69d7679adb8b",
-  "_key": "!items!6a2f69d7679adb8b",
   "name": "Adept Monk",
   "type": "feat",
   "system": {
@@ -12,11 +11,7 @@
       "Occupation",
       "Core"
     ],
-    "classSkills": {},
-    "changes": [],
-    "links": {
-      "supplements": []
-    }
+    "alignments": {}
   },
   "img": "icons/skills/social/diplomacy-peace-alliance.webp",
   "flags": {
@@ -128,5 +123,23 @@
         ]
       }
     }
-  }
+  },
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf1",
+    "systemVersion": "12.1",
+    "createdTime": 1797956102893,
+    "modifiedTime": 1797956102893,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!6a2f69d7679adb8b"
 }

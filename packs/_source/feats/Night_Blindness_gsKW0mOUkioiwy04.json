@@ -4,45 +4,32 @@
   "type": "feat",
   "img": "icons/sundries/lights/candle-lit-angelic.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956098739,
+    "modifiedTime": 1797956098739,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "misc",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Must have eyes. Cannot have darkvision or low-light vision.</p>\n<p><b>Benefit:</b> A character takes double the normal penalties within darkness conditions.</p>\n<p><b>Gain:</b> Taking this flaw grants you one bonus feat.</p>",
-      "summary": "A character takes double the normal penalties within darkness conditions. Gain: Taking this flaw grants you one bonus feat.",
-      "instructions": ""
+      "summary": "A character takes double the normal penalties within darkness conditions. Gain: Taking this flaw grants you one bonus feat."
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [
-      {
+    "changes": {
+      "Yr26pbaT8RBwxWgV": {
         "formula": "1",
         "target": "bonusFeats",
         "type": "untyped",
-        "operator": "add",
-        "_id": "ceieGCAGw6WwOuW8"
+        "_id": "Yr26pbaT8RBwxWgV"
       }
-    ],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
     },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "OySC4cuKwYoUSO4g",

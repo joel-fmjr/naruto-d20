@@ -4,16 +4,23 @@
   "type": "naruto-d20.technique",
   "img": "systems/pf1/icons/spells/runes-royal-2.jpg",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956092859,
+    "modifiedTime": 1797956092859,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
+    "htmlFields": [
+      "description.value",
+      "description.instructions"
+    ],
     "description": {
-      "value": "<p>You transfer a seal onto the target, sealing its natural energies and making it unable to use any Supernatural or Spell-like abilities. The subject suffers a -5 penalty to Chakra Control checks, and if it wishes to perform a technique, it must succeed at a Chakra Control check (DC 15 + Technique Rank) first to do so.<br><br>Can be dispelled by using the same technique on the target again. Disappears upon the target's death.</p>\n\n\n\n",
+      "value": "<p>You transfer a seal onto the target, sealing its natural energies and making it unable to use any Supernatural or Spell-like abilities. The subject suffers a -5 penalty to Chakra Control checks, and if it wishes to perform a technique, it must succeed at a Chakra Control check (DC 15 + Technique Rank) first to do so.<br><br>Can be dispelled by using the same technique on the target again. Disappears upon the target's death.</p>",
       "summary": "",
       "instructions": ""
     },
@@ -43,9 +50,9 @@
     "isCombination": false,
     "performMiscBonus": 0,
     "active": false,
-    "changes": [],
-    "actions": [
-      {
+    "changes": {},
+    "actions": {
+      "C8nu9jk8H7DIRoIs": {
         "_id": "C8nu9jk8H7DIRoIs",
         "name": "Use",
         "actionType": "save",
@@ -69,10 +76,11 @@
         "save": {
           "type": "will",
           "description": "Will negates"
-        }
+        },
+        "sort": 0
       }
-    ],
-    "scriptCalls": [],
+    },
+    "scriptCalls": {},
     "links": {
       "prerequisites": [],
       "supplements": [],
@@ -81,7 +89,7 @@
     "tag": "",
     "tags": [],
     "flags": {
-      "boolean": {},
+      "boolean": [],
       "dictionary": {}
     },
     "showInQuickbar": false,
@@ -92,7 +100,9 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "124"
       }
-    ]
+    ],
+    "mastery": 0,
+    "compExpendable": false
   },
   "effects": [],
   "folder": "2cgCEGCA88ay4Ses",

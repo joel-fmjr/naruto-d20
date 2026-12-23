@@ -4,37 +4,24 @@
   "type": "feat",
   "img": "icons/skills/melee/blade-tip-energy-green.webp",
   "_stats": {
-    "coreVersion": "13.350",
+    "coreVersion": "14.371",
     "systemId": "pf1",
-    "systemVersion": "11.11",
-    "createdTime": null,
-    "modifiedTime": null,
-    "lastModifiedBy": null
+    "systemVersion": "12.1",
+    "createdTime": 1797956095596,
+    "modifiedTime": 1797956095596,
+    "lastModifiedBy": "v4No0hou9ysEzcDX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
   },
   "system": {
     "subType": "feat",
     "abilityType": "ex",
     "description": {
       "value": "<p><b>Prerequisite:</b> Str 13.</p>\n<p><b>Benefit:</b> On your action, before making your attack rolls for the round, you may choose to subtract a number from all attack rolls for thrown weapons and add the same number to all damage rolls for those weapons. This number may not exceed your base attack bonus. The penalty on attacks and bonus damage apply until your next action.</p>",
-      "summary": "On your action, before making your attack rolls for the round, you may choose to subtract a number from all attack…",
-      "instructions": ""
+      "summary": "On your action, before making your attack rolls for the round, you may choose to subtract a number from all attack…"
     },
-    "tags": [],
-    "disabled": false,
-    "changes": [],
-    "links": {
-      "prerequisites": [],
-      "supplements": [],
-      "children": []
-    },
-    "actions": [],
-    "scriptCalls": [],
-    "flags": {
-      "boolean": {},
-      "dictionary": {}
-    },
-    "showInQuickbar": false,
-    "showInCombat": false
+    "alignments": {}
   },
   "effects": [],
   "folder": "sIYCY0IyyIAy8mqI",
