@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.1.0 - 2026-12-23
+
+- The **technique and feat browsers** now use Pathfinder 1e's own browser window: sorting, grid and list views, import from the right-click menu, and a search that tolerates typos. Foundry's deprecation warning is gone.
+- Opening a browser from another rank or feat section reuses the open window, with a clean search.
+- Removed the **discipline filter of the feat browser**: no feat has a discipline set, so it never found anything.
+- Fixed the **missing icons of 15 feats**, such as Sacred Flurry, Gearhead and several Advanced Bloodlines. Drag them again from the compendium to update a character's copy.
+
 ## v3.0.0 - 2026-12-23
 
 **Requires Foundry 14.371+ and Pathfinder 1e 12.1+.** It does not run on Foundry 13: stay on [2.5.1](https://github.com/joel-fmjr/naruto-d20/releases/download/v2.5.1/module.json) there, and do not update the module.

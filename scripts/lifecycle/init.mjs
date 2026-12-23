@@ -26,8 +26,6 @@ export function registerInitHook() {
       `modules/${MODULE_ID}/templates/item/rank-grant-config.hbs`,
       `modules/${MODULE_ID}/templates/item/wealth-dc-config.hbs`,
       `modules/${MODULE_ID}/templates/actor/technique-synckit.hbs`,
-      `modules/${MODULE_ID}/templates/apps/technique-browser.hbs`,
-      `modules/${MODULE_ID}/templates/apps/feat-browser.hbs`,
       `modules/${MODULE_ID}/templates/chat/technique-perform.hbs`,
       `modules/${MODULE_ID}/templates/chat/learning-result.hbs`,
     ]);
