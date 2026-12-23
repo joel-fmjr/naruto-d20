@@ -49,6 +49,14 @@
   padding-block: 0;
 }
 
+/* PF1e fills inputs with the same color as the box titles in the dark theme. Its own boxes hold
+   spans, which have no fill, so ours drop it to keep the title and the value apart. */
+:is(.chakra, .naruto-summary-stats) .info-box > input.value.text-box,
+.chakra .info-box > .value > .chakra-nature-select {
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+
 .chakra .combat-stats {
   display: flex;
   flex-flow: row nowrap;
