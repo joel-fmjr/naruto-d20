@@ -13,9 +13,12 @@ existentes, aproveitando rolagens, buffs e fichas que você já conhece.
 
 | | |
 |---|---|
-| Foundry VTT | mínimo 11, verificado em 13 |
-| Sistema | Pathfinder 1e (`pf1`) ≥ 11.11 |
+| Foundry VTT | mínimo 11, verificado em 13; não funciona na 14 |
+| Sistema | Pathfinder 1e (`pf1`) 11.11 |
 | Instalação | sem etapa de build — pronto para ativar |
+
+Esta é a linha **2.x**, para Foundry 13. Para Foundry 14 e pf1e 12.1, use a
+[linha 3.x](https://github.com/joel-fmjr/naruto-d20/tree/master).
 
 ---
 
@@ -25,8 +28,14 @@ existentes, aproveitando rolagens, buffs e fichas que você já conhece.
 do manifest e instale — assim o Foundry detecta e aplica atualizações automaticamente:
 
 ```
-https://github.com/ezioaalves/naruto-d20/releases/latest/download/module.json
+https://github.com/joel-fmjr/naruto-d20/releases/download/foundry-v13/module.json
 ```
+
+Esta URL passa a funcionar com o lançamento da 2.5.2.
+
+**Já tem a 2.5.1 ou anterior?** Ela procura atualizações no endereço que agora é da 3.x. Desinstale o
+módulo na tela de setup e instale de novo pela URL acima, uma única vez, antes de
+abrir qualquer mundo. Os dados dos mundos não são apagados.
 
 **Manual:**
 
@@ -173,9 +182,12 @@ Cada versão publicada gera uma GitHub Release com `module.json` e `module.zip` 
 artefatos de runtime). Uma nova versão é lançada empurrando uma tag de versão:
 
 ```bash
-git tag v1.2.3
-git push origin v1.2.3
+git tag v2.5.2
+git push origin v2.5.2
 ```
+
+Tags `v2.*` saem da branch `2.x` e nunca são marcadas como "latest", que é da 3.x. O workflow também
+atualiza a release fixa `foundry-v13`, consultada pelo Foundry 13.
 
 O Foundry detecta atualizações automaticamente quando o módulo é instalado pela manifest URL.
 
