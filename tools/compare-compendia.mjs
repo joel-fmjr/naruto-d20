@@ -18,7 +18,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 
-import { renameSkill, renameTarget } from "../scripts/dev/v11-ids.mjs";
+import { renameSkill, renameTarget, TARGET_RENAMES } from "../scripts/dev/v11-ids.mjs";
 
 const MODULE_ID = "naruto-d20";
 const SOURCE_DIR = "packs/_source";
@@ -42,7 +42,11 @@ function compareDocuments(before, after, prefix, { isExpectedExtra = () => false
     const label = `${prefix}${doc.name} [${doc._id}]`;
     const now = current.get(doc._id);
     if (!now) found.push(`${label}: missing`);
-    else found.push(...compareDocument(doc, now).map((line) => `${label}: ${line}`));
+    else {
+      const lines = compareDocument(doc, now);
+      if (doc.items || now.items) lines.push(...compareActorContents(doc, now));
+      found.push(...lines.map((line) => `${label}: ${line}`));
+    }
   }
   for (const doc of after) {
     if (known.has(doc._id) || isExpectedExtra(doc)) continue;
@@ -51,7 +55,8 @@ function compareDocuments(before, after, prefix, { isExpectedExtra = () => false
   return found;
 }
 
-function compareDocument(before, after) {
+/** Compare what both versions keep on a document itself, without its embedded items. */
+export function compareDocument(before, after) {
   const found = [];
   const check = (label, was, is) => {
     if (!isDeepStrictEqual(was, is)) found.push(`${label}: ${show(was)} → ${show(is)}`);
@@ -118,7 +123,6 @@ function compareDocument(before, after) {
     }
   }
 
-  if (before.items || after.items) found.push(...compareActorContents(before, after));
   return found;
 }
 
@@ -164,22 +168,33 @@ function compareActorContents(before, after) {
 }
 
 /** Rows of a list or record, in the order PF1e shows them. */
-function rows(collection) {
+export function rows(collection) {
   return Object.values(collection ?? {}).toSorted((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
 }
 
-/** Foundry trims HTML on save, writes apostrophes as they are and escapes a lone `<`. */
-function cleanHtml(html) {
+/**
+ * Foundry trims HTML on save, writes apostrophes as they are, escapes a lone `<`
+ * and closes empty tags its own way.
+ */
+export function cleanHtml(html) {
   return (html ?? "")
     .replace(/&#(?:39|x27);/gi, "'")
     .replaceAll("&lt;", "<")
+    .replace(/<(br|hr|img)\b([^>]*?)\s*\/?>/gi, "<$1$2>")
     .trim();
 }
 
 /** v11 kept free text; v12 has a list, where text without an amount gets a zero. */
 function energyResistance(eres) {
   if (!eres) return [];
-  if (!Array.isArray(eres)) return [...(eres.value ?? []), eres.custom].filter(Boolean);
+  if (!Array.isArray(eres)) {
+    const entries = (eres.value ?? []).map((entry) =>
+      entry?.types
+        ? { formula: String(entry.amount), text: entry.types.filter(Boolean).join(", ") }
+        : entry,
+    );
+    return [...entries, eres.custom].filter(Boolean);
+  }
   return eres.map(({ formula, types }) => {
     const text = (types ?? []).join(", ");
     return formula === "0" ? text : { formula, text };
@@ -190,7 +205,8 @@ function energyResistance(eres) {
 // never stores a change's `flavor`.
 const toChange = (row) => ({
   formula: String(row.formula ?? ""),
-  target: row.target ?? "",
+  // These did nothing in either version. The validator keeps them out of our packs.
+  target: TARGET_RENAMES[row.target] ?? row.target ?? "",
   type: row.type || "untyped",
   operator: row.operator || "add",
   priority: row.priority || 0,
@@ -238,7 +254,7 @@ function citedUuids(document) {
   return [...text.matchAll(COMPENDIUM_UUID)].map(([, pack, id]) => `${pack}.${id}`).sort();
 }
 
-function show(value) {
+export function show(value) {
   const text = JSON.stringify(value) ?? "nothing";
   return text.length > 300 ? `${text.slice(0, 300)}…` : text;
 }
