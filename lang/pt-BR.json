@@ -606,7 +606,7 @@
       "Browser": {
         "Special": "Especial",
         "AbilityType": "Tipo de Habilidade",
-        "LearnForEmpathy": "Aprender por Pontos de Empatia"
+        "LearnForEmpathy": "Aprender via Empatia"
       },
       "RemoveTechnique": "Remover Técnica",
       "RemoveTechniqueConfirm": "Remover <strong>{name}</strong> deste personagem?",

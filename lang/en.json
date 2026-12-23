@@ -606,7 +606,7 @@
       "Browser": {
         "Special": "Special",
         "AbilityType": "Ability Type",
-        "LearnForEmpathy": "Learn for Empathy Points"
+        "LearnForEmpathy": "Learn via Empathy"
       },
       "RemoveTechnique": "Remove Technique",
       "RemoveTechniqueConfirm": "Remove <strong>{name}</strong> from this actor?",

@@ -34,14 +34,14 @@ and `tests/compendium-browser-styles.test.mjs`. Test: `tests/compendium-browsers
 
 **Produces:** `openTechniqueBrowser({ rank })`, `openEmpathyBrowser(actor)`, `openFeatBrowser({ subType })`.
 
-- [ ] Tests for the five Review Focus lines, each filter's matching, and the row details. Run: they fail.
-- [ ] Implement. Run `npm test`: passes.
-- [ ] Run the other five checks and commit.
+- [x] Tests for the five Review Focus lines, each filter's matching, and the row details. Run: they fail.
+- [x] Implement. Run `npm test`: passes.
+- [x] Run the other five checks and commit.
 
 ### Task 2: Foundry
 
-- [ ] In a new disposable v14 world, never `kaihou`: the spec's "Checks" list. Fix what fails, with a test.
+- [x] In a new disposable v14 world, never `kaihou`: the spec's "Checks" list. Fix what fails, with a test.
 
 ### Task 3: Documents
 
-- [ ] `CLAUDE.md`, `AGENTS.md`, `docs/manual-qa.md`, `CHANGELOG.md`. Run the six checks and commit.
+- [x] `CLAUDE.md`, `AGENTS.md`, `docs/manual-qa.md`, `CHANGELOG.md`. Run the six checks and commit.
