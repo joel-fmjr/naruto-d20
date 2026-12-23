@@ -1,6 +1,6 @@
 # Changelog
 
-## v3.1.0 - unreleased
+## v3.1.0 - 2026-12-23
 
 - The **technique and feat browsers** now use Pathfinder 1e's own browser window: sorting, grid and list views, import from the right-click menu, and a search that tolerates typos. Foundry's deprecation warning is gone.
 - Opening a browser from another rank or feat section reuses the open window, with a clean search.
