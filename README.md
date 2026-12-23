@@ -1,6 +1,6 @@
 # Naruto D20
 
-Módulo para **Foundry VTT 13** que estende o sistema **Pathfinder 1e (pf1e v11.11+)** com
+Módulo para **Foundry VTT 14** que estende o sistema **Pathfinder 1e (pf1e 12.1+)** com
 mecânicas homebrew de **Naruto D20**: chakra, disciplinas ninja, técnicas como itens,
 afinidades elementais e integração nativa com o motor de bônus do pf1e.
 
@@ -13,9 +13,11 @@ existentes, aproveitando rolagens, buffs e fichas que você já conhece.
 
 | | |
 |---|---|
-| Foundry VTT | mínimo 11, verificado em 13 |
-| Sistema | Pathfinder 1e (`pf1`) ≥ 11.11 |
+| Foundry VTT | mínimo 14.371, verificado em 14 |
+| Sistema | Pathfinder 1e (`pf1`) ≥ 12.1 |
 | Instalação | sem etapa de build — pronto para ativar |
+
+Usa **Foundry 13** com pf1e 11.11? Fique na versão 2.5.1: veja [Foundry 13](#foundry-13).
 
 ---
 
@@ -25,7 +27,7 @@ existentes, aproveitando rolagens, buffs e fichas que você já conhece.
 do manifest e instale — assim o Foundry detecta e aplica atualizações automaticamente:
 
 ```
-https://github.com/ezioaalves/naruto-d20/releases/latest/download/module.json
+https://github.com/joel-fmjr/naruto-d20/releases/latest/download/module.json
 ```
 
 **Manual:**
@@ -33,6 +35,23 @@ https://github.com/ezioaalves/naruto-d20/releases/latest/download/module.json
 1. Baixe o `module.zip` da release e extraia o conteúdo em `Data/modules/naruto-d20/`.
 2. No mundo, ative o módulo em **Game Settings → Manage Modules**.
 3. Recarregue o mundo.
+
+### Foundry 13
+
+A versão 3.0 não funciona no Foundry 13. A última que funciona é a **2.5.1**. Instale por esta URL:
+
+```
+https://github.com/joel-fmjr/naruto-d20/releases/download/v2.5.1/module.json
+```
+
+Quem já tem a 2.x instalada na v13 não deve atualizar o módulo pelo Foundry: a atualização é a 3.0.
+
+### Levar um mundo da v13 para a v14
+
+**Não abra o mundo original na v14.** Faça um backup e trabalhe em uma cópia. O naruto-d20 3.0 precisa estar
+instalado antes da primeira abertura, e ligado no mundo da v13: sem ele, a migração do pf1e 12.1 perde dados. O
+passo a passo está em
+[`docs/world-migration-v3.md`](https://github.com/joel-fmjr/naruto-d20/blob/master/docs/world-migration-v3.md).
 
 ---
 
@@ -50,7 +69,7 @@ a sobra é coberta automaticamente pela reserve.
 
 ### 2. Disciplinas / Learn Checks
 
-Cinco disciplinas ninja viram skills nativas do pf1e:
+Cinco disciplinas ninja, e também Athletics, são itens de perícia do pf1e. Personagens novos já os recebem:
 
 | Disciplina        | Habilidade padrão |
 |-------------------|-------------------|
@@ -109,8 +128,9 @@ Ao usar uma técnica:
 2. Se o personagem tem ranks na disciplina ≥ o limiar da técnica, a execução é automática.
 3. Caso contrário, rola a skill da disciplina; sucesso quando o total atinge o DC de execução.
    **Falha não consome chakra.**
-4. Em caso de sucesso, deduz o custo (pool primeiro, reserve cobre o excedente).
-5. Posta um chat card com o resultado e dispara a primeira action da técnica.
+4. Em caso de sucesso, dispara a action da técnica pelo pf1e. Se ela for recusada ou cancelada, nada
+   é gasto.
+5. Deduz o custo (pool primeiro, reserve cobre o excedente), posta o chat card e aplica os buffs.
 
 ### 7. Aprendizado de técnicas
 
@@ -151,13 +171,15 @@ duplicatas em re-execuções. Controlável por configurações de mundo e por t�
 
 ### 11. Compêndios incluídos
 
-O módulo já vem com compêndios de **Técnicas**, **Buffs de Técnica** e **Feats** prontos para
-arrastar para a ficha.
+Prontos para arrastar para a ficha: **Skills**, **Techniques**, **Technique Buffs**, **Feats**,
+**Classes**, **Equipments**, **Starting Occupations**, **Occupations (Community Compendium)** e
+**Symbiote Swarms**.
 
 ### 12. Migração automática
 
-Na primeira carga após uma atualização do módulo, um GM logado dispara uma migração idempotente
-e silenciosa que adiciona campos novos a actors pré-existentes.
+Na primeira vez que um GM abre um mundo da v13 (em uma cópia, veja
+[acima](#levar-um-mundo-da-v13-para-a-v14)), o módulo converte técnicas e perícias depois da migração
+do pf1e. Se a página fechar no meio, a próxima abertura continua o trabalho.
 
 ---
 
@@ -183,9 +205,9 @@ O Foundry detecta atualizações automaticamente quando o módulo é instalado p
 
 ## Contribuindo
 
-Material para quem desenvolve ou faz QA está em [`docs/`](docs/) (checklist de QA,
+Material para quem desenvolve ou faz QA está em [`docs/`](https://github.com/joel-fmjr/naruto-d20/tree/master/docs) (checklist de QA,
 empacotamento de compêndios, referência de buff changes) e nas convenções de
-[`AGENTS.md`](AGENTS.md).
+[`AGENTS.md`](https://github.com/joel-fmjr/naruto-d20/blob/master/AGENTS.md).
 
 ---
 
