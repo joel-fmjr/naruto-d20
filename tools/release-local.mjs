@@ -135,7 +135,11 @@ async function main() {
   run("npm", ["run", "validate:compendia"], workDir);
   run("npm", ["run", "lint:css"], workDir);
   run("npm", ["run", "pack:all"], workDir);
-  run("zip", ["-r", "module.zip", ...RELEASE_FILES, "-x", "packs/_source/*", "scripts/dev/*"], workDir);
+  run(
+    "zip",
+    ["-r", "module.zip", ...RELEASE_FILES, "-x", "packs/_source/*", "scripts/dev/*"],
+    workDir,
+  );
 
   console.log(`\n✓ Local release ready`);
   console.log(`  Output directory: ${baseOut}`);
