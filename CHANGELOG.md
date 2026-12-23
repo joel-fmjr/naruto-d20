@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.5.2 - 2026-12-23
+
+**For Foundry 13 and Pathfinder 1e 11.11.** Foundry 14 uses the 3.x versions.
+
+- **Reinstall the module once** (#244): 2.x now has its own update address. Versions up to 2.5.1 look for updates where 3.x is published and will not find this one. In the setup screen, before opening any world, uninstall the module and install it again from `https://github.com/joel-fmjr/naruto-d20/releases/download/foundry-v13/module.json`. World data is kept.
+- Added **discipline-specific Genius Ninja feats** (#241): one variant per discipline replaces the generic feat, with +2 to learn checks and +1 Maximum Learn Rank. The Adept feats now apply their skill, DC, learning attempt and perform bonuses. Replace existing copies on characters with the updated compendium versions.
+- The module is now limited to Foundry 13, and installs Pathfinder 1e 11.11 instead of the newest version (#244).
+
 ## v2.5.1 - 2026-12-19
 
 - Fixed **Speed and Strength Rank prerequisites** (#239): 28 techniques, including Kensoku: Iaiken and successive rank training techniques, now link to the required rank technique. A learned rank satisfies the link without an active buff. Sync existing actor techniques to receive the links; a GM can override the prerequisite when the rank comes from another source.
