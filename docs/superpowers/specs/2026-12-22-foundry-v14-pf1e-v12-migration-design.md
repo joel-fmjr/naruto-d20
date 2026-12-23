@@ -1,7 +1,7 @@
 # Migration to Foundry v14 / PF1e v12 (naruto-d20 3.0) - Design Spec
 
 **Date:** 2026-12-22
-**Status:** awaiting approval
+**Status:** implemented (phases 1 to 7); not published
 **Verified against:** source of Foundry 14.371 and PF1e 12.1. The module has not been run on v14 yet.
 
 ## Intent
@@ -333,3 +333,17 @@ only read, and its files are byte for byte the same.
   most of its images are stored by path, and two image folders outside it have to be copied.
 - **Already broken in v13:** formulas with `a > b ? x : y` or `Roll(1,6)`, missing map images, and
   journal pages of a module that is not installed.
+
+## Phase 7 results (2026-12-23)
+
+- **Documents:** `CLAUDE.md`, `AGENTS.md`, the README and the reference documents describe Foundry 14 and
+  PF1e 12.1. A temporary script checked that the paths, commands and names they cite exist. Old plans
+  are marked as historical.
+- **Zip:** built from a clean clone with the commands of the release workflow. It no longer carries
+  `scripts/dev/`.
+- **Installed without the repository:** in a separate Foundry 14.371 with PF1e 12.1 and a new world, the zip
+  loads with no console errors and all nine compendiums. One entry of each was dropped (the skill, already
+  on the character, asked to replace it). A technique used from the sheet spent chakra and applied its buff.
+  This was a manual install: installing through the manifest can only be tested after the release.
+- **Found, not fixed:** `tools/generate-prestige-classes.pl` still writes PF1e v11 data. Its document says so.
+- **After 3.0 is published**, `releases/latest` serves 3.0. Foundry 13 users need the 2.5.1 link in the README.
