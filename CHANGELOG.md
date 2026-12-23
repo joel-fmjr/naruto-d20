@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.5.3 - 2026-12-23
+
+**For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
+
+- Fixed the **token menu** (#250): right-clicking a token with Low Reserves or Chakra Depletion no longer breaks it, and both conditions are listed there.
+
 ## v2.5.2 - 2026-12-23
 
 **For Foundry 13 and Pathfinder 1e 11.11.** Foundry 14 uses the 3.x versions.
