@@ -53,8 +53,8 @@ export const conditionLowReserveFatiguePendingPath = `${moduleFlagsPath}.conditi
 
 /**
  * Single source of truth for pf1's changes-engine integration.
- *  - pf1GetChangeFlat            → reads `path` so the engine knows where to write
- *  - CONFIG.PF1.buffTargets       → reads `label` + `sort` for the buff selector UI
+ *  - pf1.change.targets           → reads `path` so the engine knows where to write
+ *  - pf1.config.buffTargets       → reads `label` + `sort` for the buff selector UI
  *  - prepareBaseActorData reset   → reads `path` to zero the field before the engine runs
  *
  * Adding a new buff target = adding one entry here.

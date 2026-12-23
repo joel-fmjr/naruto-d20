@@ -2,7 +2,7 @@ import { getRankGrantType, rankGrantLevel } from "./buffs.mjs";
 import { getRankMaintenanceFlag } from "../maintenance/buffs.mjs";
 import { getTrainingWeightState } from "../../../data/training-weights.mjs";
 
-// "immobilized" excluded — not a native PF1e 11.11 condition; would only work
+// "immobilized" excluded — not a native PF1e condition; would only work
 // if a module registers a custom ActiveEffect status with that exact ID.
 export const IMMOBILIZING_CONDITIONS = ["helpless", "paralyzed", "grappled", "pinned"];
 

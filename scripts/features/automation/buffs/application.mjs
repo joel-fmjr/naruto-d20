@@ -40,7 +40,7 @@ export function extractTemporaryChakraGrant(changes = {}) {
 /**
  * Entry point: orchestrate buff lookup → target resolution → application.
  * Called from performTechnique after a successful perform check.
- * `action` is the ItemAction that was used — its duration is copied onto the buff.
+ * `action` is the PF1e action that was used — its duration is copied onto the buff.
  */
 export async function applyTechniqueBuff(item, actor, action) {
   const auto = item.system.automation;
@@ -331,11 +331,11 @@ function isSelfTargetingTechnique(item) {
 }
 
 /**
- * Extract duration from the ItemAction that triggered this buff.
+ * Extract duration from the PF1e action that triggered this buff.
  * Returns null to leave the buff's own duration untouched (inst / perm / seeText / missing).
  */
 function resolveBuffDurationFromAction(action) {
-  // ItemAction exposes duration as a direct property; raw data is the fallback
+  // The action exposes duration as a direct property; raw data is the fallback
   const dur = action?.duration ?? action?.data?.duration;
   if (!dur?.units || dur.units === "inst" || dur.units === "perm" || dur.units === "seeText") {
     return null;
