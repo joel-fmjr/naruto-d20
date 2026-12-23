@@ -17,7 +17,7 @@
 | Fato | Consequência |
 |---|---|
 | O PF1e 12.1 apaga `critMult` quando a ação não tem `critRange` (`pruneData`, `models/components/action.mjs:2797`) | 8 armas de personagens perdem o crítico: sete ×3 e uma ×4 |
-| Subskills próprias com ID que começa em maiúscula somem na migração | "Ninja" de Kaguya Haiiro (1 grau) e "Profession (Ninja)" de Ishimaru Kubo (6 graus) |
+| Subskills próprias com ID que começa em maiúscula somem na migração | "Ninja" (1 grau) e "Profession (Ninja)" (6 graus), em dois atores |
 | O PF1e marca o mundo como migrado mesmo quando atores falham | conferir pela comparação, não pela versão gravada |
 | Técnica dentro de um ator importado só é convertida na primeira edição | não conta como pendência; confirmar que lê certo |
 | Um mundo com o módulo desligado na primeira abertura não tem o `guardSkillCache` | o roteiro exige o módulo ligado |

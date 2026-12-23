@@ -187,8 +187,7 @@ Checked in Foundry 14.371 with PF1e 12.1.
   skill rank matches in 154 actors.
 - **Lost to a PF1e bug:** custom subskills whose old ID starts with an uppercase letter fail PF1e's
   slug check and are dropped, although PF1e reports a clean migration. In `kaihou` these are
-  Kaguya Haiiro's "Ninja" (rank 1) and Ishimaru Kubo's "Profession (Ninja)" (rank 6). Recreate them
-  after the final migration, and warn about this in the release notes.
+  "Ninja" (rank 1) and "Profession (Ninja)" (rank 6), on two actors. Phase 6 keeps them.
 - **New worlds:** new characters get the six skills whether PF1e's Campaign Setup was discarded or
   saved with "core" before the module was enabled. With the module already on, that window starts
   on our preset. Chakra buffs, rest (actor and unlinked token), damage types and conditions work.
@@ -309,3 +308,28 @@ copy of `kaihou` next to 2.5.1 on v13.
 - **Kept from v13:** renewing an active buff rewrites its duration but does not restart its clock, and the
   5 free rounds of mastery last one interval.
 - **Left for 3.1:** Foundry warns that the two compendium browsers use its old window class.
+
+## Phase 6 results (2026-12-23)
+
+Checked by migrating fresh copies of `kaihou` in Foundry 14.371 with PF1e 12.1. The v13 original was
+only read, and its files are byte for byte the same.
+
+- **Nothing pending, nothing lost:** `tools/compare-worlds.mjs` finds 0 unexplained differences in
+  actors, items, actions, effects and what tokens change on their actor. It prints what it does not
+  check: world compendiums and, beyond their names, scenes, macros, tables and chat.
+- **Interrupted migration:** a copy reloaded once during PF1e's part and once during ours ends the same.
+- **Played as a player without GM rights:** sheet, a technique with its buff, an attack technique, a
+  ×3 critical and a rest work. All 14 scenes with unlinked tokens open, and so do those tokens' sheets.
+- **PF1e 12.1 losses the module now prevents**, on the first launch and only on v11 data:
+  - An attack without a stored threat range could no longer crit: 152 attacks on actors, and 25 in
+    18 weapons of our compendium.
+  - A custom skill or subskill whose ID is not a slug was dropped. Its bonuses follow the new ID; a
+    formula that cites the old ID (`@skills.pro.Ninja`) does not.
+  - Items of unlinked tokens kept v11 skill IDs, so their bonuses did nothing.
+- **Not repaired:** a world already migrated by an earlier build. Start again from the v13 world.
+- **Found by the final review:** the comparison skipped most action fields, rank-0 skills and effect
+  changes. After the fix, the same copies still give 0.
+- **For the real migration:** `docs/world-migration-v3.md`. The world folder must keep its name, because
+  most of its images are stored by path, and two image folders outside it have to be copied.
+- **Already broken in v13:** formulas with `a > b ? x : y` or `Roll(1,6)`, missing map images, and
+  journal pages of a module that is not installed.
