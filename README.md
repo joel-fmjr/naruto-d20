@@ -17,7 +17,7 @@ existentes, aproveitando rolagens, buffs e fichas que você já conhece.
 | Sistema | Pathfinder 1e (`pf1`) ≥ 12.1 |
 | Instalação | sem etapa de build — pronto para ativar |
 
-Usa **Foundry 13** com pf1e 11.11? Fique na versão 2.5.1: veja [Foundry 13](#foundry-13).
+Usa **Foundry 13** com pf1e 11.11? Fique na linha 2.x: veja [Foundry 13](#foundry-13).
 
 ---
 
@@ -38,20 +38,22 @@ https://github.com/joel-fmjr/naruto-d20/releases/latest/download/module.json
 
 ### Foundry 13
 
-A versão 3.0 não funciona no Foundry 13. A última que funciona é a **2.5.1**. Instale por esta URL:
+A linha 3.x não funciona no Foundry 13. Use a **2.x**, que continua recebendo correções. Instale por esta URL:
 
 ```
-https://github.com/joel-fmjr/naruto-d20/releases/download/v2.5.1/module.json
+https://github.com/joel-fmjr/naruto-d20/releases/download/foundry-v13/module.json
 ```
 
-Ela precisa do pf1e 11.11. A versão mais nova do pf1e não serve para a v13, então instale o sistema antes do
+A 2.x precisa do pf1e 11.11. A versão mais nova do pf1e não serve para a v13, então instale o sistema antes do
 módulo, por esta URL:
 
 ```
 https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/releases/v11.11/downloads/system.json
 ```
 
-Quem já tem a 2.x instalada na v13 não deve atualizar o módulo pelo Foundry: a atualização é a 3.0.
+**Já tem a 2.5.1 ou anterior?** Ela procura atualizações no endereço que agora é da 3.x. Desinstale o módulo na
+tela de setup e instale de novo pela URL acima, uma única vez, antes de abrir qualquer mundo. Os dados dos mundos
+não são apagados. Da 2.5.2 em diante, o Foundry 13 encontra as atualizações da 2.x sozinho.
 
 ### Levar um mundo da v13 para a v14
 
