@@ -50,6 +50,7 @@ describe("technique range patch lifecycle", () => {
         on: () => {},
       };
       globalThis.CONFIG = {
+        statusEffects: [],
         PF1: {
           buffTargetCategories: {},
           buffTargets: {},
@@ -81,6 +82,7 @@ describe("technique range patch lifecycle", () => {
           },
           conditions: {
             register: () => {},
+            get: (id) => ({ toStatusEffect: () => ({ id }) }),
           },
         },
       };
