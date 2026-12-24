@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.5.6 - 2026-12-24
+
+**For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
+
+- Fixed **CHAMPURU DAICHI being deleted from the sheet** when its first mode question was closed without choosing (#264).
+- Fixed **two upkeep costs on the same turn** (#264): with two gates open, only one of them took its damage.
+- Fixed **upkeep options that did nothing** (#264): a chakra cost on techniques other than the strength and speed ranks, asking or waiving by mastery on a buff with a duration, asking about Chakra damage, healing without a cost, and a chakra cost written as a formula.
+- Fixed **temporary chakra lost when a buff ended** (#262): if training or a rest had already used up what the buff gave (SEI-MON KAI), its end also took temporary chakra that came from somewhere else.
+- Changed for techniques whose upkeep you configured yourself (#264): only gates leave the character fatigued when they end, "Prompt" always asks before charging, and durations in minutes or hours are counted in rounds instead of never ending. Chakra upkeep is not charged when the buff is on another character; a warning says so.
+
 ## v2.5.5 - 2026-12-24
 
 **For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
