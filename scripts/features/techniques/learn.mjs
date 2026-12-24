@@ -28,12 +28,17 @@ import {
   getMaxAttempts,
   getTrainingMode,
   marginAward,
-  minimumTrainingBlocksForRoll,
+  chargedTrainingBlocks,
+  convertTrainingState,
+  derivedTrainingTarget,
   postProgressionCard,
   registerProgressionRollReroll,
   renderProgressionBlock,
   trainingBlocksForRoll,
+  requiredTrainingBlocks,
   trainingChakraCost,
+  trainingTarget,
+  trainingTargetOverride,
   trainingTimestamp,
   warnInsufficientTrainingChakra,
 } from "../../data/training-progression.mjs";
@@ -71,28 +76,17 @@ function postLearningCard(actor, item, opts) {
   return postProgressionCard(actor, item, { ...opts, flagKey: "learn" });
 }
 
-/**
- * Rules-derived target progress for a mode, ignoring any GM override.
- * Standard → raw successes; four-hour blocks → rank × successes × 2.
- */
-function getDerivedTargetProgress(item, mode = getTrainingMode()) {
-  const successes = Math.max(1, Number(item.system.derived?.successes ?? 1) || 1);
-  if (mode === PROGRESSION_MODES.FOUR_HOUR_BLOCKS) {
-    const rank = Math.max(1, Number(item.system.rank ?? 1) || 1);
-    return rank * successes * 2;
-  }
-  return successes;
+/** What the rules ask of a technique, whatever the mode. */
+function learningRequirement(item) {
+  return {
+    rank: Math.max(1, Number(item.system.rank ?? 1) || 1),
+    successes: Math.max(1, Number(item.system.derived?.successes ?? 1) || 1),
+  };
 }
 
-/**
- * Target progress required to learn. A GM override (stored as the final
- * target in the *current* mode's units) wins; otherwise it is derived from
- * the rules and scales with the training mode.
- */
+/** Target progress required to learn, in the units of `mode`. A GM override wins. */
 export function getLearningTargetProgress(item, mode = getTrainingMode()) {
-  const override = Number(item.system.learning?.successesOverride);
-  if (Number.isFinite(override) && override > 0) return Math.max(1, Math.floor(override));
-  return getDerivedTargetProgress(item, mode);
+  return trainingTarget(item.system.learning, mode, learningRequirement(item));
 }
 
 function localizeDiscipline(discipline) {
@@ -349,9 +343,13 @@ async function validatePrerequisites(item, actor) {
 }
 
 export function buildLearningView(item, actor, mode = getTrainingMode()) {
-  const learning = item.system.learning ?? {};
   const resolution = getTechniqueLearningResolution(item, actor);
   const skillKey = resolution.skillKey;
+  const maxAttempts = getTechniqueLearningMaxAttempts(item, actor, skillKey);
+  const learning = convertTrainingState(item.system.learning ?? {}, mode, {
+    ...learningRequirement(item),
+    maxAttempts,
+  });
   const targetProgress = getLearningTargetProgress(item, mode);
   const progress = Math.min(Number(learning.progress ?? 0) || 0, targetProgress);
   const attemptsUsed = Number(learning.attemptsUsed ?? 0) || 0;
@@ -380,9 +378,9 @@ export function buildLearningView(item, actor, mode = getTrainingMode()) {
     expiresAt: lastTrainingAt ? lastTrainingAt + 30 * 24 * 60 * 60 : 0,
     targetProgress,
     requiredSuccesses: targetProgress,
-    derivedSuccesses: getDerivedTargetProgress(item, mode),
+    derivedSuccesses: derivedTrainingTarget(mode, learningRequirement(item)),
     successesOverride: learning.successesOverride ?? null,
-    maxAttempts: getTechniqueLearningMaxAttempts(item, actor, skillKey),
+    maxAttempts,
     mode,
     isFourHourBlocks: mode === PROGRESSION_MODES.FOUR_HOUR_BLOCKS,
     hasSkill: !!skillKey || resolution.requiresChoice || resolution.requiresSkill,
@@ -462,7 +460,11 @@ export async function attemptLearnTechnique(item) {
   const mode = getTrainingMode();
   if (!validateLearningSkillAndChakra(item, actor, skillKey, mode)) return;
 
-  const activeLearning = await prepareActiveLearning(actor, item, learning);
+  const storedLearning = await prepareActiveLearning(actor, item, learning);
+  const activeLearning = convertTrainingState(storedLearning, mode, {
+    ...learningRequirement(item),
+    maxAttempts: getTechniqueLearningMaxAttempts(item, actor, skillKey),
+  });
   const roll = await rollLearnCheck(item, actor, learningSkill, activeLearning);
   if (!roll) return;
 
@@ -524,11 +526,13 @@ export async function learnTechniqueViaEmpathy(actor, srcItem) {
   const itemData = srcItem.toObject();
   const { actions, changed } = normalizeActionIds(itemData.system?.actions);
   if (changed) itemData.system.actions = actions;
+  const mode = srcItem.system.learning?.mode || getTrainingMode();
   itemData.system.learning = {
     ...(itemData.system.learning ?? {}),
     learned: true,
     learnedViaEmpathy: true,
-    progress: getLearningTargetProgress(srcItem),
+    mode,
+    progress: getLearningTargetProgress(srcItem, mode),
   };
 
   const [created] = await actor.createEmbeddedDocuments("Item", [itemData]);
@@ -591,9 +595,11 @@ function validateLearningState(item, actor, learning) {
 }
 
 async function learnUnmappedTechnique(item, actor, learning) {
+  const mode = learning.mode || getTrainingMode();
   await item.update({
     "system.learning.learned": true,
-    "system.learning.progress": getLearningTargetProgress(item),
+    "system.learning.mode": mode,
+    "system.learning.progress": getLearningTargetProgress(item, mode),
     "system.learning.attemptsUsed": learning.attemptsUsed ?? 0,
     "system.learning.failureInsight": 0,
   });
@@ -621,12 +627,9 @@ function validateLearningSkillAndChakra(item, actor, skillKey, mode) {
     return false;
   }
 
-  const minimumChakraCost = trainingChakraCost(
-    actor,
-    minimumTrainingBlocksForRoll(item.system.rank, mode),
-  );
-  if (!canPayTrainingChakra(actor, minimumChakraCost)) {
-    warnInsufficientTrainingChakra(actor, minimumChakraCost);
+  const requiredChakra = trainingChakraCost(actor, requiredTrainingBlocks(mode));
+  if (!canPayTrainingChakra(actor, requiredChakra)) {
+    warnInsufficientTrainingChakra(actor, requiredChakra);
     return false;
   }
 
@@ -721,7 +724,6 @@ async function resolveLearnAttempt(
     apBonus,
   });
   const chakraDeduction = await applyTrainingChakraDeduction(actor, result.chakraCost);
-  if (!chakraDeduction.paid) return null;
 
   const now = trainingTimestamp();
   await persistLearnAttemptResult(item, actor, result, now);
@@ -766,7 +768,7 @@ export function buildLearnAttemptResult(
   const success = total >= learnDC;
   const margin = total - learnDC;
   const trainingBlocks = trainingBlocksForRoll(item.system.rank, mode, margin);
-  const chakraCost = trainingChakraCost(actor, trainingBlocks);
+  const chakraCost = trainingChakraCost(actor, chargedTrainingBlocks(mode, trainingBlocks));
 
   let progress = oldProgress;
   let nextFailureInsight;
@@ -820,6 +822,12 @@ export function buildLearnAttemptResult(
 async function persistLearnAttemptResult(item, actor, result, now) {
   await item.update({
     "system.learning.learned": result.learned,
+    "system.learning.mode": result.mode,
+    "system.learning.successesOverride": trainingTargetOverride(
+      item.system.learning,
+      result.mode,
+      item.system.rank,
+    ),
     "system.learning.progress": result.progress,
     "system.learning.attemptsUsed": result.finalAttemptsUsed,
     "system.learning.failureInsight": result.nextFailureInsight,

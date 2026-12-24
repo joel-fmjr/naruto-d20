@@ -80,6 +80,7 @@ for (const [label, Base] of Object.entries(bases)) {
     beforeEach(() => {
       pf1.applications = { item: { abstract: { ActionItemSheetPF: Base } } };
       game.user.isGM = true;
+      game.settings = { get: () => "standard" };
       ui.warnings.length = 0;
       TechniqueItemSheet = createTechniqueItemSheet();
     });
@@ -147,10 +148,15 @@ for (const [label, Base] of Object.entries(bases)) {
       assert.deepEqual(saved.learning, {
         ...before.learning,
         learned: false,
+        mode: "standard",
         progress: 0,
         successesOverride: null,
       });
-      assert.deepEqual(saved.masteryLearning, { progress: 0, trainingBlocks: 2 });
+      assert.deepEqual(saved.masteryLearning, {
+        mode: "standard",
+        progress: 0,
+        trainingBlocks: 2,
+      });
       assert.equal(saved.automation.enabled, false);
       assert.deepEqual(saved.automation.damageTransform, before.automation.damageTransform);
       assert.deepEqual(saved.automation.empower, {
