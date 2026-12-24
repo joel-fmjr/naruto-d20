@@ -29,6 +29,7 @@ import {
   WEAPON_ATTACK_PRESET_CHOICES,
 } from "./weapon-attack-sheet.mjs";
 import { typeCsvToArray } from "./weapon-attack-damage-parts.mjs";
+import { keepStoredTraining } from "./training-mode.mjs";
 import { resolveDroppedItem } from "../../utils/drag-drop.mjs";
 
 const SPECIAL_DESCRIPTOR_FLAGS = {
@@ -347,6 +348,7 @@ export function createTechniqueItemSheet() {
 
     async _updateObject(event, formData) {
       if (!game.user.isGM) delete formData["system.learning.ignorePrerequisites"];
+      keepStoredTraining(formData, this.item);
       if (typeof formData["system.automation.empower.damageTypes"] === "string") {
         formData["system.automation.empower.damageTypes"] = formData[
           "system.automation.empower.damageTypes"

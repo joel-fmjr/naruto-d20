@@ -34,14 +34,19 @@ import {
   getMaxAttempts,
   getTrainingMode,
   marginAward,
-  minimumTrainingBlocksForRoll,
+  chargedTrainingBlocks,
+  convertTrainingState,
+  derivedTrainingTarget,
   postProgressionCard,
   registerProgressionRollReroll,
   renderProgressionBlock,
   rollTotal,
   spliceProgressionBlock,
   trainingBlocksForRoll,
+  requiredTrainingBlocks,
   trainingChakraCost,
+  trainingTarget,
+  trainingTargetOverride,
   trainingTimestamp,
   warnInsufficientTrainingChakra,
 } from "../../data/training-progression.mjs";
@@ -81,19 +86,16 @@ function stepSuccesses(item, step = targetStep(item)) {
   return Math.max(1, base + modifier);
 }
 
-function getMasteryDerivedTarget(item, mode, step = targetStep(item)) {
-  const successes = stepSuccesses(item, step);
-  if (mode === PROGRESSION_MODES.FOUR_HOUR_BLOCKS) {
-    const rank = Math.max(1, Number(item.system.rank ?? 1) || 1);
-    return rank * successes * 2;
-  }
-  return successes;
+/** What the rules ask for `step`, whatever the mode. */
+function masteryRequirement(item, step = targetStep(item)) {
+  return {
+    rank: Math.max(1, Number(item.system.rank ?? 1) || 1),
+    successes: stepSuccesses(item, step),
+  };
 }
 
 export function getMasteryTargetProgress(item, mode = getTrainingMode(), step = targetStep(item)) {
-  const override = Number(item.system.masteryLearning?.successesOverride);
-  if (Number.isFinite(override) && override > 0) return Math.max(1, Math.floor(override));
-  return getMasteryDerivedTarget(item, mode, step);
+  return trainingTarget(item.system.masteryLearning, mode, masteryRequirement(item, step));
 }
 
 export function getMasteryLearnDC(item) {
@@ -108,17 +110,21 @@ export function getMasteryLearnDC(item) {
 // ── Sheet view ──────────────────────────────────────────────────────────────
 
 export function buildMasteryView(item, actor, mode = getTrainingMode()) {
-  const ml = item.system.masteryLearning ?? {};
   const step = currentStep(item);
   const next = targetStep(item);
   const atMax = step >= MAX_MASTERY_STEP;
 
   const targetProgress = getMasteryTargetProgress(item, mode, next);
-  const progress = Math.min(Number(ml.progress ?? 0) || 0, targetProgress);
   const learned = isTechniqueEffectivelyLearned(item);
   // Skill for display only — resolved without prompting (null for an
   // unconfigured Training technique).
   const skillKey = getTechniqueLearningResolution(item, actor).skillKey;
+  const maxAttempts = getMaxAttempts(actor, skillKey);
+  const ml = convertTrainingState(item.system.masteryLearning ?? {}, mode, {
+    ...masteryRequirement(item, next),
+    maxAttempts,
+  });
+  const progress = Math.min(Number(ml.progress ?? 0) || 0, targetProgress);
 
   return {
     step,
@@ -129,10 +135,10 @@ export function buildMasteryView(item, actor, mode = getTrainingMode()) {
     progress,
     targetProgress,
     requiredSuccesses: targetProgress,
-    derivedSuccesses: getMasteryDerivedTarget(item, mode, next),
+    derivedSuccesses: derivedTrainingTarget(mode, masteryRequirement(item, next)),
     successesOverride: ml.successesOverride ?? null,
     attemptsUsed: Number(ml.attemptsUsed ?? 0) || 0,
-    maxAttempts: getMaxAttempts(actor, skillKey),
+    maxAttempts,
     failureInsight: Number(ml.failureInsight ?? 0) || 0,
     trainingBlocks: Number(ml.trainingBlocks ?? 0) || 0,
     trainingDays: (Number(ml.trainingBlocks ?? 0) || 0) / 2,
@@ -170,7 +176,11 @@ export async function attemptMasterTechnique(item) {
   const mode = getTrainingMode();
   if (!validateMasterySkillAndChakra(item, actor, skillKey, mode)) return;
 
-  const activeState = await prepareActiveMastery(actor, item);
+  const storedState = await prepareActiveMastery(actor, item);
+  const activeState = convertTrainingState(storedState, mode, {
+    ...masteryRequirement(item),
+    maxAttempts: getMaxAttempts(actor, skillKey),
+  });
   const roll = await rollMasteryCheck(item, actor, learningSkill, activeState);
   if (!roll) return;
 
@@ -228,12 +238,9 @@ function validateMasterySkillAndChakra(item, actor, skillKey, mode) {
     return false;
   }
 
-  const minimumChakraCost = trainingChakraCost(
-    actor,
-    minimumTrainingBlocksForRoll(item.system.rank, mode),
-  );
-  if (!canPayTrainingChakra(actor, minimumChakraCost)) {
-    warnInsufficientTrainingChakra(actor, minimumChakraCost);
+  const requiredChakra = trainingChakraCost(actor, requiredTrainingBlocks(mode));
+  if (!canPayTrainingChakra(actor, requiredChakra)) {
+    warnInsufficientTrainingChakra(actor, requiredChakra);
     return false;
   }
 
@@ -366,7 +373,6 @@ async function resolveMasterAttempt(
     apBonus,
   });
   const chakraDeduction = await applyTrainingChakraDeduction(actor, result.chakraCost);
-  if (!chakraDeduction.paid) return null;
 
   const now = trainingTimestamp();
   await persistMasteryAttemptResult(item, actor, result, now);
@@ -405,7 +411,7 @@ function buildMasteryAttemptResult(item, actor, { skillKey, mode, baseState, tot
   const success = total >= learnDC;
   const margin = total - learnDC;
   const trainingBlocks = trainingBlocksForRoll(item.system.rank, mode, margin);
-  const chakraCost = trainingChakraCost(actor, trainingBlocks);
+  const chakraCost = trainingChakraCost(actor, chargedTrainingBlocks(mode, trainingBlocks));
 
   let progress = oldProgress;
   let nextFailureInsight;
@@ -460,9 +466,18 @@ function buildMasteryAttemptResult(item, actor, { skillKey, mode, baseState, tot
 }
 
 async function persistMasteryAttemptResult(item, actor, result, now) {
+  const counted = {
+    "system.masteryLearning.mode": result.mode,
+    "system.masteryLearning.successesOverride": trainingTargetOverride(
+      item.system.masteryLearning,
+      result.mode,
+      item.system.rank,
+    ),
+  };
   if (result.stepAchieved) {
     // Advance the achieved step and reset the run for the next step.
     await item.update({
+      ...counted,
       "system.mastery": result.newStep,
       "system.masteryLearning.progress": 0,
       "system.masteryLearning.attemptsUsed": 0,
@@ -477,6 +492,7 @@ async function persistMasteryAttemptResult(item, actor, result, now) {
   }
 
   await item.update({
+    ...counted,
     "system.masteryLearning.progress": result.progress,
     "system.masteryLearning.attemptsUsed": result.finalAttemptsUsed,
     "system.masteryLearning.failureInsight": result.nextFailureInsight,
