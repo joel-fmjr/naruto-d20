@@ -22,8 +22,7 @@ globalThis.game = {
 
 const { drawFromReserve, grantTemporaryChakra, payChakra, refundChakra } =
   await import("../scripts/features/chakra/ledger.mjs");
-const { applyTrainingChakraDeduction, buildProgressionRollRerollData } =
-  await import("../scripts/data/training-progression.mjs");
+const { applyTrainingChakraDeduction } = await import("../scripts/data/training-progression.mjs");
 const { onActorRest } = await import("../scripts/features/chakra/rest-recovery.mjs");
 const { registerTurnMaintenance } =
   await import("../scripts/features/automation/maintenance/turn-maintenance.mjs");
@@ -112,12 +111,7 @@ describe("temporary chakra granted by a buff", () => {
   it("returns to the buff when a training roll is refunded", async () => {
     const paid = await applyTrainingChakraDeduction(actor, 14);
     assert.deepEqual(chakraOf(actor), { temp: 0, pool: 16, reserve: 20 });
-    const { progression } = buildProgressionRollRerollData({ id: "tech" }, actor, {
-      result: {},
-      baseState: {},
-      chakraDeduction: paid,
-    });
-    await refundChakra(actor, progression.deducted);
+    await refundChakra(actor, paid);
     assert.deepEqual(chakraOf(actor), { temp: 10, pool: 20, reserve: 20 });
     assert.equal(grantLeft(actor), 10);
   });

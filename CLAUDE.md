@@ -125,7 +125,7 @@ scripts/
     ready.mjs                 # Hook [9]: GM-only migrations
     rest.mjs                  # Hook [10]: chakra recovery on pf1ActorRest
   features/
-    techniques/               # 16 files: use, learn, master, model, sheet, browser,
+    techniques/               # use, learn, master, training-attempt, model, sheet, browser,
                               # list, header, save-dc, rolldata, sync, sync-app,
                               # weapon-attack, action-ids, defaults, queries
     chakra/                   # ledger (all chakra changes), damage, conditions,
@@ -153,7 +153,7 @@ scripts/
     occupation-selector.mjs   # Occupation feat selection dialog
   data/
     damage-types.mjs          # Earth/Water/Wind/Holy registration
-    training-progression.mjs  # Shared learn/mastery progression engine
+    training-progression.mjs  # Training rules shared by learning and mastery
     training-weights.mjs      # Training weight item helpers
     maintenance-migration.mjs # One-time migration for maintenance buff flags
     hp-cost.mjs               # HP-cost helpers for technique actions

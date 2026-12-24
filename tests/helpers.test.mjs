@@ -55,13 +55,14 @@ import {
 import { elementCount } from "../scripts/features/automation/maintenance/element-damage.mjs";
 import { diffTechnique, normalizeSystem } from "../scripts/features/techniques/sync.mjs";
 import {
+  LEARNING,
   LEARNING_MODES,
   buildLearningView,
-  buildLearnAttemptResult,
   getTechniqueLearningResolution,
   getLearningMaxAttempts,
   getLearningTargetProgress,
 } from "../scripts/features/techniques/learn.mjs";
+import { buildAttemptResult } from "../scripts/features/techniques/training-attempt.mjs";
 import {
   deriveAttackCategories,
   getTechniqueWeaponAttackConfig,
@@ -1071,10 +1072,10 @@ describe("learning calculations", () => {
       },
     };
 
-    const result = buildLearnAttemptResult(item, actor, {
+    const result = buildAttemptResult(LEARNING, item, actor, {
       skillKey: "nin",
       mode: LEARNING_MODES.FOUR_HOUR_BLOCKS,
-      baseLearning: {
+      baseState: {
         progress: 2,
         attemptsUsed: 1,
         failureInsight: 1,
@@ -1092,7 +1093,7 @@ describe("learning calculations", () => {
     assert.equal(result.trainingBlocks, 1);
     assert.equal(result.chakraCost, 8);
     assert.equal(result.nextFailureInsight, 1);
-    assert.equal(result.learned, false);
+    assert.equal(result.completed, false);
   });
 });
 
