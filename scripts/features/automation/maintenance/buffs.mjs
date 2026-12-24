@@ -57,6 +57,14 @@ export function realMaintenanceBuffDuration({ totalRounds, worldTime }) {
   };
 }
 
+const ROUNDS_PER_UNIT = { minute: 10, hour: 600 };
+
+/** Minutes and hours as rounds, which is how a maintained buff counts its time. */
+export function durationInRounds(duration) {
+  const rounds = ROUNDS_PER_UNIT[duration?.units] * Number(duration?.value);
+  return rounds > 0 ? { units: "round", value: String(rounds) } : duration;
+}
+
 /** True when a resolved duration is a finite, positive, round-based duration. */
 export function isFiniteRoundDuration(duration) {
   if (!duration || duration.units !== "round") return false;
