@@ -131,6 +131,7 @@ scripts/
   migrations/                 # index (runModuleMigrations), skills, techniques, verify
   features/
     techniques/               # model, sheet (+ sheet-context, sheet-form), use, learn, master,
+                              # training-attempt (the sequence both share),
                               # browser, list, header, save-dc, range, rolldata, sync, sync-app,
                               # weapon-attack*, source-conversion, dispel/defensive/skill checks,
                               # action-use-adjustments, action-ids, defaults, queries

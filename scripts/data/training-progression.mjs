@@ -1,15 +1,9 @@
 /**
- * Naruto D20 — Shared training-progression engine
+ * Naruto D20 — Training rules
  *
- * Behavior-neutral primitives shared by the technique *learning* flow
- * (`learn-technique.mjs`) and the *mastery* flow (`master-technique.mjs`).
- * Both flows roll learn checks, count successes toward a target, and track
- * attempts / failure insight / training time (blocks) / training chakra, with
- * the same four-hour-blocks scaling, interruption window, exceptional
- * success/failure margins, and post-roll Action Point re-evaluation.
- *
- * Only the genuinely shared math/IO lives here; each flow keeps its own
- * orchestration (gating, persistence, chat-card wording).
+ * The arithmetic of training, shared by learning and mastery: attempts, margins,
+ * training time, conversion between the two training modes, and training chakra.
+ * The attempt itself is run by `features/techniques/training-attempt.mjs`.
  */
 
 import { MODULE_ID } from "../core/constants.mjs";
@@ -18,14 +12,7 @@ import {
   availableChakra,
   calculateChakraSpend,
   canPayChakra,
-  refundChakra,
 } from "../features/chakra/ledger.mjs";
-import { applyChatVisibility } from "../features/chat/visibility.mjs";
-import {
-  buildActionPointContent,
-  buildActionPointFlags,
-  registerNarutoRerollHandler,
-} from "../features/chat/rerolls.mjs";
 import { resolveSkillAbility } from "../features/actor-stats/skills.mjs";
 
 export const PROGRESSION_MODES = Object.freeze({
@@ -48,10 +35,6 @@ export function characterLevel(actor) {
   return Number(actor.system.details?.level?.value ?? actor.system.details?.cr?.total ?? 0) || 0;
 }
 
-export function blockUnit(count) {
-  return game.i18n.localize(count === 1 ? "NarutoD20.Cards.Block" : "NarutoD20.Cards.Blocks");
-}
-
 /** Attempts available for a run: 1 + ability mod + 1 per 2 ranks of the skill. */
 export function getMaxAttempts(actor, skillKey) {
   if (!actor || !skillKey) return null;
@@ -70,12 +53,12 @@ export function marginAward(margin, mode) {
   return inclusive ? (margin >= 5 ? 2 : 1) : margin > 5 ? 2 : 1;
 }
 
-export function clearsFiveBoundary(margin) {
+function clearsFiveBoundary(margin) {
   const inclusive = game.settings.get(MODULE_ID, "learnMarginInclusive");
   return inclusive ? margin >= 5 : margin > 5;
 }
 
-export function failsFiveBoundary(margin) {
+function failsFiveBoundary(margin) {
   const inclusive = game.settings.get(MODULE_ID, "learnMarginInclusive");
   return inclusive ? margin <= -5 : margin < -5;
 }
@@ -204,278 +187,4 @@ export async function applyTrainingChakraDeduction(actor, amount) {
   const spend = calculateChakraSpend(actor, amount, { emergencyTransfer: false });
   const { fromTemp, fromPool, fromGrants } = await applyChakraSpend(actor, spend);
   return { deducted: fromTemp + fromPool, fromTemp, fromPool, fromGrants };
-}
-
-// ── Progression block (appended onto the roll card) ──────────────────────────
-
-/** Sentinel class so re-appending the block onto a message is idempotent. */
-const PROGRESSION_BLOCK_CLASS = "naruto-learn-progression";
-
-/**
- * Render the progression result as PF1e-style property groups (`item-notes.hbs`)
- * to be appended onto the roll card's content — mirroring how native skill
- * checks render footnotes/info. `lead` becomes the "Info" group; `footer` is
- * split into a "Training" group of tags. Wrapped in a sentinel container.
- *
- * The attempt title is intentionally omitted: it duplicates the roll card's own
- * flavor ("Learn: <name>" / "Master: <name>") already shown above the block.
- */
-export async function renderProgressionBlock({ lead = "", footer = "", cssClass = "" }) {
-  const groups = [];
-
-  if (lead) {
-    groups.push(
-      await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/chat/parts/item-notes.hbs",
-        {
-          header: game.i18n.localize("PF1.InfoShort"),
-          notes: [{ text: lead }],
-          css: "info-properties",
-          cssExtra: "general-notes",
-        },
-      ),
-    );
-  }
-
-  const footerTags = String(footer)
-    .split(/;\s*/)
-    .map((part) => part.trim().replace(/\.$/, "").trim())
-    .filter(Boolean)
-    .map((text) => ({ text }));
-  if (footerTags.length) {
-    groups.push(
-      await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/chat/parts/item-notes.hbs",
-        {
-          header: game.i18n.localize("NarutoD20.Cards.TrainingHeader"),
-          notes: footerTags,
-          css: "training-properties",
-          cssExtra: "general-notes",
-        },
-      ),
-    );
-  }
-
-  return `<div class="${PROGRESSION_BLOCK_CLASS} ${cssClass}">${groups.join("")}</div>`;
-}
-
-/**
- * Append `blockHtml` onto a message's existing content, first stripping any
- * previously appended progression block so repeated updates stay idempotent.
- */
-export function spliceProgressionBlock(currentContent, blockHtml) {
-  const content = String(currentContent ?? "").replace(
-    new RegExp(`<div class="${PROGRESSION_BLOCK_CLASS}[\\s\\S]*$`),
-    "",
-  );
-  return `${content}${blockHtml}`;
-}
-
-/**
- * Add the progress of a rolled attempt to its card. Foundry only draws the roll
- * of a message without content of its own, so the roll goes in with the block.
- */
-export async function attachProgressionBlock(message, blockHtml) {
-  let content = String(message.content ?? "");
-  if (!content.includes("<")) {
-    const rolls = await Promise.all(message.rolls.map((roll) => roll.render({ message })));
-    content = rolls.join("");
-  }
-  await message.update({ content: spliceProgressionBlock(content, blockHtml) });
-}
-
-// ── Chat card ───────────────────────────────────────────────────────────────
-
-/**
- * Post a standalone progression chat card (shared template), used by flows with
- * no associated roll (Empathy learning, unmapped technique, interrupted
- * training). Roll-driven attempts instead append a block onto the roll card.
- */
-export async function postProgressionCard(
-  actor,
-  item,
-  {
-    title,
-    lead = "",
-    footer = "",
-    cssClass = "",
-    flagKey = "learn",
-    flags = null,
-    visibility = null,
-  },
-) {
-  const content = await foundry.applications.handlebars.renderTemplate(
-    `modules/${MODULE_ID}/templates/chat/learning-result.hbs`,
-    { title, lead, footer, cssClass },
-  );
-  const data = applyChatVisibility(
-    {
-      speaker: ChatMessage.implementation.getSpeaker({ actor }),
-      content,
-    },
-    visibility,
-  );
-  if (flags) data.flags = { [MODULE_ID]: { [flagKey]: flags } };
-  return ChatMessage.create(data);
-}
-
-/**
- * Build the reroll flags that let a still-open run re-evaluate (reroll or Action
- * Point) directly on the roll card. Returns null when the run has ended.
- */
-export function buildProgressionRollRerollData(
-  item,
-  actor,
-  { skillKey, mode, baseState, result, chakraDeduction, now },
-) {
-  if (result.runEnded) return null;
-
-  return {
-    progression: {
-      itemId: item.id,
-      skillKey,
-      mode,
-      baseState: foundry.utils.deepClone(baseState),
-      apBonus: Number(result.apBonus ?? 0) || 0,
-      deducted: {
-        fromTemp: chakraDeduction.fromTemp,
-        fromPool: chakraDeduction.fromPool,
-        fromGrants: chakraDeduction.fromGrants,
-      },
-      result: {
-        progress: result.progress,
-        attemptsUsed: result.finalAttemptsUsed,
-        failureInsight: result.nextFailureInsight,
-        lastTrainingAt: now,
-      },
-    },
-  };
-}
-
-// ── Action Point / reroll — post-roll commitment on the roll card ────────────
-
-function getProgressionRollContext(flags, actor, config) {
-  const progression = flags?.progression;
-  if (!progression) return null;
-
-  const item = actor.items.get(progression.itemId);
-  if (!item) return null;
-
-  return { progression, actor, item, state: config.getState(item) };
-}
-
-function progressionRollCanReroll(_message, ctx, config) {
-  if (!ctx?.actor?.isOwner) return false;
-
-  const rollCtx = getProgressionRollContext(ctx.flags, ctx.actor, config);
-  if (!rollCtx) return false;
-
-  const { progression, state } = rollCtx;
-  if (config.isClosed?.(state)) return false;
-
-  const res = progression.result ?? {};
-  if ((Number(state.progress ?? 0) || 0) !== (Number(res.progress ?? 0) || 0)) return false;
-  if ((Number(state.attemptsUsed ?? 0) || 0) !== (Number(res.attemptsUsed ?? 0) || 0)) return false;
-  if ((Number(state.failureInsight ?? 0) || 0) !== (Number(res.failureInsight ?? 0) || 0))
-    return false;
-  if ((Number(state.lastTrainingAt ?? 0) || 0) !== (Number(res.lastTrainingAt ?? 0) || 0))
-    return false;
-  if ((Number(state.actionPointBonus ?? 0) || 0) !== (Number(progression.apBonus ?? 0) || 0))
-    return false;
-
-  return true;
-}
-
-async function applyProgressionRollReroll(message, ctx, { keptRoll, baseContent }, config) {
-  const rollCtx = getProgressionRollContext(ctx.flags, ctx.actor, config);
-  if (!rollCtx || !progressionRollCanReroll(message, ctx, config)) {
-    ui.notifications.warn(game.i18n.localize("NarutoD20.Reroll.CannotReroll"));
-    return false;
-  }
-
-  const { progression, actor, item } = rollCtx;
-  await refundChakra(actor, progression.deducted);
-
-  // Re-resolve the attempt and return the reroll comparison block plus the fresh
-  // progression block as the message's final content (single card, no extra message).
-  const outcome = await config.resolveAttempt(item, actor, {
-    skillKey: progression.skillKey,
-    mode: progression.mode,
-    baseState: progression.baseState,
-    total: Number(keptRoll.total) || 0,
-    apBonus: Number(progression.apBonus ?? 0) || 0,
-    returnBlock: true,
-  });
-  if (!outcome) return false;
-
-  return `${baseContent}${outcome.html}`;
-}
-
-function progressionRollCanAddAp(message, ctx, config) {
-  if (!progressionRollCanReroll(message, ctx, config)) return false;
-
-  const rollCtx = getProgressionRollContext(ctx.flags, ctx.actor, config);
-  if (!rollCtx) return false;
-
-  const apBonus = Number(rollCtx.progression.apBonus ?? 0) || 0;
-  const stateApBonus = Number(rollCtx.state.actionPointBonus ?? 0) || 0;
-  if (apBonus > 0 || stateApBonus > 0) return false;
-
-  return (Number(foundry.utils.getProperty(ctx.actor, config.actionPointsPath) ?? 0) || 0) >= 1;
-}
-
-async function addActionPointToProgressionRoll(message, ctx, config) {
-  if (!progressionRollCanAddAp(message, ctx, config)) {
-    ui.notifications.warn(game.i18n.localize("NarutoD20.Reroll.CannotAddActionPoint"));
-    return;
-  }
-
-  const rollCtx = getProgressionRollContext(ctx.flags, ctx.actor, config);
-  const { progression, actor, item } = rollCtx;
-  const currentAp = Number(foundry.utils.getProperty(actor, config.actionPointsPath) ?? 0) || 0;
-  if (currentAp < 1) {
-    ui.notifications.warn(
-      game.i18n.format("NarutoD20.Notifications.NoActionPoints", { actor: actor.name }),
-    );
-    return;
-  }
-
-  const oldRoll = message.rolls?.[0];
-  if (!oldRoll) return;
-
-  const apRoll = new Roll("1d6");
-  await apRoll.evaluate({ allowInteractive: false });
-  const apBonus = Math.max(0, Number(apRoll.total) || 0);
-  const total = (Number(oldRoll.total) || 0) + apBonus;
-
-  await refundChakra(actor, progression.deducted);
-  await actor.update({ [config.actionPointsPath]: currentAp - 1 });
-
-  // Re-resolve with the boosted total, then write the AP comparison block plus
-  // the fresh progression block onto the same card in a single update.
-  const outcome = await config.resolveAttempt(item, actor, {
-    skillKey: progression.skillKey,
-    mode: progression.mode,
-    baseState: progression.baseState,
-    total,
-    apBonus,
-    apRollText: game.i18n.format(config.apRollTextKey, { value: apBonus }),
-    returnBlock: true,
-  });
-
-  const apContent = await buildActionPointContent({ oldRoll, apRoll, apBonus, total });
-  await message.update({
-    content: outcome ? `${apContent}${outcome.html}` : apContent,
-    rolls: [oldRoll, apRoll],
-    flags: buildActionPointFlags(message, apBonus),
-  });
-}
-
-export function registerProgressionRollReroll(source, config) {
-  registerNarutoRerollHandler(source, {
-    canAlter: (message, ctx) => progressionRollCanReroll(message, ctx, config),
-    canAddActionPoint: (message, ctx) => progressionRollCanAddAp(message, ctx, config),
-    addActionPoint: (message, ctx) => addActionPointToProgressionRoll(message, ctx, config),
-    applyReroll: (message, ctx, data) => applyProgressionRollReroll(message, ctx, data, config),
-  });
 }

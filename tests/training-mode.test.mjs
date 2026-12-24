@@ -15,8 +15,8 @@ globalThis.game = {
 
 const { applyTrainingChakraDeduction, convertTrainingState, requiredTrainingBlocks } =
   await import("../scripts/data/training-progression.mjs");
-const { buildLearnAttemptResult, buildLearningView } =
-  await import("../scripts/features/techniques/learn.mjs");
+const { LEARNING, buildLearningView } = await import("../scripts/features/techniques/learn.mjs");
+const { buildAttemptResult } = await import("../scripts/features/techniques/training-attempt.mjs");
 const { buildMasteryView } = await import("../scripts/features/techniques/master.mjs");
 const { buildModeStamps, keepStoredTraining } =
   await import("../scripts/features/techniques/training-mode.mjs");
@@ -146,10 +146,10 @@ describe("runs older than the stored mode", () => {
 
 describe("training chakra of an attempt", () => {
   const attempt = (rank, attemptMode, total) =>
-    buildLearnAttemptResult(technique({ rank }), actor, {
+    buildAttemptResult(LEARNING, technique({ rank }), actor, {
       skillKey: "ckc",
       mode: attemptMode,
-      baseLearning: {},
+      baseState: {},
       total,
       apBonus: 0,
     });
