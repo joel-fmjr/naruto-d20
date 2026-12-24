@@ -2,7 +2,7 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>You open the Wonder Gate, gaining a +10 enhancement bonus to Strength and Dexterity, a 30 ft increase to land speed, and a +8 bonus to Initiative, Balance, Climb, Jump, Swim, and Tumble checks.</p><p>This buff does not automate temporary Chakra, automatic Hide check failure, opening damage and knockback, damage taken each round, consequences when the Gate closes, later ability score penalties, or increased damage taken after closing.</p>",
+      "value": "<p>You open the Wonder Gate, gaining a +10 enhancement bonus to Strength and Dexterity, a 30 ft increase to land speed, 24 temporary Chakra, and a +8 bonus to Initiative, Balance, Climb, Jump, Swim, and Tumble checks.</p><p>While active, the per-round HP damage is automated from the technique's maintenance. Still manual: the automatic Hide check failure, the opening damage and knockback, the consequences when the Gate closes, the later ability score penalties, and the increased damage taken after closing.</p>",
       "instructions": ""
     },
     "tags": [],
@@ -59,6 +59,15 @@
         "priority": 0,
         "formula": "8",
         "target": "skill.ath",
+        "flavor": "KYO-MON KAI"
+      },
+      {
+        "type": "untyped",
+        "_id": "b5fb12de",
+        "operator": "add",
+        "priority": 0,
+        "formula": "24",
+        "target": "temporaryChakra",
         "flavor": "KYO-MON KAI"
       }
     ],

@@ -2,7 +2,7 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>You open the View Gate, gaining a +8 enhancement bonus to Strength and Dexterity and a 30 ft increase to land speed.</p><p>This buff does not automate temporary Chakra, damage taken each round, consequences when the Gate closes, later ability score penalties, or increased damage taken after closing. The Initiative and skill bonuses from To-Mon Kai do not apply.</p>",
+      "value": "<p>You open the View Gate, gaining a +8 enhancement bonus to Strength and Dexterity, a 30 ft increase to land speed, and 20 temporary Chakra, plus 3 more at the start of each of your turns. The Initiative and skill bonuses from To-Mon Kai do not apply.</p><p>While active, the per-round HP damage is automated from the technique's maintenance. Still manual: the consequences when the Gate closes, the later ability score penalties, and the increased damage taken after closing.</p>",
       "instructions": ""
     },
     "tags": [],
@@ -32,6 +32,15 @@
         "priority": 0,
         "formula": "30",
         "target": "landSpeed",
+        "flavor": "KEI-MON KAI"
+      },
+      {
+        "type": "untyped",
+        "_id": "a10ab248",
+        "operator": "add",
+        "priority": 0,
+        "formula": "20",
+        "target": "temporaryChakra",
         "flavor": "KEI-MON KAI"
       }
     ],

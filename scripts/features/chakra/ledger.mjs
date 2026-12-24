@@ -152,8 +152,13 @@ export async function refundChakra(actor, { fromTemp, fromPool, fromGrants = [] 
   await commit(actor, { temp: temp + tempRefund, pool: pool + poolRefund }, { grantUpdates });
 }
 
-export async function grantTemporaryChakra(actor, amount) {
-  await commit(actor, { temp: readChakra(actor).temp + positive(amount) });
+/** With `buff`, the amount joins that buff's grant, so what is left of it ends with the buff. */
+export async function grantTemporaryChakra(actor, amount, { buff } = {}) {
+  const granted = positive(amount);
+  const grantUpdates = buff
+    ? [{ _id: buff.id, [grantRemainingPath]: temporaryChakraGrantRemaining(buff) + granted }]
+    : [];
+  await commit(actor, { temp: readChakra(actor).temp + granted }, { grantUpdates });
 }
 
 /** Take back what is left of a grant when its buff ends. */

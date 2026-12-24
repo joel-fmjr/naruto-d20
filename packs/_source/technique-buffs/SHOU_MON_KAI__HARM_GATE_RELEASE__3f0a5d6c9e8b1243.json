@@ -2,7 +2,7 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>You open the Harm Gate, gaining a +6 enhancement bonus to Strength and Dexterity, a 20 ft increase to land speed, and a +4 bonus to Initiative, Balance, Climb, Jump, Swim, and Tumble checks.</p><p>This buff does not automate temporary Chakra, Chakra Signature changes, damage taken each round, fatigue after the Gate closes, or later ability score penalties.</p>",
+      "value": "<p>You open the Harm Gate, gaining a +6 enhancement bonus to Strength and Dexterity, a 20 ft increase to land speed, 12 temporary Chakra, and a +4 bonus to Initiative, Balance, Climb, Jump, Swim, and Tumble checks.</p><p>While active, the per-round HP damage is automated from the technique's maintenance. Still manual: Chakra Signature changes, the fatigue after the Gate closes, and the later ability score penalties.</p>",
       "instructions": ""
     },
     "tags": [],
@@ -59,6 +59,15 @@
         "priority": 0,
         "formula": "4",
         "target": "skill.ath",
+        "flavor": "SHOU-MON KAI"
+      },
+      {
+        "type": "untyped",
+        "_id": "e2b45386",
+        "operator": "add",
+        "priority": 0,
+        "formula": "12",
+        "target": "temporaryChakra",
         "flavor": "SHOU-MON KAI"
       }
     ],

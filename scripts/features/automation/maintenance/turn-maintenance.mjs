@@ -8,7 +8,11 @@ import {
 import { readUpkeepClock, startUpkeepClock } from "./upkeep-clock.mjs";
 import { masteryRollData, oneAtATime, rollAmount, settleUpkeep } from "./upkeep.mjs";
 import { applyModeBuff, promptModeChoice } from "../buffs/application.mjs";
-import { revokeTemporaryChakra, temporaryChakraGrantRemaining } from "../../chakra/ledger.mjs";
+import {
+  grantTemporaryChakra,
+  revokeTemporaryChakra,
+  temporaryChakraGrantRemaining,
+} from "../../chakra/ledger.mjs";
 import { applyConditionBenefits } from "../buffs/condition-benefits.mjs";
 
 const GATE_DISCIPLINE = "Hachimon Tonkou";
@@ -113,7 +117,7 @@ async function runUpkeep(actor, itemId, combat) {
 
   const { ended, interval } = await settleUpkeep(actor, itemId, technique, facets);
   if (ended) return endUpkeep(actor, itemId, ended);
-  await oneAtATime(actor, () => applyTurnBenefits(actor, technique, facets));
+  await oneAtATime(actor, () => applyTurnBenefits(actor, itemId, technique, facets));
 
   if (facets.choice === "mode") {
     const mode = await promptModeChoice(technique, { current: flag.modeId, allowBreak: true });
@@ -186,7 +190,7 @@ function queueDeferred(item, run) {
   return true;
 }
 
-async function applyTurnBenefits(actor, technique, facets) {
+async function applyTurnBenefits(actor, itemId, technique, facets) {
   if (facets.heal) {
     const amount = await rollAmount(facets.heal, masteryRollData(actor, technique));
     const hp = actor.system?.attributes?.hp ?? {};
@@ -209,6 +213,12 @@ async function applyTurnBenefits(actor, technique, facets) {
         })}</p>`,
       });
     }
+  }
+
+  const buff = actor.items.get(itemId);
+  if (facets.tempChakra && buff) {
+    const amount = await rollAmount(facets.tempChakra, masteryRollData(actor, technique));
+    if (amount > 0) await grantTemporaryChakra(actor, amount, { buff });
   }
 
   await applyConditionBenefits(actor, facets);

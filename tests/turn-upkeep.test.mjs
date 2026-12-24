@@ -504,3 +504,41 @@ describe("the upkeep of a rank follows its technique", () => {
     assert.equal(buffs(actor)[0].flags[MODULE].maintenanceBuff.model, null);
   });
 });
+
+describe("temporary chakra gained each turn", () => {
+  const start = async (options) => {
+    const technique = makeTechnique({ resource: "hp", cost: "7", tempChakra: "3" });
+    const actor = makeActor([technique], options);
+    await use(actor, technique, ROUNDS("5"));
+    return actor;
+  };
+  const temp = (actor) => actor.flags[MODULE].chakra.pool.temp;
+
+  it("adds up from the turn after the technique was used", async () => {
+    const actor = await start();
+    assert.equal(temp(actor), 0);
+    await startTurn(actor, 2);
+    await startTurn(actor, 2);
+    assert.deepEqual([temp(actor), state(actor).hp], [3, 43]);
+    await startTurn(actor, 3);
+    assert.deepEqual([temp(actor), state(actor).hp], [6, 36]);
+  });
+
+  it("leaves with the buff, and other temporary chakra stays", async () => {
+    const actor = await start();
+    actor.flags[MODULE].chakra.pool.temp = 5;
+    await startTurn(actor, 2);
+    assert.equal(temp(actor), 8);
+    const [buff] = buffs(actor);
+    actor.items.delete(buff.id);
+    hooks.deleteItem(buff, {}, "user");
+    await settle();
+    assert.equal(temp(actor), 5);
+  });
+
+  it("is not gained when the damage ends the technique", async () => {
+    const actor = await start({ hp: 7 });
+    await startTurn(actor, 2);
+    assert.deepEqual([temp(actor), state(actor).hp, state(actor).active], [0, 7, 0]);
+  });
+});

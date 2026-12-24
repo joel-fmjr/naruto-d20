@@ -223,6 +223,7 @@ describe("technique defaults", () => {
       choice: "",
       allowStanceStacking: false,
       heal: "",
+      tempChakra: "",
       clearConditions: "",
       element: false,
       elementDoubleStep: 5,
@@ -541,6 +542,7 @@ describe("maintenance facets", () => {
       choice: "",
       allowStanceStacking: false,
       heal: "",
+      tempChakra: "",
       clearConditions: [],
     });
   });
