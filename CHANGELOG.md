@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.6.0 - 2026-12-24
+
+**For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
+
+- Fixed **the technique sheet saying "must roll" when no check is needed** (#269): the hint did not count Adept feats, so it was wrong for a character exactly one rank short. Using the technique already worked.
+- Fixed **a possible false "Out of date" in the Synckit** (#274): a technique whose attack adjustments were stored with their default values was reported as different from the compendium.
+- Changed internally, with no difference in play (#271, #273, #274): learning and mastery now run on the same code, techniques change attacks in one place, and new technique fields take their default values from a single place.
+
 ## v2.5.6 - 2026-12-24
 
 **For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
