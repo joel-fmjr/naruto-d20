@@ -30,6 +30,7 @@ describe("ended buffs on PF1e 12", () => {
     globalThis.ui = { notifications: { warn() {}, info() {} } };
     globalThis.Hooks = { on: (name, fn) => (hooks[name] = fn) };
     globalThis.window = globalThis;
+    globalThis.RollPF = { safeRoll: async (formula) => ({ total: Number(formula) }) };
     const items = new Map();
     items[Symbol.iterator] = () => items.values();
     actor = {
