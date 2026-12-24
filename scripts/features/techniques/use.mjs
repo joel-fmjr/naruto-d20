@@ -20,7 +20,6 @@ import {
   ensureRankMasteryDailyUse,
   hasRankMasteryFreeUseAvailable,
   isRankMasteryFreeUseEligible,
-  RANK_MASTERY_FREE_ROUNDS,
 } from "../automation/ranks/buffs.mjs";
 import {
   findMaintenanceBuffForTechnique,
@@ -484,7 +483,7 @@ async function postTechniqueSuccessCard(actor, item, cost, spendSummary, perform
     footer = game.i18n.localize("NarutoD20.Cards.Perform.UpkeepFree");
   } else if (options.freeUse) {
     footer = game.i18n.format("NarutoD20.Cards.Perform.FreeUse", {
-      rounds: RANK_MASTERY_FREE_ROUNDS,
+      rounds: item.system.automation?.maintenance?.freeRounds,
     });
   } else {
     footer = game.i18n.format("NarutoD20.Cards.Perform.Spent", { cost, summary: spendSummary });
