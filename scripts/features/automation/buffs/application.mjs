@@ -1,6 +1,6 @@
 import { MODULE_ID } from "../../../core/constants.mjs";
 import { chakraPoolTempPath } from "../../../core/flag-paths.mjs";
-import { resolveRankTechnique } from "../ranks/buffs.mjs";
+import { RANK_MASTERY_FREE_ROUNDS, resolveRankTechnique } from "../ranks/buffs.mjs";
 import {
   MAINTENANCE_BUFF_FLAG,
   MAINTENANCE_BUFF_FLAG_PATH,
@@ -41,8 +41,9 @@ export function extractTemporaryChakraGrant(changes = {}) {
  * Entry point: orchestrate buff lookup → target resolution → application.
  * Called from performTechnique after a successful perform check.
  * `action` is the PF1e action that was used — its duration is copied onto the buff.
+ * `freeUse` marks a rank activated with its daily mastery free rounds.
  */
-export async function applyTechniqueBuff(item, actor, action) {
+export async function applyTechniqueBuff(item, actor, action, { freeUse = false } = {}) {
   const auto = item.system.automation;
   if (!auto?.enabled) return;
 
@@ -65,7 +66,7 @@ export async function applyTechniqueBuff(item, actor, action) {
     }
   }
 
-  const context = resolveTechniqueBuffContext(item);
+  const context = resolveTechniqueBuffContext(item, { freeUse });
   const buffEntry = await resolveBuffMatch(context.buffName);
   if (!buffEntry) {
     console.warn(
@@ -265,7 +266,7 @@ export function promptModeChoice(
  * Personal techniques always affect their performer. Other technique buffs
  * require an explicit canvas target so debuffs are not accidentally self-applied.
  */
-function resolveTechniqueBuffContext(item) {
+export function resolveTechniqueBuffContext(item, { freeUse = false } = {}) {
   const rank = resolveRankTechnique(item.name);
   if (rank) {
     return {
@@ -278,7 +279,7 @@ function resolveTechniqueBuffContext(item) {
         key: rank.key,
         model: "toggle",
         startRound: game.combat?.round ?? null,
-        interval: rank.interval,
+        interval: freeUse ? RANK_MASTERY_FREE_ROUNDS : rank.interval,
       }),
     };
   }
