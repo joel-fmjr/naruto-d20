@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.2.3 - 2026-12-24
+
+- Fixed **numbers typed on the sheet being saved wrong** (#297): if something else changed on the character while you typed in one of the module's fields, such as the Chakra Pool, the sheet lost what you had typed and could mix it with the old number (typing 12 over 53 could save 253). The text now stays in the field, and is saved when you leave it.
+
 ## v3.2.2 - 2026-12-24
 
 - **Warning after a Pathfinder 1e update** (#290): if the system no longer has a function the module changes, the GM sees which features may not work when the world opens.
