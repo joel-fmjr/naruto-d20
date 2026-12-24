@@ -3,42 +3,49 @@
  * to what the model relies on. The real classes are exercised in Foundry.
  */
 
-const leaf = (type) =>
-  class {
-    constructor(options) {
-      Object.assign(this, { type, options });
-    }
-  };
+class DataField {
+  constructor(options = {}) {
+    this.options = options;
+  }
+  /** Like Foundry: a fresh copy, and undefined for an optional field without `initial`. */
+  getInitialValue(source) {
+    const { initial } = this.options;
+    return initial instanceof Function ? initial(source) : structuredClone(initial);
+  }
+}
 
-const fields = {
-  SchemaField: class {
-    constructor(schema) {
-      this.fields = schema;
-    }
-  },
-  ArrayField: class {
-    constructor(element) {
-      this.element = element;
-    }
-  },
-  SetField: class {
-    constructor(element) {
-      this.element = element;
-    }
-  },
-  EmbeddedDataField: class {
-    constructor(model) {
+class SchemaField extends DataField {
+  constructor(schema, options) {
+    super(options);
+    this.fields = schema;
+  }
+}
+
+class ArrayField extends DataField {
+  constructor(element, options) {
+    super(options);
+    this.element = element;
+  }
+}
+
+export const fields = {
+  SchemaField,
+  ArrayField,
+  SetField: class extends ArrayField {},
+  EmbeddedDataField: class extends DataField {
+    constructor(model, options) {
+      super(options);
       this.model = model;
     }
   },
-  StringField: leaf("string"),
-  NumberField: leaf("number"),
-  BooleanField: leaf("boolean"),
-  HTMLField: leaf("html"),
-  ObjectField: leaf("object"),
+  StringField: class extends DataField {},
+  NumberField: class extends DataField {},
+  BooleanField: class extends DataField {},
+  HTMLField: class extends DataField {},
+  ObjectField: class extends DataField {},
 };
 
-/** Fields PF1e's ActionItemModel defines, as recognizable markers. */
+/** Fields PF1e's ActionItemModel defines, which start without a value. */
 export const PF1_FIELDS = Object.fromEntries(
   [
     "tag",
@@ -58,8 +65,10 @@ export const PF1_FIELDS = Object.fromEntries(
     "showInCombat",
     "notes",
     "actions",
-  ].map((key) => [key, `pf1:${key}`]),
+  ].map((key) => [key, new DataField()]),
 );
+
+export const PF1_USES = new DataField();
 
 class LinkModel {}
 
@@ -87,6 +96,12 @@ export function installFakePf1() {
     static metadata = Object.freeze({ type: null, isPhysical: false });
     static defineSchema() {
       return { ...PF1_FIELDS };
+    }
+    static get schema() {
+      return new SchemaField(this.defineSchema());
+    }
+    get schema() {
+      return this.constructor.schema;
     }
     static migrateData(source) {
       seen.push(JSON.parse(JSON.stringify(source)));
@@ -140,7 +155,7 @@ export function installFakePf1() {
       components: { LinkModel },
       item: {
         abstract: { ActionItemModel },
-        factory: { resource: () => ({ uses: "pf1:uses" }) },
+        factory: { resource: () => ({ uses: PF1_USES }) },
       },
     },
   };

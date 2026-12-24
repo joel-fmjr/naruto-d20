@@ -549,7 +549,7 @@ export function createTechniqueDataModel() {
 
     prepareBaseData() {
       super.prepareBaseData();
-      applyTechniqueSystemDefaults(this, { collectionType: "set" });
+      applyTechniqueSystemDefaults(this, { schema: this.schema, collectionType: "set" });
       // PF1e's item sheet asks for a copy of every trait, and takes this one for its own.
       const { descriptors } = this;
       Object.defineProperty(descriptors, "clone", { value: () => new Set(descriptors) });

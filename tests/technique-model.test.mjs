@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 
 import { createTechniqueDataModel } from "../scripts/features/techniques/model.mjs";
 import { buildAutomationChoices } from "../scripts/features/techniques/sheet-context.mjs";
-import { ForcedReplacement, installFakePf1, PF1_FIELDS } from "./support/fake-pf1-model.mjs";
+import { ForcedReplacement, installFakePf1, PF1_FIELDS, PF1_USES } from "./support/fake-pf1-model.mjs";
 
 const loadFixture = (name) =>
   JSON.parse(readFileSync(new URL(`./fixtures/v11/technique-${name}.json`, import.meta.url)));
@@ -25,7 +25,7 @@ describe("TechniqueDataModel", () => {
       const schema = Model.defineSchema();
       const { links, ...provided } = PF1_FIELDS;
       for (const [key, marker] of Object.entries(provided)) assert.equal(schema[key], marker, key);
-      assert.equal(schema.uses, "pf1:uses");
+      assert.equal(schema.uses, PF1_USES);
     });
 
     it("offers every upkeep option of the model on the sheet, with a translated name", (t) => {

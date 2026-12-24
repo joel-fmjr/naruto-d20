@@ -36,7 +36,35 @@ export function legacyAutomationToMaintenance(automation = {}) {
   };
 }
 
-export function applyTechniqueSystemDefaults(system, { collectionType = "array" } = {}) {
+/**
+ * Fill in place whatever a technique's `system` data is missing.
+ *
+ * Our own defaults come from the schema's `initial` values, so a new field only
+ * has to be declared in model.mjs. PF1e's fields have none: those are listed here.
+ * Synckit relies on this: it fills both sides of its comparison, and a field left
+ * out would flag techniques nobody edited.
+ *
+ * @param {object} system - Source data, or the live model.
+ * @param {object} options
+ * @param {foundry.data.fields.SchemaField} options.schema - The technique model's schema.
+ * @param {"array"|"set"} [options.collectionType] - Shape of `tags` and `descriptors`.
+ * @returns {object} The same object.
+ */
+export function applyTechniqueSystemDefaults(system, { schema, collectionType = "array" }) {
+  system.tags = normalizeCollection(system.tags, collectionType);
+  system.descriptors = normalizeCollection(system.descriptors, collectionType);
+  addDescriptorFlag(system, "isHijutsu", "Hijutsu");
+  addDescriptorFlag(system, "isKinjutsu", "Kinjutsu");
+  addDescriptorFlag(system, "isCombination", "Combination");
+
+  normalizeWeaponAttackDamage((system.weaponAttack ??= {}));
+
+  fillPf1Fields(system);
+  fillFromSchema(system, schema);
+  return system;
+}
+
+function fillPf1Fields(system) {
   system.description ??= {};
   system.description.value ??= "";
   system.description.summary ??= "";
@@ -51,107 +79,47 @@ export function applyTechniqueSystemDefaults(system, { collectionType = "array" 
   system.links.supplements ??= [];
   system.links.children ??= [];
 
-  system.tags = normalizeCollection(system.tags, collectionType);
-  system.descriptors = normalizeCollection(system.descriptors, collectionType);
   system.changes ??= {};
   system.scriptCalls ??= {};
   system.actions ??= {};
+
   system.uses ??= {};
   system.uses.value ??= null;
   system.uses.maxFormula ??= "";
   system.uses.per ??= "";
   system.uses.cost ??= "";
   system.uses.rechargeFormula ??= "";
+}
 
-  addDescriptorFlag(system, "isHijutsu", "Hijutsu");
-  addDescriptorFlag(system, "isKinjutsu", "Kinjutsu");
-  addDescriptorFlag(system, "isCombination", "Combination");
+function fillFromSchema(data, schema) {
+  const { SchemaField } = foundry.data.fields;
+  for (const [name, field] of Object.entries(schema.fields)) {
+    if (field instanceof SchemaField) {
+      // PF1e takes a missing block as "not used", so an empty one must not appear.
+      const block = data[name] ?? {};
+      fillFromSchema(block, field);
+      if (Object.keys(block).length) data[name] ??= block;
+      continue;
+    }
+    if (data[name] !== undefined && data[name] !== null) continue;
+    const initial = field.getInitialValue(data);
+    if (initial !== undefined) data[name] = initial;
+  }
+}
 
-  system.learning ??= {};
-  system.learning.learned ??= false;
-  system.learning.ignorePrerequisites ??= false;
-  system.learning.progress ??= 0;
-  system.learning.attemptsUsed ??= 0;
-  system.learning.failureInsight ??= 0;
-  system.learning.trainingBlocks ??= 0;
-  system.learning.chakraSpent ??= 0;
-  system.learning.lastTrainingAt ??= 0;
-  system.learning.actionPointBonus ??= 0;
-  system.learning.selectedDiscipline ??= "";
-  system.learning.mode ??= "";
-
-  // Keep these in sync with the automation schema in technique-model.mjs. The
-  // synckit normalizer fills missing keys on both sides of the diff, so an
-  // unedited sheet open/close (which persists the full cleaned automation block)
-  // does not falsely flag a technique whose source JSON predates a field.
-  // GUARD: a test introspects the schema and fails if any automation.maintenance
-  // field is missing here ("backfills every automation.maintenance field
-  // declared in the schema" in tests/helpers.test.mjs). Add new maintenance
-  // fields to BOTH places.
-  system.automation ??= {};
-  system.automation.enabled ??= true;
-  system.automation.dispelCheck ??= false;
-  system.automation.skillCheck ??= "";
-  system.automation.dispelBonusCap ??= 10;
-  system.automation.dispelCapPerMastery ??= 0;
-  system.automation.targetMode ??= "auto";
-  system.automation.damageTransform ??= {};
-  const dt = system.automation.damageTransform;
-  dt.enabled ??= false;
-  dt.multiplier ??= 1;
-  dt.damageType ??= "";
-  system.automation.empower ??= {};
-  const e = system.automation.empower;
-  e.enabled ??= false;
-  e.mode ??= "damageBonus";
-  e.costPerStep ??= 1;
-  e.formulaPerStep ??= "1d6";
-  e.damageTypes ??= [];
-  e.maxStepsFormula ??= "";
-  e.performIncreaseEvery ??= 0;
-  e.performIncreaseAmount ??= 0;
-  system.automation.maintenance ??= {};
-  const m = system.automation.maintenance;
-  m.enabled ??= false;
-  m.resource ??= "";
-  m.cost ??= "1d4";
-  m.policy ??= "prompt";
-  m.interval ??= 1;
-  m.waiver ??= "";
-  m.waiverStep ??= 2;
-  m.freeRounds ??= 5;
-  m.choice ??= "";
-  m.allowStanceStacking ??= false;
-  m.heal ??= "";
-  m.clearConditions ??= "";
-  m.element ??= false;
-  m.elementDoubleStep ??= 5;
-
-  system.weaponAttack ??= {};
-  const wa = system.weaponAttack;
-  wa.enabled ??= false;
-  wa.filter ??= "meleeWeapon";
-  wa.damageMode ??= "add";
-  wa.held ??= "";
-  wa.charge ??= false;
-  wa.iteratives ??= true;
-  wa.attackBonus ??= "";
-  wa.damageParts = normalizeDamagePartDraftRows(
-    wa.damageParts?.length ? wa.damageParts : legacyFormulaToDamageParts(wa.damageBonus),
-  );
-  wa.nonCritDamageParts = normalizeDamagePartDraftRows(
-    wa.nonCritDamageParts?.length
-      ? wa.nonCritDamageParts
-      : legacyFormulaToDamageParts(wa.nonCritDamageBonus),
-  );
-  delete wa.damageBonus;
-  delete wa.nonCritDamageBonus;
-  wa.extraAttacks ??= [];
-  wa.suppressNaturalAttack ??= false;
-  wa.suppressAbilityDamage ??= false;
-  wa.suppressDamageBonuses ??= false;
-
-  return system;
+/** Convert the old damage formulas to rows and drop the empty rows. */
+function normalizeWeaponAttackDamage(weaponAttack) {
+  for (const [rows, legacyFormula] of [
+    ["damageParts", "damageBonus"],
+    ["nonCritDamageParts", "nonCritDamageBonus"],
+  ]) {
+    weaponAttack[rows] = normalizeDamagePartDraftRows(
+      weaponAttack[rows]?.length
+        ? weaponAttack[rows]
+        : legacyFormulaToDamageParts(weaponAttack[legacyFormula]),
+    );
+    delete weaponAttack[legacyFormula];
+  }
 }
 
 function normalizeCollection(value, collectionType) {
