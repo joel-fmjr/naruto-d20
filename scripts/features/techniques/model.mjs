@@ -487,6 +487,8 @@ export function createTechniqueDataModel() {
                 }),
                 allowStanceStacking: new fields.BooleanField({ ...opt, initial: false }),
                 heal: new fields.StringField({ ...opt, blank: true, initial: "" }),
+                // Temporary chakra gained each turn; it adds up and leaves with the buff.
+                tempChakra: new fields.StringField({ ...opt, blank: true, initial: "" }),
                 clearConditions: new fields.StringField({ ...opt, blank: true, initial: "" }),
                 // Entry-time element selection (chosen once on entry, reused while active).
                 element: new fields.BooleanField({ ...opt, initial: false }),

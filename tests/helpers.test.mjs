@@ -230,6 +230,7 @@ describe("technique defaults", () => {
       choice: "",
       allowStanceStacking: false,
       heal: "",
+      tempChakra: "",
       clearConditions: "",
       element: false,
       elementDoubleStep: 5,
@@ -562,6 +563,7 @@ describe("maintenance facets", () => {
       choice: "",
       allowStanceStacking: false,
       heal: "",
+      tempChakra: "",
       clearConditions: [],
     });
   });
@@ -1587,6 +1589,7 @@ describe("synckit normalization", () => {
           freeRounds: 5,
           choice: "",
           heal: "",
+          tempChakra: "",
           clearConditions: "",
           element: false,
           elementDoubleStep: 5,

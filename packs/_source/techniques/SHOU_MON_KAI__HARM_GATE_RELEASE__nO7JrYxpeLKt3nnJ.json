@@ -64,7 +64,8 @@
           }
         },
         "duration": {
-          "units": "inst"
+          "units": "round",
+          "value": "@cl"
         },
         "range": {
           "units": "personal"
@@ -102,7 +103,31 @@
     ],
     "mastery": 0,
     "chakraResistance": false,
-    "compExpendable": false
+    "compExpendable": false,
+    "automation": {
+      "enabled": true,
+      "targetMode": "self",
+      "maintenance": {
+        "enabled": true,
+        "resource": "hp",
+        "cost": "5 - floor(@mastery / 5)",
+        "policy": "forced",
+        "interval": 1,
+        "waiver": "",
+        "waiverStep": 2,
+        "freeRounds": 5,
+        "choice": "",
+        "element": false,
+        "elementDoubleStep": 5,
+        "allowStanceStacking": false,
+        "heal": "",
+        "clearConditions": ""
+      },
+      "dispelCheck": false,
+      "skillCheck": "",
+      "dispelBonusCap": 10,
+      "dispelCapPerMastery": 0
+    }
   },
   "effects": [],
   "folder": "AykkiuwQ0Eky4sEQ",
