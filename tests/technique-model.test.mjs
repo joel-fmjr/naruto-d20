@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
 import { createTechniqueDataModel } from "../scripts/features/techniques/model.mjs";
+import { buildAutomationChoices } from "../scripts/features/techniques/sheet-context.mjs";
 import { ForcedReplacement, installFakePf1, PF1_FIELDS } from "./support/fake-pf1-model.mjs";
 
 const loadFixture = (name) =>
@@ -25,6 +26,20 @@ describe("TechniqueDataModel", () => {
       const { links, ...provided } = PF1_FIELDS;
       for (const [key, marker] of Object.entries(provided)) assert.equal(schema[key], marker, key);
       assert.equal(schema.uses, "pf1:uses");
+    });
+
+    it("offers every upkeep option of the model on the sheet, with a translated name", (t) => {
+      const lang = JSON.parse(readFileSync(new URL("../lang/en.json", import.meta.url)));
+      const localize = (key) => key.split(".").reduce((node, part) => node?.[part], lang);
+      const { game } = globalThis;
+      globalThis.game = { i18n: { localize } };
+      t.after(() => (globalThis.game = game));
+
+      const { maintenance } = Model.defineSchema().automation.fields;
+      for (const [field, offered] of Object.entries(buildAutomationChoices({}).maintenance)) {
+        assert.deepEqual(Object.keys(offered), maintenance.fields[field].options.choices, field);
+        for (const label of Object.values(offered)) assert.equal(typeof label, "string", field);
+      }
     });
 
     it("keeps every Naruto field of a stored v11 technique", () => {
