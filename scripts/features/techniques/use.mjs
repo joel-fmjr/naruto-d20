@@ -417,20 +417,25 @@ function promptEmpowerSteps(item, config, maxSteps) {
   });
 }
 
-export function effectivePerformThreshold(item, actor) {
-  const skillKey = DISCIPLINE_SKILL_MAP[item.system?.discipline];
-  const bonus = skillKey
-    ? Number(actor.flags?.[MODULE_ID]?.learn?.[skillKey]?.performThresholdBonus) || 0
-    : 0;
-  return Math.max(0, item.system.derived.skillThreshold - bonus);
+/**
+ * Whether a character performs a technique without rolling. The one place that
+ * decides it: the sheet's hint and the use itself both read this.
+ */
+export function performRequirement(item, actor) {
+  const { skillThreshold, masteryPerform = 0 } = item.system.derived;
+  const skillKey = DISCIPLINE_SKILL_MAP[item.system.discipline];
+  if (!skillKey) return { skillKey, automatic: true };
+
+  const ranks = actor.system.skills?.[skillKey]?.rank ?? 0;
+  const bonus = Number(actor.flags?.[MODULE_ID]?.learn?.[skillKey]?.performThresholdBonus) || 0;
+  const threshold = Math.max(0, skillThreshold - bonus);
+  return { skillKey, ranks, threshold, automatic: ranks + masteryPerform >= threshold };
 }
 
 async function resolvePerformCheck(item, actor, { dcBonus = 0, note = "" } = {}) {
   const sys = item.system;
   const derived = sys.derived;
-  const skillKey = DISCIPLINE_SKILL_MAP[sys.discipline];
-  const skillRanks = skillKey ? (actor.system.skills?.[skillKey]?.rank ?? 0) : Infinity;
-  const threshold = effectivePerformThreshold(item, actor);
+  const { skillKey, ranks, threshold, automatic } = performRequirement(item, actor);
   const performDC = derived.performDC + Math.max(0, Number(dcBonus) || 0);
   const masteryPerform = derived.masteryPerform ?? 0;
   const masteryNote =
@@ -440,14 +445,14 @@ async function resolvePerformCheck(item, actor, { dcBonus = 0, note = "" } = {})
   const empowerNote = note ? ` ${note}` : "";
   const dcNote = `${masteryNote}${empowerNote}`;
 
-  if (!skillKey || skillRanks + masteryPerform >= threshold) {
+  if (automatic) {
     return {
       succeeded: true,
       performDC,
       masteryNote: dcNote,
       bypassNote: skillKey
         ? game.i18n.format("NarutoD20.Cards.Perform.AutoBypass", {
-            ranks: skillRanks,
+            ranks,
             mastery: dcNote,
             threshold,
           })
