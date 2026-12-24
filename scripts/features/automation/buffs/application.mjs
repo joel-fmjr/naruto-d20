@@ -9,6 +9,7 @@ import {
   STANCE_SOURCE_TECHNIQUE_ID_FLAG_PATH,
   allowsStanceStacking,
   deleteBuff,
+  durationInRounds,
   findConflictingStanceBuffs,
   findMaintenanceBuffForTechnique,
   isStanceTechnique,
@@ -52,17 +53,25 @@ export async function applyTechniqueBuff(item, actor, action, { freeUse = false 
   const facets = maintenanceFacets(item);
   if (facets) {
     if (facets.choice === "mode") {
-      await applyModeBuff(item, actor, null, facets.interval);
+      await applyModeBuff(item, actor, {
+        interval: facets.interval,
+        duration: resolveBuffDurationFromAction(action),
+      });
       return;
     }
-    if (
-      facets.resource === "hp" ||
-      facets.resource === "chakraDamage" ||
-      item.system.automation.maintenance.element
-    ) {
-      const duration = resolveBuffDurationFromAction(action);
-      await applyUpkeepBuff(item, actor, facets.interval, duration);
-      return;
+    const onPerformer =
+      facets.resource === "hp" || facets.resource === "chakraDamage" || auto.maintenance.element;
+    const hasUpkeep = facets.resource || facets.heal || facets.clearConditions.length;
+    if (onPerformer || (hasUpkeep && !resolveRankTechnique(item.name))) {
+      if (onPerformer || targetsPerformer(item)) {
+        const duration = resolveBuffDurationFromAction(action);
+        await applyUpkeepBuff(item, actor, facets.interval, duration);
+        return;
+      }
+      // Upkeep runs on the performer's own buff, so one on other targets is not charged.
+      ui.notifications.warn(
+        game.i18n.format("NarutoD20.Maintenance.UpkeepOnTargets", { name: item.name }),
+      );
     }
   }
 
@@ -101,16 +110,18 @@ export function clearBuffLookupCache() {
 /**
  * Apply (or switch) a mode-choice maintenance buff on the performer. Each mode maps to
  * a "<technique> (Dexterity|Strength)" buff variant. Switching deletes the previous
- * mode's buff so only one maintenance buff is ever active for the technique. No chakra is
- * spent here — only the initial perform pays; round-to-round upkeep is free.
+ * mode's buff so only one maintenance buff is ever active for the technique. Nothing is
+ * charged here.
  */
-export async function applyModeBuff(item, actor, modeId = null, interval = 1) {
+export async function applyModeBuff(
+  item,
+  actor,
+  { modeId = null, interval = 1, duration = null } = {},
+) {
   if (!actor?.isOwner) return;
 
   const resolvedModeId = modeId ?? (await promptModeChoice(item, { initial: true }));
-  // A dismissed first choice changes nothing: the technique and any active mode buff stay.
-  if (!resolvedModeId) return;
-
+  // Closing the first question changes nothing: the technique and any active mode stay.
   const mode = maintenanceModeById(resolvedModeId);
   if (!mode) return;
 
@@ -125,40 +136,25 @@ export async function applyModeBuff(item, actor, modeId = null, interval = 1) {
   const buffDoc = await resolveBuffDocument(buffEntry);
   if (!buffDoc) return;
 
+  const tracking = await upkeepTracking(item, actor, { interval, duration, modeId: mode.id });
   const previous = findMaintenanceBuffForTechnique(actor, item.id);
-
-  const applied = await applyBuffToTarget(buffDoc, actor, {
-    duration: toggleMaintenanceBuffDuration(),
-    maintenanceBuff: maintenanceBuffFlagData({
-      sourceTechniqueId: item.id,
-      modeId: mode.id,
-      model: "toggle",
-      startRound: game.combat?.round ?? null,
-      interval,
-    }),
-    stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
-  });
-  if (!applied) return;
+  if (!(await applyBuffToTarget(buffDoc, actor, tracking))) return;
 
   // The old mode and any other stance leave only once the new buff is on.
   if (previous && previous.flags?.[SOURCE_FLAG]?.sourceId !== buffDoc.uuid) {
     await deleteBuff(actor, previous.id);
   }
   await removeConflictingExclusiveStances(actor, item);
+  await applyConditionBenefits(actor, maintenanceFacets(item));
 }
 
 /**
- * Apply (or refresh) an HP-upkeep maintenance buff (Amatsu) on the performer. The buff
- * is the per-turn tracker: it expires at turn start and carries the chosen damage
- * element(s) so re-uses and the turn-start maintenance can read them back. The
- * companion buff is looked up by the technique's exact name. No chakra is spent
- * here — entry pays once and round-to-round upkeep is HP (handled in maintenance).
+ * Apply (or refresh) a technique's upkeep buff on the performer, looked up by the
+ * technique's exact name. Entry was already paid by the perform; the following
+ * turns are charged by maintenance/turn-maintenance.mjs.
  */
 export async function applyUpkeepBuff(item, actor, interval = 1, duration = null) {
   if (!actor?.isOwner) return;
-
-  const { getActiveElements } = await import("../maintenance/element-damage.mjs");
-  const elements = getActiveElements(actor, item) ?? [];
 
   const buffEntry = await resolveBuffMatch(item.name);
   if (!buffEntry) {
@@ -171,44 +167,38 @@ export async function applyUpkeepBuff(item, actor, interval = 1, duration = null
   const buffDoc = await resolveBuffDocument(buffEntry);
   if (!buffDoc) return;
 
+  const tracking = await upkeepTracking(item, actor, { interval, duration });
+  if (!(await applyBuffToTarget(buffDoc, actor, tracking))) return;
+  await removeConflictingExclusiveStances(actor, item);
+  await applyConditionBenefits(actor, maintenanceFacets(item));
+}
+
+/**
+ * Buff options that make turn-maintenance.mjs charge the buff. The buff also carries
+ * the chosen mode and damage elements, so later turns can read them back.
+ */
+async function upkeepTracking(item, actor, { interval, duration, modeId }) {
+  const { getActiveElements } = await import("../maintenance/element-damage.mjs");
   const facets = maintenanceFacets(item);
-  const model = resolveMaintenanceModel(facets, duration);
-
-  if (model === "duration") {
-    const totalRounds = Number(duration.value);
-    const startRound = game.combat?.round ?? null;
-    const applied = await applyBuffToTarget(buffDoc, actor, {
-      duration: realMaintenanceBuffDuration({ totalRounds, worldTime: game.time.worldTime }),
-      maintenanceBuff: maintenanceBuffFlagData({
-        sourceTechniqueId: item.id,
-        elements,
-        hasHeal: !!facets?.heal,
-        model: "duration",
-        totalRounds,
-        startRound,
-        interval,
-      }),
-      stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
-    });
-    if (applied) await removeConflictingExclusiveStances(actor, item);
-    await applyConditionBenefits(actor, facets);
-    return;
-  }
-
-  const applied = await applyBuffToTarget(buffDoc, actor, {
-    duration: toggleMaintenanceBuffDuration(),
+  const rounds = durationInRounds(duration);
+  const model = resolveMaintenanceModel(facets, rounds);
+  const totalRounds = model === "duration" ? Number(rounds.value) : undefined;
+  return {
+    duration: totalRounds
+      ? realMaintenanceBuffDuration({ totalRounds, worldTime: game.time.worldTime })
+      : toggleMaintenanceBuffDuration(),
     maintenanceBuff: maintenanceBuffFlagData({
       sourceTechniqueId: item.id,
-      elements,
+      modeId,
+      elements: getActiveElements(actor, item) ?? [],
       hasHeal: !!facets?.heal,
-      model: "toggle",
+      model,
+      totalRounds,
       startRound: game.combat?.round ?? null,
       interval,
     }),
     stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
-  });
-  if (applied) await removeConflictingExclusiveStances(actor, item);
-  await applyConditionBenefits(actor, facets);
+  };
 }
 
 async function removeConflictingExclusiveStances(actor, technique) {
@@ -296,13 +286,13 @@ export function resolveTechniqueBuffContext(item, { freeUse = false } = {}) {
 function resolveBuffTargets(item, actor, context = null) {
   if (context?.selfTarget) return [actor];
 
+  return targetsPerformer(item) ? [actor] : selectedTargetActors();
+}
+
+function targetsPerformer(item) {
   const targetMode = item.system?.automation?.targetMode ?? "auto";
-  if (targetMode === "self") return [actor];
-  if (targetMode === "selected") return selectedTargetActors();
-
-  if (isSelfTargetingTechnique(item)) return [actor];
-
-  return selectedTargetActors();
+  if (targetMode === "auto") return isSelfTargetingTechnique(item);
+  return targetMode === "self";
 }
 
 function selectedTargetActors() {

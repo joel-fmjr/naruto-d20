@@ -118,6 +118,9 @@ describe("the module's dialogs", () => {
 
   describe("chakra upkeep", () => {
     const chakra = { resource: "chakra", cost: 2, policy: "prompt" };
+    beforeEach(() => {
+      globalThis.RollPF = { safeRoll: async (formula) => ({ total: Number(formula) }) };
+    });
 
     it("ends the stance and spends nothing when closed or deactivated", async () => {
       for (const answer of [{ press: "deactivate" }, null]) {

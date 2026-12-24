@@ -181,7 +181,7 @@ describe("technique buffs on PF1e 12", () => {
     });
     answerDialogs({ press: "dex" });
     await applyTechniqueBuff(technique, actor, {});
-    await applyModeBuff(technique, actor, "str");
+    await applyModeBuff(technique, actor, { modeId: "str" });
     assert.deepEqual(log, [
       "create CHAMPURU (Dexterity)",
       "create CHAMPURU (Strength)",
