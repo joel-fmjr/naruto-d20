@@ -9,6 +9,11 @@ import {
 import { applyChatVisibility, chatVisibilityFrom } from "../chat/visibility.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 import {
+  applyEmpowerDamage,
+  applyTechniqueAttackAdjustments,
+  getTechniqueAttackAdjustments,
+} from "./action-use-adjustments.mjs";
+import {
   getTechniqueWeaponAttackConfig,
   rollSelectedWeaponAttackWithTechnique,
 } from "./weapon-attack.mjs";
@@ -50,27 +55,6 @@ export function canAffordTechnique(actor, item) {
   return canPayChakra(actor, item.system.chakraCost ?? 0);
 }
 
-function getTechniqueAttackAdjustments(item) {
-  const raw = item.system?.attackAdjustments ?? {};
-  return {
-    sizeBonus: Number(raw.sizeBonus ?? 0) || 0,
-    critConfirmBonus: String(raw.critConfirmBonus ?? "").trim(),
-  };
-}
-
-function applyEmpowerDamage(actionUse, empower, cleanup) {
-  if (!empower?.steps || !empower.damageFormula) return;
-
-  if (empower.damageTypes?.length) {
-    const parts = (actionUse.shared.action.damage.parts ??= []);
-    const originalLength = parts.length;
-    parts.push({ formula: empower.damageFormula, types: [...empower.damageTypes] });
-    cleanup.push(() => parts.splice(originalLength, 1));
-  } else {
-    actionUse.shared.damageBonus.push(empower.damageFormula);
-  }
-}
-
 function installTechniqueActionUseHook(item, actor, action, cleanup, empower = null) {
   const adjustments = getTechniqueAttackAdjustments(item);
   const damageTransform = getTechniqueDamageTransformConfig(item);
@@ -89,29 +73,7 @@ function installTechniqueActionUseHook(item, actor, action, cleanup, empower = n
 
     applyEmpowerDamage(actionUse, empower, cleanup);
     markTechniqueDamageTransform(actionUse, damageTransform, cleanup);
-
-    if (adjustments.critConfirmBonus) {
-      const previous = actionUse.shared.action.critConfirmBonus;
-      actionUse.shared.action.critConfirmBonus = previous
-        ? `${previous} + ${adjustments.critConfirmBonus}`
-        : adjustments.critConfirmBonus;
-      cleanup.push(() => {
-        if (previous) actionUse.shared.action.critConfirmBonus = previous;
-        else delete actionUse.shared.action.critConfirmBonus;
-      });
-    }
-
-    if (adjustments.sizeBonus) {
-      const rollData = actionUse.shared.rollData;
-      const previousSize = rollData.size;
-      const itemSize = rollData.item?.size;
-      rollData.size = (Number(previousSize) || 0) + adjustments.sizeBonus;
-      if (Number.isFinite(itemSize)) rollData.item.size = itemSize + adjustments.sizeBonus;
-      cleanup.push(() => {
-        rollData.size = previousSize;
-        if (Number.isFinite(itemSize)) rollData.item.size = itemSize;
-      });
-    }
+    applyTechniqueAttackAdjustments(actionUse, item, cleanup);
   };
 
   Hooks.on("pf1CreateActionUse", hook);

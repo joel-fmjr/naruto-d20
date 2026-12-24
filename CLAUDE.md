@@ -125,8 +125,8 @@ scripts/
     ready.mjs                 # Hook [9]: GM-only migrations
     rest.mjs                  # Hook [10]: chakra recovery on pf1ActorRest
   features/
-    techniques/               # use, learn, master, training-attempt, model, sheet, browser,
-                              # list, header, save-dc, rolldata, sync, sync-app,
+    techniques/               # use, action-use-adjustments, learn, master, training-attempt,
+                              # model, sheet, browser, list, header, save-dc, rolldata, sync, sync-app,
                               # weapon-attack, action-ids, defaults, queries
     chakra/                   # ledger (all chakra changes), damage, conditions,
                               # rest-recovery, tap-reserves,
