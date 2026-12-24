@@ -99,6 +99,7 @@ describe("using a technique", () => {
     };
     const fakeAction = {
       id: "action1",
+      item,
       ...action,
       use: async (options) => {
         calls.use.push(options);
