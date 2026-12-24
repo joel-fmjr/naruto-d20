@@ -1,13 +1,13 @@
 import { MODULE_ID } from "../../../core/constants.mjs";
 import {
+  MAINTENANCE_BUFF_FLAG_PATH,
   deleteBuff,
   getMaintenanceBuffFlag,
   maintenanceBuffDuration,
   maintenanceFacets,
-  maintenanceRoundsRemaining,
-  shouldChargeUpkeep,
   trackingEffectRemoved,
 } from "./buffs.mjs";
+import { readUpkeepClock, startUpkeepClock } from "./upkeep-clock.mjs";
 import { masteryRollData, oneAtATime, rollAmount, settleUpkeep } from "./upkeep.mjs";
 import { applyModeBuff, promptModeChoice } from "../buffs/application.mjs";
 import { revokeTemporaryChakra, temporaryChakraGrantRemaining } from "../../chakra/ledger.mjs";
@@ -74,49 +74,37 @@ export function registerTurnMaintenance() {
 }
 
 function runTurnUpkeep(actor, combat) {
-  const currentRound = Number(combat.round) || 0;
   for (const item of actor.items) {
     if (item.type !== "buff" || !item.system?.active) continue;
     const flag = getMaintenanceBuffFlag(item);
-    if (!flag?.sourceTechniqueId) continue;
+    // Buffs from before upkeep models existed are charged when they expire.
+    if (!flag?.sourceTechniqueId || !flag.model) continue;
 
-    if (flag.model === "toggle" && (flag.startRound ?? null) === null) {
-      // Activated out of combat (no game.combat at apply time) → anchor on the
-      // current round so upkeep begins next turn, without charging this turn.
-      queueDeferred(item, () =>
-        actor.items
-          .get(item.id)
-          ?.update({ [`flags.${MODULE_ID}.maintenanceBuff.startRound`]: currentRound }),
-      );
-    } else if (isUpkeepDue(flag, currentRound)) {
-      queueDeferred(item, () => runUpkeep(actor, item.id, currentRound));
-    }
+    const { due, restart } = readUpkeepClock(item, combat);
+    if (!due && !restart) continue;
+    queueDeferred(item, async () => {
+      if (restart) await updateFlag(actor.items.get(item.id), restart);
+      if (due) await runUpkeep(actor, item.id, combat);
+    });
   }
 }
 
-function isUpkeepDue(flag, currentRound) {
-  const { model, startRound, interval } = flag;
-  if (model === "toggle") {
-    const elapsed = currentRound - startRound;
-    return elapsed > 0 && elapsed % Math.max(1, Number(interval) || 1) === 0;
+function updateFlag(item, values, changes = {}) {
+  for (const [key, value] of Object.entries(values)) {
+    changes[`${MAINTENANCE_BUFF_FLAG_PATH}.${key}`] = value;
   }
-  if (model !== "duration") return false;
-  return shouldChargeUpkeep({
-    remaining: maintenanceRoundsRemaining({ ...flag, currentRound }),
-    currentRound,
-    startRound,
-    interval,
-    lastUpkeepRound: flag.lastUpkeepRound,
-  });
+  return item?.update(changes);
 }
 
 /** Charge a buff whose upkeep is due, then apply its turn benefits and renew or end it. */
-async function runUpkeep(actor, itemId, currentRound) {
+async function runUpkeep(actor, itemId, combat) {
   const item = actor.items.get(itemId);
   if (!item) return;
   const flag = getMaintenanceBuffFlag(item);
   // Buffs from before upkeep models existed get here by expiring, so they are inactive.
   if (Boolean(flag?.model) !== Boolean(item.system?.active)) return;
+  const round = Number(combat?.round) || 0; // the combat can move on while a question is open
+  const roundsLeft = flag?.model ? readUpkeepClock(item, combat).roundsLeft : null;
 
   const technique = flag?.sourceTechniqueId ? actor.items.get(flag.sourceTechniqueId) : null;
   const facets = maintenanceFacets(technique);
@@ -135,19 +123,15 @@ async function runUpkeep(actor, itemId, currentRound) {
     if (!actor.items.has(itemId)) return;
     if (!mode || mode === "break") return endUpkeep(actor, itemId, "declined");
     // The chosen mode's buff starts now, with the rounds that are left.
-    const rounds = maintenanceRoundsRemaining({ ...flag, currentRound });
-    const duration = flag.model === "duration" ? { units: "round", value: rounds } : null;
+    const duration = flag.model === "duration" ? { units: "round", value: roundsLeft } : null;
     return applyModeBuff(technique, actor, { modeId: mode, interval, duration });
   }
 
   if (flag.model === "duration") {
-    await actor.items.get(itemId)?.update({
-      [`flags.${MODULE_ID}.maintenanceBuff.lastUpkeepRound`]: currentRound,
-      [`flags.${MODULE_ID}.maintenanceBuff.startRound`]: flag.startRound ?? currentRound,
-    });
+    await updateFlag(actor.items.get(itemId), { lastUpkeepRound: round });
     return;
   }
-  await refreshMaintenanceBuff(actor, itemId, interval);
+  await refreshMaintenanceBuff(actor, itemId, interval, combat);
 }
 
 /** @param {"expired"|"lethal"|"unpaid"|"declined"} reason */
@@ -185,7 +169,7 @@ function queueMaintenance(item) {
     // Source gone or no longer maintained → fall through to generic delete.
     return false;
   }
-  return queueDeferred(item, () => runUpkeep(actor, item.id, Number(game.combat?.round) || 0));
+  return queueDeferred(item, () => runUpkeep(actor, item.id, game.combat));
 }
 
 /** Run after the current update, once per buff at a time. */
@@ -233,18 +217,17 @@ async function applyTurnBenefits(actor, technique, facets) {
   await applyConditionBenefits(actor, facets);
 }
 
-export async function refreshMaintenanceBuff(actor, itemId, interval) {
+export async function refreshMaintenanceBuff(actor, itemId, interval, combat = game.combat) {
   const current = actor.items.get(itemId);
   if (!current) return;
   const flag = getMaintenanceBuffFlag(current);
   if (flag?.model === "toggle") {
-    await current.update({
+    // Free rounds can outlast the paid interval, and the next paid renewal restores it.
+    const paid = { ...startUpkeepClock(combat), interval: Math.max(1, Number(interval) || 1) };
+    await updateFlag(current, paid, {
       "system.active": true,
       "system.duration.units": "perm",
       "system.duration.value": "",
-      [`flags.${MODULE_ID}.maintenanceBuff.startRound`]: game.combat?.round ?? null,
-      // Free rounds can outlast the paid interval, and the next paid renewal restores it.
-      [`flags.${MODULE_ID}.maintenanceBuff.interval`]: Math.max(1, Number(interval) || 1),
     });
     return;
   }

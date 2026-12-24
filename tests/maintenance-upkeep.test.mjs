@@ -10,7 +10,7 @@ const rank = (name) => ({ id: "tech", name, system: { mastery: 5 } });
 
 describe("rank mastery free rounds", () => {
   beforeEach(() => {
-    globalThis.game = { combat: { round: 4 } };
+    globalThis.game = { combat: { round: 4 }, time: { worldTime: 6000 } };
   });
 
   it("starts rank 5 with five free rounds, or its own cadence when paid", () => {

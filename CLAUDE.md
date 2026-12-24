@@ -143,8 +143,8 @@ scripts/
       buffs/                  # application (compendium lookup + apply/refresh), condition-benefits
       combat/                 # attack-no-maneuver, charge-defense, damage-transform, effective-size,
                               # melee-damage-scope, speed-rank-attack, strength-rank-combat
-      maintenance/            # buffs, element-damage, turn-maintenance (when upkeep is due),
-                              # upkeep (asks, waives, charges)
+      maintenance/            # buffs, element-damage, turn-maintenance (runs upkeep each turn),
+                              # upkeep-clock (when it is due), upkeep (asks, waives, charges)
       occupations/            # grants (auto-apply / auto-revert occupation feats)
       ranks/                  # buffs, effective-level, roll-injection, rolldata
       training/               # weight-carry
