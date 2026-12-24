@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.2.0 - 2026-12-24
+
+- Fixed **the technique sheet saying "must roll" when no check is needed** (#270): the hint did not count Adept feats, so it was wrong for a character exactly one rank short. Using the technique already worked.
+- Fixed **a possible false "Out of date" in the Synckit** (#275): a technique whose attack adjustments were stored with their default values was reported as different from the compendium.
+- Changed internally, with no difference in play (#272, #275): learning and mastery now run on the same code, and new technique fields take their default values from a single place.
+
 ## v3.1.3 - 2026-12-24
 
 - Fixed **two upkeep costs on the same turn** (#266): with two gates open, only one of them took its damage.
