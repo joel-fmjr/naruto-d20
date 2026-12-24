@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.1.3 - 2026-12-24
+
+- Fixed **two upkeep costs on the same turn** (#266): with two gates open, only one of them took its damage.
+- Fixed **upkeep options that did nothing** (#266): a chakra cost on techniques other than the strength and speed ranks, asking or waiving by mastery on a buff with a duration, asking about Chakra damage, healing without a cost, and a chakra cost written as a formula.
+- Fixed **"Chakra damage" missing from the upkeep cost options** (#267): the technique's sheet showed it as `chakraDamage`, and only on techniques that already used it.
+- Fixed **temporary chakra lost when a buff ended** (#263): if training or a rest had already used up what the buff gave (SEI-MON KAI), its end also took temporary chakra that came from somewhere else.
+- Changed for techniques whose upkeep you configured yourself (#266): only gates leave the character fatigued when they end, "Prompt" always asks before charging, and durations in minutes or hours are counted in rounds instead of never ending. Chakra upkeep is not charged when the buff is on another character; a warning says so.
+
 ## v3.1.2 - 2026-12-24
 
 - Fixed **changing the learning mode during a training** (#259): learning and mastery progress is now converted in the same proportion (2 of 3 becomes 12 of 18 at rank 3), and switching back before the next training roll restores the original values. It used to be misread, and saving the technique's sheet could erase part of it.
