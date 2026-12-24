@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../../../core/constants.mjs";
-import { grantTemporaryChakra } from "../../chakra/ledger.mjs";
+import { grantTemporaryChakra, temporaryChakraGrantRemaining } from "../../chakra/ledger.mjs";
 import { RANK_MASTERY_FREE_ROUNDS, resolveRankTechnique } from "../ranks/buffs.mjs";
 import {
   MAINTENANCE_BUFF_FLAG,
@@ -481,7 +481,7 @@ export async function applyBuffToTarget(buffDoc, targetActor, options = null) {
   const existing = findExistingAppliedBuff(targetActor, sourceId);
 
   if (existing) {
-    await refreshExistingBuff(existing, {
+    await refreshExistingBuff(buffDoc, existing, {
       duration,
       level,
       maintenanceBuff,
@@ -525,6 +525,7 @@ function findExistingAppliedBuff(targetActor, sourceId) {
 }
 
 async function refreshExistingBuff(
+  buffDoc,
   existing,
   { duration, level, maintenanceBuff, stanceSourceTechniqueId },
 ) {
@@ -544,7 +545,14 @@ async function refreshExistingBuff(
   if (stanceSourceTechniqueId) {
     updates[STANCE_SOURCE_TECHNIQUE_ID_FLAG_PATH] = stanceSourceTechniqueId;
   }
+  // Each use grants the temporary chakra again, on top of what is left of it.
+  const grant = extractTemporaryChakraGrant(buffDoc.toObject().system?.changes);
+  if (grant > 0) {
+    updates[`flags.${SOURCE_FLAG}.temporaryChakra.remaining`] =
+      temporaryChakraGrantRemaining(existing) + grant;
+  }
   await existing.update(updates);
+  if (grant > 0) await grantTemporaryChakra(existing.actor, grant);
 }
 
 async function createBuffOnTarget(
