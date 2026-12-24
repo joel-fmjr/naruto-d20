@@ -26,6 +26,7 @@ const { applyTrainingChakraDeduction } = await import("../scripts/data/training-
 const { onActorRest } = await import("../scripts/features/chakra/rest-recovery.mjs");
 const { registerTurnMaintenance } =
   await import("../scripts/features/automation/maintenance/turn-maintenance.mjs");
+const { applyBuffToTarget } = await import("../scripts/features/automation/buffs/application.mjs");
 registerTurnMaintenance();
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
@@ -121,6 +122,42 @@ describe("temporary chakra granted by a buff", () => {
     await endBuff(actor);
     await refundChakra(actor, paid);
     assert.deepEqual(chakraOf(actor), { temp: 0, pool: 20, reserve: 20 });
+  });
+});
+
+describe("using a technique again while its buff is active", () => {
+  const buffDoc = (changes) => ({
+    uuid: "Compendium.buffs.life",
+    toObject: () => ({ _id: "source", type: "buff", system: { changes } }),
+  });
+  const lifeGate = buffDoc([{ target: "temporaryChakra", operator: "add", formula: "8" }]);
+  /** The buff already on the actor, with `grant` temporary chakra left of its own. */
+  const reuse = async (doc, { temp, grant }) => {
+    const actor = makeActor({ temp, grant: 1 });
+    const buff = actor.items.get("buff");
+    buff.flags[MODULE] = { sourceId: doc.uuid, temporaryChakra: { remaining: grant } };
+    buff.system = { active: true };
+    buff.update = (changes) => actor.updateEmbeddedDocuments("Item", [{ _id: "buff", ...changes }]);
+    actor.items.find = (test) => [...actor.items.values()].find(test);
+    await applyBuffToTarget(doc, actor);
+    return actor;
+  };
+
+  it("grants its temporary chakra again after it was spent", async () => {
+    const actor = await reuse(lifeGate, { temp: 0, grant: 0 });
+    assert.deepEqual([chakraOf(actor).temp, grantLeft(actor)], [8, 8]);
+  });
+
+  it("adds to what is left, and the buff still takes back only its own", async () => {
+    const actor = await reuse(lifeGate, { temp: 9, grant: 3 }); // 6 from another source
+    assert.deepEqual([chakraOf(actor).temp, grantLeft(actor)], [17, 11]);
+    await endBuff(actor);
+    assert.equal(chakraOf(actor).temp, 6);
+  });
+
+  it("grants nothing for a buff without temporary chakra", async () => {
+    const actor = await reuse(buffDoc([]), { temp: 2, grant: 0 });
+    assert.deepEqual([chakraOf(actor).temp, grantLeft(actor)], [2, 0]);
   });
 });
 
