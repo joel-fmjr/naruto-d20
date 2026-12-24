@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.2.1 - 2026-12-24
+
+- Fixed **upkeep when a buff is carried into the next combat** (#280): strength and speed ranks could go several rounds without charging, and gates miscounted the rounds they had left. Buffs that are already active when you update start counting again once.
+- Fixed the **energy resistance of the Wind affinity** (#281): it now resists electricity. It used a damage type that Pathfinder 1e does not have.
+- Fixed **characters and creatures without a class counting as level 0** (#283): their level is now their CR, with a minimum of 1. They can learn techniques up to that rank, technique bonuses per level work for them, and so does the trained bonus on dispel checks. From CR 10 the sheet also offers them a secondary affinity.
+- Fixed **a technique's bonuses reaching another token** (#285): with the technique's attack window open, an attack by another unlinked token of the same actor took its bonuses too.
+
 ## v3.2.0 - 2026-12-24
 
 - Fixed **the technique sheet saying "must roll" when no check is needed** (#270): the hint did not count Adept feats, so it was wrong for a character exactly one rank short. Using the technique already worked.
