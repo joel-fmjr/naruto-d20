@@ -363,7 +363,8 @@
           "Label": "Upkeep cost resource",
           "None": "None",
           "Chakra": "Chakra",
-          "Hp": "Hit Points"
+          "Hp": "Hit Points",
+          "ChakraDamage": "Chakra damage"
         },
         "Cost": {
           "Label": "Upkeep cost (formula or amount)"

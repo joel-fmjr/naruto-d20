@@ -9,6 +9,7 @@
 
 import { MODULE_ID } from "../../core/constants.mjs";
 import { DISCIPLINE_SKILL_MAP } from "../actor-stats/skills.mjs";
+import { MAINTENANCE_RESOURCE_LABELS } from "../automation/maintenance/buffs.mjs";
 import { COMPLEXITY_TABLE, TECHNIQUE_DESCRIPTORS } from "./model.mjs";
 import { attemptLearnTechnique, buildLearningView } from "./learn.mjs";
 import { attemptMasterTechnique, buildMasteryView } from "./master.mjs";
@@ -173,11 +174,9 @@ export function createTechniqueItemSheet() {
         selected: loc("NarutoD20.Automation.TargetMode.Selected"),
       };
 
-      context.maintenanceResourceChoices = {
-        "": loc("NarutoD20.Automation.Maintenance.Resource.None"),
-        chakra: loc("NarutoD20.Automation.Maintenance.Resource.Chakra"),
-        hp: loc("NarutoD20.Automation.Maintenance.Resource.Hp"),
-      };
+      context.maintenanceResourceChoices = Object.fromEntries(
+        Object.entries(MAINTENANCE_RESOURCE_LABELS).map(([id, key]) => [id, loc(key)]),
+      );
       context.maintenancePolicyChoices = {
         prompt: loc("NarutoD20.Automation.Maintenance.Policy.Prompt"),
         forced: loc("NarutoD20.Automation.Maintenance.Policy.Forced"),

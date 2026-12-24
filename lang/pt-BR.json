@@ -363,7 +363,8 @@
           "Label": "Recurso do custo de manutenção",
           "None": "Nenhum",
           "Chakra": "Chakra",
-          "Hp": "Pontos de Vida"
+          "Hp": "Pontos de Vida",
+          "ChakraDamage": "Dano de chakra"
         },
         "Cost": {
           "Label": "Custo de manutenção (fórmula ou valor)"
