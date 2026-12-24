@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.5.4 - 2026-12-24
+
+**For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
+
+- Fixed the **free rounds of rank 5** (#254): with mastery step 5, "Free Rounds" on Godan Jouryoku and Godan Kousoku now lasts 5 rounds, both when activating and when maintaining. It used to ask for chakra again on the next round.
+- Fixed **Kyu-mon Kai** (#254): editing the technique's sheet, such as marking it learned or changing its mastery, no longer stops the gate from taking chakra and healing. If a character's copy already stopped, set "Upkeep cost resource" to "Chakra damage" on its Automation tab.
+
 ## v2.5.3 - 2026-12-23
 
 **For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
