@@ -137,7 +137,8 @@ scripts/
                               # condition-benefits
       combat/                 # attack-no-maneuver, charge-defense, speed-rank-attack,
                               # strength-rank-combat
-      maintenance/            # buffs, element-damage, turn-maintenance
+      maintenance/            # buffs, element-damage, turn-maintenance (when upkeep
+                              # is due), upkeep (asks, waives, charges)
       occupations/            # grants (auto-apply / auto-revert occupation feats)
       ranks/                  # buffs, effective-level, roll-injection, rolldata
       training/               # weight-carry
