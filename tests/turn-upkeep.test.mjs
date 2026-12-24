@@ -207,6 +207,12 @@ for (const [kind, action] of [
         assert.deepEqual(dialogs, []);
       });
 
+      it(`rounds a fraction of ${resource} down`, async () => {
+        const actor = await start({ resource, cost: "7 / 2" });
+        await startTurn(actor, 2);
+        assert.deepEqual(state(actor), expected);
+      });
+
       it(`asks before charging ${resource}, and ends the buff on "no"`, async () => {
         const actor = await start({ resource, cost: "3", policy: "prompt" });
         await startTurn(actor, 2);
