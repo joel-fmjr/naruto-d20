@@ -1,6 +1,6 @@
 # Changelog
 
-## v3.1.1 - 2026-12-23
+## v3.1.1 - 2026-12-24
 
 - Fixed the **free rounds of rank 5** (#255): with mastery step 5, "Free Rounds" on Godan Jouryoku and Godan Kousoku now lasts 5 rounds, both when activating and when maintaining. It used to ask for chakra again on the next round.
 
