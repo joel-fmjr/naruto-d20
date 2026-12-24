@@ -123,6 +123,7 @@ scripts/
     flag-paths.mjs            # Flag-path builders + BUFF_TARGETS
     change-targets.mjs        # pf1.change.targets handler
     pf1-config.mjs            # Buff targets, bonus types, weapon types, script-call categories
+    pf1-functions.mjs         # PF1e functions the module changes; warns the GM if one is gone
     pf1-workarounds.mjs       # Fixes for PF1e 12.1 bugs; each says when it can be removed
     run-steps.mjs             # Isolated registration steps
     public-api.mjs            # buildPublicApi — game.modules.get(MODULE_ID).api
