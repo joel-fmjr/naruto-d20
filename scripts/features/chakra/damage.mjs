@@ -1,7 +1,4 @@
-import { MODULE_ID } from "../../core/constants.mjs";
-import { chakraPoolTempPath, chakraPoolValuePath } from "../../core/flag-paths.mjs";
-import { allocateTemporaryChakraGrantSpend } from "./spend.mjs";
-import { checkAndUpdateConditions } from "./conditions.mjs";
+import { applyChakraSpend, readChakra } from "./ledger.mjs";
 
 /**
  * Resolve Chakra Damage against an actor's pool. Damage is absorbed by temp
@@ -14,9 +11,7 @@ import { checkAndUpdateConditions } from "./conditions.mjs";
  */
 export function calculateChakraDamage(actor, amount) {
   const dmg = Math.max(0, Number(amount) || 0);
-  const chakra = actor?.flags?.[MODULE_ID]?.chakra ?? {};
-  const tempValue = Math.max(0, Number(chakra.pool?.temp ?? 0) || 0);
-  const poolValue = Math.max(0, Number(chakra.pool?.value ?? 0) || 0);
+  const { temp: tempValue, pool: poolValue } = readChakra(actor);
 
   const fromTemp = Math.min(dmg, tempValue);
   const fromPool = Math.min(dmg - fromTemp, poolValue);
@@ -41,24 +36,14 @@ export function calculateChakraDamage(actor, amount) {
 export async function commitChakraDamage(actor, technique, calc, amount) {
   if (!actor) return;
 
-  const beforePool = Math.max(0, Number(actor.flags?.[MODULE_ID]?.chakra?.pool?.value ?? 0) || 0);
+  const beforePool = readChakra(actor).pool;
 
-  const updates = {
-    [chakraPoolTempPath]: calc.temp,
-    [chakraPoolValuePath]: calc.pool,
-  };
+  const extra = {};
   if (calc.hpOverflow > 0) {
     const hp = Number(actor.system?.attributes?.hp?.value ?? 0) || 0;
-    updates["system.attributes.hp.value"] = hp - calc.hpOverflow;
+    extra["system.attributes.hp.value"] = hp - calc.hpOverflow;
   }
-  await actor.update(updates);
-
-  const grantSpend = allocateTemporaryChakraGrantSpend(actor.items, calc.fromTemp);
-  if (grantSpend.updates.length && actor.updateEmbeddedDocuments) {
-    await actor.updateEmbeddedDocuments("Item", grantSpend.updates);
-  }
-
-  await checkAndUpdateConditions(actor);
+  await applyChakraSpend(actor, calc, { extra });
 
   let flavor = game.i18n.format("NarutoD20.Maintenance.ChakraDamageFlavor", {
     name: technique?.name ?? "",
