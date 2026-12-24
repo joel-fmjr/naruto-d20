@@ -233,7 +233,9 @@ export async function performTechnique(item, actionId, event = null, context = {
     await rollTechniqueSkillCheck(actor, updated.item, event);
     await rollDefensivePerformCheck(actor, updated.item, event);
 
-    await applyPostUseAutomation(updated.item, actor, updated.action);
+    await applyPostUseAutomation(updated.item, actor, updated.action, {
+      freeUse: freeUseChoice?.useFree === true,
+    });
   } finally {
     if (currentItem.system.automation.maintenance?.element === true)
       clearPendingCastElements(actor, currentItem);
@@ -537,12 +539,12 @@ async function postTechniqueSuccessCard(actor, item, cost, spendSummary, perform
   );
 }
 
-async function applyPostUseAutomation(item, actor, action) {
+async function applyPostUseAutomation(item, actor, action, options = {}) {
   if (!game.settings.get(MODULE_ID, "automaticBuffs") || !item.system.automation?.enabled) return;
 
   const { applyTechniqueBuff } = await import("../../features/automation/buffs/application.mjs");
   try {
-    await applyTechniqueBuff(item, actor, action);
+    await applyTechniqueBuff(item, actor, action, options);
   } catch (err) {
     console.error(`naruto-d20 | buff automation failed for "${item.name}":`, err);
     ui.notifications.warn(

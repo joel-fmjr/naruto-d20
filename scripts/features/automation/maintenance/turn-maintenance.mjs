@@ -559,6 +559,8 @@ export async function refreshMaintenanceBuff(actor, itemId, interval) {
       "system.duration.units": "perm",
       "system.duration.value": "",
       [`flags.${MODULE_ID}.maintenanceBuff.startRound`]: game.combat?.round ?? null,
+      // Free rounds can outlast the paid interval, and the next paid renewal restores it.
+      [`flags.${MODULE_ID}.maintenanceBuff.interval`]: Math.max(1, Number(interval) || 1),
     });
     return;
   }
