@@ -148,6 +148,7 @@ scripts/
     browser-shared.mjs        # Shared listener helpers for custom browsers
     feat-browser.mjs          # Naruto feat browser (Application V1)
     feat-list.mjs             # Browse button on PF1e Features tab
+    keep-typed-text.mjs       # Text being typed in our fields survives a sheet redraw
     render-patch.mjs          # _renderInner wrap that injects the Chakra tab
     learn-checks.mjs          # .shinobi-roll + learn-tooltip listeners
     rank-grant-config.mjs     # "Naruto Rank" section injected into PF1e buff sheets
