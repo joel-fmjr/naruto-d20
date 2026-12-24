@@ -31,10 +31,8 @@ import {
   maintenanceFacets,
   maintenanceModeBuffName,
   maintenanceModeById,
-  maintenanceRoundsRemaining,
   realMaintenanceBuffDuration,
   resolveMaintenanceModel,
-  shouldChargeUpkeep,
 } from "../scripts/features/automation/maintenance/buffs.mjs";
 import { extractTemporaryChakraGrant } from "../scripts/features/automation/buffs/application.mjs";
 import { computeEffectiveRank } from "../scripts/features/automation/ranks/effective-level.mjs";
@@ -2057,94 +2055,23 @@ describe("maintenance duration model", () => {
     assert.equal(resolveMaintenanceModel(null, { units: "round", value: "5" }), null);
   });
 
-  it("computes rounds remaining as total - (current - start)", () => {
-    assert.equal(maintenanceRoundsRemaining({ totalRounds: 5, startRound: 1, currentRound: 1 }), 5);
-    assert.equal(maintenanceRoundsRemaining({ totalRounds: 5, startRound: 1, currentRound: 2 }), 4);
-    assert.equal(maintenanceRoundsRemaining({ totalRounds: 5, startRound: 1, currentRound: 6 }), 0);
-    assert.equal(
-      maintenanceRoundsRemaining({ totalRounds: 5, startRound: 1, currentRound: 7 }),
-      -1,
-    );
-  });
-
-  it("treats a null startRound as not-yet-started (full duration remaining)", () => {
-    assert.equal(
-      maintenanceRoundsRemaining({ totalRounds: 5, startRound: null, currentRound: 3 }),
-      5,
-    );
-  });
-
-  it("charges upkeep only while rounds remain, on interval, once per round", () => {
-    // round 2, interval 1, not yet charged this round -> charge
-    assert.equal(
-      shouldChargeUpkeep({
-        remaining: 4,
-        currentRound: 2,
-        startRound: 1,
-        interval: 1,
-        lastUpkeepRound: 1,
-      }),
-      true,
-    );
-    // already charged this round -> skip
-    assert.equal(
-      shouldChargeUpkeep({
-        remaining: 4,
-        currentRound: 2,
-        startRound: 1,
-        interval: 1,
-        lastUpkeepRound: 2,
-      }),
-      false,
-    );
-    // ending turn (remaining 0) -> skip (teardown handles it)
-    assert.equal(
-      shouldChargeUpkeep({
-        remaining: 0,
-        currentRound: 6,
-        startRound: 1,
-        interval: 1,
-        lastUpkeepRound: 5,
-      }),
-      false,
-    );
-    // interval 2: charged at round 1, next charge at round 3 (since (3-1) % 2 === 0)
-    assert.equal(
-      shouldChargeUpkeep({
-        remaining: 3,
-        currentRound: 3,
-        startRound: 1,
-        interval: 2,
-        lastUpkeepRound: 1,
-      }),
-      true,
-    );
-    // interval 2: charged at round -1, next charge at round 1 (since (1-0) % 2 !== 0), then round 2 (since (2-0) % 2 === 0)
-    assert.equal(
-      shouldChargeUpkeep({
-        remaining: 4,
-        currentRound: 2,
-        startRound: 0,
-        interval: 2,
-        lastUpkeepRound: -1,
-      }),
-      true,
-    );
-  });
-
   it("stamps the duration model fields into the flag payload", () => {
     const flag = maintenanceBuffFlagData({
       sourceTechniqueId: "abc",
       model: "duration",
       totalRounds: 5,
+      combatId: "fight",
       startRound: 1,
+      startTime: 60,
       interval: 1,
     });
     assert.deepEqual(flag, {
       sourceTechniqueId: "abc",
       model: "duration",
       totalRounds: 5,
+      combatId: "fight",
       startRound: 1,
+      startTime: 60,
       interval: 1,
       lastUpkeepRound: 1,
     });

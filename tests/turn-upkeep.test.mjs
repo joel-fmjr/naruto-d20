@@ -20,6 +20,7 @@ let answer; // button to press in each dialog, or null to close it
 let targets;
 
 globalThis.window = globalThis;
+globalThis.CONFIG = { time: { roundTime: 6 } };
 globalThis.Hooks = { on: (name, handler) => (hooks[name] = handler) };
 globalThis.foundry = {
   utils: {
@@ -140,6 +141,7 @@ function makeActor(techniques, { pool = 20, hp = 50 } = {}) {
     async createEmbeddedDocuments(_type, data) {
       return data.map((source) => {
         const item = { ...structuredClone(source), id: `buff${++created}`, actor };
+        delete item.system.duration?.start; // not in PF1e 12's schema
         item.update = async (changes) => applyChanges(item, changes);
         items.set(item.id, item);
         return item;
@@ -164,8 +166,8 @@ const NO_LIMIT = { duration: { units: "inst" } };
 async function use(actor, technique, action = NO_LIMIT) {
   await applyTechniqueBuff(technique, actor, action);
 }
-async function startTurn(actor, round) {
-  game.combat = { round, combatant: { actor } };
+async function startTurn(actor, round, id = "combat") {
+  game.combat = { id, round, combatant: { actor } };
   hooks.updateCombat(game.combat, { round });
   await settle();
 }
@@ -175,7 +177,8 @@ beforeEach(() => {
   answer = null;
   targets = [];
   game.user.targets = targets;
-  game.combat = { round: 1 };
+  game.combat = { id: "combat", round: 1 };
+  game.time.worldTime = 6000;
 });
 
 for (const [kind, action] of [
@@ -336,6 +339,29 @@ describe("upkeep and the length of the buff", () => {
     assert.deepEqual([units, value], ["round", "20"]);
   });
 
+  it("pays for the round that asked, even when answered a round later", async () => {
+    const technique = makeTechnique({ ...paid, policy: "prompt" });
+    const actor = makeActor([technique]);
+    await use(actor, technique, ROUNDS("5"));
+    answer = () => {
+      game.combat.round = 3;
+      return "maintain";
+    };
+    await startTurn(actor, 2);
+    answer = "maintain";
+    await startTurn(actor, 3);
+    assert.equal(state(actor).pool, 18);
+  });
+
+  it("does not charge on the turn it ends", async () => {
+    const technique = makeTechnique(paid);
+    const actor = makeActor([technique]);
+    await use(actor, technique, ROUNDS("2"));
+    await startTurn(actor, 2);
+    await startTurn(actor, 3);
+    assert.equal(state(actor).pool, 19);
+  });
+
   it("does not restart the duration when the mode is chosen again", async () => {
     const technique = makeTechnique({ ...paid, choice: "mode" });
     const actor = makeActor([technique]);
@@ -345,6 +371,71 @@ describe("upkeep and the length of the buff", () => {
     await startTurn(actor, 3);
     assert.equal(buffs(actor)[0].system.duration.value, "3");
     assert.equal(state(actor).pool, 18);
+  });
+});
+
+describe("upkeep of a buff that outlives its combat", () => {
+  const paid = { resource: "chakra", cost: "3" };
+  /** Use the technique on round 6 and pay on round 7 of one combat. */
+  const carryOver = async (maintenance, action) => {
+    const technique = makeTechnique(maintenance);
+    const actor = makeActor([technique]);
+    await startTurn(actor, 6);
+    await use(actor, technique, action);
+    game.time.worldTime = 6006;
+    await startTurn(actor, 7);
+    return actor;
+  };
+  const poolsOf = async (actor, rounds, id) => {
+    const seen = [];
+    for (const round of rounds) {
+      await startTurn(actor, round, id);
+      seen.push(state(actor).pool);
+    }
+    return seen;
+  };
+
+  it("counts from the owner's first turn of the next combat without a duration", async () => {
+    const actor = await carryOver(paid, NO_LIMIT);
+    assert.equal(state(actor).pool, 17);
+    assert.deepEqual(await poolsOf(actor, [1, 2, 3], "next"), [17, 14, 11]);
+  });
+
+  it("counts the interval from there too", async () => {
+    const actor = await carryOver({ ...paid, interval: 2 }, NO_LIMIT);
+    assert.deepEqual(await poolsOf(actor, [2, 3, 4, 5, 6], "next"), [20, 20, 17, 17, 14]);
+  });
+
+  it("restarts even when the next combat is already at a later round", async () => {
+    const actor = await carryOver(paid, NO_LIMIT);
+    assert.deepEqual(await poolsOf(actor, [9, 10], "next"), [17, 14]);
+  });
+
+  it("keeps charging every turn with a duration", async () => {
+    const actor = await carryOver(paid, ROUNDS("5"));
+    assert.deepEqual(await poolsOf(actor, [1, 2], "next"), [14, 11]);
+  });
+
+  it("charges with a duration on the round number it last paid in", async () => {
+    const actor = await carryOver(paid, ROUNDS("9"));
+    assert.deepEqual(await poolsOf(actor, [7, 8], "next"), [14, 11]);
+  });
+
+  it("gives the next mode only the time that is left", async () => {
+    answer = "dex";
+    const actor = await carryOver({ ...paid, choice: "mode" }, ROUNDS("5"));
+    assert.equal(buffs(actor)[0].system.duration.value, "4");
+    game.time.worldTime = 6012;
+    await startTurn(actor, 1, "next");
+    assert.equal(buffs(actor)[0].system.duration.value, "3");
+  });
+
+  it("starts at the next combat when the technique was used outside of one", async () => {
+    const technique = makeTechnique(paid);
+    const actor = makeActor([technique]);
+    game.combat = null;
+    await use(actor, technique);
+    assert.deepEqual(await poolsOf(actor, [3, 4], "next"), [20, 17]);
   });
 });
 

@@ -26,6 +26,7 @@ describe("ended buffs on PF1e 12", () => {
       user: { id: "me" },
       i18n: { localize: (key) => key, format: (key) => key },
       combat: { round: 2 },
+      time: { worldTime: 6000 },
     };
     globalThis.ui = { notifications: { warn() {}, info() {} } };
     globalThis.Hooks = { on: (name, fn) => (hooks[name] = fn) };

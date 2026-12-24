@@ -74,40 +74,6 @@ export function resolveMaintenanceModel(facets, duration) {
   return isFiniteRoundDuration(duration) ? "duration" : "toggle";
 }
 
-/**
- * Rounds left for a duration-model buff: total - (current - start).
- * A null startRound means the buff has not started counting yet (applied out of combat).
- */
-export function maintenanceRoundsRemaining({ totalRounds, startRound, currentRound } = {}) {
-  const total = Number(totalRounds);
-  if (!Number.isFinite(total)) return Infinity;
-  if (startRound === null || startRound === undefined) return total;
-  const elapsed = Number(currentRound) - Number(startRound);
-  if (!Number.isFinite(elapsed)) return total;
-  return total - elapsed;
-}
-
-/**
- * Whether the per-turn tick should charge upkeep this round:
- * rounds still remaining, on the interval cadence, and not already charged this round.
- */
-export function shouldChargeUpkeep({
-  remaining,
-  currentRound,
-  startRound,
-  interval = 1,
-  lastUpkeepRound,
-} = {}) {
-  if (!(Number(remaining) > 0)) return false;
-  if (Number(lastUpkeepRound) === Number(currentRound)) return false;
-  const step = Math.max(1, Number(interval) || 1);
-  const base =
-    startRound === null || startRound === undefined ? Number(currentRound) : Number(startRound);
-  const elapsed = Number(currentRound) - base;
-  if (!Number.isFinite(elapsed)) return true;
-  return elapsed % step === 0;
-}
-
 export function maintenanceModeById(id) {
   return MAINTENANCE_MODES.find((mode) => mode.id === id) ?? null;
 }
@@ -146,7 +112,7 @@ export function maintenanceFacets(item) {
 /**
  * Unified maintenance-buff flag payload. Rank buffs carry `key` + `grantType`;
  * mode/element techniques carry modeId/elements; duration-model buffs carry
- * model/totalRounds/startRound/interval/lastUpkeepRound.
+ * model/totalRounds/interval/lastUpkeepRound and when they started (upkeep-clock.mjs).
  */
 export function maintenanceBuffFlagData({
   sourceTechniqueId,
@@ -157,7 +123,9 @@ export function maintenanceBuffFlagData({
   hasHeal = false,
   model,
   totalRounds,
+  combatId,
   startRound,
+  startTime,
   interval,
 } = {}) {
   const data = {};
@@ -169,13 +137,16 @@ export function maintenanceBuffFlagData({
   if (hasHeal) data.hasHeal = true;
   if (model === "toggle") {
     data.model = "toggle";
+    data.combatId = combatId ?? null;
     data.startRound = startRound ?? null;
     data.interval = Math.max(1, Number(interval) || 1);
   }
   if (model === "duration") {
     data.model = "duration";
     if (Number.isFinite(Number(totalRounds))) data.totalRounds = Number(totalRounds);
+    data.combatId = combatId ?? null;
     data.startRound = startRound ?? null;
+    data.startTime = startTime ?? null;
     data.interval = Math.max(1, Number(interval) || 1);
     data.lastUpkeepRound = startRound ?? null;
   }
