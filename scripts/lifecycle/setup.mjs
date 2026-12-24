@@ -6,6 +6,7 @@ import {
   installTechniqueGetChatDataPatch,
   installTechniqueGetDescriptionPatch,
 } from "../ui/render-patch.mjs";
+import { registerTypedTextKeeping } from "../ui/keep-typed-text.mjs";
 import { registerLearnCheckListeners } from "../ui/learn-checks.mjs";
 import { registerLearnCardContextMenu } from "../features/techniques/learn.mjs";
 import { registerMasterCardContextMenu } from "../features/techniques/master.mjs";
@@ -39,6 +40,7 @@ export function registerSetupHook() {
   Hooks.once("setup", () => {
     registerChakraConditionCombatHooks(); // combat end -> apply delayed Low Reserve fatigue
     installChakraTabPatch(); // _renderInner wrap — must run before first render
+    registerTypedTextKeeping(); // _replaceHTML wrap — text being typed survives a redraw
     installSynckitHeaderButton(); // _getHeaderButtons wrap — "Sync Techniques" title-bar button
     installTechniqueGetChatDataPatch(); // inject "Chakra Resistance" into item summary properties
     installTechniqueGetDescriptionPatch(); // prepend technique stat-block header into chat card / item summary
