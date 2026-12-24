@@ -1,5 +1,6 @@
 import { BUFF_TARGETS } from "../core/flag-paths.mjs";
 import {
+  dropAffinityResistance,
   prepareBaseActorData,
   prepareDerivedActorData,
 } from "../features/actor-stats/derived-data.mjs";
@@ -19,4 +20,6 @@ export function registerActorDataHooks() {
   Hooks.on("pf1PrepareDerivedActorData", (actor) => {
     prepareDerivedActorData(actor);
   });
+
+  Hooks.on("preUpdateActor", (_actor, changes) => dropAffinityResistance(changes));
 }
