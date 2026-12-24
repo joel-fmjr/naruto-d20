@@ -10,6 +10,7 @@ import {
   keepCustomSkills,
   keepImplicitCriticals,
 } from "../core/pf1-workarounds.mjs";
+import { findMissingPf1Functions, warnMissingPf1Functions } from "../core/pf1-functions.mjs";
 import { runSteps } from "../core/run-steps.mjs";
 import { preselectSkillPreset, registerSkillPresets } from "../features/actor-stats/skills.mjs";
 import { installTechniqueSaveDCPatch } from "../features/techniques/save-dc.mjs";
@@ -22,6 +23,9 @@ import { registerTrainingWeightCarryPatch } from "../features/automation/trainin
 
 export function registerPf1InitHook() {
   Hooks.once("pf1.init", () => {
+    const missing = findMissingPf1Functions();
+    Hooks.once("ready", () => warnMissingPf1Functions(missing));
+
     runSteps("pf1.init", {
       skillCacheGuard: () => guardSkillCache(pf1.utils.packs),
       implicitCriticals: () => keepImplicitCriticals(pf1.models.item.abstract.ActionItemModel),

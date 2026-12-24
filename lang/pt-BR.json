@@ -22,6 +22,17 @@
       "tai": "Taijutsu",
       "nin": "Ninjutsu"
     },
+    "Pf1Changed": {
+      "Warning": "Naruto D20: esta versão do Pathfinder 1e mudou funções de que o módulo depende. Isto pode não funcionar: {features}. Procure uma atualização do módulo.",
+      "TechniqueDC": "CD das técnicas",
+      "TechniqueRange": "alcance das técnicas",
+      "DamageMultiplier": "multiplicação de dano das técnicas",
+      "TechniqueAttacks": "ataques feitos com técnicas",
+      "TrainingWeights": "pesos de treino na carga",
+      "ActorSheets": "aba de Chakra e estatísticas de herói nas fichas",
+      "ItemSheets": "campos de rank e riqueza nas fichas de item",
+      "WorldMigration": "conversão de mundos do Foundry 13"
+    },
     "Migration": {
       "LockedPacks": "Naruto D20: estes compêndios trancados não foram migrados: {packs}. Atores e itens tirados deles mantêm as skills antigas de disciplina e Atletismo.",
       "Incomplete": "Naruto D20: a migração não terminou. {count} documento(s) ainda usam dados antigos. Não jogue neste mundo ainda: veja o console do navegador (F12) e recarregue para tentar de novo."
