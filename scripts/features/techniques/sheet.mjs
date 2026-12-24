@@ -8,12 +8,11 @@
  */
 
 import { MODULE_ID } from "../../core/constants.mjs";
-import { DISCIPLINE_SKILL_MAP } from "../actor-stats/skills.mjs";
 import { MAINTENANCE_RESOURCE_LABELS } from "../automation/maintenance/buffs.mjs";
 import { COMPLEXITY_TABLE, TECHNIQUE_DESCRIPTORS } from "./model.mjs";
 import { attemptLearnTechnique, buildLearningView } from "./learn.mjs";
 import { attemptMasterTechnique, buildMasteryView } from "./master.mjs";
-import { canAffordTechnique, performTechnique } from "./use.mjs";
+import { canAffordTechnique, performRequirement, performTechnique } from "./use.mjs";
 import { renderTechniqueHeader } from "./header.mjs";
 import {
   applyWeaponAttackPreset,
@@ -42,6 +41,18 @@ function localizeChoices(choices) {
   return Object.fromEntries(
     Object.entries(choices).map(([key, label]) => [key, game.i18n.localize(label)]),
   );
+}
+
+export function buildPerformHint(item) {
+  if (!item.actor) return "Equip on an actor to use.";
+  const { skillKey, ranks, threshold, automatic } = performRequirement(item, item.actor);
+  if (!skillKey) return "No perform check required for this discipline.";
+
+  const { masteryPerform = 0, performDC } = item.system.derived;
+  const label = masteryPerform > 0 ? `${ranks}+${masteryPerform}` : `${ranks}`;
+  return automatic
+    ? `Ranks ${label}/${threshold} — auto-perform.`
+    : `Ranks ${label}/${threshold} — must roll vs DC ${performDC}.`;
 }
 
 export function createTechniqueItemSheet() {
@@ -116,13 +127,6 @@ export function createTechniqueItemSheet() {
       // Perform flow
       const actor = item.actor;
       const learning = buildLearningView(item, actor);
-      const skillKey = DISCIPLINE_SKILL_MAP[system.discipline];
-      const skillRanks = skillKey && actor ? (actor.system.skills?.[skillKey]?.rank ?? 0) : 0;
-      const threshold = derived.skillThreshold;
-      const masteryPerform = derived.masteryPerform ?? 0;
-      const effRanks = skillRanks + masteryPerform;
-      const bypasses = !skillKey || effRanks >= threshold;
-      const ranksLabel = masteryPerform > 0 ? `${skillRanks}+${masteryPerform}` : `${skillRanks}`;
 
       context.learning = learning;
       context.mastery = buildMasteryView(item, actor);
@@ -131,16 +135,7 @@ export function createTechniqueItemSheet() {
         !!actor &&
         canAffordTechnique(actor, item) &&
         (!context.enforceLearning || learning.effectivelyLearned);
-      context.skillKey = skillKey;
-      context.skillRanks = skillRanks;
-      context.bypassesPerform = bypasses;
-      context.performHint = !actor
-        ? "Equip on an actor to use."
-        : !skillKey
-          ? "No perform check required for this discipline."
-          : bypasses
-            ? `Ranks ${ranksLabel}/${threshold} — auto-perform.`
-            : `Ranks ${ranksLabel}/${threshold} — must roll vs DC ${derived.performDC}.`;
+      context.performHint = buildPerformHint(item);
 
       context.hasComponents =
         system.compHandSeals ||

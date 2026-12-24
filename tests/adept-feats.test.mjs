@@ -2,7 +2,8 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { getTechniqueLearningMaxAttempts } from "../scripts/features/techniques/learn.mjs";
-import { effectivePerformThreshold } from "../scripts/features/techniques/use.mjs";
+import { buildPerformHint } from "../scripts/features/techniques/sheet.mjs";
+import { performRequirement } from "../scripts/features/techniques/use.mjs";
 import { expandOccupationFeatOptions } from "../scripts/data/item-grants.mjs";
 
 const actor = {
@@ -15,8 +16,27 @@ describe("discipline-specific feat effects", () => {
   it("adds learning attempts only to techniques of the matching discipline", () => {
     assert.equal(getTechniqueLearningMaxAttempts(technique("Taijutsu"), actor, "tai"), 6);
     assert.equal(getTechniqueLearningMaxAttempts(technique("Hachimon Tonkou"), actor, "tai"), 5);
-    assert.equal(effectivePerformThreshold(technique("Taijutsu"), actor), 6);
-    assert.equal(effectivePerformThreshold(technique("Hachimon Tonkou"), actor), 7);
+  });
+  it("lowers the threshold by one only for the matching discipline", () => {
+    assert.equal(performRequirement(technique("Taijutsu"), actor).threshold, 6);
+    assert.equal(performRequirement(technique("Ninjutsu"), actor).threshold, 7);
+    assert.equal(performRequirement(technique("Hachimon Tonkou"), actor).automatic, true);
+  });
+  it("shows on the sheet the same answer that using the technique gives", () => {
+    const hint = (owner, skillThreshold, masteryPerform = 0) =>
+      buildPerformHint({
+        actor: owner,
+        system: {
+          discipline: "Taijutsu",
+          derived: { skillThreshold, masteryPerform, performDC: 21 },
+        },
+      });
+    const plain = { ...actor, flags: {} };
+    assert.equal(hint(plain, 5), "Ranks 4/5 — must roll vs DC 21.");
+    assert.equal(hint(actor, 5), "Ranks 4/4 — auto-perform.");
+    assert.equal(hint(actor, 6), "Ranks 4/5 — must roll vs DC 21.");
+    assert.equal(hint(actor, 6, 1), "Ranks 4+1/5 — auto-perform.");
+    assert.equal(hint(null, 5), "Equip on an actor to use.");
   });
   it("expands the old occupation choice into all five variants", () => {
     const options = expandOccupationFeatOptions(["Genin", "Genius Ninja"]);
