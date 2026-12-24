@@ -45,6 +45,7 @@ const MAINTENANCE_CHOICES = {
     "": `${MAINTENANCE}.Resource.None`,
     chakra: `${MAINTENANCE}.Resource.Chakra`,
     hp: `${MAINTENANCE}.Resource.Hp`,
+    chakraDamage: `${MAINTENANCE}.Resource.ChakraDamage`,
   },
   policy: { prompt: `${MAINTENANCE}.Policy.Prompt`, forced: `${MAINTENANCE}.Policy.Forced` },
   waiver: {
