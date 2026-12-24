@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.6.2 - 2026-12-24
+
+**For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
+
+- **Temporary chakra is granted on every use** (#288): using SEI-MON KAI again while its buff was still on the sheet only renewed the buff. It now adds its 8 points to what is left.
+- Fixed **strength and speed ranks ignoring changes made to the technique** (#291): the first upkeep interval and the free rounds always followed the rules' numbers, a rank set to cost HP got no buff, and one with its upkeep turned off was removed when the first charge fell due.
+- Fixed **HP upkeep with a fraction** (#293): a cost such as `5 / 2` left the character with a fraction of a hit point. It is now rounded down, like chakra.
+
 ## v2.6.1 - 2026-12-24
 
 **For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
