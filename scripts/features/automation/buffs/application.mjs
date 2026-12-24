@@ -20,6 +20,7 @@ import {
   resolveMaintenanceModel,
   toggleMaintenanceBuffDuration,
 } from "../maintenance/buffs.mjs";
+import { startUpkeepClock } from "../maintenance/upkeep-clock.mjs";
 import { applyConditionBenefits } from "./condition-benefits.mjs";
 
 const SOURCE_FLAG = MODULE_ID;
@@ -192,7 +193,7 @@ async function upkeepTracking(item, actor, { interval, duration, modeId }) {
       hasHeal: !!facets?.heal,
       model,
       totalRounds,
-      startRound: game.combat?.round ?? null,
+      ...startUpkeepClock(),
       interval,
     }),
     stanceSourceTechniqueId: isStanceTechnique(item) ? item.id : null,
@@ -286,7 +287,7 @@ export function resolveTechniqueBuffContext(item, { freeUse = false } = {}) {
         grantType: "paid",
         key: rank.key,
         model: "toggle",
-        startRound: game.combat?.round ?? null,
+        ...startUpkeepClock(),
         interval: freeUse ? RANK_MASTERY_FREE_ROUNDS : rank.interval,
       }),
     };
