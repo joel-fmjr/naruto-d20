@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.1.1 - 2026-12-24
+
+- Fixed the **free rounds of rank 5** (#255): with mastery step 5, "Free Rounds" on Godan Jouryoku and Godan Kousoku now lasts 5 rounds, both when activating and when maintaining. It used to ask for chakra again on the next round.
+
 ## v3.1.0 - 2026-12-23
 
 - The **technique and feat browsers** now use Pathfinder 1e's own browser window: sorting, grid and list views, import from the right-click menu, and a search that tolerates typos. Foundry's deprecation warning is gone.
