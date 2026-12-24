@@ -3,13 +3,12 @@
  */
 
 import { MODULE_ID } from "../../core/constants.mjs";
-import { DISCIPLINE_SKILL_MAP } from "../actor-stats/skills.mjs";
 import { COMPONENT_FIELDS } from "./header.mjs";
 import { buildLearningView } from "./learn.mjs";
 import { buildMasteryView } from "./master.mjs";
 import { COMPLEXITY_TABLE, TECHNIQUE_DESCRIPTORS } from "./model.mjs";
 import { DESCRIPTOR_FIELD } from "./sheet-form.mjs";
-import { canAffordTechnique } from "./use.mjs";
+import { canAffordTechnique, performRequirement } from "./use.mjs";
 import {
   buildWeaponAttackFormData,
   buildWeaponAttackSummary,
@@ -162,15 +161,14 @@ function canUseTechnique(item, learning) {
   return learning.effectivelyLearned || !game.settings.get(MODULE_ID, "enforceLearning");
 }
 
-function buildPerformHint({ actor, system }) {
-  if (!actor) return "Equip on an actor to use.";
-  const skillKey = DISCIPLINE_SKILL_MAP[system.discipline];
+export function buildPerformHint(item) {
+  if (!item.actor) return "Equip on an actor to use.";
+  const { skillKey, ranks, threshold, automatic } = performRequirement(item, item.actor);
   if (!skillKey) return "No perform check required for this discipline.";
 
-  const { skillThreshold, masteryPerform = 0, performDC } = system.derived;
-  const ranks = actor.system.skills?.[skillKey]?.rank ?? 0;
+  const { masteryPerform = 0, performDC } = item.system.derived;
   const label = masteryPerform > 0 ? `${ranks}+${masteryPerform}` : `${ranks}`;
-  return ranks + masteryPerform >= skillThreshold
-    ? `Ranks ${label}/${skillThreshold} — auto-perform.`
-    : `Ranks ${label}/${skillThreshold} — must roll vs DC ${performDC}.`;
+  return automatic
+    ? `Ranks ${label}/${threshold} — auto-perform.`
+    : `Ranks ${label}/${threshold} — must roll vs DC ${performDC}.`;
 }
