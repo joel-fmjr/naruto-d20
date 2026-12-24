@@ -137,13 +137,15 @@ function canonicalizeHtml(s) {
  *    `system.masteryLearning`),
  *  - actor-owned daily charge state (`system.uses.value`),
  *  - HTML serialization differences in description fields,
- *  - prepareBaseData defaults being present on one side and absent on the other.
+ *  - schema defaults being present on one side and absent on the other.
  * Real content edits (cost, rank, description text, …) still survive and diff.
  */
 export function normalizeSystem(system) {
   const cloned = foundry.utils.deepClone(system);
   migrateLegacyWeaponAttack(cloned);
-  const out = applyTechniqueSystemDefaults(cloned, { collectionType: "array" });
+  const out = applyTechniqueSystemDefaults(cloned, {
+    schema: CONFIG.Item.dataModels[TECHNIQUE_ITEM_TYPE].schema,
+  });
   delete out.tag;
   delete out.learning;
   delete out.mastery;

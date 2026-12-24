@@ -9,6 +9,9 @@ import {
   maintenanceFacets,
   STANCE_SOURCE_TECHNIQUE_ID_FLAG,
 } from "../scripts/features/automation/maintenance/buffs.mjs";
+import { installTechniqueSchema } from "./support/technique-schema.mjs";
+
+const schema = installTechniqueSchema();
 
 function technique({ id, name, subtype = "Stance", allowStanceStacking = false } = {}) {
   return {
@@ -57,7 +60,7 @@ describe("stance stacking automation", () => {
           enabled: true,
         },
       },
-    });
+    }, { schema });
 
     assert.equal(system.automation.maintenance.allowStanceStacking, false);
     assert.equal(maintenanceFacets({ system }).allowStanceStacking, false);
