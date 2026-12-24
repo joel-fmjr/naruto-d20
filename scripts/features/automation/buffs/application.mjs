@@ -1,6 +1,6 @@
 import { MODULE_ID } from "../../../core/constants.mjs";
 import { grantTemporaryChakra, temporaryChakraGrantRemaining } from "../../chakra/ledger.mjs";
-import { RANK_MASTERY_FREE_ROUNDS, resolveRankTechnique } from "../ranks/buffs.mjs";
+import { resolveRankTechnique } from "../ranks/buffs.mjs";
 import {
   MAINTENANCE_BUFF_FLAG,
   MAINTENANCE_BUFF_FLAG_PATH,
@@ -50,7 +50,8 @@ export async function applyTechniqueBuff(item, actor, action, { freeUse = false 
   if (game.settings.get(MODULE_ID, "buffTargetFiltering") === "off") return;
 
   const facets = maintenanceFacets(item);
-  if (facets) {
+  // A rank's buff has another name and a level: resolveTechniqueBuffContext handles it.
+  if (facets && !resolveRankTechnique(item.name)) {
     if (facets.choice === "mode") {
       await applyModeBuff(item, actor, {
         interval: facets.interval,
@@ -61,7 +62,7 @@ export async function applyTechniqueBuff(item, actor, action, { freeUse = false 
     const onPerformer =
       facets.resource === "hp" || facets.resource === "chakraDamage" || auto.maintenance.element;
     const hasUpkeep = facets.resource || facets.heal || facets.clearConditions.length;
-    if (onPerformer || (hasUpkeep && !resolveRankTechnique(item.name))) {
+    if (onPerformer || hasUpkeep) {
       if (onPerformer || targetsPerformer(item)) {
         const duration = resolveBuffDurationFromAction(action);
         await applyUpkeepBuff(item, actor, facets.interval, duration);
@@ -279,18 +280,25 @@ export function promptModeChoice(
 export function resolveTechniqueBuffContext(item, { freeUse = false } = {}) {
   const rank = resolveRankTechnique(item.name);
   if (rank) {
+    const facets = maintenanceFacets(item);
     return {
       ...rank,
       sourceTechniqueId: item.id,
       duration: toggleMaintenanceBuffDuration(),
-      maintenanceBuff: maintenanceBuffFlagData({
-        sourceTechniqueId: item.id,
-        grantType: "paid",
-        key: rank.key,
-        model: "toggle",
-        ...startUpkeepClock(),
-        interval: freeUse ? RANK_MASTERY_FREE_ROUNDS : rank.interval,
-      }),
+      maintenanceBuff: {
+        // Without upkeep the rank stays until it is turned off, even if it had one before.
+        model: null,
+        ...maintenanceBuffFlagData({
+          sourceTechniqueId: item.id,
+          grantType: "paid",
+          key: rank.key,
+          ...(facets && {
+            model: "toggle",
+            ...startUpkeepClock(),
+            interval: freeUse ? facets.freeRounds : facets.interval,
+          }),
+        }),
+      },
     };
   }
 

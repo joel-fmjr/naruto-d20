@@ -1,7 +1,6 @@
 import { getRankMaintenanceFlag } from "../maintenance/buffs.mjs";
 
 export const RANK_GRANT_TYPES = ["paid", "temp", "bonus", "penalty"];
-export const RANK_MASTERY_FREE_ROUNDS = 5;
 export const RANK_MASTERY_REQUIRED_STEP = 5;
 
 const RANK_BUFFS = {
@@ -17,19 +16,6 @@ const RANK_LEVELS = {
   GODAN: 5,
 };
 
-const RANK_MAINTENANCE = {
-  1: { cost: 1, interval: 5 },
-  2: { cost: 2, interval: 5 },
-  3: { cost: 3, interval: 5 },
-  4: { cost: 4, interval: 5 },
-  5: { cost: 1, interval: 1 },
-  6: { cost: 3, interval: 2 },
-  7: { cost: 2, interval: 1 },
-  8: { cost: 5, interval: 2 },
-  9: { cost: 3, interval: 1 },
-  10: { cost: 5, interval: 1 },
-};
-
 export function resolveRankTechnique(name) {
   const match = String(name ?? "")
     .trim()
@@ -39,15 +25,12 @@ export function resolveRankTechnique(name) {
   const level = RANK_LEVELS[match[1].toUpperCase()];
   const key = match[2].toUpperCase();
   const buffName = RANK_BUFFS[key];
-  const maintenance = rankMaintenanceForLevel(level);
-  if (!level || !buffName || !maintenance) return null;
+  if (!level || !buffName) return null;
 
   return {
     key,
     buffName,
     level,
-    cost: maintenance.cost,
-    interval: maintenance.interval,
     selfTarget: true,
   };
 }
@@ -84,10 +67,6 @@ export async function consumeRankMasteryFreeUse(item) {
   if (!hasRankMasteryFreeUseAvailable(item)) return false;
   await item.update({ "system.uses.value": 0 });
   return true;
-}
-
-export function rankMaintenanceForLevel(level) {
-  return RANK_MAINTENANCE[Number(level)] ?? null;
 }
 
 export function getRankGrantType(item) {
