@@ -5,6 +5,14 @@ export const MAINTENANCE_BUFF_FLAG_PATH = `flags.${MODULE_ID}.${MAINTENANCE_BUFF
 export const STANCE_SOURCE_TECHNIQUE_ID_FLAG = "stanceSourceTechniqueId";
 export const STANCE_SOURCE_TECHNIQUE_ID_FLAG_PATH = `flags.${MODULE_ID}.${STANCE_SOURCE_TECHNIQUE_ID_FLAG}`;
 
+/** Upkeep resources: the model's valid values and the technique sheet's options. */
+export const MAINTENANCE_RESOURCE_LABELS = {
+  "": "NarutoD20.Automation.Maintenance.Resource.None",
+  chakra: "NarutoD20.Automation.Maintenance.Resource.Chakra",
+  hp: "NarutoD20.Automation.Maintenance.Resource.Hp",
+  chakraDamage: "NarutoD20.Automation.Maintenance.Resource.ChakraDamage",
+};
+
 export const MAINTENANCE_MODES = [
   { id: "dex", suffix: "Dexterity", labelKey: "NarutoD20.Maintenance.Dexterity" },
   { id: "str", suffix: "Strength", labelKey: "NarutoD20.Maintenance.Strength" },

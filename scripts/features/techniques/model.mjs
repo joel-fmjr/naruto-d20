@@ -10,6 +10,7 @@
  * array automatically and populates `item.changes`.
  */
 
+import { MAINTENANCE_RESOURCE_LABELS } from "../automation/maintenance/buffs.mjs";
 import { createActionId, isValidActionId } from "./action-ids.mjs";
 import { applyTechniqueSystemDefaults, legacyAutomationToMaintenance } from "./defaults.mjs";
 import { migrateLegacyWeaponAttack } from "./weapon-attack-migrate.mjs";
@@ -510,7 +511,7 @@ export function createTechniqueDataModel() {
                   ...opt,
                   blank: true,
                   initial: "",
-                  choices: ["", "chakra", "hp", "chakraDamage"],
+                  choices: Object.keys(MAINTENANCE_RESOURCE_LABELS),
                 }),
                 // Cost amount: an HP roll formula ("1d4", "2") or a flat chakra amount ("1").
                 cost: new fields.StringField({ ...opt, blank: true, initial: "1d4" }),

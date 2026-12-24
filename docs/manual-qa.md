@@ -369,6 +369,7 @@ Prereq: a character actor with the Heal Gate technique and chakra pool > 0.
 - [ ] When the doubled overflow would drop HP below 1, the gate ends with an "upkeep ended" notification (no HP applied).
 - [ ] fatigued / exhausted applied from another source are cleared at the performer's turn start while the gate is open.
 - [ ] At mastery step 5: chakra damage is 2/round and Fast Healing is 5.
+- [ ] Saving the technique sheet (e.g. changing its mastery) keeps the upkeep resource as "Chakra damage".
 - [ ] Removing the buff (manually or via the lethal guard) clears `system.traits.fastHealing` (defenses card no longer lists it).
 - [ ] The reserve total is never reduced by the chakra damage.
 
