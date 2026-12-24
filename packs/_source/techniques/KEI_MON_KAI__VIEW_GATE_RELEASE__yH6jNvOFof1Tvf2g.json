@@ -58,7 +58,8 @@
           }
         },
         "duration": {
-          "units": "inst"
+          "units": "round",
+          "value": "@cl"
         },
         "range": {
           "units": "personal"
@@ -92,7 +93,25 @@
         "title": "NarutoD20 Redux v1.3",
         "pages": "240"
       }
-    ]
+    ],
+    "automation": {
+      "enabled": true,
+      "targetMode": "self",
+      "maintenance": {
+        "enabled": true,
+        "resource": "hp",
+        "cost": "7 - floor(@mastery / 5)",
+        "policy": "forced",
+        "interval": 1,
+        "waiver": "",
+        "waiverStep": 2,
+        "freeRounds": 5,
+        "choice": "",
+        "element": false,
+        "elementDoubleStep": 5,
+        "tempChakra": "3"
+      }
+    }
   },
   "effects": [],
   "folder": "0IwI8GsOqOKaAy0E",
