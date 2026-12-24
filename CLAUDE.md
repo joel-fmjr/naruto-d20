@@ -134,7 +134,8 @@ scripts/
                               # browser, list, header, save-dc, range, rolldata, sync, sync-app,
                               # weapon-attack*, source-conversion, dispel/defensive/skill checks,
                               # action-use-adjustments, action-ids, defaults, queries
-    chakra/                   # spend, damage, conditions, rest-recovery, tap-reserves,
+    chakra/                   # ledger (all chakra changes), damage, conditions,
+                              # rest-recovery (pure), tap-reserves,
                               # tap-reserves-dc, bonus-sources (buildLearnCheckBreakdown)
     actor-stats/              # derived-data, skills (NARUTO_SKILLS), summary-stats
     automation/

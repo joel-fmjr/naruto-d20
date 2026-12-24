@@ -169,7 +169,7 @@ describe("training chakra of an attempt", () => {
       update: async (changes) => updates.push(changes),
     };
     const paid = await applyTrainingChakraDeduction(poor, 42);
-    assert.deepEqual(paid, { deducted: 15, fromTemp: 5, fromPool: 10 });
+    assert.deepEqual(paid, { deducted: 15, fromTemp: 5, fromPool: 10, fromGrants: [] });
     assert.deepEqual(Object.values(updates[0]), [0, 0]);
   });
 });
