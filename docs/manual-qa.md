@@ -96,11 +96,14 @@ Feats` abrem.
 
 7. Mude `learningProgressionMode` para `fourHourBlocks` e faca uma tentativa.
    Resultado esperado: o card usa contagem por blocos e o estado de aprendizado
-   avanca no modo correto.
+   avanca no modo correto. Um treino em andamento aparece convertido na mesma
+   proporcao (2 de 3 vira 12 de 18 no rank 3) e volta ao valor original se o modo
+   for desfeito antes de treinar. Editar outro campo da tecnica nao muda isso.
 
 8. Ative `deductLearningChakra` e repita uma tentativa.
-   Resultado esperado: Pool/Reserve sao cobrados quando houver chakra
-   suficiente; sem chakra suficiente, a tentativa e bloqueada.
+   Resultado esperado: Temp e Pool sao cobrados: 40% do maximo por bloco e, no
+   modo `standard`, no maximo um dia (80%) por tentativa. Sem chakra suficiente,
+   a tentativa e bloqueada antes da rolagem.
 
 9. Use o menu de contexto do chat card para adicionar Action Point.
    Resultado esperado: 1 Action Point e gasto, rola `1d6`, a tentativa original

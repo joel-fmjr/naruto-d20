@@ -312,7 +312,7 @@
       },
       "LearningProgressionMode": {
         "Name": "Progressão de Aprendizado de Técnicas",
-        "Hint": "Escolha se o aprendizado usa as tentativas das regras padrão ou uma rolagem por bloco de treino de 4 horas.",
+        "Hint": "Escolha se o aprendizado usa as tentativas das regras padrão ou uma rolagem por bloco de treino de 4 horas. Treinos em andamento são convertidos quando isto muda.",
         "Standard": "Regras padrão",
         "FourHourBlocks": "Blocos de treino de 4 horas"
       },
@@ -322,7 +322,7 @@
       },
       "DeductLearningChakra": {
         "Name": "Deduzir Chakra de Treino",
-        "Hint": "Quando ativado, o aprendizado de técnicas deduz chakra de treino do chakra temporário primeiro e depois da Pool. A Reserva nunca é consumida automaticamente porque Tap Reserves deve ser usado manualmente."
+        "Hint": "Quando ativado, o aprendizado de técnicas deduz chakra de treino do chakra temporário primeiro e depois da Pool: 40% do máximo por bloco de 4 horas e, nas regras padrão, no máximo um dia (80%) por tentativa. A Reserva nunca é consumida automaticamente porque Tap Reserves deve ser usado manualmente."
       }
     },
     "ActorSettings": {

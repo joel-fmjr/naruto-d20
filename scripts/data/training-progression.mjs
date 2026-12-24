@@ -91,11 +91,80 @@ export function trainingBlocksForRoll(rank, mode, margin) {
   return baseBlocks;
 }
 
-export function minimumTrainingBlocksForRoll(rank, mode) {
-  if (mode === PROGRESSION_MODES.FOUR_HOUR_BLOCKS) return 1;
+/** Blocks in one day of training. */
+const BLOCKS_PER_DAY = 2;
 
-  const safeRank = Math.max(1, Number(rank) || 1);
-  return Math.max(1, Math.ceil(safeRank * 2 * 0.25));
+/**
+ * Blocks whose chakra an attempt costs. A standard attempt takes days, and the
+ * pool recovers between them, so it costs at most one day of training.
+ */
+export function chargedTrainingBlocks(mode, trainingBlocks) {
+  return mode === PROGRESSION_MODES.STANDARD
+    ? Math.min(BLOCKS_PER_DAY, trainingBlocks)
+    : trainingBlocks;
+}
+
+/** Blocks the actor must be able to pay for before rolling: the most an attempt can cost. */
+export function requiredTrainingBlocks(mode) {
+  return mode === PROGRESSION_MODES.STANDARD ? BLOCKS_PER_DAY : 1;
+}
+
+// ── Training mode conversion ────────────────────────────────────────────────
+// Progress, attempts and the GM's target only mean something in the mode they
+// were counted in, so each run stores its mode. Runs from before that field
+// have none and count as the current mode.
+
+const blocksPerSuccess = (rank) => Math.max(1, Number(rank) || 1) * 2;
+
+/** The GM's target in the units of `mode`, or null when the rules decide. */
+export function trainingTargetOverride(state, mode, rank) {
+  const stored = Math.floor(Number(state?.successesOverride) || 0);
+  if (stored <= 0) return null;
+  if (!state.mode || state.mode === mode) return stored;
+  return mode === PROGRESSION_MODES.FOUR_HOUR_BLOCKS
+    ? stored * blocksPerSuccess(rank)
+    : Math.ceil(stored / blocksPerSuccess(rank));
+}
+
+/** Standard → raw successes; four-hour blocks → rank × successes × 2. */
+export function derivedTrainingTarget(mode, { rank, successes }) {
+  return mode === PROGRESSION_MODES.FOUR_HOUR_BLOCKS
+    ? successes * blocksPerSuccess(rank)
+    : successes;
+}
+
+/** Progress a run needs in `mode`. */
+export function trainingTarget(state, mode, { rank, successes }) {
+  return (
+    trainingTargetOverride(state, mode, rank) ?? derivedTrainingTarget(mode, { rank, successes })
+  );
+}
+
+/**
+ * A run as counted in `mode`, without changing what is stored. Progress keeps
+ * its proportion, rounded down. Blocks have no attempts, so a run that moves to
+ * the standard mode starts with one attempt used per success it is worth.
+ */
+export function convertTrainingState(state, mode, { rank, successes, maxAttempts = null }) {
+  const from = state?.mode || mode;
+  if (from === mode) return { ...state, mode };
+
+  const target = trainingTarget(state, mode, { rank, successes });
+  const storedTarget = trainingTarget(state, from, { rank, successes });
+  const stored = Math.min(storedTarget, Math.max(0, Number(state.progress) || 0));
+  const progress = Math.floor((stored * target) / storedTarget);
+  const attemptsUsed =
+    mode === PROGRESSION_MODES.FOUR_HOUR_BLOCKS
+      ? Number(state.trainingBlocks) || 0
+      : Math.min(progress, Math.max(0, (maxAttempts ?? Infinity) - 1));
+
+  return {
+    ...state,
+    mode,
+    progress,
+    attemptsUsed,
+    successesOverride: trainingTargetOverride(state, mode, rank),
+  };
 }
 
 // ── Training chakra ─────────────────────────────────────────────────────────
@@ -131,30 +200,27 @@ export function canPayTrainingChakra(actor, amount) {
   return availableTrainingChakra(actor) >= amount;
 }
 
+/**
+ * Charge an attempt that was already rolled. The cost was checked before the
+ * roll; if the pool changed since, take what is left rather than lose the roll.
+ */
 export async function applyTrainingChakraDeduction(actor, amount) {
   if (!game.settings.get(MODULE_ID, "deductLearningChakra") || amount <= 0) {
-    return { paid: true, deducted: 0, fromTemp: 0, fromPool: 0 };
+    return { deducted: 0, fromTemp: 0, fromPool: 0 };
   }
 
   const chakra = actor.flags?.[MODULE_ID]?.chakra ?? {};
   const tempValue = Math.max(0, Number(chakra.pool?.temp ?? 0) || 0);
   const poolValue = Math.max(0, Number(chakra.pool?.value ?? 0) || 0);
-  const available = tempValue + poolValue;
-  if (available < amount) {
-    warnInsufficientTrainingChakra(actor, amount, available);
-    return { paid: false, deducted: 0, fromTemp: 0, fromPool: 0 };
-  }
-
   const fromTemp = Math.min(amount, tempValue);
   const fromPool = Math.min(amount - fromTemp, poolValue);
-  const deducted = fromTemp + fromPool;
 
   await actor.update({
     [chakraPoolTempPath]: tempValue - fromTemp,
     [chakraPoolValuePath]: poolValue - fromPool,
   });
 
-  return { paid: true, deducted, fromTemp, fromPool };
+  return { deducted: fromTemp + fromPool, fromTemp, fromPool };
 }
 
 // ── Progression block (appended onto the roll card) ──────────────────────────

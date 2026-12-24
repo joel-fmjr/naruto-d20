@@ -78,6 +78,7 @@ export function applyTechniqueSystemDefaults(system, { collectionType = "array" 
   system.learning.lastTrainingAt ??= 0;
   system.learning.actionPointBonus ??= 0;
   system.learning.selectedDiscipline ??= "";
+  system.learning.mode ??= "";
 
   // Keep these in sync with the automation schema in technique-model.mjs. The
   // synckit normalizer fills missing keys on both sides of the diff, so an
