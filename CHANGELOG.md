@@ -1,6 +1,6 @@
 # Changelog
 
-## v2.5.4 - 2026-12-23
+## v2.5.4 - 2026-12-24
 
 **For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
 
