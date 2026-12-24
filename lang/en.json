@@ -319,7 +319,7 @@
       },
       "LearningProgressionMode": {
         "Name": "Technique Learning Progression",
-        "Hint": "Choose whether learning uses book-style attempts or one roll per 4-hour training block.",
+        "Hint": "Choose whether learning uses book-style attempts or one roll per 4-hour training block. Training in progress is converted when this changes.",
         "Standard": "Standard rules",
         "FourHourBlocks": "4-hour training blocks"
       },
@@ -329,7 +329,7 @@
       },
       "DeductLearningChakra": {
         "Name": "Deduct Training Chakra",
-        "Hint": "When enabled, technique learning deducts training chakra from temp chakra first and then Pool. Reserve is never consumed automatically because Tap Reserves must be used manually."
+        "Hint": "When enabled, technique learning deducts training chakra from temp chakra first and then Pool: 40% of the maximum per 4-hour block, and at most one day (80%) per attempt in the standard rules. Reserve is never consumed automatically because Tap Reserves must be used manually."
       }
     },
     "ActorSettings": {

@@ -1,3 +1,4 @@
+import { onTrainingModeChange } from "../features/techniques/training-mode.mjs";
 import { MODULE_ID, TECHNIQUE_ITEM_TYPE } from "../core/constants.mjs";
 import { createTechniqueDataModel } from "../features/techniques/model.mjs";
 import { createTechniqueItemSheet } from "../features/techniques/sheet.mjs";
@@ -97,6 +98,7 @@ export function registerInitHook() {
       },
       name: "NarutoD20.Settings.LearningProgressionMode.Name",
       hint: "NarutoD20.Settings.LearningProgressionMode.Hint",
+      onChange: onTrainingModeChange,
     });
 
     game.settings.register(MODULE_ID, "learnMarginInclusive", {

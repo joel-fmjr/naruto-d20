@@ -8,6 +8,7 @@ import {
   extractIndexedRows,
   extraAttacksArrayFromText,
 } from "./weapon-attack-sheet.mjs";
+import { keepStoredTraining } from "./training-mode.mjs";
 import { typeCsvToArray } from "./weapon-attack-damage-parts.mjs";
 
 const WEAPON_ATTACK = "system.weaponAttack";
@@ -43,6 +44,7 @@ export function processTechniqueFormData(data, item, { isGM }) {
       .filter(Boolean);
   }
 
+  keepStoredTraining(data, item);
   processDescriptors(data, item);
   processWeaponAttack(data);
 }
