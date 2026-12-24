@@ -5,7 +5,7 @@ import {
   availableChakra,
   calculateChakraSpend,
   canPayChakra,
-} from "../chakra/spend.mjs";
+} from "../chakra/ledger.mjs";
 import { applyChatVisibility, chatVisibilityFrom } from "../chat/visibility.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
 import {

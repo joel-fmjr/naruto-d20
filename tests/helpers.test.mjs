@@ -25,7 +25,7 @@ import {
   allocateTemporaryChakraGrantSpend,
   calculateChakraSpend,
   canPayChakra,
-} from "../scripts/features/chakra/spend.mjs";
+} from "../scripts/features/chakra/ledger.mjs";
 import {
   getRankMaintenanceFlag,
   isFiniteRoundDuration,

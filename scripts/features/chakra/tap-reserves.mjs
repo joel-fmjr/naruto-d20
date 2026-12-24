@@ -1,7 +1,6 @@
 import { MODULE_ID } from "../../core/constants.mjs";
-import { chakraPoolTempPath, chakraReserveValuePath } from "../../core/flag-paths.mjs";
 import { buildTapReservesBonusParts } from "./bonus-sources.mjs";
-import { checkAndUpdateConditions } from "./conditions.mjs";
+import { drawFromReserve } from "./ledger.mjs";
 import { buildNarutoRerollMessageData } from "../chat/rerolls.mjs";
 import { computeTapReservesDC } from "./tap-reserves-dc.mjs";
 
@@ -162,18 +161,8 @@ export class TapReservesDialog extends Application {
 
     // ── Automate on success ────────────────────────────────────────
     if (success) {
-      const nData = this.actor.flags?.[MODULE_ID]?.chakra ?? {};
-      const newReserve = Math.max(0, (nData.reserve?.value ?? 0) - amount);
-      const newTemp = (nData.pool?.temp ?? 0) + amount;
-
-      await this.actor.update({
-        [chakraReserveValuePath]: newReserve,
-        [chakraPoolTempPath]: newTemp,
-      });
-
-      // Re-evaluate chakra conditions — draining the reserve may trigger
-      // Low Reserves or Chakra Depletion (if reserve reaches 0).
-      await checkAndUpdateConditions(this.actor);
+      // Draining the reserve may trigger Low Reserves or Chakra Depletion.
+      await drawFromReserve(this.actor, amount);
     }
 
     this.close();

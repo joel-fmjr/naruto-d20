@@ -128,7 +128,8 @@ scripts/
     techniques/               # 16 files: use, learn, master, model, sheet, browser,
                               # list, header, save-dc, rolldata, sync, sync-app,
                               # weapon-attack, action-ids, defaults, queries
-    chakra/                   # spend, damage, conditions, rest-recovery, tap-reserves,
+    chakra/                   # ledger (all chakra changes), damage, conditions,
+                              # rest-recovery, tap-reserves,
                               # bonus-sources (buildLearnCheckBreakdown)
     actor-stats/              # derived-data, skills (NARUTO_SKILLS canonical), summary-stats
     automation/

@@ -1,10 +1,5 @@
 import { MODULE_ID, CHAKRA_DEPLETION_CONDITION_ID } from "../../core/constants.mjs";
-import {
-  chakraPoolValuePath,
-  chakraPoolTempPath,
-  chakraReserveValuePath,
-} from "../../core/flag-paths.mjs";
-import { checkAndUpdateConditions } from "./conditions.mjs";
+import { recoverChakra } from "./ledger.mjs";
 
 /**
  * Naruto D20 — Chakra recovery on rest.
@@ -20,7 +15,7 @@ import { checkAndUpdateConditions } from "./conditions.mjs";
  *  - Chakra Depletion active: pool recovers floor(max / 4), capped at max
  *  - Chakra Depletion + longTermCare (absolute rest): recovers floor(max / 2), capped at max
  *
- * After the update, checkAndUpdateConditions re-evaluates whether the conditions
+ * After the update, the ledger re-evaluates whether the conditions
  * should be removed (e.g., if reserve was fully restored).
  *
  * @param {ActorPF} actor
@@ -32,10 +27,8 @@ export function onActorRest(actor, options) {
   const chakra = actor.flags?.[MODULE_ID]?.chakra;
   if (!chakra) return;
 
-  const updates = {};
-
-  // Temp chakra — always cleared on any rest (it is inherently temporary)
-  updates[chakraPoolTempPath] = 0;
+  // recoverChakra always clears temp chakra; a value left undefined is not changed.
+  const recovered = {};
 
   // Chakra Pool — recovery amount depends on whether Chakra Depletion is active
   if (options.restoreDailyUses !== false) {
@@ -54,7 +47,7 @@ export function onActorRest(actor, options) {
       nextPoolValue = poolMax;
     }
 
-    updates[chakraPoolValuePath] = nextPoolValue;
+    recovered.pool = nextPoolValue;
   }
 
   // Chakra Reserve — recovers 1 point per HD (same metric PF1e uses for HP recovery)
@@ -62,9 +55,9 @@ export function onActorRest(actor, options) {
     const hdTotal = actor.system.attributes?.hd?.total ?? 0;
     const current = chakra.reserve.value ?? 0;
     const max = chakra.reserve.max ?? 0;
-    updates[chakraReserveValuePath] = Math.min(current + hdTotal, max);
+    recovered.reserve = Math.min(current + hdTotal, max);
   }
 
   // fire-and-forget — matching the existing pattern (no top-level await in this module)
-  actor.update(updates).then(() => checkAndUpdateConditions(actor));
+  recoverChakra(actor, recovered);
 }
