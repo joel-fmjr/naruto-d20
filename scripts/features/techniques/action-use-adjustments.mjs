@@ -1,7 +1,45 @@
+import {
+  getTechniqueDamageTransformConfig,
+  markTechniqueDamageTransform,
+} from "../automation/combat/damage-transform.mjs";
+
 /**
  * Changes a technique makes to the action being used, with or without a weapon.
  * Each one pushes what undoes it onto `cleanup`.
  */
+
+/**
+ * Run `use`, which uses `action`, and let `change(actionUse, cleanup)` alter that use
+ * before its attacks are made. Everything in `cleanup` is undone when it ends.
+ *
+ * Other attacks can start while its dialog is open. Unlinked tokens of one actor share
+ * the actor, item and action IDs, so the actor is told apart by its UUID.
+ */
+export async function useActionWithChanges(action, change, use) {
+  const { item } = action;
+  const cleanup = [];
+  const hook = (actionUse) => {
+    if (actionUse.actor?.uuid !== item.actor.uuid) return;
+    if (actionUse.item?.id !== item.id || actionUse.action?.id !== action.id) return;
+    Hooks.off("pf1CreateActionUse", hook);
+    change(actionUse, cleanup);
+  };
+
+  Hooks.on("pf1CreateActionUse", hook);
+  try {
+    return await use();
+  } finally {
+    Hooks.off("pf1CreateActionUse", hook);
+    for (const restore of cleanup.reverse()) restore();
+  }
+}
+
+/** The changes every technique can make, with or without a weapon. */
+export function applyTechniqueChanges(actionUse, technique, empower, cleanup) {
+  markTechniqueDamageTransform(actionUse, getTechniqueDamageTransformConfig(technique), cleanup);
+  applyTechniqueAttackAdjustments(actionUse, technique, cleanup);
+  applyEmpowerDamage(actionUse, empower, cleanup);
+}
 
 export function getTechniqueAttackAdjustments(technique) {
   const raw = technique.system?.attackAdjustments ?? {};

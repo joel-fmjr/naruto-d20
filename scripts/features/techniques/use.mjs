@@ -8,11 +8,7 @@ import {
 } from "../chakra/ledger.mjs";
 import { applyChatVisibility, chatVisibilityFrom } from "../chat/visibility.mjs";
 import { markNarutoRollRerollable } from "../chat/rerolls.mjs";
-import {
-  applyEmpowerDamage,
-  applyTechniqueAttackAdjustments,
-  getTechniqueAttackAdjustments,
-} from "./action-use-adjustments.mjs";
+import { applyTechniqueChanges, useActionWithChanges } from "./action-use-adjustments.mjs";
 import {
   getTechniqueWeaponAttackConfig,
   rollSelectedWeaponAttackWithTechnique,
@@ -46,39 +42,9 @@ import { getTechniqueCasterLevel } from "./rolldata.mjs";
 import { isDispelCheckTechnique, rollDispelCheck } from "./dispel-check.mjs";
 import { rollTechniqueSkillCheck } from "./skill-check.mjs";
 import { rollDefensivePerformCheck } from "./defensive-perform.mjs";
-import {
-  getTechniqueDamageTransformConfig,
-  markTechniqueDamageTransform,
-} from "../automation/combat/damage-transform.mjs";
 
 export function canAffordTechnique(actor, item) {
   return canPayChakra(actor, item.system.chakraCost ?? 0);
-}
-
-function installTechniqueActionUseHook(item, actor, action, cleanup, empower = null) {
-  const adjustments = getTechniqueAttackAdjustments(item);
-  const damageTransform = getTechniqueDamageTransformConfig(item);
-  if (
-    !adjustments.sizeBonus &&
-    !adjustments.critConfirmBonus &&
-    !empower?.steps &&
-    !damageTransform
-  )
-    return null;
-
-  const hook = (actionUse) => {
-    if (actionUse.actor?.id !== actor.id) return;
-    if (actionUse.item?.id !== item.id) return;
-    if (actionUse.action?.id !== action.id) return;
-
-    applyEmpowerDamage(actionUse, empower, cleanup);
-    markTechniqueDamageTransform(actionUse, damageTransform, cleanup);
-    applyTechniqueAttackAdjustments(actionUse, item, cleanup);
-  };
-
-  Hooks.on("pf1CreateActionUse", hook);
-  cleanup.push(() => Hooks.off("pf1CreateActionUse", hook));
-  return hook;
 }
 
 export async function performTechnique(item, actionId, event = null, context = {}) {
@@ -462,25 +428,22 @@ async function useTechniqueAction(item, action, actor, event, options = {}) {
     });
   }
 
-  const cleanup = [];
-  installTechniqueActionUseHook(item, actor, action, cleanup, options.empower);
-  try {
-    const useResult = await item.use({
-      [NATIVE_TECHNIQUE_USE_OPTION]: true,
-      actionId: action.id,
-      skipDialog: !(action.hasAttack || action.hasDamage),
-      ev: event,
-      token: options.token ?? null,
-    });
-
-    // Charge defense penalty is applied by the global pf1PostActionUse hook
-    // (registerChargeDefensePenalty), which fires for the weapon attack this
-    // technique triggers internally. Applying it again here would duplicate the
-    // buff due to the dedup race (the hook runs un-awaited, concurrently).
-    return useResult;
-  } finally {
-    for (const restore of cleanup.reverse()) restore();
-  }
+  // Charge defense penalty is applied by the global pf1PostActionUse hook
+  // (registerChargeDefensePenalty), which fires for the weapon attack this
+  // technique triggers internally. Applying it again here would duplicate the
+  // buff due to the dedup race (the hook runs un-awaited, concurrently).
+  return useActionWithChanges(
+    action,
+    (actionUse, cleanup) => applyTechniqueChanges(actionUse, item, options.empower, cleanup),
+    () =>
+      item.use({
+        [NATIVE_TECHNIQUE_USE_OPTION]: true,
+        actionId: action.id,
+        skipDialog: !(action.hasAttack || action.hasDamage),
+        ev: event,
+        token: options.token ?? null,
+      }),
+  );
 }
 
 async function postPerformCard(actor, data, visibility = null) {
