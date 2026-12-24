@@ -5,7 +5,7 @@ import {
   availableChakra,
   calculateChakraSpend,
   canPayChakra,
-} from "../chakra/spend.mjs";
+} from "../chakra/ledger.mjs";
 import { askDialog, closingWindowsGone } from "../../ui/dialogs.mjs";
 import { skipRollDialog } from "../chat/d20-check.mjs";
 import { applyChatVisibility, chatVisibilityFrom } from "../chat/visibility.mjs";

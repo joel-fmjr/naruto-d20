@@ -13,7 +13,13 @@
  */
 
 import { MODULE_ID } from "../core/constants.mjs";
-import { chakraPoolTempPath, chakraPoolValuePath } from "../core/flag-paths.mjs";
+import {
+  applyChakraSpend,
+  availableChakra,
+  calculateChakraSpend,
+  canPayChakra,
+  refundChakra,
+} from "../features/chakra/ledger.mjs";
 import { applyChatVisibility } from "../features/chat/visibility.mjs";
 import {
   buildActionPointContent,
@@ -170,18 +176,7 @@ export function trainingChakraCost(actor, blocks) {
   return Math.max(0, Math.floor(poolMax * 0.4 * blocks));
 }
 
-export function availableTrainingChakra(actor) {
-  const chakra = actor.flags?.[MODULE_ID]?.chakra ?? {};
-  const tempValue = Math.max(0, Number(chakra.pool?.temp ?? 0) || 0);
-  const poolValue = Math.max(0, Number(chakra.pool?.value ?? 0) || 0);
-  return tempValue + poolValue;
-}
-
-export function warnInsufficientTrainingChakra(
-  actor,
-  amount,
-  available = availableTrainingChakra(actor),
-) {
+export function warnInsufficientTrainingChakra(actor, amount, available = availableChakra(actor)) {
   ui.notifications.warn(
     game.i18n.format("NarutoD20.Notifications.TrainingChakraRequired", {
       actor: actor.name,
@@ -193,7 +188,7 @@ export function warnInsufficientTrainingChakra(
 
 export function canPayTrainingChakra(actor, amount) {
   if (!game.settings.get(MODULE_ID, "deductLearningChakra") || amount <= 0) return true;
-  return availableTrainingChakra(actor) >= amount;
+  return canPayChakra(actor, amount);
 }
 
 /**
@@ -202,21 +197,13 @@ export function canPayTrainingChakra(actor, amount) {
  */
 export async function applyTrainingChakraDeduction(actor, amount) {
   if (!game.settings.get(MODULE_ID, "deductLearningChakra") || amount <= 0) {
-    return { deducted: 0, fromTemp: 0, fromPool: 0 };
+    return { deducted: 0, fromTemp: 0, fromPool: 0, fromGrants: [] };
   }
 
-  const chakra = actor.flags?.[MODULE_ID]?.chakra ?? {};
-  const tempValue = Math.max(0, Number(chakra.pool?.temp ?? 0) || 0);
-  const poolValue = Math.max(0, Number(chakra.pool?.value ?? 0) || 0);
-  const fromTemp = Math.min(amount, tempValue);
-  const fromPool = Math.min(amount - fromTemp, poolValue);
-
-  await actor.update({
-    [chakraPoolTempPath]: tempValue - fromTemp,
-    [chakraPoolValuePath]: poolValue - fromPool,
-  });
-
-  return { deducted: fromTemp + fromPool, fromTemp, fromPool };
+  // Unlike a technique, training does not trigger the Emergency Transfer.
+  const spend = calculateChakraSpend(actor, amount, { emergencyTransfer: false });
+  const { fromTemp, fromPool, fromGrants } = await applyChakraSpend(actor, spend);
+  return { deducted: fromTemp + fromPool, fromTemp, fromPool, fromGrants };
 }
 
 // ── Progression block (appended onto the roll card) ──────────────────────────
@@ -350,7 +337,11 @@ export function buildProgressionRollRerollData(
       mode,
       baseState: foundry.utils.deepClone(baseState),
       apBonus: Number(result.apBonus ?? 0) || 0,
-      deducted: { fromTemp: chakraDeduction.fromTemp, fromPool: chakraDeduction.fromPool },
+      deducted: {
+        fromTemp: chakraDeduction.fromTemp,
+        fromPool: chakraDeduction.fromPool,
+        fromGrants: chakraDeduction.fromGrants,
+      },
       result: {
         progress: result.progress,
         attemptsUsed: result.finalAttemptsUsed,
@@ -395,26 +386,6 @@ function progressionRollCanReroll(_message, ctx, config) {
   return true;
 }
 
-function buildProgressionDeductionRefund(actor, deducted) {
-  const update = {};
-  const fromTemp = Number(deducted?.fromTemp ?? 0) || 0;
-  const fromPool = Number(deducted?.fromPool ?? 0) || 0;
-  if (fromTemp) {
-    update[chakraPoolTempPath] =
-      (Number(foundry.utils.getProperty(actor, chakraPoolTempPath) ?? 0) || 0) + fromTemp;
-  }
-  if (fromPool) {
-    update[chakraPoolValuePath] =
-      (Number(foundry.utils.getProperty(actor, chakraPoolValuePath) ?? 0) || 0) + fromPool;
-  }
-  return update;
-}
-
-async function refundProgressionDeduction(actor, deducted) {
-  const update = buildProgressionDeductionRefund(actor, deducted);
-  if (!foundry.utils.isEmpty(update)) await actor.update(update);
-}
-
 async function applyProgressionRollReroll(message, ctx, { keptRoll, baseContent }, config) {
   const rollCtx = getProgressionRollContext(ctx.flags, ctx.actor, config);
   if (!rollCtx || !progressionRollCanReroll(message, ctx, config)) {
@@ -423,7 +394,7 @@ async function applyProgressionRollReroll(message, ctx, { keptRoll, baseContent 
   }
 
   const { progression, actor, item } = rollCtx;
-  await refundProgressionDeduction(actor, progression.deducted);
+  await refundChakra(actor, progression.deducted);
 
   // Re-resolve the attempt and return the reroll comparison block plus the fresh
   // progression block as the message's final content (single card, no extra message).
@@ -477,9 +448,8 @@ async function addActionPointToProgressionRoll(message, ctx, config) {
   const apBonus = Math.max(0, Number(apRoll.total) || 0);
   const total = (Number(oldRoll.total) || 0) + apBonus;
 
-  const update = buildProgressionDeductionRefund(actor, progression.deducted);
-  update[config.actionPointsPath] = currentAp - 1;
-  await actor.update(update);
+  await refundChakra(actor, progression.deducted);
+  await actor.update({ [config.actionPointsPath]: currentAp - 1 });
 
   // Re-resolve with the boosted total, then write the AP comparison block plus
   // the fresh progression block onto the same card in a single update.

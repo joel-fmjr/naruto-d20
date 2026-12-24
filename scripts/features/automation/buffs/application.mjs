@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../../../core/constants.mjs";
-import { chakraPoolTempPath } from "../../../core/flag-paths.mjs";
+import { grantTemporaryChakra } from "../../chakra/ledger.mjs";
 import { RANK_MASTERY_FREE_ROUNDS, resolveRankTechnique } from "../ranks/buffs.mjs";
 import {
   MAINTENANCE_BUFF_FLAG,
@@ -594,11 +594,7 @@ async function createBuffOnTarget(
   if (!created) return false;
 
   if (temporaryChakraGrant > 0) {
-    const currentTemp = Math.max(
-      0,
-      Number(targetActor.flags?.[MODULE_ID]?.chakra?.pool?.temp ?? 0) || 0,
-    );
-    await targetActor.update({ [chakraPoolTempPath]: currentTemp + temporaryChakraGrant });
+    await grantTemporaryChakra(targetActor, temporaryChakraGrant);
   }
   return true;
 }

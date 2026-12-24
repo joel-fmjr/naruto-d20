@@ -1,5 +1,4 @@
 import { MODULE_ID } from "../../../core/constants.mjs";
-import { chakraPoolTempPath } from "../../../core/flag-paths.mjs";
 import { rollHpCost, commitHpCost, applyHpCost } from "../../../data/hp-cost.mjs";
 import {
   deleteBuff,
@@ -12,7 +11,13 @@ import {
 } from "./buffs.mjs";
 import { askDialog } from "../../../ui/dialogs.mjs";
 import { applyModeBuff, applyUpkeepBuff, promptModeChoice } from "../buffs/application.mjs";
-import { availableChakra, canPayChakra, payChakra } from "../../chakra/spend.mjs";
+import {
+  availableChakra,
+  canPayChakra,
+  payChakra,
+  revokeTemporaryChakra,
+  temporaryChakraGrantRemaining,
+} from "../../chakra/ledger.mjs";
 import {
   consumeRankMasteryFreeUse,
   ensureRankMasteryDailyUse,
@@ -67,26 +72,15 @@ export function registerTurnMaintenance() {
     const flag = getMaintenanceBuffFlag(item);
     const shouldClearHealing =
       flag?.sourceTechniqueId && flag.hasHeal && !!actor.system?.traits?.fastHealing;
-    const remainingTemp = Math.max(
-      0,
-      Number(item.flags?.[MODULE_ID]?.temporaryChakra?.remaining ?? 0) || 0,
-    );
+    const remainingTemp = temporaryChakraGrantRemaining(item);
     if (!shouldClearHealing && remainingTemp <= 0) return;
-    window.setTimeout(() => {
-      const updates = {};
-      if (shouldClearHealing) {
-        updates["system.traits.fastHealing"] = "";
+    window.setTimeout(async () => {
+      try {
+        if (shouldClearHealing) await actor.update({ "system.traits.fastHealing": "" });
+        if (remainingTemp > 0) await revokeTemporaryChakra(actor, remainingTemp);
+      } catch (err) {
+        console.error(`naruto-d20 | failed to undo the ended buff on "${actor.name}":`, err);
       }
-      if (remainingTemp > 0) {
-        const currentTemp = Math.max(
-          0,
-          Number(actor.flags?.[MODULE_ID]?.chakra?.pool?.temp ?? 0) || 0,
-        );
-        updates[chakraPoolTempPath] = Math.max(0, currentTemp - remainingTemp);
-      }
-      actor.update(updates).catch((err) => {
-        console.error(`naruto-d20 | failed to clear fastHealing for "${actor.name}":`, err);
-      });
     }, 0);
   });
 }
