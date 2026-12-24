@@ -6,6 +6,7 @@ import {
   chakraReserveMaxBonusPath,
 } from "../../core/flag-paths.mjs";
 import { getTrainingWeightLearnBonus } from "../../data/training-weights.mjs";
+import { characterLevel } from "../actor-stats/character-level.mjs";
 
 const AFFINITY_DESCRIPTOR_ALIASES = {
   Earth: ["Earth"],
@@ -248,7 +249,7 @@ export function buildChakraPoolBreakdown(actor) {
   const nData = actor.flags?.[MODULE_ID]?.chakra?.pool;
   if (!nData) return null;
 
-  const charLevel = actor.system.details?.level?.value || actor.system.details?.cr?.total || 0;
+  const charLevel = characterLevel(actor);
   const conMod = actor.system.abilities?.con?.mod || 0;
 
   const sources = [];
@@ -301,7 +302,7 @@ export function buildChakraReserveBreakdown(actor) {
   const nData = actor.flags?.[MODULE_ID]?.chakra?.reserve;
   if (!nData) return null;
 
-  const charLevel = actor.system.details?.level?.value || actor.system.details?.cr?.total || 0;
+  const charLevel = characterLevel(actor);
 
   const sources = [];
 

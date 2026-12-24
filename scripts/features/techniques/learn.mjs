@@ -13,7 +13,6 @@ import {
 import {
   PROGRESSION_MODES,
   TRAINING_INTERRUPTION_SECONDS,
-  characterLevel,
   getMaxAttempts,
   getTrainingMode,
 } from "../../data/training-progression.mjs";
@@ -26,6 +25,7 @@ import {
   runUpdate,
   trainingActor,
 } from "./training-attempt.mjs";
+import { characterLevel } from "../actor-stats/character-level.mjs";
 
 // Back-compat re-exports: external call sites and the mastery flow reuse these.
 export { getMaxAttempts as getLearningMaxAttempts };

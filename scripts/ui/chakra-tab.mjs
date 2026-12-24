@@ -1,6 +1,7 @@
 import { MAIN_DISCIPLINES, MODULE_ID, TECHNIQUE_ITEM_TYPE } from "../core/constants.mjs";
 import { TechniqueSynckitApp } from "../features/techniques/sync-app.mjs";
 import { buildLearningView } from "../features/techniques/learn.mjs";
+import { characterLevel } from "../features/actor-stats/character-level.mjs";
 
 const CHAKRA_PART = {
   template: `modules/${MODULE_ID}/templates/actor/chakra-tab.hbs`,
@@ -134,6 +135,7 @@ export function registerChakraTab() {
     return {
       ...partContext,
       flags: this.actor.flags,
+      characterLevel: characterLevel(this.actor),
       techniques: _prepareTechniques(this.actor),
     };
   };

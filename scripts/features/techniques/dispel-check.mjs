@@ -1,5 +1,6 @@
 import { rollD20Check } from "../chat/d20-check.mjs";
 import { buildNarutoRerollMessageData } from "../chat/rerolls.mjs";
+import { characterLevel } from "../actor-stats/character-level.mjs";
 
 const DISPEL_SKILL = "ckc";
 const DISPEL_BONUS_CAP = 10;
@@ -31,17 +32,12 @@ export function dispelCheckBonus(actor, cap = DISPEL_BONUS_CAP) {
   return Math.max(0, Math.min(rank, cap));
 }
 
-function actorLevel(actor) {
-  const level = actor?.system?.details?.level?.value ?? actor?.system?.attributes?.hd?.total;
-  return Number(level) || 0;
-}
-
 /**
  * Trained bonus: +3 with the maximum ranks allowed (ranks equal to character level), dropping
  * by 1 for each rank missing — 1 rank short is +2, 2 short is +1, 3 or more short is nothing.
  */
 export function dispelTrainedBonus(actor) {
-  const level = actorLevel(actor);
+  const level = characterLevel(actor);
   if (!level) return 0;
   const ranks = Number(actor?.system?.skills?.[DISPEL_SKILL]?.rank ?? 0) || 0;
   const missing = Math.max(0, level - ranks);

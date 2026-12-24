@@ -114,6 +114,15 @@ describe("Chakra tab visibility", () => {
 });
 
 describe("Chakra part context", () => {
+  it("gives the template the level that shows the secondary affinity", async () => {
+    registerChakraTab();
+    const actor = actorWith(true);
+    actor.system = { details: { level: { value: 0 }, cr: { total: 10 } } };
+    const sheet = new sheets.NPCLiteSheetPF(actor);
+    const chakra = await sheet._preparePartContext("chakra", {}, {});
+    assert.equal(chakra.characterLevel, 10);
+  });
+
   it("adds flags and techniques to the chakra part only", async () => {
     registerChakraTab();
     const actor = actorWith(true);
