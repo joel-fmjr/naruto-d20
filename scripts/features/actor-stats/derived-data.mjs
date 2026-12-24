@@ -126,7 +126,7 @@ export function prepareDerivedActorData(actor) {
 
 const ELEMENTAL_STRONG_AGAINST = {
   fire: "wind",
-  wind: "lightning",
+  wind: "electric", // PF1e's id for lightning damage
   lightning: "earth",
   earth: "water",
   water: "fire",
