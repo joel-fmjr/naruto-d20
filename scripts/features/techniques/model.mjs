@@ -624,7 +624,7 @@ export function createTechniqueDataModel() {
     }
 
     prepareBaseData() {
-      applyTechniqueSystemDefaults(this, { collectionType: "set" });
+      applyTechniqueSystemDefaults(this, { schema: this.schema, collectionType: "set" });
 
       if (!this.tag && this.parent?.name) {
         try {
