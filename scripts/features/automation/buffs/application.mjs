@@ -22,6 +22,7 @@ import {
 } from "../maintenance/buffs.mjs";
 import { startUpkeepClock } from "../maintenance/upkeep-clock.mjs";
 import { applyConditionBenefits } from "./condition-benefits.mjs";
+import { characterLevel } from "../../actor-stats/character-level.mjs";
 
 const SOURCE_FLAG = MODULE_ID;
 const DEFAULT_BUFF_PACK_ID = "naruto-d20.technique-buffs";
@@ -358,8 +359,7 @@ function resolveBuffDurationFromAction(action) {
     const rollData = action?.getRollData?.() ?? actor?.getRollData?.() ?? {};
     // Techniques have no caster level — make "cl" resolve to character level.
     if (!Number.isFinite(rollData.cl)) {
-      rollData.cl =
-        actor?.system?.details?.level?.value ?? actor?.system?.attributes?.hd?.total ?? 0;
+      rollData.cl = characterLevel(actor);
     }
     const total = RollPF.safeRollSync(String(raw), rollData)?.total;
     value = Number.isFinite(total) ? total : 0;

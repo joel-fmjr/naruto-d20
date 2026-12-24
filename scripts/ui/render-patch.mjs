@@ -3,6 +3,7 @@ import { TechniqueSynckitApp } from "../features/techniques/sync-app.mjs";
 import { renderTechniqueHeader } from "../features/techniques/header.mjs";
 import { buildLearningView } from "../features/techniques/learn.mjs";
 import { injectHeroStatistics } from "../features/actor-stats/summary-stats.mjs";
+import { characterLevel } from "../features/actor-stats/character-level.mjs";
 
 // pf1 11.11 uses V1 ApplicationV1. Its render flow is (foundry.mjs:37369–37406):
 //   1. _renderInner(data) → returns the full new inner HTML
@@ -172,6 +173,7 @@ export function installChakraTabPatch() {
       const tplData = {
         ...data,
         flags: this.actor.flags || {},
+        characterLevel: characterLevel(this.actor),
         techniques: _prepareTechniques(this.actor),
       };
       const tplHtml = await foundry.applications.handlebars.renderTemplate(

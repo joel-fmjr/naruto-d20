@@ -1,13 +1,12 @@
 import { TECHNIQUE_ITEM_TYPE } from "../../core/constants.mjs";
 import { getActorStrengthRankLevel } from "../automation/ranks/effective-level.mjs";
+import { characterLevel } from "../actor-stats/character-level.mjs";
 
 const PATCH_KEY = Symbol.for("naruto-d20.techniqueRollDataPatched");
 
 export function getTechniqueCasterLevel(item, actor = item?.actor) {
-  const charLevel =
-    actor?.system?.details?.level?.value ?? actor?.system?.attributes?.hd?.total ?? 0;
   const offset = item?.system?.derived?.masteryLevel ?? 0;
-  return charLevel + offset;
+  return characterLevel(actor) + offset;
 }
 
 /**
