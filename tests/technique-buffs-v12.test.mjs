@@ -76,7 +76,7 @@ describe("technique buffs on PF1e 12", () => {
     actor.createEmbeddedDocuments = async (_type, data) => {
       if (failCreation) throw new Error("no room");
       return data.map((source) => {
-        const item = { ...source, id: `new-${source.name}`, updates: [] };
+        const item = { ...source, id: `new-${source.name}`, actor, updates: [] };
         item.update = async (changes) => item.updates.push(changes);
         items.set(item.id, item);
         log.push(`create ${source.name}`);
@@ -133,7 +133,12 @@ describe("technique buffs on PF1e 12", () => {
     await applyTechniqueBuff(technique, actor, action);
     assert.equal(buffsOf(actor).length, 1);
     assert.deepEqual(buffsOf(actor)[0].updates, [
-      { "system.active": true, "system.duration.units": "round", "system.duration.value": "5" },
+      {
+        "system.active": true,
+        "system.duration.units": "round",
+        "system.duration.value": "5",
+        "flags.naruto-d20.temporaryChakra.remaining": 16,
+      },
     ]);
   });
 
