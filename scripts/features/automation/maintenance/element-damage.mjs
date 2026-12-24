@@ -18,7 +18,7 @@ import { askDialog } from "../../../ui/dialogs.mjs";
 const pendingCastElements = new Map();
 
 function castKey(actor, item) {
-  return `${actor?.id}:${item?.id}`;
+  return `${actor?.uuid}:${item?.id}`; // unlinked tokens of one actor share its ID
 }
 
 export function setPendingCastElements(actor, item, elements) {

@@ -1,9 +1,47 @@
+import {
+  getTechniqueDamageTransformConfig,
+  markTechniqueDamageTransform,
+} from "../automation/combat/damage-transform.mjs";
 import { createDamagePart } from "./weapon-attack-damage-parts.mjs";
 
 /**
  * Changes a technique makes to the action being used, with or without a weapon.
  * Each one pushes what undoes it onto `cleanup`.
  */
+
+/**
+ * Run `use`, which uses `action`, and let `change(actionUse, cleanup)` alter that use
+ * before its attacks are made. Everything in `cleanup` is undone when it ends.
+ *
+ * Other attacks can start while its dialog is open. Unlinked tokens of one actor share
+ * the actor, item and action IDs, so the actor is told apart by its UUID.
+ */
+export async function useActionWithChanges(action, change, use) {
+  const { item } = action;
+  const cleanup = [];
+  const hook = (actionUse) => {
+    if (actionUse.actor?.uuid !== item.actor.uuid) return;
+    if (actionUse.item?.id !== item.id || actionUse.action?.id !== action.id) return;
+    Hooks.off("pf1.action.init", hook);
+    keepActionChanges(actionUse.shared.action, () => change(actionUse, cleanup), cleanup);
+  };
+
+  // The first hook where PF1e has built the roll data the size bonus goes into.
+  Hooks.on("pf1.action.init", hook);
+  try {
+    return await use();
+  } finally {
+    Hooks.off("pf1.action.init", hook);
+    for (const restore of cleanup.reverse()) restore();
+  }
+}
+
+/** The changes every technique can make, with or without a weapon. */
+export function applyTechniqueChanges(actionUse, technique, empower, cleanup) {
+  markTechniqueDamageTransform(actionUse, getTechniqueDamageTransformConfig(technique), cleanup);
+  applyTechniqueAttackAdjustments(actionUse, technique, cleanup);
+  applyEmpowerDamage(actionUse, empower, cleanup);
+}
 
 /** Everything a technique may change on the action itself. */
 const ACTION_FIELDS = [
@@ -27,7 +65,7 @@ const ACTION_FIELDS = [
  * live action again from its stored data. That may happen while the attack dialog
  * is open, or when ammunition is spent before the card is written.
  */
-export function keepActionChanges(action, change, cleanup) {
+function keepActionChanges(action, change, cleanup) {
   const read = () =>
     Object.fromEntries(
       ACTION_FIELDS.filter((key) => key in action).map((key) => [key, action[key]]),
@@ -42,7 +80,9 @@ export function keepActionChanges(action, change, cleanup) {
     else delete action.prepareData;
     if (rebuilt) Object.assign(action, rebuilt);
   });
+  const steps = cleanup.length;
   change();
+  if (cleanup.length === steps) return; // nothing changed
   const changed = read();
   action.prepareData = function (...args) {
     prepareData?.apply(this, args);

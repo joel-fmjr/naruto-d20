@@ -39,53 +39,14 @@ import {
   resolveEmpowerUse,
   shouldPromptEmpowerBeforePerform,
 } from "../../automation/technique-empower.mjs";
-import {
-  applyEmpowerDamage,
-  applyTechniqueAttackAdjustments,
-  getTechniqueAttackAdjustments,
-  keepActionChanges,
-} from "./action-use-adjustments.mjs";
+import { applyTechniqueChanges, useActionWithChanges } from "./action-use-adjustments.mjs";
 import { getTechniqueCasterLevel } from "./rolldata.mjs";
 import { isDispelCheckTechnique, rollDispelCheck } from "./dispel-check.mjs";
 import { rollTechniqueSkillCheck } from "./skill-check.mjs";
 import { rollDefensivePerformCheck } from "./defensive-perform.mjs";
-import {
-  getTechniqueDamageTransformConfig,
-  markTechniqueDamageTransform,
-} from "../automation/combat/damage-transform.mjs";
 
 export function canAffordTechnique(actor, item) {
   return canPayChakra(actor, item.system.chakraCost ?? 0);
-}
-
-function installTechniqueActionUseHook(item, actor, action, cleanup, empower = null) {
-  const adjustments = getTechniqueAttackAdjustments(item);
-  const damageTransform = getTechniqueDamageTransformConfig(item);
-  if (
-    !adjustments.sizeBonus &&
-    !adjustments.critConfirmBonus &&
-    !empower?.steps &&
-    !damageTransform
-  )
-    return null;
-
-  const hook = (actionUse) => {
-    if (actionUse.actor?.id !== actor.id) return;
-    if (actionUse.item?.id !== item.id) return;
-    if (actionUse.action?.id !== action.id) return;
-
-    const apply = () => {
-      applyEmpowerDamage(actionUse, empower, cleanup);
-      markTechniqueDamageTransform(actionUse, damageTransform, cleanup);
-      applyTechniqueAttackAdjustments(actionUse, item, cleanup);
-    };
-    keepActionChanges(actionUse.shared.action, apply, cleanup);
-  };
-
-  // The first hook where PF1e has built the roll data the size bonus goes into.
-  Hooks.on("pf1.action.init", hook);
-  cleanup.push(() => Hooks.off("pf1.action.init", hook));
-  return hook;
 }
 
 export async function performTechnique(item, actionId, event = null, context = {}) {
@@ -465,26 +426,23 @@ async function useTechniqueAction(item, action, actor, event, options = {}) {
     });
   }
 
-  const cleanup = [];
-  installTechniqueActionUseHook(item, actor, action, cleanup, options.empower);
-  try {
+  // Charge defense penalty is applied by the global pf1.action.finished hook
+  // (registerChargeDefensePenalty), which fires for the weapon attack this
+  // technique triggers internally. Applying it again here would duplicate the
+  // buff due to the dedup race (the hook runs un-awaited, concurrently).
+  return useActionWithChanges(
+    action,
+    (actionUse, cleanup) => applyTechniqueChanges(actionUse, item, options.empower, cleanup),
     // Not item.use(), which leads back here through the technique model.
-    const useResult = await action.use({
-      skipDialog: !(action.hasAttack || action.hasDamage),
-      // PF1e's dialog has no "inherit" entry for ranged attacks and would fall on ×0.5.
-      abilityMult: action.ability?.damageMult,
-      event,
-      token: options.token ?? undefined,
-    });
-
-    // Charge defense penalty is applied by the global pf1.action.finished hook
-    // (registerChargeDefensePenalty), which fires for the weapon attack this
-    // technique triggers internally. Applying it again here would duplicate the
-    // buff due to the dedup race (the hook runs un-awaited, concurrently).
-    return useResult;
-  } finally {
-    for (const restore of cleanup.reverse()) restore();
-  }
+    () =>
+      action.use({
+        skipDialog: !(action.hasAttack || action.hasDamage),
+        // PF1e's dialog has no "inherit" entry for ranged attacks and would fall on ×0.5.
+        abilityMult: action.ability?.damageMult,
+        event,
+        token: options.token ?? undefined,
+      }),
+  );
 }
 
 async function postPerformCard(actor, data, visibility = null) {

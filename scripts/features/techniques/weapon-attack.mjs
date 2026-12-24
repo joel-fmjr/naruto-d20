@@ -1,16 +1,8 @@
 import { askDialog } from "../../ui/dialogs.mjs";
 import { getTechniqueCasterLevel } from "./rolldata.mjs";
-import {
-  applyEmpowerDamage,
-  applyTechniqueAttackAdjustments,
-  keepActionChanges,
-} from "./action-use-adjustments.mjs";
+import { applyTechniqueChanges, useActionWithChanges } from "./action-use-adjustments.mjs";
 import { setTechniqueSaveDCContext } from "./save-dc.mjs";
 import { getActiveElements } from "../automation/maintenance/element-damage.mjs";
-import {
-  getTechniqueDamageTransformConfig,
-  markTechniqueDamageTransform,
-} from "../automation/combat/damage-transform.mjs";
 import { applyStrengthRankCombatToDamage } from "../automation/combat/strength-rank-combat.mjs";
 import { getActorStrengthRankLevel } from "../automation/ranks/effective-level.mjs";
 import { restoreManualAttackBonuses } from "../../core/pf1-workarounds.mjs";
@@ -67,20 +59,12 @@ export async function rollSelectedWeaponAttackWithTechnique({
   const selection = await selectTechniqueWeaponAttack(actor, technique, config);
   if (!selection) return null;
 
-  const hook = (actionUse) => {
-    if (actionUse.actor?.id !== actor.id) return;
-    if (actionUse.item?.id !== selection.item.id) return;
-    if (actionUse.action?.id !== selection.action.id) return;
-
+  const change = (actionUse, cleanup) => {
     decorateActionUseChatData(actionUse, technique, techniqueAction);
-    keepActionChanges(actionUse.shared.action, () => applyToActionUse(actionUse), cleanup);
-  };
 
-  const applyToActionUse = (actionUse) => {
     actionUse.shared.rollData.cl = getTechniqueCasterLevel(technique, actor);
     actionUse.shared.rollData.strRankLevel = getActorStrengthRankLevel(actor);
     applyTechniqueSave(actionUse, technique, techniqueAction, cleanup);
-    markTechniqueDamageTransform(actionUse, getTechniqueDamageTransformConfig(technique), cleanup);
     if (config.damageMode === "replace") {
       replaceActionDetails(actionUse, techniqueAction, cleanup);
       applyTechniqueElementDamageToActionUse(
@@ -92,25 +76,16 @@ export async function rollSelectedWeaponAttackWithTechnique({
     applyTechniqueBonusSuppressions(actionUse, config.suppressedBonuses, cleanup);
     if (config.attackBonus) actionUse.shared.attackBonus.push(config.attackBonus);
     applyTechniqueWeaponAttackDamageParts(actionUse, config, cleanup);
-
-    applyTechniqueAttackAdjustments(actionUse, technique, cleanup);
-    applyEmpowerDamage(actionUse, empower, cleanup);
+    applyTechniqueChanges(actionUse, technique, empower, cleanup);
 
     if (config.extraAttacks?.length) applyTechniqueExtraAttacks(actionUse, config, cleanup);
   };
 
-  const cleanup = [];
-  Hooks.on("pf1.action.init", hook);
-  try {
-    const options = { actionId: selection.action.id, skipDialog: false, event, token };
-    if (config.held) options.held = config.held;
-    if (config.charge) options.charge = true;
+  const options = { actionId: selection.action.id, skipDialog: false, event, token };
+  if (config.held) options.held = config.held;
+  if (config.charge) options.charge = true;
 
-    return await selection.item.use(options);
-  } finally {
-    Hooks.off("pf1.action.init", hook);
-    for (const restore of cleanup.reverse()) restore();
-  }
+  return useActionWithChanges(selection.action, change, () => selection.item.use(options));
 }
 
 function applyTechniqueExtraAttacks(actionUse, config, cleanup) {
