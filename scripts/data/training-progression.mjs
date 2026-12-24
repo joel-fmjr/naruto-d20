@@ -31,10 +31,6 @@ export function trainingTimestamp() {
   return worldTime > 0 ? worldTime : Math.floor(Date.now() / 1000);
 }
 
-export function characterLevel(actor) {
-  return Number(actor.system.details?.level?.value ?? actor.system.details?.cr?.total ?? 0) || 0;
-}
-
 /** Attempts available for a run: 1 + ability mod + 1 per 2 ranks of the skill. */
 export function getMaxAttempts(actor, skillKey) {
   if (!actor || !skillKey) return null;

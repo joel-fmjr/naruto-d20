@@ -138,7 +138,7 @@ scripts/
     chakra/                   # ledger (all chakra changes), damage, conditions,
                               # rest-recovery (pure), tap-reserves,
                               # tap-reserves-dc, bonus-sources (buildLearnCheckBreakdown)
-    actor-stats/              # derived-data, skills (NARUTO_SKILLS), summary-stats
+    actor-stats/              # character-level, derived-data, skills (NARUTO_SKILLS), summary-stats
     automation/
       buffs/                  # application (compendium lookup + apply/refresh), condition-benefits
       combat/                 # attack-no-maneuver, charge-defense, damage-transform, effective-size,

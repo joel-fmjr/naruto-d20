@@ -1,5 +1,6 @@
 import { MODULE_ID } from "../../core/constants.mjs";
 import { LEARN_KEYS, resolveSkillAbility } from "./skills.mjs";
+import { characterLevel } from "./character-level.mjs";
 
 /**
  * Naruto D20 — Derived Data Calculations
@@ -81,7 +82,7 @@ export function prepareDerivedActorData(actor) {
   const nData = actor.flags[MODULE_ID];
   if (!nData) return;
 
-  const charLevel = actor.system.details?.level?.value || actor.system.details?.cr?.total || 0;
+  const charLevel = characterLevel(actor);
   const conMod = actor.system.abilities?.con?.mod || 0;
 
   // Governing ability per discipline: read from the Skills-tab selector,
