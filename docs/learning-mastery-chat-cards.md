@@ -10,7 +10,7 @@ de perícia e do card de uso de técnica.
 Antes existiam **dois cards** por tentativa:
 
 1. O card da rolagem, criado por `pf1.dice.d20Roll(...)` (template `systems/pf1/templates/chat/roll-ext.hbs`).
-2. Um card extra de progresso, criado por `postProgressionCard` (template `learning-result.hbs`).
+2. Um card extra de progresso, criado à parte (template `learning-result.hbs`).
 
 Isso poluía o chat e separava a rolagem do seu resultado. Agora o resultado é **anexado ao card da
 rolagem**, mantendo rolagem + progresso juntos.
@@ -47,48 +47,48 @@ O bloco é embrulhado em um container sentinela para que reanexar seja idempoten
 O título da tentativa (ex.: "Learning <nome>") é **propositalmente omitido** do bloco: ele duplicaria
 o *flavor* do próprio card da rolagem ("Learn: <nome>" / "Master: <nome>"), já exibido acima.
 
-Funções em `scripts/data/training-progression.mjs`:
+Funções em `scripts/features/techniques/training-attempt.mjs`:
 
 | Função | Papel |
 |---|---|
 | `renderProgressionBlock({ lead, footer, cssClass })` | Renderiza o bloco (grupos `item-notes.hbs`: `lead` vira o grupo **Info** = `PF1.InfoShort`; `footer` é quebrado por `"; "` no grupo **Training** = `NarutoD20.Cards.TrainingHeader`). O título é omitido (redundante com o flavor da rolagem). |
 | `spliceProgressionBlock(currentContent, html)` | Remove qualquer bloco `.naruto-learn-progression` existente e concatena o novo → string idempotente. |
 | `attachProgressionBlock(message, html)` | Grava o bloco na mensagem da rolagem. O Foundry só desenha a rolagem de uma mensagem sem conteúdo próprio, então ela é renderizada junto com o bloco. |
-| `postProgressionCard(...)` | **Mantida** apenas para cards autônomos **sem rolagem** (ver abaixo). |
+| `postTrainingCard(...)` | Apenas para cards autônomos **sem rolagem** (ver abaixo). |
 
 Estilos em `styles/chat/technique-cards.css` (`.naruto-learn-progression`), reaproveitando o visual
 `.property-group` / `.tag-list` / `.tag` do PF1e.
 
-## Fluxo (learning e mastery compartilham o motor)
+## Fluxo (learning e mastery usam a mesma sequência)
 
-O motor compartilhado é `scripts/data/training-progression.mjs`; os fluxos específicos são
-`scripts/features/techniques/learn.mjs` e `scripts/features/techniques/master.mjs`.
+A sequência inteira está em `scripts/features/techniques/training-attempt.mjs`. As contas (margens,
+blocos, conversão de modo, chakra de treino) ficam em `scripts/data/training-progression.mjs`.
 
-1. `attemptLearnTechnique` / `attemptMasterTechnique` validam ator/estado/chakra e resolvem a perícia.
-2. `rollLearnCheck` / `rollMasteryCheck` rolam com `rollD20Check` (`scripts/features/chat/d20-check.mjs`),
-   que mostra o diálogo do PF1e e depois chama `pf1.dice.d20Roll(...)` → **card da rolagem** criado.
-3. `resolveLearnAttempt` / `resolveMasterAttempt`:
-   - computam o resultado (`buildLearnAttemptResult` / `buildMasteryAttemptResult`), debitam chakra,
-     persistem `system.learning` / `system.mastery*`;
-   - montam as partes do card via `buildLearnAttemptCardParts` / `buildMasterAttemptCardParts`
-     (`{ title, lead, footer, cssClass }`, reusando as chaves `NarutoD20.Cards.Learn.*` / `Master.*`);
-   - renderizam o bloco e **anexam ao card da rolagem** (`attachProgressionBlock`), marcando-o como *rerollable* (`markNarutoRollRerollable`).
+`learn.mjs` e `master.mjs` só dizem o que cada um tem de próprio, nos objetos `LEARNING` e `MASTERY`:
+CD, alvo, tentativas, partes da rolagem, penalidades, textos e o que acontece ao concluir (`outcome`).
+Os campos estão descritos no `TrainingFlow`, no topo do motor.
 
-`resolveLearnAttempt` / `resolveMasterAttempt` aceitam `returnBlock: true` para **só retornar**
-`{ html, result }` sem mexer na mensagem — usado pelos fluxos de reroll / Action Point, que combinam
-o bloco com seu próprio conteúdo de comparação.
+1. `attemptLearnTechnique` / `attemptMasterTechnique` validam ator e estado e resolvem a perícia.
+2. `runTrainingAttempt(flow, item, actor, learningSkill)` confere graduação e chakra, trata troca de
+   técnica e interrupção, e rola com `rollD20Check` (`scripts/features/chat/d20-check.mjs`), que
+   mostra o diálogo do PF1e e depois chama `pf1.dice.d20Roll(...)` → **card da rolagem** criado.
+3. `resolveAttempt` calcula o resultado (`buildAttemptResult`), debita o chakra, salva o treino e
+   devolve o bloco pronto, que é **anexado ao card da rolagem**. Enquanto o treino está aberto, o card
+   é marcado como *rerollable* (`markNarutoRollRerollable`).
+
+Uma regra nova que vale para os dois entra no motor. Uma regra só de um deles entra no objeto dele.
 
 ## Reroll e "Add Action Point"
 
 Ambos operam **no próprio card da rolagem** (não há mais card secundário nem menu de contexto
-secundário). Registrados por `registerProgressionRollReroll(source, config)`.
+secundário). Registrados por `registerTrainingReroll(flow)`.
 
 - **Reroll** (`getChatMessageContextOptions` → Keep New/Higher/Lower): `rerollMessage`
   (`scripts/features/chat/rerolls.mjs`) monta o `baseContent` (comparação das rolagens) e o passa para
-  `applyReroll`. O handler de progressão re-resolve a tentativa (`returnBlock: true`) e **retorna a
+  `applyReroll`. O handler do treino devolve o chakra, re-resolve a tentativa (`resolveAttempt`) e **retorna a
   string final** `baseContent + bloco`; `rerollMessage` grava esse conteúdo. Handlers genéricos sem
   retorno (ex.: `shinobi-learn-check`) continuam usando só o `baseContent`.
-- **Add Action Point** (`addActionPointToProgressionRoll`): rola 1d6, debita o AP, re-resolve com o
+- **Add Action Point** (`addActionPoint`): rola 1d6, debita o AP, re-resolve com o
   total turbinado e grava `buildActionPointContent(...) + bloco` na mesma mensagem, marcando
   `actionPointApplied` para impedir novas alterações.
 
@@ -101,11 +101,11 @@ Helpers exportados de `scripts/features/chat/rerolls.mjs` para esses fluxos:
 ## Cards autônomos (sem rolagem)
 
 Tentativas com rolagem fundem tudo em um card. Fluxos **sem** rolagem continuam como card próprio via
-`postProgressionCard` / `postLearningCard` / `postMasteryCard` (template `learning-result.hbs`):
+`postTrainingCard` (template `learning-result.hbs`):
 
 - aprendizado via **Empathy** (`learnTechniqueViaEmpathy`);
 - técnica de disciplina **não mapeada** (`learnUnmappedTechnique`);
-- **treino interrompido** (>30 dias) (`expireInterruptedTraining` / `expireInterruptedMastery`).
+- **treino interrompido** (>30 dias) (`expireInterruptedRun`).
 
 ## QA rápido
 
