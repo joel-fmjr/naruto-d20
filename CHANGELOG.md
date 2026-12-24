@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.1.2 - 2026-12-24
+
+- Fixed **changing the learning mode during a training** (#259): learning and mastery progress is now converted in the same proportion (2 of 3 becomes 12 of 18 at rank 3), and switching back before the next training roll restores the original values. It used to be misread, and saving the technique's sheet could erase part of it.
+- Fixed the **training chakra of the standard rules** (#259): an attempt now costs at most one day of training, 80% of the maximum rounded down. The cost is checked before the roll, so a roll is never discarded for lack of chakra.
+
 ## v3.1.1 - 2026-12-24
 
 - Fixed the **free rounds of rank 5** (#255): with mastery step 5, "Free Rounds" on Godan Jouryoku and Godan Kousoku now lasts 5 rounds, both when activating and when maintaining. It used to ask for chakra again on the next round.
