@@ -8,7 +8,11 @@ import * as maintenance from "../scripts/features/automation/maintenance/buffs.m
 import { refreshMaintenanceBuff } from "../scripts/features/automation/maintenance/turn-maintenance.mjs";
 
 const FLAG = `flags.${MODULE_ID}.maintenanceBuff`;
-const rank = (name) => ({ id: "tech", name, system: { mastery: 5 } });
+const rank = (name) => {
+  const dir = "packs/_source/techniques";
+  const file = readdirSync(dir).find((f) => f.startsWith(name.replace(" ", "_")));
+  return { ...JSON.parse(readFileSync(`${dir}/${file}`, "utf8")), id: "tech" };
+};
 
 describe("rank mastery free rounds", () => {
   beforeEach(() => {
@@ -16,7 +20,7 @@ describe("rank mastery free rounds", () => {
   });
 
   it("starts rank 5 with five free rounds, or its own cadence when paid", () => {
-    const item = rank("GODAN JOURYOKU (RANK FIVE STRENGTH)");
+    const item = rank("GODAN JOURYOKU");
     const interval = (options) =>
       resolveTechniqueBuffContext(item, options).maintenanceBuff.interval;
     assert.equal(interval({ freeUse: true }), 5);
@@ -24,7 +28,7 @@ describe("rank mastery free rounds", () => {
   });
 
   it("keeps the five-round cadence of the lower ranks either way", () => {
-    const item = rank("SHODAN KOUSOKU (RANK ONE SPEED)");
+    const item = rank("SHODAN KOUSOKU");
     for (const freeUse of [true, false]) {
       assert.equal(resolveTechniqueBuffContext(item, { freeUse }).maintenanceBuff.interval, 5);
     }

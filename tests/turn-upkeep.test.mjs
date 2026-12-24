@@ -54,7 +54,7 @@ globalThis.RollPF = {
   }),
   safeRollSync: (formula, data) => ({ total: evaluate(formula, data) }),
 };
-const BUFFS = ["TEST", "TEST (Dexterity)", "TEST (Strength)", "OTHER"];
+const BUFFS = ["TEST", "TEST (Dexterity)", "TEST (Strength)", "OTHER", "JOURYOKU (STRENGTH RANK)"];
 globalThis.game = {
   user: { id: "user" },
   time: { worldTime: 0 },
@@ -452,5 +452,49 @@ describe("using a technique with upkeep", () => {
     await use(actor, technique);
     assert.deepEqual([buffs(actor).length, buffs(enemy).length], [0, 1]);
     assert.deepEqual(messages, ["NarutoD20.Maintenance.UpkeepOnTargets"]);
+  });
+});
+
+describe("the upkeep of a rank follows its technique", () => {
+  // The rules charge 1 chakra every round for rank 5.
+  const useRank = async (maintenance, options = {}) => {
+    const name = "GODAN JOURYOKU (RANK FIVE STRENGTH)";
+    const technique = makeTechnique({ resource: "chakra", cost: "1", ...maintenance }, { name });
+    const actor = makeActor([technique]);
+    await applyTechniqueBuff(technique, actor, NO_LIMIT, options);
+    assert.equal(buffs(actor)[0]?.system.level, 5);
+    return actor;
+  };
+  const poolsUntil = async (actor, last) => {
+    const pools = [];
+    for (let round = 2; round <= last; round++) {
+      await startTurn(actor, round);
+      pools.push(state(actor).pool);
+    }
+    return pools;
+  };
+
+  it("from the first charge on", async () => {
+    const actor = await useRank({ interval: 2, cost: "4" });
+    assert.deepEqual(await poolsUntil(actor, 5), [20, 16, 16, 12]);
+  });
+
+  it("in its free rounds", async () => {
+    const actor = await useRank({ freeRounds: 3 }, { freeUse: true });
+    assert.deepEqual(await poolsUntil(actor, 5), [20, 20, 19, 18]);
+  });
+
+  it("when it costs HP", async () => {
+    const actor = await useRank({ resource: "hp", cost: "2" });
+    await startTurn(actor, 2);
+    assert.deepEqual(state(actor), { pool: 20, hp: 48, active: 1 });
+  });
+
+  it("staying on for free when it has none", async () => {
+    const actor = await useRank({ enabled: false });
+    assert.deepEqual(await poolsUntil(actor, 7), [20, 20, 20, 20, 20, 20]);
+    assert.equal(state(actor).active, 1);
+    // Foundry merges flags: a buff from before the upkeep was turned off would keep its clock.
+    assert.equal(buffs(actor)[0].flags[MODULE].maintenanceBuff.model, null);
   });
 });

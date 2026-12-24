@@ -9,6 +9,15 @@ import {
 export const MAINTENANCE_MIGRATION_SETTING = "maintenanceMigrationVersion";
 export const MAINTENANCE_MIGRATION_VERSION = 3;
 
+/** The rules' upkeep by rank, only for techniques saved before they had their own. */
+const LEGACY_RANK_UPKEEP = {
+  1: { cost: 1, interval: 5 },
+  2: { cost: 2, interval: 5 },
+  3: { cost: 3, interval: 5 },
+  4: { cost: 4, interval: 5 },
+  5: { cost: 1, interval: 1 },
+};
+
 const LEGACY_AUTOMATION_KEYS = [
   "stanceMode",
   "stanceUpkeep",
@@ -81,11 +90,13 @@ async function migrateVersion2(actors) {
     const updates = [];
     for (const item of actor.items) {
       if (item.type === TECHNIQUE_ITEM_TYPE) {
-        const context = resolveRankTechnique(item.name);
-        if (context) {
+        const rank = resolveRankTechnique(item.name);
+        if (rank) {
           updates.push({
             _id: item.id,
-            "system.automation.maintenance": rankMaintenanceFromContext(context),
+            "system.automation.maintenance": rankMaintenanceFromContext(
+              LEGACY_RANK_UPKEEP[rank.level],
+            ),
           });
         }
         continue;
