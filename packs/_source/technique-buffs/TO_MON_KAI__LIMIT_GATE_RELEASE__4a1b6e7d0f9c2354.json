@@ -2,7 +2,7 @@
   "type": "buff",
   "system": {
     "description": {
-      "value": "<p>You open the Limit Gate, gaining a +8 enhancement bonus to Strength and Dexterity, a 30 ft increase to land speed, and the Harm Gate's +4 bonus to Initiative, Balance, Climb, Jump, Swim, and Tumble checks.</p><p>This buff does not automate temporary Chakra, Chakra Signature changes, damage taken each round, exhaustion or fatigue after the Gate closes, or later ability score penalties.</p>"
+      "value": "<p>You open the Limit Gate, gaining a +8 enhancement bonus to Strength and Dexterity, a 30 ft increase to land speed, 16 temporary Chakra, and the Harm Gate's +4 bonus to Initiative, Balance, Climb, Jump, Swim, and Tumble checks.</p><p>While active, the per-round HP damage is automated from the technique's maintenance. Still manual: Chakra Signature changes, the exhaustion after the Gate closes, and the later ability score penalties.</p>"
     },
     "changes": {
       "FciHgfcOjmXoytpG": {
@@ -40,6 +40,13 @@
         "_id": "mDtJLruwW2M3Y9zB",
         "formula": "4",
         "target": "skill.athletics"
+      },
+      "b41451a9cf76fdad": {
+        "type": "untyped",
+        "_id": "b41451a9cf76fdad",
+        "formula": "16",
+        "target": "temporaryChakra",
+        "flavor": "TO-MON KAI"
       }
     },
     "subType": "temp",

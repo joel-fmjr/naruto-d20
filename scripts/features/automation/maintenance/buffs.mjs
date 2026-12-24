@@ -102,6 +102,7 @@ export function maintenanceFacets(item) {
     choice: m.choice ?? "",
     allowStanceStacking: m.allowStanceStacking === true,
     heal: m.heal ?? "",
+    tempChakra: m.tempChakra ?? "",
     clearConditions: String(m.clearConditions ?? "")
       .split(",")
       .map((s) => s.trim())

@@ -64,7 +64,8 @@ export async function applyTechniqueBuff(item, actor, action, { freeUse = false 
     }
     const onPerformer =
       facets.resource === "hp" || facets.resource === "chakraDamage" || auto.maintenance.element;
-    const hasUpkeep = facets.resource || facets.heal || facets.clearConditions.length;
+    const hasUpkeep =
+      facets.resource || facets.heal || facets.tempChakra || facets.clearConditions.length;
     if (onPerformer || hasUpkeep) {
       if (onPerformer || targetsPerformer(item)) {
         const duration = resolveBuffDurationFromAction(action);
