@@ -154,6 +154,7 @@ scripts/
     actor-sheet-parts.mjs     # onActorSheetPart — listeners per redrawn sheet part
     item-sheet-parts.mjs      # addToItemSheetPart — module markup on PF1e item sheets
     chakra-tab.mjs            # Chakra part/tab + "Sync Techniques" window control
+    keep-typed-text.mjs       # Text being typed in our fields survives a sheet redraw
     learn-checks.mjs          # Learn check rolls and breakdown tooltips
     dialogs.mjs               # askDialog, openActorWindow
     browser-shared.mjs, feat-browser.mjs, feat-list.mjs
