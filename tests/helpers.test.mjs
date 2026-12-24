@@ -17,10 +17,8 @@ import {
   shouldPromptEmpowerBeforePerform,
 } from "../scripts/automation/technique-empower.mjs";
 import { maintenanceMigrationPatch } from "../scripts/data/maintenance-migration.mjs";
-import {
-  computeTechniqueDerived,
-  createTechniqueDataModel,
-} from "../scripts/features/techniques/model.mjs";
+import { computeTechniqueDerived } from "../scripts/features/techniques/model.mjs";
+import { installTechniqueSchema } from "./support/technique-schema.mjs";
 import {
   allocateTemporaryChakraGrantSpend,
   calculateChakraSpend,
@@ -91,7 +89,7 @@ import {
 import { BUFF_TARGETS } from "../scripts/core/flag-paths.mjs";
 import { rollHpCost } from "../scripts/data/hp-cost.mjs";
 import { applyConditionBenefits } from "../scripts/features/automation/buffs/condition-benefits.mjs";
-import { installFakePf1 } from "./support/fake-pf1-model.mjs";
+import { PF1_FIELDS } from "./support/fake-pf1-model.mjs";
 
 globalThis.Math.clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -100,6 +98,8 @@ globalThis.foundry = {
     deepClone: (value) => structuredClone(value),
   },
 };
+
+const schema = installTechniqueSchema();
 
 globalThis.game = {
   settings: {
@@ -204,7 +204,7 @@ describe("technique defaults", () => {
       isCombination: true,
       descriptors: ["Fire"],
       tags: { primary: "combat" },
-    });
+    }, { schema });
 
     assert.equal(system.description.value, "");
     assert.equal(system.learning.learned, false);
@@ -255,7 +255,7 @@ describe("technique defaults", () => {
           { formula: "", types: "" },
         ],
       },
-    });
+    }, { schema });
 
     assert.deepEqual(system.weaponAttack.damageParts, [
       { formula: "2", types: ["cold"] },
@@ -269,7 +269,7 @@ describe("technique defaults", () => {
   it("can normalize collections to sets for the TypeDataModel path", () => {
     const system = applyTechniqueSystemDefaults(
       { descriptors: ["Kinjutsu"], isKinjutsu: true },
-      { collectionType: "set" },
+      { schema, collectionType: "set" },
     );
 
     assert.ok(system.descriptors instanceof Set);
@@ -304,102 +304,61 @@ describe("technique defaults", () => {
     assert.equal(legacyAutomationToMaintenance({ enabled: true, targetMode: "auto" }), null);
   });
 
-  // ── Regression guard: schema ↔ normalizer parity ──────────────────────
-  // Synckit reports "out-of-date" whenever the embedded copy carries a
-  // `system.automation.maintenance` key the source JSON predates and the
-  // normalizer fails to backfill on both sides. A no-op sheet open/close
-  // persists the full DataModel-cleaned maintenance block, so EVERY field in
-  // the schema's `automation.maintenance` SchemaField MUST also be defaulted
-  // by applyTechniqueSystemDefaults. This test introspects the live schema so
-  // that adding a maintenance field without backfilling it fails CI here —
-  // before it silently flags every learned technique as desatualizada.
-  // (Bugs reintroduced by #114/#119 after #109/#117 first fixed the class.)
-  it("backfills every automation.maintenance field declared in the schema", () => {
-    const fake = installFakePf1();
-
-    let schemaKeys;
-    try {
-      const schema = createTechniqueDataModel().defineSchema();
-      schemaKeys = Object.keys(schema.automation.fields.maintenance.fields).sort();
-    } finally {
-      fake.restore();
-    }
-
-    const normalizerKeys = Object.keys(
-      applyTechniqueSystemDefaults({}).automation.maintenance,
-    ).sort();
-
-    assert.deepEqual(
-      normalizerKeys,
-      schemaKeys,
-      "applyTechniqueSystemDefaults must default every automation.maintenance schema field " +
-        "(see scripts/features/techniques/defaults.mjs) or synckit will flag unedited techniques out-of-date",
-    );
+  it("fills every field the schema gives a default, at every level", () => {
+    const missing = [];
+    const check = (data, schema, path) => {
+      for (const [name, field] of Object.entries(schema.fields)) {
+        const at = [...path, name];
+        if (field.fields) check(data[name] ?? {}, field, at);
+        else if (data[name] === undefined && !(name in PF1_FIELDS)) missing.push(at.join("."));
+      }
+    };
+    check(applyTechniqueSystemDefaults({}, { schema }), schema, []);
+    assert.deepEqual(missing, []);
   });
 
-  it("backfills every automation.empower field declared in the schema", () => {
-    const fake = installFakePf1();
-
-    let schemaKeys;
-    try {
-      const schema = createTechniqueDataModel().defineSchema();
-      schemaKeys = Object.keys(schema.automation.fields.empower.fields).sort();
-    } finally {
-      fake.restore();
-    }
-
-    const normalizerKeys = Object.keys(applyTechniqueSystemDefaults({}).automation.empower).sort();
-
-    assert.deepEqual(
-      normalizerKeys,
-      schemaKeys,
-      "applyTechniqueSystemDefaults must default every automation.empower schema field " +
-        "(see scripts/features/techniques/defaults.mjs) or synckit will flag unedited techniques out-of-date",
-    );
+  it("takes a field added to the schema without any other change", () => {
+    const { SchemaField, StringField } = foundry.data.fields;
+    const extended = new SchemaField({
+      ...schema.fields,
+      brandNew: new SchemaField({ note: new StringField({ initial: "hello" }) }),
+    });
+    const system = applyTechniqueSystemDefaults({}, { schema: extended });
+    assert.deepEqual(system.brandNew, { note: "hello" });
   });
 
-  it("declares the weaponAttack schema field with all sub-fields", () => {
-    const fake = installFakePf1();
-    let keys;
-    try {
-      const schema = createTechniqueDataModel().defineSchema();
-      keys = Object.keys(schema.weaponAttack.fields).sort();
-    } finally {
-      fake.restore();
-    }
-    assert.deepEqual(keys, [
-      "attackBonus",
-      "charge",
-      "damageMode",
-      "damageParts",
-      "enabled",
-      "extraAttacks",
-      "filter",
-      "held",
-      "iteratives",
-      "nonCritDamageParts",
-      "suppressAbilityDamage",
-      "suppressDamageBonuses",
-      "suppressNaturalAttack",
-    ]);
+  it("adds no empty block for a PF1e field without defaults", () => {
+    const { SchemaField, StringField } = foundry.data.fields;
+    const extended = new SchemaField({
+      ...schema.fields,
+      alignmentChange: new SchemaField({ formula: new StringField() }),
+    });
+    const system = applyTechniqueSystemDefaults({}, { schema: extended });
+    assert.ok(!("alignmentChange" in system));
   });
 
-  it("backfills every weaponAttack field declared in the schema", () => {
-    const fake = installFakePf1();
-    let schemaKeys;
-    try {
-      const schema = createTechniqueDataModel().defineSchema();
-      schemaKeys = Object.keys(schema.weaponAttack.fields).sort();
-    } finally {
-      fake.restore();
-    }
-    const normalizerKeys = Object.keys(applyTechniqueSystemDefaults({}).weaponAttack).sort();
-    assert.deepEqual(
-      normalizerKeys,
-      schemaKeys,
-      "applyTechniqueSystemDefaults must default every weaponAttack schema field " +
-        "(see scripts/features/techniques/defaults.mjs) or synckit will flag unedited techniques out-of-date",
+  it("keeps stored values, including false, zero and empty text", () => {
+    const system = applyTechniqueSystemDefaults(
+      { rank: 7, automation: { enabled: false, dispelBonusCap: 0, maintenance: { cost: "" } } },
+      { schema },
     );
+    assert.equal(system.rank, 7);
+    assert.equal(system.automation.enabled, false);
+    assert.equal(system.automation.dispelBonusCap, 0);
+    assert.equal(system.automation.maintenance.cost, "");
+  });
+
+  it("never shares a default list or object between techniques", () => {
+    const first = applyTechniqueSystemDefaults({}, { schema });
+    first.actions.a = { name: "Action" };
+    first.automation.empower.damageTypes.push("fire");
+    first.links.prerequisites.push({ uuid: "x" });
+    first.flags.dictionary.key = "value";
+    const second = applyTechniqueSystemDefaults({}, { schema });
+    assert.deepEqual(second.actions, {});
+    assert.deepEqual(second.automation.empower.damageTypes, []);
+    assert.deepEqual(second.links.prerequisites, []);
+    assert.deepEqual(second.flags.dictionary, {});
   });
 });
 
@@ -1683,6 +1642,22 @@ describe("synckit normalization", () => {
     assert.equal(updates[0].system.mastery, 4);
     assert.equal(updates[0].system.uses.value, 0);
     assert.ok(!("_pending" in updates[0].system));
+  });
+
+  it("treats any block saved with its default values as up-to-date", () => {
+    const source = { rank: 3 };
+    const saved = applyTechniqueSystemDefaults({ rank: 3 }, { schema });
+    const blocks = Object.keys(schema.fields).filter((name) => schema.fields[name].fields);
+    assert.ok(blocks.includes("attackAdjustments"));
+    for (const name of blocks) {
+      assert.equal(diffTechnique({ ...source, [name]: saved[name] }, source), true, name);
+    }
+  });
+
+  it("still detects a changed attack adjustment", () => {
+    const embedded = { attackAdjustments: { sizeBonus: 0, critConfirmBonus: "" } };
+    const source = { attackAdjustments: { sizeBonus: 1 } };
+    assert.equal(diffTechnique(embedded, source), false);
   });
 
   it("still detects limited-use configuration changes", () => {
