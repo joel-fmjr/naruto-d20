@@ -124,9 +124,12 @@ export function prepareDerivedActorData(actor) {
 
 // ── Private helpers ───────────────────────────────────────────────────────
 
+/** Marks the energy resistance that comes from the affinity and is never stored. */
+const FROM_AFFINITY = "narutoD20Affinity";
+
 const ELEMENTAL_STRONG_AGAINST = {
   fire: "wind",
-  wind: "lightning",
+  wind: "electric", // PF1e's id for lightning damage
   lightning: "earth",
   earth: "water",
   water: "fire",
@@ -145,20 +148,21 @@ function _applyElementalResistance(actor, nData, charLevel) {
   const resElement = ELEMENTAL_STRONG_AGAINST[primary];
   if (!resElement) return;
 
-  actor.system.traits ??= {};
-  const eres = actor.system.traits.eres;
+  const eres = actor.system.traits?.eres;
+  const value = eres?.value ?? [];
+  if (value.some((entry) => entry.types?.includes(resElement))) return;
+  const granted = { amount: resValue, types: [resElement], operator: true, [FROM_AFFINITY]: true };
+  // A new list: the prepared data can share the stored one.
+  actor.system.traits.eres = { custom: "", ...eres, value: [...value, granted] };
+}
 
-  if (Array.isArray(eres)) {
-    if (!eres.find((e) => e.types?.includes(resElement))) {
-      eres.push({ amount: resValue, types: [resElement], operator: true });
-    }
-  } else if (typeof eres === "string") {
-    if (!eres.toLowerCase().includes(resElement)) {
-      actor.system.traits.eres = eres
-        ? `${eres}; ${resElement} ${resValue}`
-        : `${resElement} ${resValue}`;
-    }
-  } else {
-    actor.system.traits.eres = [{ amount: resValue, types: [resElement], operator: true }];
-  }
+/**
+ * PF1e's resistance editor opens the prepared list and saves all of it. Take the affinity's
+ * entry out, or it would stay on the actor after the level or the affinity changes.
+ * @param {object} changes  The data of an actor update, changed in place.
+ */
+export function dropAffinityResistance(changes) {
+  const eres = changes.system?.traits?.eres;
+  if (!Array.isArray(eres?.value)) return;
+  eres.value = eres.value.filter((entry) => !entry?.[FROM_AFFINITY]);
 }
