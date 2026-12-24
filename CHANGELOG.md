@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.2.2 - 2026-12-24
+
+- **Warning after a Pathfinder 1e update** (#290): if the system no longer has a function the module changes, the GM sees which features may not work when the world opens.
+- **Temporary chakra is granted on every use** (#289): using SEI-MON KAI again while its buff was still on the sheet only renewed the buff. It now adds its 8 points to what is left.
+- Fixed **strength and speed ranks ignoring changes made to the technique** (#292): the first upkeep interval and the free rounds always followed the rules' numbers, a rank set to cost HP got no buff, and one with its upkeep turned off was removed when the first charge fell due.
+- Fixed **HP upkeep with a fraction** (#294): a cost such as `5 / 2` left the character with a fraction of a hit point. It is now rounded down, like chakra.
+
 ## v3.2.1 - 2026-12-24
 
 - Fixed **upkeep when a buff is carried into the next combat** (#280): strength and speed ranks could go several rounds without charging, and gates miscounted the rounds they had left. Buffs that are already active when you update start counting again once.
