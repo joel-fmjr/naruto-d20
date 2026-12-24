@@ -2,6 +2,7 @@ import { MODULE_ID } from "../core/constants.mjs";
 import { runSteps } from "../core/run-steps.mjs";
 import { buildPublicApi } from "../core/public-api.mjs";
 import { registerChakraTab, registerSynckitControl } from "../ui/chakra-tab.mjs";
+import { registerTypedTextKeeping } from "../ui/keep-typed-text.mjs";
 import { registerLearnCheckListeners } from "../ui/learn-checks.mjs";
 import { registerLearnCardContextMenu } from "../features/techniques/learn.mjs";
 import { registerMasterCardContextMenu } from "../features/techniques/master.mjs";
@@ -37,6 +38,8 @@ export function registerSetupHook() {
       registerChakraConditionCombatHooks,
       // Chakra part and tab — must run before the first sheet render
       registerChakraTab,
+      // text being typed in our fields survives a redraw of the sheet
+      registerTypedTextKeeping,
       // "Sync Techniques" in the sheet's window controls
       registerSynckitControl,
       // .shinobi-roll + learn-check tooltips + chakra max tooltips

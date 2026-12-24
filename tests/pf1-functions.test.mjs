@@ -31,10 +31,15 @@ describe("the PF1e functions the module changes", () => {
     delete pf1.applications; // every sheet
     assert.deepEqual(
       findMissingPf1Functions(pf1).map(({ feature }) => feature),
-      ["DamageMultiplier", "ActorSheets", "ActorSheets", "ActorSheets", "ActorSheets"].concat([
-        "ItemSheets",
-        "ItemSheets",
-      ]),
+      [
+        "DamageMultiplier",
+        "ActorSheets",
+        "ActorSheets",
+        "ActorSheets",
+        "ActorSheets",
+        "ActorSheets",
+        "ActorSheets",
+      ].concat(["ItemSheets", "ItemSheets"]),
     );
   });
 

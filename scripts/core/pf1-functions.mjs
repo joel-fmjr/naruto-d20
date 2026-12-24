@@ -22,11 +22,13 @@ export const PF1_FUNCTIONS = [
   { path: "components.AttackInstance.prototype._resolveBonuses", feature: "TechniqueAttacks" },
   // automation/training/weight-carry.mjs
   { path: "documents.ActorPF.prototype.getCarriedWeight", feature: "TrainingWeights" },
-  // ui/chakra-tab.mjs, actor-stats/summary-stats.mjs
+  // ui/chakra-tab.mjs, ui/keep-typed-text.mjs, actor-stats/summary-stats.mjs
   { path: `${ACTOR_SHEET}._getTabsConfig`, feature: "ActorSheets" },
   { path: `${ACTOR_SHEET}._configureRenderParts`, feature: "ActorSheets" },
   { path: `${ACTOR_SHEET}._preparePartContext`, feature: "ActorSheets" },
   { path: `${ACTOR_SHEET}._renderHTML`, feature: "ActorSheets" },
+  { path: `${ACTOR_SHEET}._preSyncPartState`, feature: "ActorSheets" },
+  { path: `${ACTOR_SHEET}._syncPartState`, feature: "ActorSheets" },
   // ui/rank-grant-config.mjs, ui/wealth-dc-config.mjs
   { path: "applications.item.BuffSheetPF.prototype._renderHTML", feature: "ItemSheets" },
   {
