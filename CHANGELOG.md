@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.6.3 - 2026-12-24
+
+**For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
+
+- Fixed **numbers typed on the sheet being saved wrong** (#298): if something else changed on the character while you typed in one of the module's fields, such as the Chakra Pool, the sheet lost what you had typed and could mix it with the old number (typing 12 over 53 could save 253). The text now stays in the field, and is saved when you leave it.
+
 ## v2.6.2 - 2026-12-24
 
 **For Foundry 13 and Pathfinder 1e 11.11.** Coming from 2.5.1 or earlier? Reinstall the module once, as described in v2.5.2.
